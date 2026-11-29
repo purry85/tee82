@@ -3094,6 +3094,15 @@
             if (idx === 0 && !ch.querySelector('table') && ch.offsetHeight < 75) {
                 ch.dataset.gtpRightStretched = 'true';
                 ch.style.setProperty('flex', '0 0 auto', 'important');
+            } else if (ch.tagName === 'TABLE') {
+                // 표 자체를 상자 높이까지 늘리면 잔여타임이 몇 개 안 될 때 줄 높이가 크게 벌어짐 (예: 3줄이 칸 전체를 채움)
+                //   -> 표는 원래 높이 그대로 두고, 줄이 많아 넘치면 상자에서 스크롤
+                ch.dataset.gtpRightStretched = 'true';
+                ch.style.setProperty('flex', '0 0 auto', 'important');
+                ch.style.setProperty('height', 'auto', 'important');
+                ch.style.setProperty('min-height', '0px', 'important');
+                ch.style.setProperty('max-height', 'none', 'important');
+                box.style.setProperty('overflow-y', 'auto', 'important');
             } else {
                 ch.dataset.gtpRightStretched = 'true';
                 ch.style.setProperty('flex', '1 1 0%', 'important');
