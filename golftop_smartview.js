@@ -156,13 +156,19 @@
             // 체크 해제 시: 골프탑 전체 도메인 허용
             return true;
         }
-        // 체크 시: https://intra.golftop.kr/Manage/Main?pc=1 전용 검사
+        // 체크 시: 예약/대기/홍보 신청 화면(/Manage/Main) 전용
+        //   - ?pc=1 이 붙은 주소(모바일에서 PC 화면 보기)는 항상 적용
+        //   - 주소에 pc 가 없는 경우(PC 에서 메뉴로 들어가면 /Manage/Main 만 붙음)는 PC(모바일 기기가 아님)일 때 적용
+        //     (예전에는 ?pc=1 일 때만 적용해서, 메뉴로 들어간 PC 사용자는 스마트뷰가 안 떴음)
         try {
             const pathname = window.location.pathname || '';
             const search = window.location.search || '';
             if (!pathname.toLowerCase().includes('/manage/main')) return false;
             const params = new URLSearchParams(search);
-            return params.get('pc') === '1';
+            const pc = params.get('pc');
+            if (pc === '1') return true;
+            if (pc === null || pc === '') return !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+            return false;
         } catch (e) {
             return false;
         }
@@ -4286,7 +4292,7 @@
             const failed = checkList.length > 0 && checkList.every(x => !x.count);
     
             const selfTxt = selfCount ? (selfCount.total > 0 ? '이 구장 잔여 ' + selfCount.total + '타임' +
-                (selfCount.sunt ? ' (<b style="color:#DC2626">선티 ' + selfCount.sunt + '</b>)' : '') : '이 구장 잔여타임 없음') : '';
+                (selfCount.sunt ? ' (<b style="color:#D25C5C">확정 ' + selfCount.sunt + '</b>)' : '') : '이 구장 잔여타임 없음') : '';
             let rowsHtml = '';
             if (failed) {
                 rowsHtml = '<div class="gtp-near-empty">잔여타임을 불러오지 못했습니다. 잠시 후 구장을 다시 눌러 주세요.</div>';
@@ -4306,9 +4312,9 @@
                         '<span class="gtp-near-name">' + gtpNearEsc(x.name) + '</span>' +
                         '<span class="gtp-near-km">' + kmTxt + '</span>' +
                         '<span class="gtp-near-cnt">' + x.count.total + '타임</span>' +
-                        // 선티(빨간 '보기' 타임)가 있으면 타임 수 아래에 빨간 글씨로 표시
+                        // 확정타임(골프탑 표의 빨간 '보기' 줄)이 있으면 타임 수 아래에 빨간 배지로 표시
                         '<span class="gtp-near-part' + (x.count.sunt ? ' has-sunt' : '') + '">' + partTxt + '</span>' +
-                        (x.count.sunt ? '<span class="gtp-near-sunt">선티 ' + x.count.sunt + '</span>' : '') + '</button>';
+                        (x.count.sunt ? '<span class="gtp-near-sunt">확정 ' + x.count.sunt + '</span>' : '') + '</button>';
                 }).join('');
             }
             card.innerHTML = gtpNearBrand() +
@@ -4503,8 +4509,9 @@
             #gtp_near_card .gtp-near-wx { color: #0369A1 !important; font-weight: 700 !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-sub .gtp-near-wx { white-space: normal !important; }
             #gtp_near_card .gtp-near-p { white-space: nowrap !important; }
-            #gtp_near_card .gtp-near-sunt { grid-column: 3 !important; justify-self: center !important; color: #DC2626 !important;
-                font-weight: 800 !important; font-size: 11.5px !important; white-space: nowrap !important; }
+            /* 확정(선티): 타임 수 배지와 같은 알약 모양, 색만 채도를 낮춘 빨간색 */
+            #gtp_near_card .gtp-near-sunt { grid-column: 3 !important; justify-self: center !important; color: #ffffff !important; background: #E26D6D !important;
+                font-weight: 800 !important; font-size: 11.5px !important; padding: 2px 8px !important; border-radius: 999px !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-name { font-weight: 800 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-km { color: #5C479C !important; background: #F5F3FF !important; font-weight: 700 !important; font-size: 11.5px !important;
                 padding: 2px 7px !important; border-radius: 999px !important; white-space: nowrap !important; }
