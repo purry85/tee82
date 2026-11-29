@@ -3915,14 +3915,19 @@
         return false;
     }
     
+    // 스마트뷰 추가 기능이 화면에 붙이는 요소들 (변화 감지에서 제외)
+    const GTP_OWN_UI_SELECTOR = '#gtp_near_card, #gtp_cheap_summary, .gtp-cheap-badge, #gtp_smartview_float_wrap';
+    
     function isGolftopSelfMutation(m) {
         const t = m.target && m.target.nodeType === 1 ? m.target : (m.target ? m.target.parentElement : null);
         if (!t) return true;
-        if (t.closest && t.closest('#gtp_smart_course_wrapper, #gtp_smart_regions_grid, #gtp_layout_toast, #gtp_layout_toggle_pill, #gtp_status_panel, #gtp_smart_cal_box, #gtp_smart_filter_box')) return true;
+        // 스마트뷰가 직접 만든 표시(가까운 구장 카드, 종합상황판 요약·배지, 숨겨 둔 켜기/끄기 카드)가 바뀐 것은 골프탑 화면 변화가 아님
+        //   -> 이걸 골프탑 변화로 보면 카드가 뜨거나 날씨가 채워질 때마다 레이아웃 전체를 다시 계산해 느려짐
+        if (t.closest && t.closest('#gtp_smart_course_wrapper, #gtp_smart_regions_grid, #gtp_layout_toast, #gtp_layout_toggle_pill, #gtp_status_panel, #gtp_smart_cal_box, #gtp_smart_filter_box, ' + GTP_OWN_UI_SELECTOR)) return true;
         const nodes = [...m.addedNodes, ...m.removedNodes].filter(n => n.nodeType === 1);
         if (nodes.length > 0 && nodes.every(n => n.id === 'gtp_smart_course_wrapper' || n.id === 'gtp_smart_regions_grid' || n.id === 'gtp_layout_toast' ||
             n.id === 'gtp_smart_cal_box' || n.id === 'gtp_smart_filter_box' || n.classList.contains('gtp-smart-resv-container') ||
-            n.classList.contains('gtp-smart-course-btn') || n.classList.contains('gtp-smart-col-course'))) return true;
+            n.classList.contains('gtp-smart-course-btn') || n.classList.contains('gtp-smart-col-course') || (n.matches && n.matches(GTP_OWN_UI_SELECTOR)))) return true;
         return false;
     }
     
@@ -3980,7 +3985,7 @@
                     const hasExternalChange = mutations.some(m => {
                         const t = m.target && m.target.nodeType === 1 ? m.target : (m.target ? m.target.parentElement : null);
                         if (!t) return false;
-                        if (t.closest && t.closest('#gtp_smart_regions_grid, #gtp_layout_toast, #gtp_layout_toggle_pill, textarea')) return false;
+                        if (t.closest && t.closest('#gtp_smart_regions_grid, #gtp_layout_toast, #gtp_layout_toggle_pill, textarea, ' + GTP_OWN_UI_SELECTOR)) return false;
                         return true;
                     });
                     if (hasExternalChange) {
@@ -4130,6 +4135,14 @@
     
     // 화면 오른쪽 '[2026-11-30] 용인cc 잔여타임' 제목에서 날짜와 선택한 구장 이름 읽기
     function gtpNearReadHeader() {
+        // 빠른 길: 골프탑 잔여타임 상자 제목(.mm-timebox 의 h3)만 먼저 봄 (화면 전체를 훑지 않음)
+        for (const h of document.querySelectorAll('.mm-timebox h3, .mm-timebox .card-title')) {
+            const t = (h.textContent || '').replace(/\s+/g, ' ');
+            if (/외\s*잔여타임/.test(t)) continue;
+            const m = t.match(/\[(\d{4}-\d{2}-\d{2})\]\s*(.*?)\s*잔여타임/);
+            if (m) return { el: h, day: m[1], name: gtpNearKey(m[2]) };
+        }
+        // 화면 구조가 다를 때만 전체에서 찾음
         const els = document.querySelectorAll('h1, h2, h3, h4, h5, h6, div, span, p, b, strong, caption, th');
         let best = null;
         for (const el of els) {
@@ -4202,18 +4215,24 @@
         if (card.parentElement !== document.body) document.body.appendChild(card);
         gtpNearPosition();
     }
-    function gtpNearPosition() {
-        const card = document.getElementById('gtp_near_card');
-        if (!card) return;
+    // 위치 값이 실제로 바뀔 때만 스타일을 고침 (같은 값을 계속 다시 쓰면 스마트뷰의 화면 변화 감지가 매번 깨어나 느려짐)
+    function gtpSetStyleIfChanged(el, prop, val) {
+        if (el.style.getPropertyValue(prop) !== val || el.style.getPropertyPriority(prop) !== 'important') el.style.setProperty(prop, val, 'important');
+    }
+    function gtpFloatAnchorPos() {
         const sv = document.getElementById('gtp_smartview_float_wrap');
         const r = sv ? sv.getBoundingClientRect() : null;
         if (r && r.width > 0 && r.height > 0) {
-            card.style.setProperty('right', Math.max(8, Math.round(window.innerWidth - r.left + 10)) + 'px', 'important');
-            card.style.setProperty('bottom', Math.max(8, Math.round(window.innerHeight - r.bottom)) + 'px', 'important');
-        } else {
-            card.style.setProperty('right', '16px', 'important');
-            card.style.setProperty('bottom', '16px', 'important');
+            return { right: Math.max(8, Math.round(window.innerWidth - r.left + 10)) + 'px', bottom: Math.max(8, Math.round(window.innerHeight - r.bottom)) + 'px' };
         }
+        return { right: '16px', bottom: '16px' };
+    }
+    function gtpNearPosition() {
+        const card = document.getElementById('gtp_near_card');
+        if (!card) return;
+        const p = gtpFloatAnchorPos();
+        gtpSetStyleIfChanged(card, 'right', p.right);
+        gtpSetStyleIfChanged(card, 'bottom', p.bottom);
     }
     
     // 카드 맨 위 로고 한 줄: [G GOLFTOP] + SMART VIEW (낮은 높이)
@@ -5253,15 +5272,10 @@
     function gtpCheapPosition() {
         const el = document.getElementById('gtp_cheap_summary');
         if (!el) return;
-        const sv = document.getElementById('gtp_smartview_float_wrap');
-        const r = sv ? sv.getBoundingClientRect() : null;
-        if (r && r.width > 0 && r.height > 0) {
-            el.style.setProperty('right', Math.max(8, Math.round(window.innerWidth - r.left + 10)) + 'px', 'important');
-            el.style.setProperty('bottom', Math.max(8, Math.round(window.innerHeight - r.bottom)) + 'px', 'important');
-        } else {
-            el.style.setProperty('right', '16px', 'important');
-            el.style.setProperty('bottom', '16px', 'important');
-        }
+        // 값이 바뀔 때만 고침 (가까운 구장 모듈의 gtpFloatAnchorPos / gtpSetStyleIfChanged 사용)
+        const p = gtpFloatAnchorPos();
+        gtpSetStyleIfChanged(el, 'right', p.right);
+        gtpSetStyleIfChanged(el, 'bottom', p.bottom);
     }
     
     function gtpCheapInjectStyles() {
@@ -5318,7 +5332,11 @@
     // 오른쪽 아래 스마트뷰 켜기/끄기 카드는 쓰지 않음 (항상 숨김). 켜고 끄기는 오토매티 G 아이콘으로만.
     //   스마트뷰 로고는 '가까운 구장' 카드 맨 위에 들어감. 카드 자체는 로고 그림(#gtp_smartview_logo)을 빌려 쓰기 위해 숨긴 채로 둠
     const __setFloatVisible = () => {
-        try { const w = document.getElementById('gtp_smartview_float_wrap'); if (w) w.style.setProperty('display', 'none', 'important'); } catch (e) {}
+        // 이미 숨겨져 있으면 건드리지 않음 (매초 같은 스타일을 다시 쓰면 스마트뷰 변화 감지가 계속 깨어나 느려짐)
+        try {
+            const w = document.getElementById('gtp_smartview_float_wrap');
+            if (w && !(w.style.getPropertyValue('display') === 'none' && w.style.getPropertyPriority('display') === 'important')) w.style.setProperty('display', 'none', 'important');
+        } catch (e) {}
     };
     // 예전 카드 스위치로 화면 정리를 꺼 둔 사용자는 이제 끌 곳이 없으므로 다시 켬 (오토매티 G 아이콘이 유일한 켜고 끄기)
     try {
