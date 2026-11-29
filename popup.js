@@ -504,6 +504,14 @@ return'\uc81c\uc8fc';
 }
 return'';
 }
+function __t82DictDupBase(key){
+let s=String(key||'').toLowerCase();
+s=s.replace(/[\(\[]\s*(?:p\s*\d+(?:\s*[x*]\s*\d)?|퍼\s*\d*|\d+\s*홀(?:\s*[x*]\s*\d)?)\s*[\)\]]/g,'');
+s=s.replace(/[\s\-_()\[\]\/.,·]/g,'');
+s=s.replace(/(?:cc|gc|컨트리클럽|골프클럽|골프장)$/,'');
+const fam=(typeof __t82Family==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?__t82Family(String(key||'')):'';
+return fam?(fam+'|'+s):s;
+}
 function normalizeDictEntry(entry,key=''){
 const isClub72=(k)=>{
 const s=String(k||'').replace(/[\s\-_()\[\]\/.,]/g,'').toLowerCase();
@@ -600,12 +608,37 @@ chrome.storage.local.set({v2_golfDict:dictionary});
 }
 }catch(e){}
 }
+function __t82DictIsExact(){
+try{
+return localStorage.getItem('\x76\x32\x5f\x64\x69\x63\x74\x45\x78\x61\x63\x74')==='\x31'||!!localStorage.getItem('\x76\x32\x5f\x73\x65\x72\x76\x65\x72\x44\x69\x63\x74\x56\x65\x72\x73\x69\x6f\x6e');
+}catch(e){return false;}
+}
+function __t82MarkDictExact(){
+try{localStorage.setItem('\x76\x32\x5f\x64\x69\x63\x74\x45\x78\x61\x63\x74','\x31');}catch(e){}
+}
 function initDictionary(){
 let saved=null;
 try{
 const str=localStorage.getItem('\x76\x32\x5f\x67\x6f\x6c\x66\x44\x69\x63\x74');
 if(str)saved=JSON.parse(str);
 }catch(e){}
+if(__t82DictIsExact()&&saved&&typeof saved==='\x6f\x62\x6a\x65\x63\x74'&&Object.keys(saved).length>0){
+dictionary={};
+for(const[k,v]of Object.entries(saved))dictionary[k]=normalizeDictEntry(v,k);
+return;
+}
+if(__t82DictIsExact()&&!(saved&&typeof saved==='\x6f\x62\x6a\x65\x63\x74'&&Object.keys(saved).length>0)){
+try{
+chrome.storage.local.get(['\x76\x32\x5f\x67\x6f\x6c\x66\x44\x69\x63\x74'],(res)=>{
+const d=res&&res.v2_golfDict;
+if(!d||typeof d!=='\x6f\x62\x6a\x65\x63\x74'||!Object.keys(d).length)return;
+dictionary={};
+for(const[k,v]of Object.entries(d))dictionary[k]=normalizeDictEntry(v,k);
+try{localStorage.setItem('\x76\x32\x5f\x67\x6f\x6c\x66\x44\x69\x63\x74',JSON.stringify(dictionary));}catch(e){}
+try{if(typeof updateDictStats==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')updateDictStats();}catch(e){}
+});
+}catch(e){}
+}
 if(saved&&typeof saved==='\x6f\x62\x6a\x65\x63\x74'&&Object.keys(saved).length>0){
 dictionary={};
 for(const[k,v]of Object.entries(saved)){
@@ -1721,6 +1754,23 @@ mapped:true
 let matchedKey=null;
 if(dictionary&&dictionary[cleanOrig]){
 matchedKey=cleanOrig;
+}
+if(!matchedKey&&dictionary&&typeof dictionary==='\x6f\x62\x6a\x65\x63\x74'){
+const nv=s=>String(s||'').replace(/[\s\-_()\[\]\/.,]/g,'').toLowerCase();
+const target=nv(cleanOrig);
+const origFam=__t82Family(cleanOrig);
+if(target){
+outer:for(const field of['\x67\x6f\x6c\x66\x74\x6f\x70','\x67\x6f\x6c\x66\x6d\x6f\x6e','\x6e\x61\x6d\x65','\x67\x6f\x6c\x66\x70\x61\x6e\x67','\x67\x6f\x6c\x66\x6c\x61\x6e\x64','\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74']){
+for(const k of Object.keys(dictionary)){
+const e=dictionary[k];
+if(!e||typeof e!=='\x6f\x62\x6a\x65\x63\x74')continue;
+if(nv(e[field])!==target)continue;
+if((origFam||__t82Family(k))&&origFam!==__t82Family(k))continue;
+matchedKey=k;
+break outer;
+}
+}
+}
 }
 if(!matchedKey&&dictionary&&typeof dictionary==='\x6f\x62\x6a\x65\x63\x74'){
 const normOrig=cleanOrig.replace(/[\s\-_()\[\]\/.,]/g,'').toLowerCase();
@@ -15671,7 +15721,7 @@ entries.forEach(item=>{
 const curVal=currentDictSite==='\x61\x6c\x6c'?item.golfmon:(item[currentDictSite]||item.name||'');
 const m=(curVal||'').trim().toLowerCase();
 if(m)mappedCounts[m]=(mappedCounts[m]||0)+1;
-const base=item.key.split(/[\(_\[\/]/)[0].trim().toLowerCase();
+const base=__t82DictDupBase(item.key);
 if(base)baseCounts[base]=(baseCounts[base]||0)+1;
 });
 let dupCount=0;
@@ -15692,7 +15742,7 @@ const isDiff=(item.golfmon!==item.golfpang)||
 if(isDiff)diffCount++;
 const curVal=currentDictSite==='\x61\x6c\x6c'?item.golfmon:(item[currentDictSite]||item.name||'');
 const m=(curVal||'').trim().toLowerCase();
-const base=item.key.split(/[\(_\[\/]/)[0].trim().toLowerCase();
+const base=__t82DictDupBase(item.key);
 const isMappedDup=m&&mappedCounts[m]>1;
 const isBaseDup=base&&baseCounts[base]>1;
 if(isMappedDup||isBaseDup)dupCount++;
@@ -15884,7 +15934,7 @@ entries.forEach(item=>{
 const curVal=currentDictSite==='\x61\x6c\x6c'?item.golfmon:(item[currentDictSite]||item.name||'');
 const m=(curVal||'').trim().toLowerCase();
 if(m)mappedCounts[m]=(mappedCounts[m]||0)+1;
-const base=item.key.split(/[\(_\[\/]/)[0].trim().toLowerCase();
+const base=__t82DictDupBase(item.key);
 if(base)baseCounts[base]=(baseCounts[base]||0)+1;
 });
 entries.forEach(item=>{
@@ -15900,7 +15950,7 @@ item.isDiff=(item.golfmon!==item.golfpang)||
 (isGolflandOpen&&(item.golfrock!==item.golfland));
 const curVal=currentDictSite==='\x61\x6c\x6c'?item.golfmon:(item[currentDictSite]||item.name||'');
 const m=(curVal||'').trim().toLowerCase();
-const base=item.key.split(/[\(_\[\/]/)[0].trim().toLowerCase();
+const base=__t82DictDupBase(item.key);
 item.mappedDupCount=m?(mappedCounts[m]||0):0;
 item.baseDupCount=base?(baseCounts[base]||0):0;
 item.isMappedDup=item.mappedDupCount>1;
@@ -16342,6 +16392,7 @@ dictionary={};
 for(const[k,v]of Object.entries(decoded)){
 dictionary[k]=normalizeDictEntry(v,k);
 }
+__t82MarkDictExact();
 saveDictionary();
 dictSnapshot=JSON.parse(JSON.stringify(dictionary));
 renderDictModal();
@@ -17763,6 +17814,7 @@ for(const[k,v]of Object.entries(remote)){
 nextDict[k]=normalizeDictEntry(v,k);
 }
 dictionary=nextDict;
+__t82MarkDictExact();
 saveDictionary();
 try{if(typeof updateDictStats==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')updateDictStats();}catch(e){}
 try{if(typeof updateLivePrepaidFees==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')updateLivePrepaidFees();}catch(e){}
