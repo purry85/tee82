@@ -4032,6 +4032,318 @@
         }
     })();
     
+    // ===== [가까운 구장 기능 시작] =====
+    // =====================================================================
+    // 가까운 구장 찾기
+    //   구장을 고르면 그 날짜에 잔여타임이 있는 '가까운 구장'을 가까운 순으로 보여줌
+    //   - 위치: 카카오맵 좌표(골프탑 인트라 구장 85곳, 2026-11-29 수집). 2.5 단위 = 1m 인 평면 좌표라 직선거리 계산이 간단함
+    //   - 잔여타임: 골프탑 화면이 쓰는 것과 같은 요청(ajax_place2: 선택한 구장의 잔여타임)을 가까운 구장 몇 곳만 보냄
+    //   - 스마트뷰가 켜져 있을 때만, 오토매티 골프탑 자동등록 중에는 동작하지 않음
+    // =====================================================================
+    const GTP_NEAR_COORDS = {
+        '고양cc': [468748, 1149580], '남양주cc (9홀x2)': [547668, 1160984], '베스트밸리cc': [474612, 1182080],
+        '비전힐스cc': [558728, 1151878], '서울한양cc': [467885, 1154853], '파주cc': [478053, 1207360],
+        '포레스트힐cc': [560164, 1214992], '한양파인cc': [469821, 1153433], '강남300cc': [539488, 1079546],
+        '골프존_송도': [409608, 1070953], '골프존_안성H': [575910, 999140], '골프존_안성W': [543356, 993499],
+        '골프존_이글몬트': [573390, 998095], '그린힐cc': [595318, 1070992], '더크로스비': [591200, 1037618],
+        '라비돌cc': [496480, 1024438], '리베라cc': [525031, 1025341], '베어즈베스트청라': [419289, 1123828],
+        '비에이비스타': [592533, 1022843], '비에이비스타(P)': [592533, 1022843], '세현cc': [541801, 1024456],
+        '신라cc': [654225, 1074970], '신안cc': [555857, 999659], '썬밸리_여주': [663441, 1047663],
+        '양평TPC': [643883, 1089158], '용인cc': [576472, 1003419], '지산cc': [574681, 1032612],
+        '캐슬렉스_서울': [537386, 1110467], '크리스밸리': [609536, 991498], '클럽72': [382550, 1106989],
+        '클럽72(오션)': [382553, 1106998], '태광cc': [518883, 1051633], '파인크리크': [552418, 998091],
+        '한원cc': [528995, 1016148], '해솔리아cc': [540892, 1029198], '골프존_진천': [590501, 922368],
+        '골프존_천안': [569380, 918180], '골프존_화랑': [605003, 922960], '대영베이스cc': [686811, 958597],
+        '대영힐스': [689205, 959617], '떼제베(동북)': [571288, 879838], '떼제베(서남)': [571288, 879838],
+        '레인보우힐스cc': [644433, 980365], '로얄포레cc': [650858, 971630], '모카cc(구세일)': [650274, 978943],
+        '보령베이스 (9홀x2)': [415197, 786305], '속리산cc': [675304, 819875], '솔라고cc': [348989, 889058],
+        '썬밸리_음성': [603400, 982766], '올데이': [674935, 1003398], '임페리얼레이크': [693023, 981380],
+        '플라밍고': [407248, 976033], '히든밸리cc': [569517, 946151], '썬밸리_동원': [674987, 1106844],
+        '썬밸리_설악': [829438, 1340278], '알펜시아700': [872968, 1159588], '알펜시아cc': [867193, 1157480],
+        '알프스대영': [737648, 1101877], '에스파크_남한강': [673615, 1030961], '옥스필드': [686152, 1118550],
+        '웰리힐리cc': [772855, 1105713], '파인밸리cc': [988310, 1082664], '가산cc': [830852, 720718],
+        '에스파크_밀양': [915391, 560185], '엠스클럽 의성': [850556, 776113], '영광cc': [366260, 516700],
+        '골프존_오라(제주)': [386870, -12370], '그린필드cc(제주)': [417588, -8127], '라온cc(제주)': [332344, -41871],
+        '라헨느cc(제주)': [410247, -11023], '블랙스톤cc(제주)': [339620, -43080], '사이프러스cc(제주)': [440283, -22018],
+        '샤인빌cc(제주)': [450723, -41116], '서귀포팬텀cc(제주)': [404286, -50629], '시에나cc(제주)': [402873, -17430],
+        '아난티(제주)': [439291, 7535], '아덴힐cc(제주)': [352674, -40096], '에버리스(제주)': [352423, -33333],
+        '에코랜드cc(제주)': [422600, -10168], '엘리시안(제주)': [355955, -33210], '중문cc(제주)': [361643, -67158],
+        '캐슬렉스cc(제주)': [348428, -42060], '타미우스cc(제주)': [357628, -38965], '테디밸리cc(제주)': [348298, -55270],
+        '한라산cc(제주)': [394428, -13500]
+    };
+    const GTP_NEAR_SHOW = 5;      // 보여줄 구장 수
+    const GTP_NEAR_BATCH = 12;    // 한 번에 잔여타임을 확인할 가까운 구장 수
+    const GTP_NEAR_MAX = 36;      // 최대 확인 구장 수 (5곳을 못 채우면 12곳씩 더 멀리 확인)
+    
+    function gtpNearKey(name) { return String(name || '').replace(/\s+/g, ' ').trim(); }
+    function gtpNearCoord(name) {
+        const k = gtpNearKey(name);
+        if (GTP_NEAR_COORDS[k]) return GTP_NEAR_COORDS[k];
+        // 띄어쓰기만 다른 경우만 같은 구장으로 봄 (클럽72/오션, 비에이비스타/(P) 처럼 괄호가 다르면 다른 구장)
+        const ks = k.replace(/\s+/g, '');
+        for (const key of Object.keys(GTP_NEAR_COORDS)) {
+            if (key.replace(/\s+/g, '') === ks) return GTP_NEAR_COORDS[key];
+        }
+        return null;
+    }
+    function gtpNearDistKm(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) / 2500; }
+    
+    // 화면 오른쪽 '[2026-11-30] 용인cc 잔여타임' 제목에서 날짜와 선택한 구장 이름 읽기
+    function gtpNearReadHeader() {
+        const els = document.querySelectorAll('h1, h2, h3, h4, h5, h6, div, span, p, b, strong, caption, th');
+        let best = null;
+        for (const el of els) {
+            if (el.children.length > 4) continue;
+            const t = el.textContent || '';
+            if (t.length > 90 || t.indexOf('잔여타임') === -1 || /외\s*잔여타임/.test(t)) continue;
+            if (el.closest('#gtp_near_card')) continue;
+            const m = t.replace(/\s+/g, ' ').match(/\[(\d{4}-\d{2}-\d{2})\]\s*(.*?)\s*잔여타임/);
+            if (!m) continue;
+            if (!best || best.el.contains(el)) best = { el, day: m[1], name: gtpNearKey(m[2]) };
+        }
+        return best;
+    }
+    
+    function gtpNearPlaceCell(name) {
+        const k = gtpNearKey(name).replace(/\s+/g, '');
+        return Array.from(document.querySelectorAll('td[data-gf_place_seq]'))
+            .find(td => gtpNearKey(td.dataset.place_nm).replace(/\s+/g, '') === k) || null;
+    }
+    
+    // 한 구장의 그날 잔여타임 수 (부별 개수 포함)
+    async function gtpNearCount(td, day) {
+        const body = new URLSearchParams({
+            day: day, day_to: '', gf_place_seq: td.dataset.gf_place_seq || '',
+            place_nm: td.dataset.place_nm || '', cate: '', cate_nm: ''
+        });
+        const res = await fetch('/Manage/Main/ajax_place2', {
+            method: 'POST', body, credentials: 'include',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString('<table>' + html + '</table>', 'text/html');
+        const parts = [0, 0, 0];
+        let total = 0;
+        doc.querySelectorAll('tr').forEach(tr => {
+            const tds = tr.querySelectorAll('td');
+            if (tds.length < 5) return;
+            const hm = (tds[1].textContent || '').match(/(\d{1,2}):(\d{2})/);
+            if (!hm) return;
+            total++;
+            const h = Number(hm[1]);
+            parts[h < 10 ? 0 : (h < 16 ? 1 : 2)]++;
+        });
+        return { total, parts };
+    }
+    
+    let __gtpNearLastKey = '';
+    let __gtpNearShownKey = '';   // 지금 카드를 띄운 '날짜|구장'
+    let __gtpNearClosedKey = '';
+    let __gtpNearRunId = 0;
+    let __gtpNearTimer = null;
+    
+    function gtpNearRemoveCard() {
+        const c = document.getElementById('gtp_near_card');
+        if (c) c.remove();
+        __gtpNearShownKey = '';
+    }
+    
+    function gtpNearIsBlocked() {
+        if (!document.body || !document.body.classList.contains('gtp-smart-layout-active')) return true;
+        if (document.documentElement.getAttribute('data-tee82-active') === 'true') return true; // 오토매티 자동등록 중
+        return false;
+    }
+    
+    // 카드는 화면 오른쪽 아래 스마트뷰 카드(로고+켜기/끄기)의 바로 왼쪽에 떠 있게 함 (골프탑 표 배치에 영향 없음)
+    function gtpNearPlaceCard(card) {
+        if (card.parentElement !== document.body) document.body.appendChild(card);
+        gtpNearPosition();
+    }
+    function gtpNearPosition() {
+        const card = document.getElementById('gtp_near_card');
+        if (!card) return;
+        const sv = document.getElementById('gtp_smartview_float_wrap');
+        const r = sv ? sv.getBoundingClientRect() : null;
+        if (r && r.width > 0 && r.height > 0) {
+            card.style.setProperty('right', Math.max(8, Math.round(window.innerWidth - r.left + 10)) + 'px', 'important');
+            card.style.setProperty('bottom', Math.max(8, Math.round(window.innerHeight - r.bottom)) + 'px', 'important');
+        } else {
+            card.style.setProperty('right', '16px', 'important');
+            card.style.setProperty('bottom', '16px', 'important');
+        }
+    }
+    
+    function gtpNearEsc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    
+    async function gtpNearUpdate(force) {
+        try {
+            if (gtpNearIsBlocked()) { gtpNearRemoveCard(); __gtpNearLastKey = ''; return; }
+            const hdr = gtpNearReadHeader();
+            if (!hdr || !hdr.name) { gtpNearRemoveCard(); __gtpNearLastKey = ''; return; }
+            const key = hdr.day + '|' + hdr.name;
+            const existing = document.getElementById('gtp_near_card');
+            if (!force && key === __gtpNearLastKey && existing && document.contains(existing)) return;
+            if (key === __gtpNearClosedKey) { gtpNearRemoveCard(); return; }
+            const myCoord = gtpNearCoord(hdr.name);
+            if (!myCoord) { gtpNearRemoveCard(); __gtpNearLastKey = key; return; }
+            __gtpNearLastKey = key;
+            const runId = ++__gtpNearRunId;
+    
+            let card = existing;
+            if (!card) {
+                card = document.createElement('div');
+                card.id = 'gtp_near_card';
+            }
+            card.dataset.key = key;
+            __gtpNearShownKey = key;
+            card.innerHTML = '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span></div>' +
+                '<span class="gtp-near-sub">' + hdr.day + ' 잔여타임 확인 중...</span>';
+            gtpNearPlaceCard(card);
+    
+            // 가까운 순 정렬 (자기 자신 제외)
+            const cells = Array.from(document.querySelectorAll('td[data-gf_place_seq]')).filter(td => gtpNearKey(td.dataset.place_nm));
+            const selfKey = gtpNearKey(hdr.name).replace(/\s+/g, '');
+            const list = [];
+            const seen = new Set();
+            for (const td of cells) {
+                const nm = gtpNearKey(td.dataset.place_nm);
+                const nk = nm.replace(/\s+/g, '');
+                if (nk === selfKey || seen.has(nk)) continue;
+                const c = gtpNearCoord(nm);
+                if (!c) continue;
+                seen.add(nk);
+                list.push({ td, name: nm, km: gtpNearDistKm(myCoord, c) });
+            }
+            list.sort((a, b) => a.km - b.km);
+            const selfTd = gtpNearPlaceCell(hdr.name);
+            const selfPromise = selfTd ? gtpNearCount(selfTd, hdr.day).catch(() => null) : Promise.resolve(null);
+    
+            // 가까운 12곳씩 확인, 잔여타임 있는 곳이 5곳 모이면 멈춤 (최대 36곳)
+            const checkList = [];
+            for (let i = 0; i < Math.min(list.length, GTP_NEAR_MAX); i += GTP_NEAR_BATCH) {
+                const batch = list.slice(i, i + GTP_NEAR_BATCH);
+                const counts = await Promise.all(batch.map(x => gtpNearCount(x.td, hdr.day).catch(() => null)));
+                if (runId !== __gtpNearRunId) return; // 그 사이 다른 구장/날짜를 골랐음
+                batch.forEach((x, j) => { x.count = counts[j]; });
+                checkList.push(...batch);
+                if (checkList.filter(x => x.count && x.count.total > 0).length >= GTP_NEAR_SHOW) break;
+                if (batch.every(x => !x.count)) break; // 요청이 모두 실패하면 더 보내지 않음
+            }
+            const selfCount = await selfPromise;
+            if (runId !== __gtpNearRunId) return;
+            const avail = checkList.filter(x => x.count && x.count.total > 0).slice(0, GTP_NEAR_SHOW);
+            const failed = checkList.length > 0 && checkList.every(x => !x.count);
+    
+            const selfTxt = selfCount ? (selfCount.total > 0 ? '이 구장 잔여 ' + selfCount.total + '타임' : '이 구장 잔여타임 없음') : '';
+            let rowsHtml = '';
+            if (failed) {
+                rowsHtml = '<div class="gtp-near-empty">잔여타임을 불러오지 못했습니다. 잠시 후 구장을 다시 눌러 주세요.</div>';
+            } else if (!avail.length) {
+                rowsHtml = '<div class="gtp-near-empty">가까운 ' + checkList.length + '곳 모두 이 날짜 잔여타임이 없습니다.</div>';
+            } else {
+                rowsHtml = avail.map((x, i) => {
+                    const p = x.count.parts;
+                    const partTxt = ['1부', '2부', '3부'].map((lb, j) => p[j] ? lb + ' ' + p[j] : '').filter(Boolean).join(' · ');
+                    const kmTxt = x.km < 0.5 ? '같은 골프장' : (x.km < 10 ? x.km.toFixed(1) : Math.round(x.km)) + 'km';
+                    return '<button type="button" class="gtp-near-row" data-i="' + i + '">' +
+                        '<span class="gtp-near-name">' + gtpNearEsc(x.name) + '</span>' +
+                        '<span class="gtp-near-km">' + kmTxt + '</span>' +
+                        '<span class="gtp-near-cnt">' + x.count.total + '타임</span>' +
+                        '<span class="gtp-near-part">' + partTxt + '</span></button>';
+                }).join('');
+            }
+            card.innerHTML =
+                '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span>' +
+                '<button type="button" class="gtp-near-close" title="닫기">✕</button></div>' +
+                '<span class="gtp-near-sub">' + hdr.day + (selfTxt ? ' · ' + selfTxt : '') + ' · 직선거리</span>' +
+                '<div class="gtp-near-list">' + rowsHtml + '</div>';
+            card.querySelectorAll('.gtp-near-row').forEach(btn => {
+                btn.addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    const x = avail[Number(btn.dataset.i)];
+                    if (x && x.td && document.contains(x.td)) x.td.click();
+                    else { const td = gtpNearPlaceCell(x && x.name); if (td) td.click(); }
+                    gtpNearSchedule(900);
+                });
+            });
+            const closeBtn = card.querySelector('.gtp-near-close');
+            if (closeBtn) closeBtn.addEventListener('click', () => { __gtpNearClosedKey = key; gtpNearRemoveCard(); });
+            gtpNearPlaceCard(card);
+        } catch (e) {
+            console.warn('[골프탑 스마트뷰] 가까운 구장 표시 오류:', e);
+        }
+    }
+    
+    function gtpNearSchedule(ms) {
+        clearTimeout(__gtpNearTimer);
+        __gtpNearTimer = setTimeout(() => gtpNearUpdate(false), ms);
+    }
+    
+    function gtpNearInjectStyles() {
+        if (document.getElementById('gtp_near_style')) return;
+        const st = document.createElement('style');
+        st.id = 'gtp_near_style';
+        st.textContent = `
+            /* 오토매티 화면과 같은 색·모양 (보라 #5C479C, 초록 #10B981, 회색 글자 #6B7280, 테두리 #E5E7EB) */
+            #gtp_near_card { position: fixed !important; z-index: 999999998 !important; right: 16px; bottom: 16px;
+                width: 290px !important; max-width: calc(100vw - 32px) !important; max-height: 60vh !important; overflow-y: auto !important;
+                box-sizing: border-box !important; margin: 0 !important; padding: 12px 12px 12px !important; background: #ffffff !important;
+                border: 1px solid #E5E7EB !important; border-radius: 16px !important; font-size: 13px !important; color: #1F2937 !important;
+                box-shadow: 0 3px 10px rgba(92, 71, 156, 0.15), 0 12px 28px -14px rgba(15, 23, 42, 0.30) !important; text-align: left !important;
+                font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }
+            #gtp_near_card .gtp-near-head { display: flex !important; align-items: center !important; gap: 6px !important; margin-bottom: 2px !important;
+                border-left: 3px solid #5C479C !important; padding-left: 8px !important; }
+            #gtp_near_card .gtp-near-title { font-size: 14px !important; font-weight: 800 !important; color: #1F2937 !important; }
+            #gtp_near_card .gtp-near-title small { font-size: 12px !important; font-weight: 700 !important; color: #5C479C !important; margin-left: 4px !important; }
+            #gtp_near_card .gtp-near-sub { display: block !important; color: #6B7280 !important; font-size: 11.5px !important; margin: 0 0 9px 11px !important; }
+            #gtp_near_card .gtp-near-close { margin-left: auto !important; border: none !important; background: transparent !important;
+                color: #9CA3AF !important; cursor: pointer !important; font-size: 14px !important; line-height: 1 !important; padding: 2px 4px !important; border-radius: 6px !important; }
+            #gtp_near_card .gtp-near-close:hover { background: #F3F4F6 !important; color: #4B5563 !important; }
+            #gtp_near_card .gtp-near-list { display: flex !important; flex-direction: column !important; gap: 6px !important; }
+            #gtp_near_card .gtp-near-row { display: grid !important; grid-template-columns: 1fr auto auto !important; column-gap: 6px !important; row-gap: 2px !important;
+                align-items: center !important; width: 100% !important; box-sizing: border-box !important; text-align: left !important;
+                background: #ffffff !important; border: 1px solid #E5E7EB !important; border-radius: 10px !important;
+                padding: 7px 10px !important; cursor: pointer !important; font-size: 13px !important; color: #1F2937 !important;
+                box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important; transition: border-color .15s ease, background .15s ease !important; }
+            #gtp_near_card .gtp-near-row:hover { border-color: #5C479C !important; background: #F5F3FF !important; }
+            #gtp_near_card .gtp-near-row .gtp-near-part { grid-column: 1 / -1 !important; }
+            #gtp_near_card .gtp-near-name { font-weight: 800 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-km { color: #5C479C !important; background: #F5F3FF !important; font-weight: 700 !important; font-size: 11.5px !important;
+                padding: 2px 7px !important; border-radius: 999px !important; white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-cnt { color: #ffffff !important; background: #10B981 !important; font-weight: 800 !important; font-size: 11.5px !important;
+                padding: 2px 8px !important; border-radius: 999px !important; white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-part { color: #6B7280 !important; font-size: 11.5px !important; }
+            #gtp_near_card .gtp-near-empty { color: #6B7280 !important; font-size: 12.5px !important; background: #F8F9FA !important;
+                border-radius: 10px !important; padding: 9px 10px !important; }
+        `;
+        (document.head || document.documentElement).appendChild(st);
+    }
+    
+    (function initGolftopNearbyCourses() {
+        try {
+            if (window.top !== window) return; // 골프탑 본 화면에서만
+            gtpNearInjectStyles();
+            // 구장·날짜를 누르면 화면이 바뀐 뒤 다시 계산 (골프탑이 표를 다시 그리는 시간을 기다림)
+            document.addEventListener('click', (ev) => {
+                if (ev.target && ev.target.closest && ev.target.closest('#gtp_near_card')) return;
+                gtpNearSchedule(900);
+            }, true);
+            // 표가 다시 그려지며 카드가 사라졌거나, 스마트뷰를 켜고 끈 경우를 위한 가벼운 점검
+            setInterval(() => {
+                const card = document.getElementById('gtp_near_card');
+                if (gtpNearIsBlocked()) { if (card) gtpNearRemoveCard(); __gtpNearLastKey = ''; return; }
+                if (card) gtpNearPosition();
+                // 카드를 띄웠던 구장인데 골프탑이 표를 다시 그려 카드가 사라진 경우에만 다시 붙임
+                if (__gtpNearShownKey && !card && __gtpNearShownKey !== __gtpNearClosedKey) { __gtpNearLastKey = ''; gtpNearUpdate(false); }
+            }, 2000);
+            window.addEventListener('resize', gtpNearPosition);
+            setTimeout(() => gtpNearUpdate(false), 1500);
+        } catch (e) {}
+    })();
+    // ===== [가까운 구장 기능 끝] =====
 
     // ===================== 원본 스마트뷰 끝 =====================
 
