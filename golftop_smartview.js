@@ -6,16 +6,16 @@
     if (window.__t82SmartViewEmbeddedLoaded) return;
     window.__t82SmartViewEmbeddedLoaded = true;
 
-    // 1) 오토매티 설정에서 켠 경우만 동작
+    // 1) 오토매티 설정 확인 - 기본 켜짐. 사용자가 오토매티에서 직접 끈 경우(false 로 저장)만 동작 안 함
     let __opt = {};
     try { __opt = await new Promise(r => chrome.storage.local.get(['v2_smartviewEnabled'], r)); } catch (e) {}
-    if (!__opt || __opt.v2_smartviewEnabled !== true) {
+    if (__opt && __opt.v2_smartviewEnabled === false) {
         // 꺼진 상태로 열려 있던 골프탑 탭: 오토매티에서 스마트뷰를 켜면 이 탭을 자동 새로고침해서 바로 적용
         //   (맨 위 화면만, 골프탑 자동등록이 이 탭에서 돌고 있으면 끝날 때까지 기다렸다가 새로고침)
         if (window.top === window) {
             try {
                 chrome.storage.onChanged.addListener((ch, area) => {
-                    if (area !== 'local' || !ch.v2_smartviewEnabled || ch.v2_smartviewEnabled.newValue !== true) return;
+                    if (area !== 'local' || !ch.v2_smartviewEnabled || ch.v2_smartviewEnabled.newValue === false) return;
                     const reloadWhenIdle = () => {
                         if (document.documentElement.getAttribute('data-tee82-active') === 'true') { setTimeout(reloadWhenIdle, 2000); return; }
                         location.reload();
@@ -31,6 +31,14 @@
     const __root = document.documentElement;
     if (__root.dataset.gtpSmartviewOwner && __root.dataset.gtpSmartviewOwner !== 'automatee') return;
     __root.dataset.gtpSmartviewOwner = 'automatee';
+    // 오른쪽 아래 켜기/끄기 카드는 쓰지 않음: 만들어지는 순간부터 안 보이게 미리 숨김 (페이지 열 때 잠깐 보였다 사라지는 것 방지)
+    //   카드 안의 로고 그림은 '가까운 구장' 카드가 빌려 쓰므로 카드 자체는 만들어 두고 화면에서만 감춤
+    try {
+        const __hideSt = document.createElement('style');
+        __hideSt.id = 'gtp_sv_float_hide';
+        __hideSt.textContent = '#gtp_smartview_float_wrap{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}';
+        (document.head || document.documentElement).appendChild(__hideSt);
+    } catch (e) {}
     await new Promise(r => setTimeout(r, 400));
     if (document.getElementById('gtp_smartview_float_wrap')) return; // 예전 단독 스마트뷰가 이미 화면을 만든 경우
 
@@ -4141,17 +4149,19 @@
         const html = await res.text();
         const doc = new DOMParser().parseFromString('<table>' + html + '</table>', 'text/html');
         const parts = [0, 0, 0];
-        let total = 0;
+        let total = 0, sunt = 0;
         doc.querySelectorAll('tr').forEach(tr => {
             const tds = tr.querySelectorAll('td');
             if (tds.length < 5) return;
             const hm = (tds[1].textContent || '').match(/(\d{1,2}):(\d{2})/);
             if (!hm) return;
             total++;
+            // 골프탑 줄 종류: class="real"(실시간 신청), "sunt"(선티, 빨간 보기), "green"(대기)
+            if (tr.classList.contains('sunt')) sunt++;
             const h = Number(hm[1]);
             parts[h < 10 ? 0 : (h < 16 ? 1 : 2)]++;
         });
-        return { total, parts };
+        return { total, parts, sunt };
     }
     
     let __gtpNearLastKey = '';
@@ -4191,6 +4201,20 @@
         }
     }
     
+    // 카드 맨 위 로고 한 줄: [G GOLFTOP] + SMART VIEW (낮은 높이)
+    //   로고 그림(스마트뷰 카드에 있던 것, 528x200)에서 윗부분 'G GOLFTOP'(x 31~495, y 29~120)만 잘라 보이고,
+    //   아래 줄이던 'SMART VIEW' 는 오른쪽 옆에 글자로 붙임. 그림이 없으면 글자로만
+    function gtpNearBrand() {
+        const logo = document.getElementById('gtp_smartview_logo');
+        const src = logo && logo.getAttribute('src');
+        // 'SMART VIEW' 도 같은 그림의 아랫줄(x 116~411, y 142~166)을 잘라 써서 원래 로고 글꼴 그대로 보이게 함
+        if (src) {
+            return '<div class="gtp-near-brand"><span class="gtp-near-brand-logo"><img src="' + src + '" alt="GOLFTOP"></span>' +
+                '<span class="gtp-near-brand-svimg"><img src="' + src + '" alt="SMART VIEW"></span></div>';
+        }
+        return '<div class="gtp-near-brand"><b class="gtp-near-brand-txt">GOLFTOP</b><span class="gtp-near-brand-sv">SMART VIEW</span></div>';
+    }
+    
     function gtpNearEsc(s) {
         return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
@@ -4216,7 +4240,7 @@
             }
             card.dataset.key = key;
             __gtpNearShownKey = key;
-            card.innerHTML = '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span></div>' +
+            card.innerHTML = gtpNearBrand() + '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span></div>' +
                 '<span class="gtp-near-sub">' + hdr.day + ' 잔여타임 확인 중...</span>';
             gtpNearPlaceCard(card);
     
@@ -4261,7 +4285,8 @@
             const avail = checkList.filter(x => x.count && x.count.total > 0).slice(0, GTP_NEAR_SHOW);
             const failed = checkList.length > 0 && checkList.every(x => !x.count);
     
-            const selfTxt = selfCount ? (selfCount.total > 0 ? '이 구장 잔여 ' + selfCount.total + '타임' : '이 구장 잔여타임 없음') : '';
+            const selfTxt = selfCount ? (selfCount.total > 0 ? '이 구장 잔여 ' + selfCount.total + '타임' +
+                (selfCount.sunt ? ' (<b style="color:#DC2626">선티 ' + selfCount.sunt + '</b>)' : '') : '이 구장 잔여타임 없음') : '';
             let rowsHtml = '';
             if (failed) {
                 rowsHtml = '<div class="gtp-near-empty">잔여타임을 불러오지 못했습니다. 잠시 후 구장을 다시 눌러 주세요.</div>';
@@ -4270,22 +4295,27 @@
             } else {
                 rowsHtml = avail.map((x, i) => {
                     const p = x.count.parts;
-                    const partTxt = ['1부', '2부', '3부'].map((lb, j) => p[j] ? lb + ' ' + p[j] : '').filter(Boolean).join(' · ');
+                    // 부별 타임 수. 날씨가 도착하면 각 부 뒤에 아이콘·비 확률이 붙음 (data-part)
+                    const partTxt = ['1부', '2부', '3부'].map((lb, j) => p[j] ? '<span class="gtp-near-p" data-part="' + j + '">' + lb + ' ' + p[j] + '</span>' : '')
+                        .filter(Boolean).join(' · ');
                     const fmtKm = v => (v < 10 ? v.toFixed(1) : Math.round(v)) + 'km';
                     const kmTxt = x.km < 0.5 ? '같은 골프장'
                         : (x.route ? fmtKm(x.route.km) + ' · ' + (x.route.min >= 60 ? Math.floor(x.route.min / 60) + '시간 ' + (x.route.min % 60) + '분' : x.route.min + '분')
                             : '직선 ' + fmtKm(x.km));
-                    return '<button type="button" class="gtp-near-row" data-i="' + i + '">' +
+                    return '<button type="button" class="gtp-near-row" data-i="' + i + '" data-name="' + gtpNearEsc(x.name) + '">' +
                         '<span class="gtp-near-name">' + gtpNearEsc(x.name) + '</span>' +
                         '<span class="gtp-near-km">' + kmTxt + '</span>' +
                         '<span class="gtp-near-cnt">' + x.count.total + '타임</span>' +
-                        '<span class="gtp-near-part">' + partTxt + '</span></button>';
+                        // 선티(빨간 '보기' 타임)가 있으면 타임 수 아래에 빨간 글씨로 표시
+                        '<span class="gtp-near-part' + (x.count.sunt ? ' has-sunt' : '') + '">' + partTxt + '</span>' +
+                        (x.count.sunt ? '<span class="gtp-near-sunt">선티 ' + x.count.sunt + '</span>' : '') + '</button>';
                 }).join('');
             }
-            card.innerHTML =
+            card.innerHTML = gtpNearBrand() +
                 '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span>' +
                 '<button type="button" class="gtp-near-close" title="닫기">✕</button></div>' +
-                '<span class="gtp-near-sub">' + hdr.day + (selfTxt ? ' · ' + selfTxt : '') + '<br>내비 기준 · 평일 오전 7시 출발 예상</span>' +
+                '<span class="gtp-near-sub">' + hdr.day + (selfTxt ? ' · ' + selfTxt : '') +
+                '<span class="gtp-near-wx-self"></span><br>내비 기준 · 평일 오전 7시 출발 예상</span>' +
                 '<div class="gtp-near-list">' + rowsHtml + '</div>';
             card.querySelectorAll('.gtp-near-row').forEach(btn => {
                 btn.addEventListener('click', (ev) => {
@@ -4299,8 +4329,126 @@
             const closeBtn = card.querySelector('.gtp-near-close');
             if (closeBtn) closeBtn.addEventListener('click', () => { __gtpNearClosedKey = key; gtpNearRemoveCard(); });
             gtpNearPlaceCard(card);
+            // 날씨는 카드를 먼저 보여 준 뒤 받아서 채움 (느려도 카드가 늦게 뜨지 않게)
+            gtpNearFillWeather(card, key, hdr.day, hdr.name, avail.map(x => x.name));
         } catch (e) {
             console.warn('[골프탑 스마트뷰] 가까운 구장 표시 오류:', e);
+        }
+    }
+    
+    // ---------------------------------------------------------------------
+    // 날씨 (Open-Meteo 무료 예보, 키 없음). 구장 좌표만 보내고, 카드의 구장들을 한 번에 받음
+    //   부별: 1부 06~09시, 2부 10~15시, 3부 16~19시. 각 부의 가장 나쁜 날씨 아이콘 + 가장 높은 비 확률
+    //   예보는 오늘부터 약 2주 뒤까지만 있음 (그 뒤 날짜는 표시 안 함). 같은 날짜·구장은 1시간 동안 다시 요청하지 않음
+    // ---------------------------------------------------------------------
+    const GTP_WX_PARTS = [[6, 9], [10, 15], [16, 19]];
+    const __gtpWxCache = new Map(); // 'YYYY-MM-DD|구장' -> { t, v: { parts:[{code,rain}], tmin, tmax } }
+    
+    // 카카오맵 좌표(WCONGNAMUL) -> 위도·경도
+    function gtpNearLatLng(c) {
+        const x = c[0] / 2.5, y = c[1] / 2.5;
+        const a = 6378137, f = 1 / 298.257222101, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+        const lat0 = 38 * Math.PI / 180, lon0 = 127 * Math.PI / 180;
+        const M = p => a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256) * p - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * p)
+            + (15 * e2 * e2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * p) - (35 * e2 ** 3 / 3072) * Math.sin(6 * p));
+        const mu = (M(lat0) + (y - 500000)) / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256));
+        const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+        const p1 = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu)
+            + (151 * e1 ** 3 / 96) * Math.sin(6 * mu) + (1097 * e1 ** 4 / 512) * Math.sin(8 * mu);
+        const C1 = ep2 * Math.cos(p1) ** 2, T1 = Math.tan(p1) ** 2;
+        const N1 = a / Math.sqrt(1 - e2 * Math.sin(p1) ** 2), R1 = a * (1 - e2) / (1 - e2 * Math.sin(p1) ** 2) ** 1.5;
+        const D = (x - 200000) / N1;
+        const lat = p1 - (N1 * Math.tan(p1) / R1) * (D * D / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * D ** 4 / 24
+            + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * D ** 6 / 720);
+        const lon = lon0 + (D - (1 + 2 * T1 + C1) * D ** 3 / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * D ** 5 / 120) / Math.cos(p1);
+        return [lat * 180 / Math.PI, lon * 180 / Math.PI];
+    }
+    
+    // 날씨 코드(WMO) -> 아이콘. 숫자가 클수록 대체로 나쁜 날씨
+    function gtpWxIcon(code) {
+        if (code === null || code === undefined) return '';
+        if (code === 0) return '☀️';
+        if (code <= 2) return '🌤️';
+        if (code === 3) return '☁️';
+        if (code <= 48) return '🌫️';
+        if (code <= 57) return '🌦️';
+        if (code <= 67) return '🌧️';
+        if (code <= 77) return '🌨️';
+        if (code <= 82) return '🌧️';
+        if (code <= 86) return '🌨️';
+        return '⛈️';
+    }
+    
+    async function gtpNearWeather(day, names) {
+        const out = {};
+        const need = [];
+        for (const n of names) {
+            const c = __gtpWxCache.get(day + '|' + n);
+            if (c && Date.now() - c.t < 3600 * 1000) out[n] = c.v;
+            else if (GTP_NEAR_COORDS[gtpNearCanon(n)]) need.push(n);
+        }
+        // 오늘~15일 뒤 날짜만 예보가 있음
+        const diffDays = Math.round((new Date(day + 'T00:00:00') - new Date(new Date().toDateString())) / 86400000);
+        if (!need.length || diffDays < 0 || diffDays > 15) return out;
+        const ll = need.map(n => gtpNearLatLng(GTP_NEAR_COORDS[gtpNearCanon(n)]));
+        const q = new URLSearchParams({
+            latitude: ll.map(v => v[0].toFixed(4)).join(','), longitude: ll.map(v => v[1].toFixed(4)).join(','),
+            hourly: 'precipitation_probability,weather_code,temperature_2m', timezone: 'Asia/Seoul', start_date: day, end_date: day
+        });
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?' + q.toString(), { credentials: 'omit' });
+        if (!res.ok) throw new Error('weather HTTP ' + res.status);
+        let data = await res.json();
+        if (!Array.isArray(data)) data = [data];
+        need.forEach((n, i) => {
+            const h = data[i] && data[i].hourly;
+            if (!h || !h.time) return;
+            const at = hr => h.time.findIndex(t => Number(t.slice(11, 13)) === hr);
+            const parts = GTP_WX_PARTS.map(([s, e]) => {
+                let code = null, rain = null;
+                for (let hr = s; hr <= e; hr++) {
+                    const k = at(hr);
+                    if (k < 0) continue;
+                    const wc = h.weather_code ? h.weather_code[k] : null;
+                    const pr = h.precipitation_probability ? h.precipitation_probability[k] : null;
+                    if (wc !== null && (code === null || wc > code)) code = wc;
+                    if (pr !== null && (rain === null || pr > rain)) rain = pr;
+                }
+                return { code, rain };
+            });
+            const temps = [];
+            for (let hr = 6; hr <= 19; hr++) { const k = at(hr); if (k >= 0 && h.temperature_2m && h.temperature_2m[k] !== null) temps.push(h.temperature_2m[k]); }
+            const v = { parts, tmin: temps.length ? Math.round(Math.min(...temps)) : null, tmax: temps.length ? Math.round(Math.max(...temps)) : null };
+            __gtpWxCache.set(day + '|' + n, { t: Date.now(), v });
+            out[n] = v;
+        });
+        return out;
+    }
+    
+    function gtpWxPartTxt(w) { return w && (w.code !== null || w.rain !== null) ? gtpWxIcon(w.code) + (w.rain !== null ? w.rain + '%' : '') : ''; }
+    
+    async function gtpNearFillWeather(card, key, day, selfName, names) {
+        try {
+            const wx = await gtpNearWeather(day, [selfName, ...names]);
+            if (!document.contains(card) || card.dataset.key !== key) return; // 그 사이 다른 구장을 고름
+            // 맨 위: 선택한 구장의 1·2·3부 날씨와 기온
+            const me = wx[selfName];
+            const selfEl = card.querySelector('.gtp-near-wx-self');
+            if (me && selfEl) {
+                const ps = ['1부', '2부', '3부'].map((lb, j) => { const t = gtpWxPartTxt(me.parts[j]); return t ? lb + ' ' + t : ''; }).filter(Boolean).join(' · ');
+                const tt = me.tmin !== null ? ' · ' + me.tmin + '°~' + me.tmax + '°' : '';
+                if (ps) selfEl.innerHTML = '<br><span class="gtp-near-wx">날씨 ' + ps + tt + '</span>';
+            }
+            // 각 구장: 부별 타임 수 뒤에 아이콘·비 확률
+            card.querySelectorAll('.gtp-near-row').forEach(row => {
+                const w = wx[row.dataset.name];
+                if (!w) return;
+                row.querySelectorAll('.gtp-near-p').forEach(sp => {
+                    const t = gtpWxPartTxt(w.parts[Number(sp.dataset.part)]);
+                    if (t && !sp.querySelector('.gtp-near-wx')) sp.insertAdjacentHTML('beforeend', ' <span class="gtp-near-wx">' + t + '</span>');
+                });
+            });
+        } catch (e) {
+            console.warn('[골프탑 스마트뷰] 날씨 불러오기 실패(카드는 그대로 표시):', e);
         }
     }
     
@@ -4316,11 +4464,25 @@
         st.textContent = `
             /* 오토매티 화면과 같은 색·모양 (보라 #5C479C, 초록 #10B981, 회색 글자 #6B7280, 테두리 #E5E7EB) */
             #gtp_near_card { position: fixed !important; z-index: 999999998 !important; right: 16px; bottom: 16px;
-                width: 290px !important; max-width: calc(100vw - 32px) !important; max-height: 60vh !important; overflow-y: auto !important;
+                width: 340px !important; max-width: calc(100vw - 32px) !important; max-height: 70vh !important; overflow-y: auto !important; overflow-x: hidden !important;
                 box-sizing: border-box !important; margin: 0 !important; padding: 12px 12px 12px !important; background: #ffffff !important;
                 border: 1px solid #E5E7EB !important; border-radius: 16px !important; font-size: 13px !important; color: #1F2937 !important;
                 box-shadow: 0 3px 10px rgba(92, 71, 156, 0.15), 0 12px 28px -14px rgba(15, 23, 42, 0.30) !important; text-align: left !important;
                 font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }
+            #gtp_near_card .gtp-near-brand { display: flex !important; justify-content: center !important; align-items: center !important; gap: 7px !important;
+                padding: 0 0 8px !important; margin: 0 0 8px !important; border-bottom: 1px solid #F3F4F6 !important; line-height: 1 !important; }
+            /* 로고 그림 128px 폭 기준으로 윗부분 'G GOLFTOP' 만 보이게 자름 (높이 약 22px) */
+            #gtp_near_card .gtp-near-brand-logo { display: block !important; width: 113px !important; height: 22px !important; overflow: hidden !important; flex: 0 0 auto !important; }
+            #gtp_near_card .gtp-near-brand-logo img { width: 128px !important; height: auto !important; max-width: none !important; display: block !important;
+                margin: -7px 0 0 -7.5px !important; pointer-events: none !important; }
+            /* 'SMART VIEW' 줄만 잘라 보임: 그림 폭 190px(배율 0.36) 기준, 글자 영역 약 106x9px */
+            #gtp_near_card .gtp-near-brand-svimg { display: block !important; width: 107px !important; height: 10px !important; overflow: hidden !important;
+                flex: 0 0 auto !important; margin-top: 4px !important; }
+            #gtp_near_card .gtp-near-brand-svimg img { width: 190px !important; height: auto !important; max-width: none !important; display: block !important;
+                margin: -51px 0 0 -41.5px !important; pointer-events: none !important; }
+            #gtp_near_card .gtp-near-brand-txt { font-size: 16px !important; font-weight: 900 !important; color: #1F2937 !important; }
+            #gtp_near_card .gtp-near-brand-sv { font-size: 11.5px !important; font-weight: 800 !important; letter-spacing: 1.8px !important; color: #1A9E6E !important;
+                white-space: nowrap !important; padding-top: 3px !important; }
             #gtp_near_card .gtp-near-head { display: flex !important; align-items: center !important; gap: 6px !important; margin-bottom: 2px !important;
                 border-left: 3px solid #5C479C !important; padding-left: 8px !important; }
             #gtp_near_card .gtp-near-title { font-size: 14px !important; font-weight: 800 !important; color: #1F2937 !important; }
@@ -4337,6 +4499,12 @@
                 box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important; transition: border-color .15s ease, background .15s ease !important; }
             #gtp_near_card .gtp-near-row:hover { border-color: #5C479C !important; background: #F5F3FF !important; }
             #gtp_near_card .gtp-near-row .gtp-near-part { grid-column: 1 / -1 !important; }
+            #gtp_near_card .gtp-near-row .gtp-near-part.has-sunt { grid-column: 1 / 3 !important; }
+            #gtp_near_card .gtp-near-wx { color: #0369A1 !important; font-weight: 700 !important; white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-sub .gtp-near-wx { white-space: normal !important; }
+            #gtp_near_card .gtp-near-p { white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-sunt { grid-column: 3 !important; justify-self: center !important; color: #DC2626 !important;
+                font-weight: 800 !important; font-size: 11.5px !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-name { font-weight: 800 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-km { color: #5C479C !important; background: #F5F3FF !important; font-weight: 700 !important; font-size: 11.5px !important;
                 padding: 2px 7px !important; border-radius: 999px !important; white-space: nowrap !important; }
@@ -4932,9 +5100,12 @@
             const nums = (tds[2].textContent || '').match(/([\d.]+)\s*만/g) || [];
             const vals = nums.map(x => parseFloat(x));
             if (!vals.length) return;
+            // 골프탑 줄 종류: class="real"(실시간 신청), "sunt"(선티, 빨간 보기), "green"(대기)
             const act = (tds[5].textContent || '').replace(/\s+/g, '');
+            const kind = tr.classList.contains('real') || (!tr.classList.contains('sunt') && !tr.classList.contains('green') && act.includes('신청')) ? '실시간'
+                : (tr.classList.contains('sunt') ? '선티' : '대기');
             list.push({ min, time, field: vals[0], pre: vals[1] || 0, total: vals[0] + (vals[1] || 0),
-                course: (tds[3].textContent || '').trim(), note: (tds[4].textContent || '').trim(), kind: act.includes('신청') ? '실시간' : '확정/대기' });
+                course: (tds[3].textContent || '').trim(), note: (tds[4].textContent || '').trim(), kind });
         });
         return list;
     }
@@ -4966,9 +5137,23 @@
     let __gtpCheapRunning = false;
     let __gtpCheapLastSig = '';
     let __gtpCheapBadgeCount = 0;
+    // 스마트뷰가 켜져 있는지 (화면 정리 적용 여부와는 별개)
+    //   화면 정리는 '메인 화면(/Manage/Main?pc=1)에만 적용' 설정(기본 켜짐)이면 종합상황판에서는 꺼져 있으므로,
+    //   여기서는 설정값만 봄: 스마트뷰 스위치(gtp_smart_layout_enabled)와 오토매티의 스마트뷰 켜기(v2_smartviewEnabled)
+    async function gtpCheapEnabled() {
+        try {
+            if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) return true;
+            const st = await new Promise(r => chrome.storage.local.get([GTP_LAYOUT_STORAGE_KEY, 'v2_smartviewEnabled'], r));
+            if (st && st[GTP_LAYOUT_STORAGE_KEY] === false) return false;
+            if (st && st.v2_smartviewEnabled === false) return false;
+            return true;
+        } catch (e) { return true; }
+    }
+    
     async function gtpCheapScan(force) {
         if (__gtpCheapRunning || !gtpCheapIsStatusPage()) return;
-        if (!document.body || !document.body.classList.contains('gtp-smart-layout-active')) { gtpCheapClear(); return; }
+        if (!document.body) return;
+        if (!(await gtpCheapEnabled())) { gtpCheapClear(); const s = document.getElementById('gtp_cheap_summary'); if (s) s.remove(); __gtpCheapLastSig = ''; return; }
         if (document.documentElement.getAttribute('data-tee82-active') === 'true') return;
         const rows = gtpCheapReadRows();
         const sig = rows.map(r => r.golf + r.day + r.time + r.price + r.people).join('|');
@@ -5114,10 +5299,20 @@
     let __t82Off = false; // 오토매티 설정에서 꺼 둔 상태
     const __origApply = applyGolftopSmartLayout;
     applyGolftopSmartLayout = function (enabled) { return __origApply((__t82RegRunning || __t82Off) ? false : enabled); };
-    const __setFloatVisible = (visible) => {
-        // 카드는 원래 'display:flex !important' (세로·가운데 정렬). 다시 보일 때 그대로 되돌려야 토글이 가운데에 옴
-        try { const w = document.getElementById('gtp_smartview_float_wrap'); if (w) w.style.setProperty('display', visible ? 'flex' : 'none', 'important'); } catch (e) {}
+    // 오른쪽 아래 스마트뷰 켜기/끄기 카드는 쓰지 않음 (항상 숨김). 켜고 끄기는 오토매티 G 아이콘으로만.
+    //   스마트뷰 로고는 '가까운 구장' 카드 맨 위에 들어감. 카드 자체는 로고 그림(#gtp_smartview_logo)을 빌려 쓰기 위해 숨긴 채로 둠
+    const __setFloatVisible = () => {
+        try { const w = document.getElementById('gtp_smartview_float_wrap'); if (w) w.style.setProperty('display', 'none', 'important'); } catch (e) {}
     };
+    // 예전 카드 스위치로 화면 정리를 꺼 둔 사용자는 이제 끌 곳이 없으므로 다시 켬 (오토매티 G 아이콘이 유일한 켜고 끄기)
+    try {
+        chrome.storage.local.get([GTP_LAYOUT_STORAGE_KEY], (res) => {
+            if (res && res[GTP_LAYOUT_STORAGE_KEY] === false) {
+                setGolftopSmartLayoutEnabled(true);
+                if (!__t82RegRunning && !__t82Off) isGolftopSmartLayoutEnabled().then(en => { try { __origApply(en); } catch (e) {} });
+            }
+        });
+    } catch (e) {}
     const __onRunning = async (running) => {
         __t82RegRunning = !!running;
         try {
@@ -5136,14 +5331,14 @@
         }
     };
     let __lastActive = false;
-    const __tick = () => { const a = __isAutoActive(); if (a !== __lastActive) { __lastActive = a; __onRunning(a); } };
+    const __tick = () => { __setFloatVisible(); const a = __isAutoActive(); if (a !== __lastActive) { __lastActive = a; __onRunning(a); } };
     setInterval(__tick, 1000);
     __tick();
     try {
         chrome.storage.onChanged.addListener((ch, area) => {
             if (area !== 'local') return;
             if (!ch.v2_smartviewEnabled) return;
-            if (ch.v2_smartviewEnabled.newValue !== true) {
+            if (ch.v2_smartviewEnabled.newValue === false) {
                 // 오토매티에서 스마트뷰를 끄면 바로 원래 화면으로
                 __t82Off = true;
                 try { __origApply(false); } catch (e) {}
