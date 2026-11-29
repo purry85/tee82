@@ -166,3 +166,29 @@ sendResponse({success:false,error:`[\ub124\ud2b8\uc6cc\ud06c \ud1b5\uc2e0 \uc624
 return true;
 }
 });
+const __t82TimerPorts=new Map();
+chrome.runtime.onConnect.addListener((port)=>{
+if(!port||port.name!=='\x74\x38\x32-\x74\x69\x6d\x65\x72')return;
+const tabId=port.sender&&port.sender.tab?port.sender.tab.id:null;
+if(tabId!==null){
+__t82TimerPorts.set(tabId,(__t82TimerPorts.get(tabId)||0)+1);
+try{chrome.tabs.update(tabId,{autoDiscardable:false}).catch(()=>{});}catch(e){}
+}
+let alive=true;
+port.onMessage.addListener((msg)=>{
+if(!msg||typeof msg.id!=='\x6e\x75\x6d\x62\x65\x72')return;
+const ms=Math.max(0,Math.min(Number(msg.ms)||0,120000));
+setTimeout(()=>{if(alive){try{port.postMessage({id:msg.id});}catch(e){}}},ms);
+});
+port.onDisconnect.addListener(()=>{
+alive=false;
+if(tabId===null)return;
+const n=(__t82TimerPorts.get(tabId)||1)-1;
+if(n<=0){
+__t82TimerPorts.delete(tabId);
+try{chrome.tabs.update(tabId,{autoDiscardable:true}).catch(()=>{});}catch(e){}
+}else{
+__t82TimerPorts.set(tabId,n);
+}
+});
+});

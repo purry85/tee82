@@ -1687,6 +1687,21 @@
     
                 // 2. 원본 구장 요소 클릭 트리거
                 console.log(`[골프탑 스마트뷰] ⛳ 구장 버튼 클릭: [${rawTxt}]`);
+                // 골프탑이 구장 목록을 다시 그렸으면 처음 기억해 둔 원본 칸은 화면에 없음 -> 눌러도 아무 반응 없던 문제.
+                //   이때는 지금 화면의 같은 구장 칸(번호 data-gf_place_seq 또는 이름)을 다시 찾아서 누름
+                let origBtn = gridBtn.__gtp_orig_btn;
+                if (!origBtn || !document.contains(origBtn)) {
+                    const seq = origBtn && origBtn.dataset ? origBtn.dataset.gf_place_seq : '';
+                    const key = normalizeGolftopCourseKey(rawTxt);
+                    const cur = (seq && document.querySelector('td[data-gf_place_seq="' + seq + '"]'))
+                        || Array.from(document.querySelectorAll('td[data-gf_place_seq]')).find(td => normalizeGolftopCourseKey(td.dataset.place_nm || td.textContent) === key)
+                        || null;
+                    if (cur) {
+                        origBtn = cur;
+                        gridBtn.__gtp_orig_btn = cur;
+                        cur.__gtp_grid_btn = gridBtn;
+                    }
+                }
                 if (origBtn) {
                     if (typeof origBtn.onclick === 'function') {
                         try { origBtn.onclick.call(origBtn, e); } catch (err) {}

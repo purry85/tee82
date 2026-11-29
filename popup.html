@@ -5442,6 +5442,64 @@
 
         #btnFooterManual { color: #334155 !important; font-weight: 700; text-decoration: none; border: 1px solid #E2E8F0; border-radius: 999px; padding: 1px 7px; display: inline-block; line-height: 1.5; }
         #btnFooterManual:hover { background: #F8FAFC; color: #0F172A !important; }
+    
+        /* 창 방식(팝업 / 독립창 / 사이드패널) 하나로 합친 아이콘 + 고르는 메뉴 */
+        #btnPopoutWindow, #btnOpenSidePanel, #btnOpenPopupMode { display: none !important; }
+        .viewmode-wrap { position: relative; display: inline-flex; }
+        .viewmode-menu { position: absolute; top: 26px; right: 0; z-index: 9999; min-width: 178px; background: #fff;
+            border: 1px solid var(--border, #E5E7EB); border-radius: 10px; box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.25);
+            padding: 5px; display: none; }
+        .viewmode-menu.open { display: block; }
+        .viewmode-menu button { display: flex; align-items: center; gap: 8px; width: 100%; border: none; background: none;
+            padding: 7px 9px; border-radius: 7px; font: inherit; font-size: 12px; font-weight: 600; color: #1F2937; cursor: pointer; text-align: left; }
+        .viewmode-menu button:hover:not(:disabled) { background: #F5F3FF; color: #5C479C; }
+        .viewmode-menu button:disabled { color: #9CA3AF; cursor: default; }
+        .viewmode-menu button small { margin-left: auto; font-size: 10.5px; font-weight: 600; color: #9CA3AF; }
+        .viewmode-menu button.current small { color: #10B981; }
+        .viewmode-menu svg { flex-shrink: 0; }
+    
+        /* 공지적용 · 특정구장 가격변경: 상단바에서 원클릭 줄 아래로 옮김 */
+        .top-nav .nav-actions { margin-left: auto; }
+        .notice-bar { display: flex; gap: 6px; margin: 0; }
+        .notice-bar .header-notice-wrapper { display: flex; width: 100%; gap: 6px; margin: 0; }
+        .notice-bar .btn-header-notice-group { flex: 1 1 0; justify-content: center; min-width: 0; padding: 1px 0; border-radius: 8px; }
+        .notice-bar .btn-header-notice-content { font-size: 12px; padding-top: 4px; padding-bottom: 4px; }
+        /* 글자와 (숫자)를 같은 크기·굵기로 (예전에는 숫자만 굵고 색이 달라 크기가 달라 보였음) */
+        .notice-bar .btn-header-notice-content span { font-size: 12px !important; font-weight: 700 !important; line-height: 1.2 !important; }
+    
+        /* 플랫폼 동시 등록 설정 창 (오토매티 디자인) */
+        #multiPlatformModal .mp-card { width: 90%; max-width: 330px; background: #fff; border-radius: 14px; overflow: hidden;
+            border: 1px solid #E5E7EB; box-shadow: 0 3px 10px rgba(92, 71, 156, 0.15), 0 18px 40px -16px rgba(15, 23, 42, 0.35); }
+        #multiPlatformModal .mp-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; }
+        #multiPlatformModal .mp-title { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: #1F2937; }
+        #multiPlatformModal .mp-title-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px;
+            color: #fff; background: linear-gradient(135deg, #10B981, #0EA5E9 60%, #3B82F6); }
+        #multiPlatformModal .mp-close { background: none; border: none; font-size: 18px; line-height: 1; color: #9CA3AF; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+        #multiPlatformModal .mp-close:hover { background: #F3F4F6; color: #4B5563; }
+        #multiPlatformModal .mp-desc { padding: 0 14px 2px; font-size: 11.5px; color: #6B7280; line-height: 1.45; }
+        #multiPlatformModal .mp-desc b { color: #5C479C; font-size: 13px; font-weight: 800; }
+        #multiPlatformModal .mp-body { padding: 8px 14px 10px; }
+        #multiPlatformModal .mp-tools { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 7px; }
+        #multiPlatformModal .mp-tools button { background: #fff; border: 1px solid #E5E7EB; color: #4B5563; border-radius: 999px; padding: 3px 10px;
+            font-size: 10.5px; font-weight: 700; cursor: pointer; }
+        #multiPlatformModal .mp-tools button:hover { border-color: #5C479C; color: #5C479C; background: #F5F3FF; }
+        #multiPlatformModal .mp-list { display: flex; flex-direction: column; gap: 6px; }
+        #multiPlatformModal .mp-site { display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+            background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 8px 11px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            transition: border-color .15s ease, background .15s ease; }
+        #multiPlatformModal .mp-site:hover { border-color: #C4B5FD; }
+        #multiPlatformModal .mp-site:has(input:checked) { border-color: #A7F3D0; background: #F0FDF8; }
+        #multiPlatformModal .mp-site-name { font-size: 12.5px; font-weight: 700; color: #1F2937; display: flex; align-items: baseline; gap: 5px; }
+        #multiPlatformModal .mp-site-name small { font-size: 10.5px; font-weight: 600; color: #9CA3AF; }
+        #multiPlatformModal .mp-site input { width: 16px; height: 16px; cursor: pointer; accent-color: #10B981; margin: 0; }
+        #multiPlatformModal .mp-note { margin-top: 8px; font-size: 10.5px; color: #9CA3AF; text-align: center; }
+        #multiPlatformModal .mp-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid #F3F4F6; }
+        #multiPlatformModal .mp-cancel { background: #fff; border: 1px solid #E5E7EB; color: #4B5563; border-radius: 8px; padding: 6px 14px;
+            font-size: 11.5px; font-weight: 700; cursor: pointer; }
+        #multiPlatformModal .mp-cancel:hover { background: #F9FAFB; }
+        #multiPlatformModal .mp-start { border: none; color: #fff; border-radius: 8px; padding: 6px 16px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+            background: linear-gradient(90deg, #10B981, #0EA5E9 60%, #3B82F6); box-shadow: 0 6px 14px -6px rgba(16, 185, 129, 0.45); }
+        #multiPlatformModal .mp-start:hover { filter: brightness(1.05); }
     </style>
 </head>
 <body>
@@ -5451,27 +5509,17 @@
             <a href="#" class="brand-container" id="btnBrandHome" title="AutomaTee">
                 <img src="automatee_wordmark_light.png" alt="AutomaTee" class="brand-logo-wordmark">
             </a>
-            <div class="header-notice-wrapper">
-                <div class="btn-header-notice-group" id="noticeHeaderBtnGroup" title="클릭 시 공지 설정 열기 / 새로고침() 클릭 시 클라우드 공지 동기화" style="display: inline-flex;">
-                    <button type="button" class="btn-header-notice-sync" id="btnHeaderNoticeSync" title="클릭 시 전체 사용자 공지 실시간 동기화 (취합 및 업데이트)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></button>
-                    <button type="button" class="btn-header-notice-content" id="btnOpenNoticeModal" title="구장별 금액 인하/할인 공지 텍스트를 붙여넣어 가격 자동 조정">
-                        <span>공지적용</span>
-                        <span id="headerNoticeCountWrapper" style="display:none; color:#059669; font-weight:700; margin-left:2px;">(<span id="headerNoticeBadge">0</span>)</span>
-                    </button>
-                </div>
-                <div class="btn-header-notice-group" id="coursePriceHeaderBtnGroup" title="체크 시 특정구장 가격변경 적용 / 클릭 시 설정 열기">
-                    <label class="notice-check-label" title="체크 시 특정구장 가격변경 적용 (체크 해제 시 원래 금액으로 복원)">
-                        <input type="checkbox" id="chkEnableCoursePriceRules" checked>
-                    </label>
-                    <button type="button" class="btn-header-notice-content" id="btnOpenCoursePriceModal" title="특정 구장 가격 일괄 가감(-2, -1, +1, +2만 등) 설정">
-                        <span>특정구장 가격변경</span>
-                        <span id="coursePriceCountWrapper" style="display:none; color:#2563EB; font-weight:700; margin-left:2px;">(<span id="coursePriceBadge">0</span>)</span>
-                    </button>
-                </div>
-            </div>
             <div class="nav-actions">
                 <button class="nav-icon-btn" id="btnClearTable" title="입력창 및 표 초기화 / 비우기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
                 <button class="nav-icon-btn nav-stop-btn" id="btnHeaderStop" title="즉시중단" aria-label="즉시중단"><svg width="12" height="12" viewBox="0 0 24 24" fill="#EF4444"><rect x="4" y="4" width="16" height="16" rx="2"></rect></svg></button>
+                <span class="viewmode-wrap">
+                    <button class="nav-icon-btn" id="btnViewMode" title="창 방식 바꾸기 (팝업 / 독립창 / 사이드패널)" aria-haspopup="true" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="14" y1="9" x2="14" y2="20"></line></svg></button>
+                    <div class="viewmode-menu" id="viewModeMenu" role="menu">
+                        <button type="button" data-mode="popup" role="menuitem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="2"></rect><path d="M12 16v5"></path><path d="M9 21h6"></path></svg><span>팝업</span><small></small></button>
+                        <button type="button" data-mode="window" role="menuitem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>독립창</span><small></small></button>
+                        <button type="button" data-mode="sidepanel" role="menuitem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg><span>사이드패널</span><small></small></button>
+                    </div>
+                </span>
                 <button class="nav-icon-btn" id="btnPopoutWindow" title="화면 절반 크기 독립창으로 분리"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></button>
                 <button class="nav-icon-btn" id="btnOpenSidePanel" title="사이드패널로 열기 (화면 전체 높이)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg></button>
                 <button class="nav-icon-btn" id="btnOpenPopupMode" title="팝업으로 열기 (툴바 아이콘 아래 작은 창)" style="display:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="12" y="6" width="6" height="7" rx="1"></rect></svg></button>
@@ -5682,6 +5730,28 @@
                 <button class="btn-macro-action both" id="btnMacroBoth">한번에 원클릭</button>
             </div>
         </section>
+
+        <!-- 3-1. 공지적용 · 특정구장 가격변경 (예전 상단바에서 옮김) -->
+        <div class="notice-bar">
+    <div class="header-notice-wrapper">
+            <div class="btn-header-notice-group" id="noticeHeaderBtnGroup" title="클릭 시 공지 설정 열기 / 새로고침() 클릭 시 클라우드 공지 동기화" style="display: inline-flex;">
+                <button type="button" class="btn-header-notice-sync" id="btnHeaderNoticeSync" title="클릭 시 전체 사용자 공지 실시간 동기화 (취합 및 업데이트)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></button>
+                <button type="button" class="btn-header-notice-content" id="btnOpenNoticeModal" title="구장별 금액 인하/할인 공지 텍스트를 붙여넣어 가격 자동 조정">
+                    <span>공지적용</span>
+                    <span id="headerNoticeCountWrapper" style="display:none; color:#059669; font-weight:700; margin-left:2px;">(<span id="headerNoticeBadge">0</span>)</span>
+                </button>
+            </div>
+            <div class="btn-header-notice-group" id="coursePriceHeaderBtnGroup" title="체크 시 특정구장 가격변경 적용 / 클릭 시 설정 열기">
+                <label class="notice-check-label" title="체크 시 특정구장 가격변경 적용 (체크 해제 시 원래 금액으로 복원)">
+                    <input type="checkbox" id="chkEnableCoursePriceRules" checked>
+                </label>
+                <button type="button" class="btn-header-notice-content" id="btnOpenCoursePriceModal" title="특정 구장 가격 일괄 가감(-2, -1, +1, +2만 등) 설정">
+                    <span>특정구장 가격변경</span>
+                    <span id="coursePriceCountWrapper" style="display:none; color:#2563EB; font-weight:700; margin-left:2px;">(<span id="coursePriceBadge">0</span>)</span>
+                </button>
+            </div>
+        </div>
+        </div>
 
         <!-- 4. 세그먼트 탭 컨트롤 -->
         <div class="tab-segmented-control">
@@ -5927,7 +5997,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 4.3.6</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 4.3.7</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6411,7 +6481,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 4.3.6 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 4.3.7 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
@@ -7037,55 +7107,47 @@
 
     <!-- 플랫폼 동시 등록 설정 및 실행 모달 -->
     <div class="dict-modal-overlay" id="multiPlatformModal" style="display: none; z-index: 1096;">
-        <div class="unmapped-modal-card" style="max-width: 320px; width: 90%; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
-            <div class="unmapped-modal-header" style="background: linear-gradient(135deg, #FFF7ED, #FFEDD5); border-bottom: 1px solid #FED7AA; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;">
-                <div class="unmapped-modal-title" style="color: #EA580C; display: flex; align-items: center; gap: 6px;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                    </svg>
-                    <span style="font-weight: 800; font-size: 13px;">플랫폼 동시 등록 설정</span>
+        <div class="mp-card">
+            <div class="mp-head">
+                <div class="mp-title">
+                    <span class="mp-title-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
+                    <span>플랫폼 동시 등록</span>
                 </div>
-                <button type="button" class="unmapped-modal-close" id="btnCloseMultiPlatformModalX" title="닫기" style="background: none; border: none; font-size: 18px; color: #9A3412; cursor: pointer; line-height: 1;">&times;</button>
+                <button type="button" class="mp-close" id="btnCloseMultiPlatformModalX" title="닫기">&times;</button>
             </div>
-            <div style="padding: 12px 14px 4px 14px; font-size: 11.5px; color: #475569; line-height: 1.45;">
-                선택한 <b id="multiModalItemCount" style="color: #EA580C; font-size: 13px;">0</b>개 타임을 동시 등록할 사이트를 선택해 주세요.
+            <div class="mp-desc">선택한 <b id="multiModalItemCount">0</b>개 타임을 동시 등록할 사이트를 골라 주세요.</div>
+            <div class="mp-body">
+                <div class="mp-tools">
+                    <button type="button" id="btnMultiSelectAll">전체 선택</button>
+                    <button type="button" id="btnMultiDeselectAll">전체 해제</button>
+                </div>
+                <div class="mp-list">
+                    <label id="lblMultiGolfmon" class="mp-site">
+                        <span class="mp-site-name">골프몬<small>Golfmon</small></span>
+                        <input type="checkbox" id="chkModalMultiGolfmon" checked>
+                    </label>
+                    <label id="lblMultiGolftop" class="mp-site">
+                        <span class="mp-site-name">골프탑<small>Golftop</small></span>
+                        <input type="checkbox" id="chkModalMultiGolftop" checked>
+                    </label>
+                    <label id="lblMultiGolmarket" class="mp-site">
+                        <span class="mp-site-name">골마켓<small>Golmarket</small></span>
+                        <input type="checkbox" id="chkModalMultiGolmarket" checked>
+                    </label>
+                    <label id="lblMultiGolfrock" class="mp-site">
+                        <span class="mp-site-name">골프락<small>Golfrock</small></span>
+                        <input type="checkbox" id="chkModalMultiGolfrock" checked>
+                    </label>
+                    <label id="lblMultiGolfland" class="mp-site">
+                        <span class="mp-site-name">골프랜드<small>Golfland</small></span>
+                        <input type="checkbox" id="chkModalMultiGolfland" checked>
+                    </label>
+                </div>
+                <div class="mp-note">열려 있지 않은 사이트는 새 탭으로 자동 연결됩니다.</div>
             </div>
-            <div style="padding: 6px 14px 10px 14px;">
-                <div style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 8px;">
-                    <button type="button" id="btnMultiSelectAll" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #475569; border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: 700; cursor: pointer;">전체 선택</button>
-                    <button type="button" id="btnMultiDeselectAll" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #475569; border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: 700; cursor: pointer;">전체 해제</button>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 6px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 10px 12px;">
-                    <label id="lblMultiGolfmon" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: #1E293B; padding: 3px 0;">
-                        <span style="display: flex; align-items: center; gap: 6px;">골프몬 (Golfmon)</span>
-                        <input type="checkbox" id="chkModalMultiGolfmon" checked style="cursor: pointer; width: 15px; height: 15px;">
-                    </label>
-                    <label id="lblMultiGolftop" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: #1E293B; padding: 3px 0;">
-                        <span style="display: flex; align-items: center; gap: 6px;">골프탑 (Golftop)</span>
-                        <input type="checkbox" id="chkModalMultiGolftop" checked style="cursor: pointer; width: 15px; height: 15px;">
-                    </label>
-                    <label id="lblMultiGolmarket" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: #1E293B; padding: 3px 0;">
-                        <span style="display: flex; align-items: center; gap: 6px;">골마켓 (Golmarket)</span>
-                        <input type="checkbox" id="chkModalMultiGolmarket" checked style="cursor: pointer; width: 15px; height: 15px;">
-                    </label>
-                    <label id="lblMultiGolfrock" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: #1E293B; padding: 3px 0;">
-                        <span style="display: flex; align-items: center; gap: 6px;">골프락 (Golfrock)</span>
-                        <input type="checkbox" id="chkModalMultiGolfrock" checked style="cursor: pointer; width: 15px; height: 15px;">
-                    </label>
-                    <label id="lblMultiGolfland" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: #1E293B; padding: 3px 0;">
-                        <span style="display: flex; align-items: center; gap: 6px;">골프랜드 (Golfland)</span>
-                        <input type="checkbox" id="chkModalMultiGolfland" checked style="cursor: pointer; width: 15px; height: 15px;">
-                    </label>
-                </div>
-                <div style="margin-top: 7px; font-size: 10px; color: #94A3B8; text-align: center;">
-                    * 열려있지 않은 사이트 탭은 새 탭으로 자동 연결됩니다.
-                </div>
-            </div>
-            <div class="unmapped-modal-footer" style="padding: 10px 14px; background: #F8FAFC; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 8px;">
-                <button type="button" class="btn-dict-cancel" id="btnCancelMultiPlatformModal">취소</button>
-                <button type="button" id="btnConfirmMultiPlatformStart" style="background: linear-gradient(135deg, #F97316, #EA580C); color: white; border: none; padding: 6px 16px; border-radius: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px rgba(234, 88, 12, 0.3);">동시 등록 시작</button>
+            <div class="mp-foot">
+                <button type="button" class="mp-cancel" id="btnCancelMultiPlatformModal">취소</button>
+                <button type="button" class="mp-start" id="btnConfirmMultiPlatformStart">동시 등록 시작</button>
             </div>
         </div>
     </div>
