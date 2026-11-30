@@ -15008,7 +15008,7 @@ try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x55\x50\x44\x41\x54\x45
 if(typeof chrome!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&chrome.runtime?.reload)chrome.runtime.reload();
 else window.location.reload();
 }
-function _0x105a(btnExecute,btnText){
+function _0x105a(btnExecute,btnText,targetVer=''){
 const fromVer=_0x1051();
 try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x57\x41\x54\x43\x48\x5f\x55\x50\x44\x41\x54\x45',fromVer});}catch(e){}
 if(btnText)btnText.textContent='\u23f3 \uc5c5\ub370\uc774\ud2b8 \uc911\x2e\x2e\x2e \uac80\uc740 \uba85\ub839\ucc3d\uc774 \ub2eb\ud788\uba74 \uc644\ub8cc\ub429\ub2c8\ub2e4';
@@ -15020,6 +15020,14 @@ btnExecute.style.cursor='\x70\x6f\x69\x6e\x74\x65\x72';
 if(!newVer){
 if(btnText)btnText.textContent='\uc5c5\ub370\uc774\ud2b8 \ud655\uc778\uc774 \ub2a6\uc5b4\uc9c0\uace0 \uc788\uc2b5\ub2c8\ub2e4 (\ub20c\ub7ec\uc11c \uc0c8\ub85c\uace0\uce68)';
 btnExecute.onclick=_0x1059;
+return;
+}
+const target=String(targetVer||'').trim();
+if(target&&_0x105f(newVer,target)<0){
+if(btnText)btnText.textContent=`\uc544\uc9c1 Ver ${newVer} \uc785\ub2c8\ub2e4 (Ver ${target} \uc900\ube44 \uc911) \u2014 1~2\ubd84 \ub4a4 \ub2e4\uc2dc \uc5c5\ub370\uc774\ud2b8`;
+btnExecute.style.background='\x6c\x69\x6e\x65\x61\x72-\x67\x72\x61\x64\x69\x65\x6e\x74(\x31\x33\x35\x64\x65\x67, \x23\x46\x35\x39\x45\x30\x42, \x23\x44\x39\x37\x37\x30\x36)';
+btnExecute.onclick=()=>{_0x1057();_0x105a(btnExecute,btnText,target);};
+showToast(`Ver ${target} \uc774 \uc544\uc9c1 \uc11c\ubc84\uc5d0 \uc62c\ub77c\uac00\ub294 \uc911\uc785\ub2c8\ub2e4. \uc7a0\uc2dc \ub4a4 \ub2e4\uc2dc \uc5c5\ub370\uc774\ud2b8\ud574 \uc8fc\uc138\uc694.`);
 return;
 }
 if(kind==='\x73\x61\x6d\x65'){
@@ -15434,7 +15442,7 @@ btnExecute.onclick=()=>{
 _0x1055();
 _0x1057();
 showToast(`\uc6d0\ud074\ub9ad \uc5c5\ub370\uc774\ud2b8\ub97c \uc2e4\ud589\ud588\uc2b5\ub2c8\ub2e4! (Ver ${remoteData.version})`);
-if(!isMobileDevice)_0x105a(btnExecute,btnText);
+if(!isMobileDevice)_0x105a(btnExecute,btnText,String(remoteData.version||""));
 else closeModal();
 };
 }
@@ -15458,7 +15466,7 @@ const rNotes=Array.isArray(remoteData.releaseNotes)?remoteData.releaseNotes.join
 if(rNotes)localStorage.setItem('\x76\x32\x5f\x70\x75\x62\x6c\x69\x73\x68\x65\x64\x5f\x72\x65\x6c\x65\x61\x73\x65\x5f\x6e\x6f\x74\x65\x73',rNotes);
 }catch(e){}
 _0x1057();
-if(!isMobileDevice)_0x105a(btnExecute,btnText);
+if(!isMobileDevice)_0x105a(btnExecute,btnText,String(remoteData.version||""));
 };
 }
 if(hintEl){
@@ -15497,8 +15505,10 @@ try{
 const ghRes=await fetch(`https://raw.githubusercontent.com/purry85/tee82/main/version.json?_t=${Date.now()}`,{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'});
 if(ghRes.ok){
 const ghJson=await ghRes.json();
-if(ghJson&&ghJson.version&&(!remoteData||!remoteData.version||_0x105f(String(ghJson.version).trim(),String(remoteData.version).trim())>0)){
-remoteData=ghJson;
+if(ghJson&&ghJson.version){
+const ghVer=String(ghJson.version).trim();
+const srvSame=remoteData&&remoteData.version&&_0x105f(ghVer,String(remoteData.version).trim())===0;
+remoteData=srvSame?Object.assign({},ghJson,remoteData,{version:ghVer}):ghJson;
 }
 }
 }catch(e){}
