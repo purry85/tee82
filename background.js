@@ -258,7 +258,10 @@ const w=st&&st[T82_UPD_WATCH_KEY];
 if(!w)return;
 if(Date.now()>w.until){await chrome.storage.local.remove(T82_UPD_WATCH_KEY);return;}
 const[a,b]=await _0x1007();
-if(a&&b&&_0x1005(a,w.fromVer)>0&&_0x1005(b,w.fromVer)>0){
+let doneStamp=0;
+try{const dr=await fetch(chrome.runtime.getURL('\x75\x70\x64\x61\x74\x65\x5f\x64\x6f\x6e\x65\x2e\x6a\x73\x6f\x6e')+'?\x5f\x74='+Date.now(),{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'});if(dr.ok)doneStamp=Number((await dr.json()).time)||0;}catch(e){}
+const stampDone=w.start&&doneStamp>=w.start-2000;
+if((a&&b&&_0x1005(a,w.fromVer)>0&&_0x1005(b,w.fromVer)>0)||stampDone){
 await new Promise(r=>setTimeout(r,2500));
 const again=await chrome.storage.local.get([T82_UPD_WATCH_KEY]);
 if(!again||!again[T82_UPD_WATCH_KEY])return;
@@ -281,7 +284,7 @@ try{
 chrome.runtime.onMessage.addListener((msg)=>{
 if(!msg)return;
 if(msg.action==='\x54\x38\x32\x5f\x57\x41\x54\x43\x48\x5f\x55\x50\x44\x41\x54\x45'){
-chrome.storage.local.set({[T82_UPD_WATCH_KEY]:{fromVer:String(msg.fromVer||chrome.runtime.getManifest().version),until:Date.now()+5*60*1000}})
+chrome.storage.local.set({[T82_UPD_WATCH_KEY]:{fromVer:String(msg.fromVer||chrome.runtime.getManifest().version),start:Date.now(),until:Date.now()+5*60*1000}})
 .then(()=>setTimeout(_0x1008,2000));
 }else if(msg.action==='\x54\x38\x32\x5f\x55\x50\x44\x41\x54\x45\x5f\x53\x45\x45\x4e'||msg.action==='\x54\x38\x32\x5f\x55\x50\x44\x41\x54\x45\x5f\x41\x50\x50\x4c\x49\x45\x44'){
 chrome.storage.local.remove(T82_UPD_WATCH_KEY);

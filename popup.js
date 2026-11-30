@@ -14976,19 +14976,28 @@ window.location.href='\x74\x65\x65\x38\x32\x3a\x2f\x2f\x75\x70\x64\x61\x74\x65';
 }
 function _0x1058(fromVer,onDone,timeoutMs=300000){
 const start=Date.now();
+let alreadyLatest=false;
+fetch(`https://raw.githubusercontent.com/purry85/tee82/main/version.json?_t=${Date.now()}`,{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'})
+.then(r=>r.ok?r.json():null)
+.then(j=>{if(j&&j.version&&_0x105f(String(j.version).trim(),fromVer)<=0)alreadyLatest=true;})
+.catch(()=>{});
+const finish=(ver,kind)=>{
+try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x55\x50\x44\x41\x54\x45\x5f\x53\x45\x45\x4e'});}catch(e){}
+onDone(ver,kind);
+};
 const tick=async()=>{
 if(Date.now()-start>timeoutMs){onDone(null);return;}
 try{
 const t='?\x5f\x74='+Date.now();
-const[vj,mf]=await Promise.all([
+const[vj,mf,dn]=await Promise.all([
 fetch(chrome.runtime.getURL('\x76\x65\x72\x73\x69\x6f\x6e\x2e\x6a\x73\x6f\x6e')+t,{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'}).then(r=>r.json()),
-fetch(chrome.runtime.getURL('\x6d\x61\x6e\x69\x66\x65\x73\x74\x2e\x6a\x73\x6f\x6e')+t,{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'}).then(r=>r.json())
+fetch(chrome.runtime.getURL('\x6d\x61\x6e\x69\x66\x65\x73\x74\x2e\x6a\x73\x6f\x6e')+t,{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'}).then(r=>r.json()),
+fetch(chrome.runtime.getURL('\x75\x70\x64\x61\x74\x65\x5f\x64\x6f\x6e\x65\x2e\x6a\x73\x6f\x6e')+t,{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'}).then(r=>r.ok?r.json():null).catch(()=>null)
 ]);
 const a=String((vj&&vj.version)||'').trim(),b=String((mf&&mf.version)||'').trim();
-if(a&&b&&_0x105f(a,fromVer)>0&&_0x105f(b,fromVer)>0){
-try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x55\x50\x44\x41\x54\x45\x5f\x53\x45\x45\x4e'});}catch(e){}
-onDone(b);return;
-}
+if(a&&b&&_0x105f(a,fromVer)>0&&_0x105f(b,fromVer)>0){finish(b,'\x6e\x65\x77\x65\x72');return;}
+if(dn&&Number(dn.time)>=start-2000){finish(b||fromVer,'\x64\x6f\x6e\x65');return;}
+if(alreadyLatest&&Date.now()-start>8000){finish(b||fromVer,'\x73\x61\x6d\x65');return;}
 }catch(e){}
 setTimeout(tick,1500);
 };
@@ -15004,12 +15013,18 @@ const fromVer=_0x1051();
 try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x57\x41\x54\x43\x48\x5f\x55\x50\x44\x41\x54\x45',fromVer});}catch(e){}
 if(btnText)btnText.textContent='\u23f3 \uc5c5\ub370\uc774\ud2b8 \uc911\x2e\x2e\x2e \uac80\uc740 \uba85\ub839\ucc3d\uc774 \ub2eb\ud788\uba74 \uc644\ub8cc\ub429\ub2c8\ub2e4';
 if(btnExecute){btnExecute.onclick=null;btnExecute.style.opacity='\x30\x2e\x38\x35';btnExecute.style.cursor='\x64\x65\x66\x61\x75\x6c\x74';}
-_0x1058(fromVer,(newVer)=>{
+_0x1058(fromVer,(newVer,kind)=>{
 if(!btnExecute)return;
 btnExecute.style.opacity='\x31';
 btnExecute.style.cursor='\x70\x6f\x69\x6e\x74\x65\x72';
 if(!newVer){
 if(btnText)btnText.textContent='\uc5c5\ub370\uc774\ud2b8 \ud655\uc778\uc774 \ub2a6\uc5b4\uc9c0\uace0 \uc788\uc2b5\ub2c8\ub2e4 (\ub20c\ub7ec\uc11c \uc0c8\ub85c\uace0\uce68)';
+btnExecute.onclick=_0x1059;
+return;
+}
+if(kind==='\x73\x61\x6d\x65'){
+if(btnText)btnText.textContent=`\uc774\ubbf8 \ucd5c\uc2e0 \ubc84\uc804(Ver ${newVer})\uc785\ub2c8\ub2e4 \u2014 \ud655\uc778`;
+btnExecute.style.background='\x6c\x69\x6e\x65\x61\x72-\x67\x72\x61\x64\x69\x65\x6e\x74(\x31\x33\x35\x64\x65\x67, \x23\x31\x30\x42\x39\x38\x31, \x23\x30\x35\x39\x36\x36\x39)';
 btnExecute.onclick=_0x1059;
 return;
 }
