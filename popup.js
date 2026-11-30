@@ -15064,9 +15064,49 @@ if(protocolUrl.length>MAX_URL)protocolUrl=makeUrl('','');
 }catch(e){
 protocolUrl=makeUrl('','');
 }
+const fallbackLink=()=>{
 try{
-if(typeof chrome!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&chrome.tabs&&chrome.tabs.create){
-chrome.tabs.create({url:protocolUrl,active:true});
+const link=document.createElement('\x61');
+link.href=protocolUrl;
+link.style.display='\x6e\x6f\x6e\x65';
+document.body.appendChild(link);
+link.click();
+setTimeout(()=>link.remove(),1000);
+}catch(e){}
+};
+const failNotice=(why)=>{
+window.__t82UploaderFailed=why||true;
+console.warn('[\x41\x64\x6d\x69\x6e \x50\x75\x62\x6c\x69\x73\x68] \uae43\ud5c8\ube0c\x5f\uc62c\ub9ac\uae30 \uc2e4\ud589 \uc2e4\ud328\x3a',why);
+try{
+showToast('\u26a0\ufe0f \uae43\ud5c8\ube0c\x5f\uc62c\ub9ac\uae30\ub97c \uc2e4\ud589\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e\n\ud3f4\ub354\uc758 [\uae43\ud5c8\ube0c\x5f\uc62c\ub9ac\uae30\x2e\x65\x78\x65]\ub97c \uc9c1\uc811 \uc2e4\ud589\ud574 \uc8fc\uc138\uc694\x2e'+(why?`\n(${why})`:''));
+}catch(e){}
+};
+try{
+if(typeof chrome!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&chrome.permissions&&chrome.permissions.request){
+window.__t82UploaderFailed=false;
+const sendToHelper=()=>{
+if(!chrome.runtime.sendNativeMessage)return failNotice('\ub3c4\uc6b0\ubbf8 \uae30\ub2a5 \uc5c6\uc74c (\ud655\uc7a5 \uc0c8\ub85c\uace0\uce68 \ud544\uc694)');
+chrome.runtime.sendNativeMessage('\x63\x6f\x6d\x2e\x61\x75\x74\x6f\x6d\x61\x74\x65\x65\x2e\x75\x70\x6c\x6f\x61\x64\x65\x72',{url:protocolUrl},(res)=>{
+const err=chrome.runtime.lastError;
+if(err||!res||!res.ok){
+failNotice(err?err.message:(res&&res.error)||'\uc751\ub2f5 \uc5c6\uc74c');
+}
+});
+};
+chrome.permissions.contains({permissions:['\x6e\x61\x74\x69\x76\x65\x4d\x65\x73\x73\x61\x67\x69\x6e\x67']},(has)=>{
+if(has)return sendToHelper();
+try{
+chrome.permissions.request({permissions:['\x6e\x61\x74\x69\x76\x65\x4d\x65\x73\x73\x61\x67\x69\x6e\x67']},(granted)=>{
+const reqErr=chrome.runtime.lastError;
+if(granted)return sendToHelper();
+fallbackLink();
+failNotice('\ub3c4\uc6b0\ubbf8 \uad8c\ud55c\uc774 \ud5c8\uc6a9\ub418\uc9c0 \uc54a\uc74c'+(reqErr?'\x3a '+reqErr.message:''));
+});
+}catch(e){
+fallbackLink();
+failNotice('\ub3c4\uc6b0\ubbf8 \uad8c\ud55c \uc694\uccad \uc2e4\ud328\x3a '+e.message);
+}
+});
 return;
 }
 }catch(e){}
@@ -15328,7 +15368,9 @@ sheetErrMsg=e.message||'';
 const updateModal=document.getElementById('\x75\x70\x64\x61\x74\x65\x4d\x6f\x64\x61\x6c');
 if(updateModal)updateModal.style.display='\x6e\x6f\x6e\x65';
 if(sheetSaved){
-showToast(`[Ver ${ver}] \ubc84\uc804 \ubc1c\ud589 \uc644\ub8cc!\n\u2022 \uad6c\uae00 \uc2dc\ud2b8\uc5d0 \uc2e4\uc2dc\uac04 \uc804\ud30c\ub418\uc5c8\uc2b5\ub2c8\ub2e4.\n\u2022 [\uae43\ud5c8\ube0c_\uc62c\ub9ac\uae30.exe]\uac00 \uc790\ub3d9 \uc2e4\ud589\ub418\uc5b4 \ucf54\ub4dc \uc554\ud638\ud654/GitHub \ud478\uc2dc/\uc124\uce58\uae30 \ube4c\ub4dc\uac00 \uc9c4\ud589\ub429\ub2c8\ub2e4.`);
+showToast(window.__t82UploaderFailed
+?`[Ver ${ver}] \uad6c\uae00 \uc2dc\ud2b8 \ub4f1\ub85d \uc644\ub8cc\n\u26a0\ufe0f \uae43\ud5c8\ube0c_\uc62c\ub9ac\uae30\ub294 \uc2e4\ud589\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. \ud3f4\ub354\uc758 [\uae43\ud5c8\ube0c_\uc62c\ub9ac\uae30.exe]\ub97c \uc9c1\uc811 \uc2e4\ud589\ud574 \uc8fc\uc138\uc694.`
+:`[Ver ${ver}] \ubc84\uc804 \ubc1c\ud589 \uc644\ub8cc!\n\u2022 \uad6c\uae00 \uc2dc\ud2b8\uc5d0 \uc2e4\uc2dc\uac04 \uc804\ud30c\ub418\uc5c8\uc2b5\ub2c8\ub2e4.\n\u2022 [\uae43\ud5c8\ube0c_\uc62c\ub9ac\uae30.exe]\uac00 \uc2e4\ud589\ub418\uc5b4 \ucf54\ub4dc \uc554\ud638\ud654/GitHub \ud478\uc2dc/\uc124\uce58\uae30 \ube4c\ub4dc\uac00 \uc9c4\ud589\ub429\ub2c8\ub2e4.`);
 }else if(apiUrl){
 showToast(`[Ver ${ver}] \ubc84\uc804 \uc801\uc6a9 \uc644\ub8cc!\n\u2022 [\uae43\ud5c8\ube0c_\uc62c\ub9ac\uae30.exe]\uac00 \uc790\ub3d9 \uc2e4\ud589\ub429\ub2c8\ub2e4.\n\u26a0\ufe0f \uad6c\uae00 \uc2dc\ud2b8 \ub4f1\ub85d \uc54c\ub9bc: ${sheetErrMsg||'\ud655\uc778 \ud544\uc694'}`);
 }else{
