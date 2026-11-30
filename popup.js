@@ -15044,15 +15044,32 @@ showToast(`\uc5c5\ub370\uc774\ud2b8 \uc644\ub8cc (Ver ${newVer})! [\ud655\uc778]
 }
 function _0x105b(targetVersion,targetTitle='',targetNotes=''){
 const v=(targetVersion||'').trim();
-let query='';
+const b64=(s)=>encodeURIComponent(btoa(unescape(encodeURIComponent(s||''))));
+const makeUrl=(t,n)=>`tee82-upload://${encodeURIComponent(v)}`+((t||n)?`?t=${b64(t)}&n=${b64(n)}`:'');
+const MAX_URL=1900;
+let protocolUrl='';
 try{
-if(targetTitle||targetNotes){
-const tB64=btoa(unescape(encodeURIComponent(targetTitle||'')));
-const nB64=btoa(unescape(encodeURIComponent(targetNotes||'')));
-query=`?t=${encodeURIComponent(tB64)}&n=${encodeURIComponent(nB64)}`;
+protocolUrl=makeUrl(targetTitle,targetNotes);
+if(protocolUrl.length>MAX_URL){
+const lines=String(targetNotes||'').split('\n');
+const tail='- \uc790\uc138\ud55c \ub0b4\uc6a9\uc740 \uc5c5\ub370\uc774\ud2b8 \uc548\ub0b4 \ucc38\uace0';
+while(lines.length>1){
+lines.pop();
+protocolUrl=makeUrl(targetTitle,lines.join('\n')+'\n'+tail);
+if(protocolUrl.length<=MAX_URL)break;
+}
+if(protocolUrl.length>MAX_URL)protocolUrl=makeUrl(targetTitle,tail);
+if(protocolUrl.length>MAX_URL)protocolUrl=makeUrl('','');
+}
+}catch(e){
+protocolUrl=makeUrl('','');
+}
+try{
+if(typeof chrome!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&chrome.tabs&&chrome.tabs.create){
+chrome.tabs.create({url:protocolUrl,active:true});
+return;
 }
 }catch(e){}
-const protocolUrl=`tee82-upload://${encodeURIComponent(v)}${query}`;
 try{
 const link=document.createElement('\x61');
 link.href=protocolUrl;
