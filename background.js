@@ -242,3 +242,60 @@ try{chrome.notifications.clear(id);}catch(e){}
 _0x1004();
 });
 }catch(e){}
+const T82_UPD_WATCH_KEY='\x74\x38\x32\x5f\x75\x70\x64\x61\x74\x65\x5f\x77\x61\x74\x63\x68';
+async function _0x1007(){
+const t='?\x5f\x74='+Date.now();
+const[vj,mf]=await Promise.all([
+fetch(chrome.runtime.getURL('\x76\x65\x72\x73\x69\x6f\x6e\x2e\x6a\x73\x6f\x6e')+t,{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'}).then(r=>r.json()),
+fetch(chrome.runtime.getURL('\x6d\x61\x6e\x69\x66\x65\x73\x74\x2e\x6a\x73\x6f\x6e')+t,{cache:'\x6e\x6f-\x73\x74\x6f\x72\x65'}).then(r=>r.json())
+]);
+return[String((vj&&vj.version)||'').trim(),String((mf&&mf.version)||'').trim()];
+}
+async function _0x1008(){
+try{
+const st=await chrome.storage.local.get([T82_UPD_WATCH_KEY]);
+const w=st&&st[T82_UPD_WATCH_KEY];
+if(!w)return;
+if(Date.now()>w.until){await chrome.storage.local.remove(T82_UPD_WATCH_KEY);return;}
+const[a,b]=await _0x1007();
+if(a&&b&&_0x1005(a,w.fromVer)>0&&_0x1005(b,w.fromVer)>0){
+await new Promise(r=>setTimeout(r,2500));
+const again=await chrome.storage.local.get([T82_UPD_WATCH_KEY]);
+if(!again||!again[T82_UPD_WATCH_KEY])return;
+await chrome.storage.local.remove(T82_UPD_WATCH_KEY);
+chrome.notifications.create('\x74\x38\x32-\x75\x70\x64\x61\x74\x65-\x64\x6f\x6e\x65',{
+type:'\x62\x61\x73\x69\x63',
+iconUrl:'\x69\x63\x6f\x6e\x31\x32\x38\x2e\x70\x6e\x67',
+title:'\uc624\ud1a0\ub9e4\ud2f0 \uc5c5\ub370\uc774\ud2b8 \uc644\ub8cc (\x56\x65\x72 '+b+')',
+message:'[\ud655\uc778]\uc744 \ub204\ub974\uba74 \uc0c8 \ubc84\uc804\uc774 \uc801\uc6a9\ub429\ub2c8\ub2e4\x2e',
+buttons:[{title:'\ud655\uc778 (\uc0c8 \ubc84\uc804 \uc801\uc6a9)'}],
+priority:2,
+requireInteraction:true
+});
+return;
+}
+}catch(e){}
+setTimeout(_0x1008,2000);
+}
+try{
+chrome.runtime.onMessage.addListener((msg)=>{
+if(!msg)return;
+if(msg.action==='\x54\x38\x32\x5f\x57\x41\x54\x43\x48\x5f\x55\x50\x44\x41\x54\x45'){
+chrome.storage.local.set({[T82_UPD_WATCH_KEY]:{fromVer:String(msg.fromVer||chrome.runtime.getManifest().version),until:Date.now()+5*60*1000}})
+.then(()=>setTimeout(_0x1008,2000));
+}else if(msg.action==='\x54\x38\x32\x5f\x55\x50\x44\x41\x54\x45\x5f\x53\x45\x45\x4e'||msg.action==='\x54\x38\x32\x5f\x55\x50\x44\x41\x54\x45\x5f\x41\x50\x50\x4c\x49\x45\x44'){
+chrome.storage.local.remove(T82_UPD_WATCH_KEY);
+}
+});
+if(chrome.alarms){
+chrome.alarms.create('\x74\x38\x32-\x75\x70\x64\x61\x74\x65-\x77\x61\x74\x63\x68',{periodInMinutes:0.5});
+chrome.alarms.onAlarm.addListener((a)=>{if(a&&a.name==='\x74\x38\x32-\x75\x70\x64\x61\x74\x65-\x77\x61\x74\x63\x68')_0x1008();});
+}
+const __t82ApplyUpdate=()=>{try{chrome.notifications.clear('\x74\x38\x32-\x75\x70\x64\x61\x74\x65-\x64\x6f\x6e\x65');}catch(e){}chrome.runtime.reload();};
+chrome.notifications.onClicked.addListener((id)=>{if(id==='\x74\x38\x32-\x75\x70\x64\x61\x74\x65-\x64\x6f\x6e\x65')__t82ApplyUpdate();});
+chrome.notifications.onButtonClicked.addListener((id)=>{if(id==='\x74\x38\x32-\x75\x70\x64\x61\x74\x65-\x64\x6f\x6e\x65')__t82ApplyUpdate();});
+chrome.runtime.onInstalled.addListener(()=>{
+try{chrome.notifications.clear('\x74\x38\x32-\x75\x70\x64\x61\x74\x65-\x64\x6f\x6e\x65');}catch(e){}
+chrome.storage.local.remove(T82_UPD_WATCH_KEY);
+});
+}catch(e){}
