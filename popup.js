@@ -15250,6 +15250,11 @@ alert('\uc5c5\ub370\uc774\ud2b8 \uc0c1\uc138 \ub0b4\uc6a9\uc744 \uc785\ub825\ud5
 inputNotes?.focus();
 return;
 }
+try{
+_0x105b(ver,title,notes);
+}catch(uploadErr){
+console.warn('[\x41\x64\x6d\x69\x6e \x50\x75\x62\x6c\x69\x73\x68] \uae43\ud5c8\ube0c\x5f\uc62c\ub9ac\uae30 \ud638\ucd9c \uc608\uc678\x3a',uploadErr);
+}
 btnPublish.disabled=true;
 btnPublish.innerHTML='<\x73\x70\x61\x6e>\u23f3<\x2f\x73\x70\x61\x6e> <\x73\x70\x61\x6e>\ubc84\uc804 \uc5c5\ub370\uc774\ud2b8 \ubc0f \uc2e4\uc2dc\uac04 \ubc30\ud3ec \uc911\x2e\x2e\x2e<\x2f\x73\x70\x61\x6e>';
 try{
@@ -15302,11 +15307,6 @@ sheetErrMsg=pJson.message||'';
 }catch(e){
 sheetErrMsg=e.message||'';
 }
-}
-try{
-_0x105b(ver,title,notes);
-}catch(uploadErr){
-console.warn('[\x41\x64\x6d\x69\x6e \x50\x75\x62\x6c\x69\x73\x68] \uae43\ud5c8\ube0c\x5f\uc62c\ub9ac\uae30 \ud638\ucd9c \uc608\uc678\x3a',uploadErr);
 }
 const updateModal=document.getElementById('\x75\x70\x64\x61\x74\x65\x4d\x6f\x64\x61\x6c');
 if(updateModal)updateModal.style.display='\x6e\x6f\x6e\x65';
