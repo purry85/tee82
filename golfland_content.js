@@ -625,7 +625,7 @@ const w=tail(m.index+m[0].length);
 if(/^(?:동북|한울|마루|동(?=[.…)\]]|$)|한(?=[.…)\]]|$))/.test(w))return'\x54\x4a\x42\x3a\x4e\x45';
 return'\x54\x4a\x42\x3a\x53\x57';
 }
-m=s.match(/비에이비스타?|bavista/);
+m=s.match(/비에이비스타?|bavista|ba비스타/);
 if(m){
 const w=tail(m.index+m[0].length).replace(/^(?:골프장|골프클럽)/,'').replace(/^[\(\[\-_\/.,]+/,'');
 return/^(?:p\d*(?![a-z])|퍼블릭|대중제|public)/.test(w)?'\x42\x41\x3a\x50':'\x42\x41\x3a\x4d';
@@ -2040,3 +2040,34 @@ setTimeout(_0x1038,500);
 }else{
 setTimeout(_0x1038,500);
 }
+(function(){
+try{
+const SITE='\x67\x6f\x6c\x66\x6c\x61\x6e\x64';
+let last=null,warned=false;
+const isRunning=()=>{
+try{
+if(document.documentElement.getAttribute('\x64\x61\x74\x61-\x74\x65\x65\x38\x32-\x61\x63\x74\x69\x76\x65')==='\x74\x72\x75\x65')return true;
+return(typeof isRegistrationRunning!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isRegistrationRunning===true);
+}catch(e){return false;}
+};
+const stopHere=(m)=>{
+try{shouldStopRegistration=true;}catch(e){}
+try{window.shouldStopRegistration=true;}catch(e){}
+if(warned)return;
+warned=true;
+try{alert('\u26d4 \uc624\ud1a0\ub9e4\ud2f0\x3a '+(m||'\uac19\uc740 \uc544\uc774\ub514\ub85c \ub2e4\ub978 \uacf3\uc5d0\uc11c \uc774\ubbf8 \uc774 \uc0ac\uc774\ud2b8 \uc791\uc5c5\uc774 \uc9c4\ud589 \uc911\uc774\ub77c \uc5ec\uae30 \uc791\uc5c5\uc744 \uba48\ucda5\ub2c8\ub2e4\x2e'));}catch(e){}
+};
+setInterval(()=>{
+const r=isRunning();
+if(!r&&last!==true){last=r;return;}
+last=r;
+if(r)warned=warned&&true;else warned=false;
+try{
+chrome.runtime.sendMessage({'\x61\x63\x74\x69\x6f\x6e':'\x54\x38\x32\x5f\x4a\x4f\x42\x5f\x53\x54\x41\x54\x45','\x73\x69\x74\x65':SITE,'\x72\x75\x6e\x6e\x69\x6e\x67':r},(res)=>{
+if(chrome.runtime.lastError)return;
+if(r&&res&&res.busy)stopHere(res.message);
+});
+}catch(e){}
+},20000);
+}catch(e){}
+})();

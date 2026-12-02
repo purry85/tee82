@@ -1600,7 +1600,7 @@ const w=tail(m.index+m[0].length);
 if(/^(?:동북|한울|마루|동(?=[.…)\]]|$)|한(?=[.…)\]]|$))/.test(w))return'\x54\x4a\x42\x3a\x4e\x45';
 return'\x54\x4a\x42\x3a\x53\x57';
 }
-m=s.match(/비에이비스타?|bavista/);
+m=s.match(/비에이비스타?|bavista|ba비스타/);
 if(m){
 const w=tail(m.index+m[0].length).replace(/^(?:골프장|골프클럽)/,'').replace(/^[\(\[\-_\/.,]+/,'');
 return/^(?:p\d*(?![a-z])|퍼블릭|대중제|public)/.test(w)?'\x42\x41\x3a\x50':'\x42\x41\x3a\x4d';
@@ -20263,20 +20263,6 @@ priority:2
 });
 }
 }catch(e){}
-try{
-const AudioCtx=window.AudioContext||window.webkitAudioContext;
-if(AudioCtx){
-const ctx=new AudioCtx();
-[800,600,800].forEach((freq,idx)=>{
-const osc=ctx.createOscillator();
-osc.type='\x73\x61\x77\x74\x6f\x6f\x74\x68';
-osc.frequency.setValueAtTime(freq,ctx.currentTime+idx*0.22);
-osc.connect(ctx.destination);
-osc.start(ctx.currentTime+idx*0.22);
-osc.stop(ctx.currentTime+idx*0.22+0.16);
-});
-}
-}catch(e){}
 }
 });
 }
@@ -20614,3 +20600,52 @@ _0x10bd();
 _0x10b3();
 _0x10bd();
 }
+(function _0x10be(){
+try{
+if(typeof chrome==='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'||!chrome.tabs||!chrome.tabs.sendMessage||chrome.tabs.__t82JobGuard)return;
+const SITE_NAMES={golfmon:'\uace8\ud504\ubaac',golmarket:'\uace8\ub9c8\ucf13',golfrock:'\uace8\ud504\ub77d',golfland:'\uace8\ud504\ub79c\ub4dc',golftop:'\uace8\ud504\ud0d1',golfpang:'\uace8\ud321'};
+const siteOf=(a)=>{
+if(typeof a!=='\x73\x74\x72\x69\x6e\x67'||a.indexOf('\x53\x54\x41\x52\x54\x5f')!==0)return'';
+if(a.indexOf('\x47\x4f\x4c\x4d\x41\x52\x4b\x45\x54')!==-1)return'\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74';
+if(a.indexOf('\x47\x4f\x4c\x46\x52\x4f\x43\x4b')!==-1)return'\x67\x6f\x6c\x66\x72\x6f\x63\x6b';
+if(a.indexOf('\x47\x4f\x4c\x46\x4c\x41\x4e\x44')!==-1)return'\x67\x6f\x6c\x66\x6c\x61\x6e\x64';
+if(a.indexOf('\x47\x4f\x4c\x46\x54\x4f\x50')!==-1)return'\x67\x6f\x6c\x66\x74\x6f\x70';
+if(a.indexOf('\x47\x4f\x4c\x46\x50\x41\x4e\x47')!==-1)return'\x67\x6f\x6c\x66\x70\x61\x6e\x67';
+if(a.indexOf('\x47\x4f\x4c\x46\x4d\x4f\x4e')!==-1||a==='\x53\x54\x41\x52\x54\x5f\x52\x45\x47\x49\x53\x54\x52\x41\x54\x49\x4f\x4e')return'\x67\x6f\x6c\x66\x6d\x6f\x6e';
+return'';
+};
+const askLock=(site,tabId)=>new Promise((resolve)=>{
+let done=false;
+const finish=(r)=>{if(!done){done=true;resolve(r||{success:true});}};
+setTimeout(()=>finish({success:true,timeout:true}),10000);
+try{
+let api='';
+try{api=_0x1068(_0x106a());}catch(e){}
+chrome.runtime.sendMessage({'\x61\x63\x74\x69\x6f\x6e':'\x54\x38\x32\x5f\x4a\x4f\x42\x5f\x41\x43\x51\x55\x49\x52\x45','\x73\x69\x74\x65':site,'\x74\x61\x62\x49\x64':tabId,'\x61\x70\x69':api},(r)=>{
+if(chrome.runtime.lastError)return finish({success:true});
+finish(r);
+});
+}catch(e){finish({success:true});}
+});
+const orig=chrome.tabs.sendMessage.bind(chrome.tabs);
+chrome.tabs.sendMessage=function(tabId,message,a3,a4){
+const site=siteOf(message&&message.action);
+if(!site||typeof tabId!=='\x6e\x75\x6d\x62\x65\x72')return orig.apply(null,arguments);
+const args=Array.prototype.slice.call(arguments);
+const cb=typeof a3==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?a3:(typeof a4==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?a4:null);
+const run=askLock(site,tabId).then((r)=>{
+if(r&&r.success===false){
+const nm=SITE_NAMES[site]||site;
+const msg='\u26d4 '+nm+' \uc791\uc5c5\uc744 \uc2dc\uc791\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e\n\uac19\uc740 \uc544\uc774\ub514\ub85c \ub2e4\ub978 \ube0c\ub77c\uc6b0\uc800(\ub610\ub294 \ub2e4\ub978 \ucc3d\u00b7\ucef4\ud4e8\ud130)\uc5d0\uc11c \uc774\ubbf8 '+nm+' \uc791\uc5c5\uc774 \uc9c4\ud589 \uc911\uc785\ub2c8\ub2e4\x2e\n\uadf8 \uc791\uc5c5\uc774 \ub05d\ub09c \ub4a4 \ub2e4\uc2dc \uc2dc\uc791\ud574 \uc8fc\uc138\uc694\x2e';
+try{showToast(msg);}catch(e){try{alert(msg);}catch(e2){}}
+const res={success:false,lockDenied:true,message:(r.message||'')};
+if(cb){try{cb(res);}catch(e){}}
+return res;
+}
+return orig.apply(null,args);
+});
+return cb?undefined:run;
+};
+chrome.tabs.__t82JobGuard=true;
+}catch(e){}
+})();

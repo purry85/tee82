@@ -1,9 +1,10 @@
 {
-    "version":  "4.5.2",
-    "releaseDate":  "2026-11-30",
-    "title":  "4.5.2",
+    "version":  "4.5.3",
+    "releaseDate":  "2026-12-02",
+    "title":  "4.5.3",
     "releaseNotes":  [
-                         "- 업데이트관련 오류수정"
+                         "- 강수량 추가",
+                         "- 로그아웃 사운드 변경"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

@@ -4211,6 +4211,22 @@
     let __gtpNearShownKey = '';   // 지금 카드를 띄운 '날짜|구장'
     let __gtpNearClosedKey = '';
     let __gtpNearRunId = 0;
+    // 접기(▾)/펼치기(▴): 접으면 가까운 구장 목록을 숨기고 선택한 구장 줄만 남김. 다른 구장을 눌러도 접힌 상태 유지
+    let __gtpNearCollapsed = false;
+    try { __gtpNearCollapsed = localStorage.getItem('gtp_near_collapsed') === '1'; } catch (e) {}
+    const GTP_NEAR_CHEVRON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    function gtpNearApplyCollapse(card) {
+        if (!card) return;
+        card.classList.toggle('gtp-near-collapsed', __gtpNearCollapsed);
+        const t = card.querySelector('.gtp-near-toggle');
+        if (t) { t.title = __gtpNearCollapsed ? '가까운 구장 펼치기' : '가까운 구장 접기'; t.setAttribute('aria-expanded', __gtpNearCollapsed ? 'false' : 'true'); }
+    }
+    function gtpNearToggleCollapse() {
+        __gtpNearCollapsed = !__gtpNearCollapsed;
+        try { localStorage.setItem('gtp_near_collapsed', __gtpNearCollapsed ? '1' : '0'); } catch (e) {}
+        gtpNearApplyCollapse(document.getElementById('gtp_near_card'));
+        gtpNearPosition();
+    }
     let __gtpNearTimer = null;
     
     function gtpNearRemoveCard() {
@@ -4291,6 +4307,7 @@
             __gtpNearShownKey = key;
             card.innerHTML = gtpNearBrand() + '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span></div>' +
                 '<span class="gtp-near-sub">' + hdr.day + ' 잔여타임 확인 중...</span>';
+            gtpNearApplyCollapse(card);
             gtpNearPlaceCard(card);
     
             // 가까운 순 정렬 (자기 자신 제외)
@@ -4362,9 +4379,9 @@
             }
             card.innerHTML = gtpNearBrand() +
                 '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span>' +
-                '<button type="button" class="gtp-near-close" title="닫기">✕</button></div>' +
+                '<button type="button" class="gtp-near-toggle">' + GTP_NEAR_CHEVRON + '</button></div>' +
                 '<span class="gtp-near-sub">' + hdr.day + (selfTxt ? ' · ' + selfTxt : '') +
-                '<span class="gtp-near-wx-self"></span><br>내비 기준 · 평일 오전 7시 출발 예상</span>' +
+                '<span class="gtp-near-wx-self"></span><span class="gtp-near-navnote"><br>내비 기준 · 평일 오전 7시 출발 예상</span></span>' +
                 '<div class="gtp-near-list">' + rowsHtml + '</div>';
             card.querySelectorAll('.gtp-near-row').forEach(btn => {
                 btn.addEventListener('click', (ev) => {
@@ -4375,8 +4392,9 @@
                     gtpNearSchedule(900);
                 });
             });
-            const closeBtn = card.querySelector('.gtp-near-close');
-            if (closeBtn) closeBtn.addEventListener('click', () => { __gtpNearClosedKey = key; gtpNearRemoveCard(); });
+            const toggleBtn = card.querySelector('.gtp-near-toggle');
+            if (toggleBtn) toggleBtn.addEventListener('click', (ev) => { ev.preventDefault(); gtpNearToggleCollapse(); });
+            gtpNearApplyCollapse(card);
             gtpNearPlaceCard(card);
             // 날씨는 카드를 먼저 보여 준 뒤 받아서 채움 (느려도 카드가 늦게 뜨지 않게)
             gtpNearFillWeather(card, key, hdr.day, hdr.name, avail.map(x => x.name));
@@ -4442,7 +4460,7 @@
         const ll = need.map(n => gtpNearLatLng(GTP_NEAR_COORDS[gtpNearCanon(n)]));
         const q = new URLSearchParams({
             latitude: ll.map(v => v[0].toFixed(4)).join(','), longitude: ll.map(v => v[1].toFixed(4)).join(','),
-            hourly: 'precipitation_probability,weather_code,temperature_2m', timezone: 'Asia/Seoul', start_date: day, end_date: day
+            hourly: 'precipitation_probability,precipitation,weather_code,temperature_2m', timezone: 'Asia/Seoul', start_date: day, end_date: day
         });
         const res = await fetch('https://api.open-meteo.com/v1/forecast?' + q.toString(), { credentials: 'omit' });
         if (!res.ok) throw new Error('weather HTTP ' + res.status);
@@ -4453,16 +4471,18 @@
             if (!h || !h.time) return;
             const at = hr => h.time.findIndex(t => Number(t.slice(11, 13)) === hr);
             const parts = GTP_WX_PARTS.map(([s, e]) => {
-                let code = null, rain = null;
+                let code = null, rain = null, mm = null;
                 for (let hr = s; hr <= e; hr++) {
                     const k = at(hr);
                     if (k < 0) continue;
                     const wc = h.weather_code ? h.weather_code[k] : null;
                     const pr = h.precipitation_probability ? h.precipitation_probability[k] : null;
+                    const pm = h.precipitation ? h.precipitation[k] : null; // 그 1시간 강수량(mm)
                     if (wc !== null && (code === null || wc > code)) code = wc;
                     if (pr !== null && (rain === null || pr > rain)) rain = pr;
+                    if (pm !== null && pm !== undefined) mm = (mm || 0) + pm;
                 }
-                return { code, rain };
+                return { code, rain, mm }; // mm = 그 부 시간대 강수량 합계
             });
             const temps = [];
             for (let hr = 6; hr <= 19; hr++) { const k = at(hr); if (k >= 0 && h.temperature_2m && h.temperature_2m[k] !== null) temps.push(h.temperature_2m[k]); }
@@ -4473,7 +4493,14 @@
         return out;
     }
     
-    function gtpWxPartTxt(w) { return w && (w.code !== null || w.rain !== null) ? gtpWxIcon(w.code) + (w.rain !== null ? w.rain + '%' : '') : ''; }
+    // 비가 오는 부(강수량 0.1mm 이상)는 강수량도 함께: 🌧️70% 3.5mm
+    function gtpWxMm(mm) {
+        if (mm === null || mm === undefined || mm < 0.1) return '';
+        const r = Math.round(mm * 10) / 10;
+        const v = r >= 10 ? String(Math.round(mm)) : r.toFixed(1);
+        return ' <b class="gtp-near-mm">' + v + 'mm</b>';
+    }
+    function gtpWxPartTxt(w) { return w && (w.code !== null || w.rain !== null) ? gtpWxIcon(w.code) + (w.rain !== null ? w.rain + '%' : '') + gtpWxMm(w.mm) : ''; }
     
     async function gtpNearFillWeather(card, key, day, selfName, names) {
         try {
@@ -4537,9 +4564,15 @@
             #gtp_near_card .gtp-near-title { font-size: 14px !important; font-weight: 800 !important; color: #1F2937 !important; }
             #gtp_near_card .gtp-near-title small { font-size: 12px !important; font-weight: 700 !important; color: #5C479C !important; margin-left: 4px !important; }
             #gtp_near_card .gtp-near-sub { display: block !important; color: #6B7280 !important; font-size: 11.5px !important; margin: 0 0 9px 11px !important; }
-            #gtp_near_card .gtp-near-close { margin-left: auto !important; border: none !important; background: transparent !important;
-                color: #9CA3AF !important; cursor: pointer !important; font-size: 14px !important; line-height: 1 !important; padding: 2px 4px !important; border-radius: 6px !important; }
-            #gtp_near_card .gtp-near-close:hover { background: #F3F4F6 !important; color: #4B5563 !important; }
+            #gtp_near_card .gtp-near-toggle { margin-left: auto !important; border: none !important; background: transparent !important;
+                color: #6B7280 !important; cursor: pointer !important; line-height: 0 !important; padding: 3px !important; border-radius: 6px !important; }
+            #gtp_near_card .gtp-near-toggle:hover { background: #F3F4F6 !important; color: #1F2937 !important; }
+            #gtp_near_card .gtp-near-toggle svg { display: block !important; transition: transform .18s ease !important; }
+            /* 접힌 상태: 목록·내비 안내 숨김, 화살표는 위(▴)로 */
+            #gtp_near_card.gtp-near-collapsed .gtp-near-list,
+            #gtp_near_card.gtp-near-collapsed .gtp-near-navnote { display: none !important; }
+            #gtp_near_card.gtp-near-collapsed .gtp-near-sub { margin-bottom: 0 !important; }
+            #gtp_near_card.gtp-near-collapsed .gtp-near-toggle svg { transform: rotate(180deg) !important; }
             #gtp_near_card .gtp-near-list { display: flex !important; flex-direction: column !important; gap: 6px !important; }
             #gtp_near_card .gtp-near-row { display: grid !important; grid-template-columns: 1fr auto auto !important; column-gap: 6px !important; row-gap: 2px !important;
                 align-items: center !important; width: 100% !important; box-sizing: border-box !important; text-align: left !important;
@@ -4551,6 +4584,7 @@
             #gtp_near_card .gtp-near-row .gtp-near-part.has-sunt { grid-column: 1 / 3 !important; }
             #gtp_near_card .gtp-near-wx { color: #0369A1 !important; font-weight: 700 !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-sub .gtp-near-wx { white-space: normal !important; }
+            #gtp_near_card .gtp-near-mm { color: #1D4ED8 !important; font-weight: 800 !important; }
             #gtp_near_card .gtp-near-p { white-space: nowrap !important; }
             /* 확정(선티): 타임 수 배지와 같은 알약 모양, 색만 채도를 낮춘 빨간색 */
             #gtp_near_card .gtp-near-sunt { grid-column: 3 !important; justify-self: center !important; color: #ffffff !important; background: #E26D6D !important;
