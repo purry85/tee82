@@ -4625,6 +4625,37 @@
             setTimeout(() => gtpNearUpdate(false), 1500);
         } catch (e) {}
     })();
+    
+    // ---------------------------------------------------------------------
+    // 골프탑 왼쪽 메뉴를 줄였을 때(아이콘만 보일 때) 자주 쓰는 두 메뉴에 노란 테두리 (2026-12-02)
+    //   2번째 '예약/대기/홍보 신청', 6번째 '종합상황판'. 메뉴를 펼친 상태에서는 표시하지 않음
+    // ---------------------------------------------------------------------
+    (function gtpMenuHighlight() {
+        try {
+            if (window.top !== window) return;
+            const WANT = [/예약\s*\/\s*대기\s*\/\s*홍보/, /종합\s*상황판/];
+            const css = document.createElement('style');
+            css.id = 'gtp_menu_hl_style';
+            css.textContent = `
+                body.sidebar-collapse .main-sidebar a.nav-link.gtp-menu-hl,
+                body.sidebar-collapse .main-sidebar:not(:hover) a.nav-link.gtp-menu-hl {
+                    outline: 2px solid #FBBF24 !important; outline-offset: 1px !important; border-radius: 9px !important;
+                    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.22) !important;
+                }`;
+            const mark = () => {
+                if (!document.getElementById('gtp_menu_hl_style')) (document.head || document.documentElement).appendChild(css);
+                document.querySelectorAll('.main-sidebar a.nav-link').forEach(a => {
+                    const p = a.querySelector('p');
+                    const t = ((p && p.textContent) || a.textContent || '').replace(/\s+/g, ' ');
+                    const hit = WANT.some(re => re.test(t));
+                    if (hit && !a.classList.contains('gtp-menu-hl')) a.classList.add('gtp-menu-hl');
+                });
+            };
+            mark();
+            let n = 0;
+            const timer = setInterval(() => { mark(); if (++n > 10) clearInterval(timer); }, 1000); // 메뉴가 늦게 그려지는 경우 대비 (10초)
+        } catch (e) {}
+    })();
     // ===== [가까운 구장 기능 끝] =====
     
     // ===== [종합상황판 더 싼 인근타임 기능 시작] =====
