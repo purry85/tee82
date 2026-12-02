@@ -18161,6 +18161,7 @@ if(curAppVer)localStorage.setItem('\x76\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x70\
 if(typeof chrome!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&chrome.storage&&chrome.storage.local){
 chrome.storage.local.set({v2_auth_user:user});
 chrome.storage.local.remove(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x69\x6e\x76\x61\x6c\x69\x64\x61\x74\x65\x64\x5f\x61\x74']);
+try{chrome.storage.local.set({'\x74\x38\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x69':_0x106c(_0x106e())});}catch(e2){}
 }
 }catch(e){}
 }
@@ -20715,5 +20716,18 @@ return orig.apply(null,args);
 return cb?undefined:run;
 };
 chrome.tabs.__t82JobGuard=true;
+}catch(e){}
+})();
+(function _0x10c3(){
+try{
+if(typeof chrome==='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'||!chrome.storage||!chrome.storage.onChanged)return;
+chrome.storage.onChanged.addListener((ch,area)=>{
+if(area!=='\x6c\x6f\x63\x61\x6c'||!ch.t82_session_kicked||!ch.t82_session_kicked.newValue)return;
+if(!currentAuthUser||(typeof _0x1033==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&_0x1033()))return;
+try{if(typeof stopRegistration==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')stopRegistration();}catch(e){}
+try{_0x1085(false);}catch(e){}
+try{chrome.storage.local.remove(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x69\x6e\x76\x61\x6c\x69\x64\x61\x74\x65\x64\x5f\x61\x74']);}catch(e){}
+try{_0x1077('\u26a0\ufe0f \ub3d9\uc2dc \uc811\uc18d \uac10\uc9c0\x3a \ub2e4\ub978 \ucef4\ud4e8\ud130(\ub610\ub294 \ubaa8\ubc14\uc77c)\uc5d0\uc11c \ub3d9\uc77c \uc544\uc774\ub514\ub85c \ub85c\uadf8\uc778\ub418\uc5b4 \ud604\uc7ac \uc138\uc158\uc774 \uc885\ub8cc\ub418\uc5c8\uc2b5\ub2c8\ub2e4\x2e\n\ub2e4\uc2dc \ub85c\uadf8\uc778\ud574\uc8fc\uc138\uc694\x2e','\x65\x72\x72\x6f\x72');}catch(e){}
+});
 }catch(e){}
 })();
