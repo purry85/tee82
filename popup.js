@@ -13151,21 +13151,21 @@ const applySmartviewUi=(on)=>{
 if(chkSmartviewEl)chkSmartviewEl.checked=on;
 if(btnSmartviewEl){
 btnSmartviewEl.style.color=on?'\x23\x31\x30\x42\x39\x38\x31':'';
-btnSmartviewEl.title=on?'\uace8\ud504\ud0d1 \uc2a4\ub9c8\ud2b8\ubdf0 \ucf1c\uc9d0 (\ud074\ub9ad\ud558\uba74 \ub044\uae30)':'\uace8\ud504\ud0d1 \uc2a4\ub9c8\ud2b8\ubdf0 \uaebc\uc9d0 (\ud074\ub9ad\ud558\uba74 \ucf1c\uae30)';
+btnSmartviewEl.title=on?'\uc2a4\ub9c8\ud2b8\ubdf0 \ucf1c\uc9d0 (\ud074\ub9ad\ud558\uba74 \ub044\uae30)':'\uc2a4\ub9c8\ud2b8\ubdf0 \uaebc\uc9d0 (\ud074\ub9ad\ud558\uba74 \ucf1c\uae30)';
 btnSmartviewEl.setAttribute('\x61\x72\x69\x61-\x70\x72\x65\x73\x73\x65\x64',on?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65');
 }
 };
 const setSmartview=(on)=>{
 if(on&&typeof _0x1027==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&currentAuthUser&&!_0x1033()&&_0x1027()==='\x62\x61\x73\x69\x63'){
 applySmartviewUi(false);
-showToast('\uace8\ud504\ud0d1 \uc2a4\ub9c8\ud2b8\ubdf0\ub294 \ud504\ub85c \uc694\uae08\uc81c\uc5d0\uc11c \uc0ac\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4\x2e');
+showToast('\uc2a4\ub9c8\ud2b8\ubdf0\ub294 \ud504\ub85c \uc694\uae08\uc81c\uc5d0\uc11c \uc0ac\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4\x2e');
 return;
 }
 applySmartviewUi(on);
 try{chrome.storage.local.set({v2_smartviewEnabled:on});}catch(e){}
 showToast(on
-?'\uace8\ud504\ud0d1 \uc2a4\ub9c8\ud2b8\ubdf0\ub97c \ucf30\uc2b5\ub2c8\ub2e4\x2e \uc5f4\ub824 \uc788\ub294 \uace8\ud504\ud0d1 \ud0ed\uc5d0 \ubc14\ub85c \uc801\uc6a9\ub429\ub2c8\ub2e4\x2e (\uc790\ub3d9\ub4f1\ub85d \uc911\uc5d0\ub294 \ub05d\ub09c \ub4a4 \uc801\uc6a9)'
-:'\uace8\ud504\ud0d1 \uc2a4\ub9c8\ud2b8\ubdf0\ub97c \uaed0\uc2b5\ub2c8\ub2e4\x2e');
+?'\uc2a4\ub9c8\ud2b8\ubdf0\ub97c \ucf30\uc2b5\ub2c8\ub2e4\x2e \uc5f4\ub824 \uc788\ub294 \uace8\ud504\ud0d1 \ud0ed\uc5d0 \ubc14\ub85c \uc801\uc6a9\ub429\ub2c8\ub2e4\x2e (\uc790\ub3d9\ub4f1\ub85d \uc911\uc5d0\ub294 \ub05d\ub09c \ub4a4 \uc801\uc6a9)'
+:'\uc2a4\ub9c8\ud2b8\ubdf0\ub97c \uaed0\uc2b5\ub2c8\ub2e4\x2e');
 };
 try{chrome.storage.local.get(['\x76\x32\x5f\x73\x6d\x61\x72\x74\x76\x69\x65\x77\x45\x6e\x61\x62\x6c\x65\x64','\x74\x38\x32\x5f\x73\x6d\x61\x72\x74\x76\x69\x65\x77\x5f\x70\x6c\x61\x6e\x5f\x62\x6c\x6f\x63\x6b'],(res)=>applySmartviewUi(!(res&&(res.v2_smartviewEnabled===false||res.t82_smartview_plan_block===true))));}catch(e){}
 if(chkSmartviewEl)chkSmartviewEl.addEventListener('\x63\x68\x61\x6e\x67\x65',function(){setSmartview(this.checked);});
