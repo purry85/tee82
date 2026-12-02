@@ -17809,8 +17809,10 @@ const url=chrome.runtime.getURL('\x6d\x61\x63\x68\x69\x6e\x65\x2e\x6a\x73\x6f\x6
 const res=await fetch(url);
 if(res.ok){
 const data=await res.json();
-if(data&&data.machineId){
-return String(data.machineId).trim();
+const mid=data&&data.machineId?String(data.machineId).trim():'';
+const LEAKED_MACHINE_IDS=['\x50\x43\x5f\x35\x64\x61\x34\x39\x64\x38\x64\x32\x34\x66\x30\x34\x36\x64\x35\x39\x65\x63\x63\x65\x31\x33\x36\x33\x37\x63\x31\x65\x33\x64\x36'];
+if(mid&&!LEAKED_MACHINE_IDS.includes(mid)){
+return mid;
 }
 }
 }

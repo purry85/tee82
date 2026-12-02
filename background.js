@@ -68,6 +68,17 @@ catch(e){resolve('\x70\x6f\x70\x75\x70');}
 });
 }
 try{
+chrome.runtime.onInstalled.addListener((details)=>{
+if(!details||details.reason!=='\x69\x6e\x73\x74\x61\x6c\x6c')return;
+chrome.storage.local.get([LAUNCH_MODE_KEY],(res)=>{
+if(res&&res[LAUNCH_MODE_KEY])return;
+const o={};
+o[LAUNCH_MODE_KEY]='\x73\x69\x64\x65\x70\x61\x6e\x65\x6c';
+chrome.storage.local.set(o);
+});
+});
+}catch(e){}
+try{
 chrome.storage.local.get([LAUNCH_MODE_KEY],(res)=>{
 _0x1002(res&&res[LAUNCH_MODE_KEY]);
 });
