@@ -316,7 +316,7 @@ chrome.storage.local.remove(T82_UPD_WATCH_KEY);
 try{
 const T82_JOB_SITES=['\x67\x6f\x6c\x66\x6d\x6f\x6e','\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74','\x67\x6f\x6c\x66\x72\x6f\x63\x6b','\x67\x6f\x6c\x66\x6c\x61\x6e\x64','\x67\x6f\x6c\x66\x74\x6f\x70','\x67\x6f\x6c\x66\x70\x61\x6e\x67'];
 const __t82Jobs={};
-const T82_JOB_RENEW_MS=60*1000;
+const T82_JOB_RENEW_MS=30*1000;
 async function _0x1009(){
 const s=await chrome.storage.local.get(['\x74\x38\x32\x5f\x62\x72\x6f\x77\x73\x65\x72\x5f\x69\x64']);
 if(s.t82_browser_id)return s.t82_browser_id;
@@ -351,18 +351,20 @@ delete __t82Jobs[site];
 _0x100a('\x72\x65\x6c\x65\x61\x73\x65',site,j.owner);
 }
 async function _0x100c(site,tabId){
-const owner=(await _0x1009())+'\x3a'+tabId;
+const owner=await _0x1009();
 const prev=__t82Jobs[site];
 if(prev&&prev.tabId!==tabId){
 const alive=await new Promise(r=>chrome.tabs.get(prev.tabId,t=>r(!chrome.runtime.lastError&&!!t)));
-if(alive)return{success:false,code:'\x4a\x4f\x42\x5f\x42\x55\x53\x59',message:'\uc774 \ube0c\ub77c\uc6b0\uc800\uc758 \ub2e4\ub978 \ud0ed\uc5d0\uc11c \uc774\ubbf8 \uc774 \uc0ac\uc774\ud2b8 \uc791\uc5c5\uc774 \uc9c4\ud589 \uc911\uc785\ub2c8\ub2e4\x2e'};
-_0x100b(site);
+const recent=Date.now()-(prev.lastSeen||prev.lastBeat||0)<45*1000;
+if(alive&&recent)return{success:false,code:'\x4a\x4f\x42\x5f\x42\x55\x53\x59',message:'\uc774 \ube0c\ub77c\uc6b0\uc800\uc758 \ub2e4\ub978 \ud0ed\uc5d0\uc11c \uc774\ubbf8 \uc774 \uc0ac\uc774\ud2b8 \uc791\uc5c5\uc774 \uc9c4\ud589 \uc911\uc785\ub2c8\ub2e4\x2e'};
+if(prev.releaseTimer)clearTimeout(prev.releaseTimer);
+delete __t82Jobs[site];
 }
 const r=await _0x100a('\x61\x63\x71\x75\x69\x72\x65',site,owner);
 if(r&&r.success){
 if(!r.admin){
 if(__t82Jobs[site]&&__t82Jobs[site].releaseTimer)clearTimeout(__t82Jobs[site].releaseTimer);
-__t82Jobs[site]={'\x74\x61\x62\x49\x64':tabId,'\x6f\x77\x6e\x65\x72':owner,'\x6c\x61\x73\x74\x42\x65\x61\x74':Date.now(),'\x72\x65\x6c\x65\x61\x73\x65\x54\x69\x6d\x65\x72':null};
+__t82Jobs[site]={'\x74\x61\x62\x49\x64':tabId,'\x6f\x77\x6e\x65\x72':owner,'\x6c\x61\x73\x74\x42\x65\x61\x74':Date.now(),'\x6c\x61\x73\x74\x53\x65\x65\x6e':Date.now(),'\x72\x65\x6c\x65\x61\x73\x65\x54\x69\x6d\x65\x72':null};
 }
 return{success:true,admin:!!r.admin};
 }
@@ -388,6 +390,7 @@ if(!T82_JOB_SITES.includes(site)||tabId===null){sendResponse({ok:true});return;}
 const j=__t82Jobs[site];
 if(msg.running){
 if(j&&j.tabId===tabId){
+j.lastSeen=Date.now();
 if(j.releaseTimer){clearTimeout(j.releaseTimer);j.releaseTimer=null;}
 if(Date.now()-j.lastBeat<T82_JOB_RENEW_MS){sendResponse({ok:true});return;}
 }

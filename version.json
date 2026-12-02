@@ -1,12 +1,9 @@
 {
-    "version":  "4.6.1",
+    "version":  "4.6.2",
     "releaseDate":  "2026-12-02",
-    "title":  "4.6.1",
+    "title":  "4.6.2",
     "releaseNotes":  [
-                         "- 스마트뷰 테두리 추가",
-                         "- 스마트뷰 골프탑 좌측메뉴 접힘 유지",
-                         "- 스마트뷰 코스순서 추가",
-                         "_스마트뷰 레이아웃 변경"
+                         "- 긴급. 중복로그인 fix."
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
