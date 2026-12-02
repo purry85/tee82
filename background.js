@@ -513,5 +513,34 @@ await chrome.storage.local.set({'\x74\x38\x32\x5f\x63\x6f\x75\x72\x73\x65\x5f\x6
 chrome.alarms.onAlarm.addListener((al)=>{if(al&&al.name===T82_SESS_ALARM){_0x100e();_0x100f(false);}});
 chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.v2_auth_user&&ch.v2_auth_user.newValue)setTimeout(()=>_0x100f(true),2000);});
 setTimeout(()=>_0x100f(true),3000);
+let __t82KmaOffUntil=0;
+chrome.runtime.onMessage.addListener((msg,sender,sendResponse)=>{
+if(!msg||msg.type!=='\x54\x38\x32\x5f\x4b\x4d\x41\x5f\x57\x45\x41\x54\x48\x45\x52')return;
+(async()=>{
+try{
+if(Date.now()<__t82KmaOffUntil){sendResponse({'\x6f\x6b':false,'\x72\x65\x61\x73\x6f\x6e':'\x6f\x66\x66'});return;}
+const s=await chrome.storage.local.get(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x75\x73\x65\x72','\x74\x38\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x69','\x76\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x69\x5f\x75\x72\x6c']);
+const u=s.v2_auth_user,api=s.t82_auth_api||s.v2_auth_api_url;
+if(!u||!u.id||!u.pw||!api){sendResponse({'\x6f\x6b':false,'\x72\x65\x61\x73\x6f\x6e':'\x6c\x6f\x67\x69\x6e'});return;}
+const pts=(Array.isArray(msg.points)?msg.points:[]).slice(0,12)
+.map(p=>({'\x6e\x61\x6d\x65':String(p.name||''),'\x6c\x61\x74':Number(p.lat),'\x6c\x6f\x6e':Number(p.lon)}));
+const res=await fetch(api+'?\x61\x63\x74\x69\x6f\x6e=\x67\x65\x74\x5f\x77\x65\x61\x74\x68\x65\x72&\x5f\x74='+Date.now(),{
+method:'\x50\x4f\x53\x54',headers:{'\x43\x6f\x6e\x74\x65\x6e\x74-\x54\x79\x70\x65':'\x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e;\x63\x68\x61\x72\x73\x65\x74=\x75\x74\x66-\x38'},redirect:'\x66\x6f\x6c\x6c\x6f\x77',
+body:JSON.stringify({'\x61\x63\x74\x69\x6f\x6e':'\x67\x65\x74\x5f\x77\x65\x61\x74\x68\x65\x72','\x69\x64':u.id,'\x70\x61\x73\x73\x77\x6f\x72\x64':u.pw,'\x64\x61\x79':String(msg.day||''),'\x70\x6f\x69\x6e\x74\x73':pts})
+});
+const data=JSON.parse(await res.text());
+if(!data||data.success!==true||!data.days){
+__t82KmaOffUntil=Date.now()+10*60*1000;
+sendResponse({'\x6f\x6b':false,'\x72\x65\x61\x73\x6f\x6e':(data&&(data.code||data.message))||'\x66\x61\x69\x6c'});
+return;
+}
+sendResponse({'\x6f\x6b':true,'\x64\x61\x79\x73':data.days});
+}catch(e){
+__t82KmaOffUntil=Date.now()+10*60*1000;
+sendResponse({'\x6f\x6b':false,'\x72\x65\x61\x73\x6f\x6e':String(e&&e.message||e)});
+}
+})();
+return true;
+});
 chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.v2_auth_user&&ch.v2_auth_user.newValue)setTimeout(_0x100e,3000);});
 }catch(e){}

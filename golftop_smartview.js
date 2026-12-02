@@ -4478,9 +4478,68 @@
         return '⛈️';
     }
     
+    // ---------------------------------------------------------------------
+    // 기상청 단기예보 (오늘~3일 뒤): 오토매티 서버를 거쳐 받음 (background 'T82_KMA_WEATHER')
+    //   시간별 { pop: 강수확률%, pcp: '강수없음' | '1mm 미만' | '2.0mm' | '30.0~50.0mm' | '50.0mm 이상', tmp, sky(1맑음 3구름많음 4흐림), pty(0없음 1비 2비/눈 3눈 4소나기) }
+    //   실패·키 없음·4일 이후는 아래 Open-Meteo 로 채움
+    // ---------------------------------------------------------------------
+    function gtpKmaPcp(s) {
+        s = String(s == null ? '' : s).trim();
+        if (!s || s === '강수없음' || s === '-' || s === '0') return { mm: 0, lt: false };
+        if (/미만/.test(s)) return { mm: 0.5, lt: true };
+        const m = s.match(/[\d.]+/);
+        return m ? { mm: parseFloat(m[0]), lt: false } : { mm: 0, lt: false };
+    }
+    function gtpKmaCode(h) {
+        const pty = Number(h.pty), sky = Number(h.sky);
+        if (pty === 1) return 63;
+        if (pty === 2) return 68;
+        if (pty === 3) return 73;
+        if (pty === 4) return 80;
+        if (sky === 1) return 0;
+        if (sky === 3) return 2;
+        if (sky === 4) return 3;
+        return null;
+    }
+    // 시간별(키 'HH') -> { parts:[{code,rain,mm,lt}], tmin, tmax }. 비어 있는 부는 null
+    function gtpKmaToWx(hours) {
+        if (!hours || hours.error) return null;
+        const parts = GTP_WX_PARTS.map(([s, e]) => {
+            let code = null, rain = null, mm = null, lt = false, any = false;
+            for (let hr = s; hr <= e; hr++) {
+                const h = hours[(hr < 10 ? '0' : '') + hr];
+                if (!h) continue;
+                any = true;
+                const wc = gtpKmaCode(h);
+                if (wc !== null && (code === null || wc > code)) code = wc;
+                if (typeof h.pop === 'number' && (rain === null || h.pop > rain)) rain = h.pop;
+                const p = gtpKmaPcp(h.pcp);
+                mm = (mm || 0) + p.mm;
+                if (p.lt) lt = true;
+            }
+            if (!any) return null;
+            return { code, rain, mm, lt: lt && mm < 1 };
+        });
+        const temps = [];
+        for (let hr = 6; hr <= 19; hr++) { const h = hours[(hr < 10 ? '0' : '') + hr]; if (h && typeof h.tmp === 'number') temps.push(h.tmp); }
+        return { parts, tmin: temps.length ? Math.round(Math.min(...temps)) : null, tmax: temps.length ? Math.round(Math.max(...temps)) : null, src: 'kma' };
+    }
+    function gtpKmaFetch(day, pts) {
+        return new Promise(resolve => {
+            let done = false;
+            const fin = v => { if (!done) { done = true; resolve(v); } };
+            setTimeout(() => fin(null), 15000);
+            try {
+                chrome.runtime.sendMessage({ 'type': 'T82_KMA_WEATHER', 'day': day, 'points': pts }, r => {
+                    if (chrome.runtime.lastError || !r || !r.ok || !r.days) fin(null); else fin(r.days);
+                });
+            } catch (e) { fin(null); }
+        });
+    }
+    
     async function gtpNearWeather(day, names) {
         const out = {};
-        const need = [];
+        let need = [];
         for (const n of names) {
             const c = __gtpWxCache.get(day + '|' + n);
             if (c && Date.now() - c.t < 3600 * 1000) out[n] = c.v;
@@ -4489,6 +4548,42 @@
         // 오늘~15일 뒤 날짜만 예보가 있음
         const diffDays = Math.round((new Date(day + 'T00:00:00') - new Date(new Date().toDateString())) / 86400000);
         if (!need.length || diffDays < 0 || diffDays > 15) return out;
+        // 1) 오늘~3일 뒤: 기상청 단기예보 먼저
+        const kmaPart = {}; // 기상청으로 일부 부만 채워진 구장 (나머지 부는 Open-Meteo)
+        if (diffDays <= 3) {
+            const pts = need.map(n => { const ll = gtpNearLatLng(GTP_NEAR_COORDS[gtpNearCanon(n)]); return { 'name': n, 'lat': +ll[0].toFixed(4), 'lon': +ll[1].toFixed(4) }; });
+            const days = await gtpKmaFetch(day.replace(/-/g, ''), pts);
+            if (days) {
+                need = need.filter(n => {
+                    const v = gtpKmaToWx(days[n]);
+                    if (!v) return true;
+                    if (v.parts.every(p => p)) { __gtpWxCache.set(day + '|' + n, { t: Date.now(), v }); out[n] = v; return false; }
+                    kmaPart[n] = v;
+                    return true;
+                });
+            }
+        }
+        if (!need.length) return out;
+        // 2) 나머지: Open-Meteo
+        try {
+            const om = await gtpOmWeather(day, need);
+            need.forEach(n => {
+                let v = om[n] || null;
+                const k = kmaPart[n];
+                if (k) v = { parts: k.parts.map((p, j) => p || (v ? v.parts[j] : null) || { code: null, rain: null, mm: null }), tmin: k.tmin !== null ? k.tmin : (v && v.tmin), tmax: k.tmax !== null ? k.tmax : (v && v.tmax), src: 'kma' };
+                if (!v) return;
+                __gtpWxCache.set(day + '|' + n, { t: Date.now(), v });
+                out[n] = v;
+            });
+        } catch (e) {
+            need.forEach(n => { if (kmaPart[n]) out[n] = { parts: kmaPart[n].parts.map(p => p || { code: null, rain: null, mm: null }), tmin: kmaPart[n].tmin, tmax: kmaPart[n].tmax, src: 'kma' }; });
+            if (!Object.keys(out).length) throw e;
+        }
+        return out;
+    }
+    
+    async function gtpOmWeather(day, need) {
+        const out = {};
         const ll = need.map(n => gtpNearLatLng(GTP_NEAR_COORDS[gtpNearCanon(n)]));
         const q = new URLSearchParams({
             latitude: ll.map(v => v[0].toFixed(4)).join(','), longitude: ll.map(v => v[1].toFixed(4)).join(','),
@@ -4518,21 +4613,21 @@
             });
             const temps = [];
             for (let hr = 6; hr <= 19; hr++) { const k = at(hr); if (k >= 0 && h.temperature_2m && h.temperature_2m[k] !== null) temps.push(h.temperature_2m[k]); }
-            const v = { parts, tmin: temps.length ? Math.round(Math.min(...temps)) : null, tmax: temps.length ? Math.round(Math.max(...temps)) : null };
-            __gtpWxCache.set(day + '|' + n, { t: Date.now(), v });
+            const v = { parts, tmin: temps.length ? Math.round(Math.min(...temps)) : null, tmax: temps.length ? Math.round(Math.max(...temps)) : null, src: 'om' };
             out[n] = v;
         });
         return out;
     }
     
-    // 비가 오는 부(강수량 0.1mm 이상)는 강수량도 함께: 🌧️70% 3.5mm
-    function gtpWxMm(mm) {
+    // 비가 오는 부(강수량 0.1mm 이상)는 강수량도 함께: 🌧️70% 3.5mm  (기상청 '1mm 미만'은 <1mm)
+    function gtpWxMm(mm, lt) {
+        if (lt) return ' <b class="gtp-near-mm">&lt;1mm</b>';
         if (mm === null || mm === undefined || mm < 0.1) return '';
         const r = Math.round(mm * 10) / 10;
         const v = r >= 10 ? String(Math.round(mm)) : r.toFixed(1);
         return ' <b class="gtp-near-mm">' + v + 'mm</b>';
     }
-    function gtpWxPartTxt(w) { return w && (w.code !== null || w.rain !== null) ? gtpWxIcon(w.code) + (w.rain !== null ? w.rain + '%' : '') + gtpWxMm(w.mm) : ''; }
+    function gtpWxPartTxt(w) { return w && (w.code !== null || w.rain !== null) ? gtpWxIcon(w.code) + (w.rain !== null ? w.rain + '%' : '') + gtpWxMm(w.mm, w.lt) : ''; }
     
     async function gtpNearFillWeather(card, key, day, selfName, names) {
         try {
@@ -4544,7 +4639,7 @@
             if (me && selfEl) {
                 const ps = ['1부', '2부', '3부'].map((lb, j) => { const t = gtpWxPartTxt(me.parts[j]); return t ? lb + ' ' + t : ''; }).filter(Boolean).join(' · ');
                 const tt = me.tmin !== null ? ' · ' + me.tmin + '°~' + me.tmax + '°' : '';
-                if (ps) selfEl.innerHTML = '<br><span class="gtp-near-wx">날씨 ' + ps + tt + '</span>';
+                if (ps) selfEl.innerHTML = '<br><span class="gtp-near-wx" title="' + (me.src === 'kma' ? '기상청 단기예보' : 'Open-Meteo 예보') + '">날씨 ' + ps + tt + '</span>';
             }
             // 각 구장: 부별 타임 수 뒤에 아이콘·비 확률
             card.querySelectorAll('.gtp-near-row').forEach(row => {
