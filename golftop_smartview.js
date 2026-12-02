@@ -4316,7 +4316,7 @@
         if (!k || !__gtpCourseOrders.length) return '';
         const hit = __gtpCourseOrders.find(o => gtpNearOrderKey(o.name) === k);
         if (!hit || !hit.order) return '';
-        return '<div class="gtp-near-order"><b>코스</b><span>' + gtpNearEsc(hit.order) + '</span></div>';
+        return '<span class="gtp-near-order" title="' + gtpNearEsc(hit.order) + '"><b>코스</b><span>' + gtpNearEsc(hit.order) + '</span></span>';
     }
     
     function gtpNearEsc(s) {
@@ -4418,8 +4418,8 @@
             }
             card.innerHTML = gtpNearBrand() +
                 '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span>' +
+                gtpNearCourseOrderHtml(hdr.name) + // 코스는 '가까운 구장' 오른쪽 같은 줄에
                 '<button type="button" class="gtp-near-toggle">' + GTP_NEAR_CHEVRON + '</button></div>' +
-                gtpNearCourseOrderHtml(hdr.name) +
                 '<span class="gtp-near-sub">' + hdr.day + (selfTxt ? ' · ' + selfTxt : '') +
                 '<span class="gtp-near-wx-self"></span><span class="gtp-near-navnote"><br>내비 기준 · 평일 오전 7시 출발 예상</span></span>' +
                 '<div class="gtp-near-list">' + rowsHtml + '</div>';
@@ -4601,10 +4601,13 @@
                 white-space: nowrap !important; padding-top: 3px !important; }
             #gtp_near_card .gtp-near-head { display: flex !important; align-items: center !important; gap: 6px !important; margin-bottom: 2px !important;
                 border-left: 3px solid #5C479C !important; padding-left: 8px !important; }
-            #gtp_near_card .gtp-near-title { font-size: 14px !important; font-weight: 800 !important; color: #1F2937 !important; }
+            #gtp_near_card .gtp-near-title { font-size: 14px !important; font-weight: 800 !important; color: #1F2937 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-title small { font-size: 12px !important; font-weight: 700 !important; color: #5C479C !important; margin-left: 4px !important; }
-            #gtp_near_card .gtp-near-order { display: flex !important; gap: 6px !important; align-items: baseline !important; margin: 3px 0 4px 11px !important;
-                font-size: 12px !important; color: #1F2937 !important; line-height: 1.45 !important; }
+            /* 코스: 제목 줄 오른쪽에 붙임. 그 줄에 다 안 들어가면 통째로 다음 줄로 내려감 (접기 화살표는 항상 오른쪽 위) */
+            #gtp_near_card .gtp-near-head { flex-wrap: wrap !important; row-gap: 3px !important; position: relative !important; padding-right: 26px !important; }
+            #gtp_near_card .gtp-near-head .gtp-near-toggle { position: absolute !important; right: 0 !important; top: -1px !important; }
+            #gtp_near_card .gtp-near-order { display: inline-flex !important; gap: 5px !important; align-items: center !important; flex: 0 0 auto !important; max-width: 100% !important;
+                margin-left: 4px !important; font-size: 12px !important; color: #1F2937 !important; line-height: 1.35 !important; }
             #gtp_near_card .gtp-near-order b { flex: 0 0 auto !important; font-size: 10.5px !important; font-weight: 800 !important; color: #047857 !important;
                 background: #ECFDF5 !important; border: 1px solid #A7F3D0 !important; border-radius: 999px !important; padding: 1px 7px !important; }
             #gtp_near_card .gtp-near-order span { font-weight: 700 !important; word-break: keep-all !important; }
