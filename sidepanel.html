@@ -5470,6 +5470,12 @@
     
         /* 공지적용 · 특정구장 가격변경: 상단바에서 원클릭 줄 아래로 옮김 */
         .top-nav .nav-actions { margin-left: auto; }
+        /* 요금제 배지 (로고 옆): BASIC / PRO */
+        .plan-badge { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; margin-left: 5px; border-radius: 999px;
+            font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; line-height: 1; white-space: nowrap; user-select: none; flex: 0 0 auto; }
+        .plan-badge[hidden] { display: none !important; }
+        .plan-badge.basic { color: #475569; background: #F1F5F9; border: 1px solid #CBD5E1; }
+        .plan-badge.pro { color: #FFFFFF; background: linear-gradient(135deg, #10B981, #3B82F6); border: 1px solid transparent; box-shadow: 0 1px 3px rgba(59,130,246,0.35); }
         .notice-bar { display: flex; gap: 6px; margin: 5px 0 0; width: 100%; box-sizing: border-box; align-self: stretch; }
         .notice-bar .header-notice-wrapper { display: flex; width: 100%; gap: 6px; margin: 0; }
         .notice-bar .btn-header-notice-group { flex: 1 1 0; justify-content: center; min-width: 0; padding: 1px 0; border-radius: 8px; }
@@ -5519,6 +5525,7 @@
             <a href="#" class="brand-container" id="btnBrandHome" title="AutomaTee">
                 <img src="automatee_wordmark_light.png" alt="AutomaTee" class="brand-logo-wordmark">
             </a>
+            <span class="plan-badge" id="planBadge" hidden></span>
             <div class="nav-actions">
                 <button class="nav-icon-btn" id="btnClearTable" title="입력창 및 표 초기화 / 비우기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
                 <button class="nav-icon-btn nav-stop-btn" id="btnHeaderStop" title="즉시중단" aria-label="즉시중단"><svg width="12" height="12" viewBox="0 0 24 24" fill="#EF4444"><rect x="4" y="4" width="16" height="16" rx="2"></rect></svg></button>
@@ -6047,7 +6054,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 4.5.3</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 4.5.4</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6531,7 +6538,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 4.5.3 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 4.5.4 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>

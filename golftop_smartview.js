@@ -8,14 +8,17 @@
 
     // 1) 오토매티 설정 확인 - 기본 켜짐. 사용자가 오토매티에서 직접 끈 경우(false 로 저장)만 동작 안 함
     let __opt = {};
-    try { __opt = await new Promise(r => chrome.storage.local.get(['v2_smartviewEnabled'], r)); } catch (e) {}
-    if (__opt && __opt.v2_smartviewEnabled === false) {
+    try { __opt = await new Promise(r => chrome.storage.local.get(['v2_smartviewEnabled', 't82_smartview_plan_block'], r)); } catch (e) {}
+    // 베이직 요금제(t82_smartview_plan_block)도 꺼진 것과 같이 처리
+    if (__opt && (__opt.v2_smartviewEnabled === false || __opt.t82_smartview_plan_block === true)) {
         // 꺼진 상태로 열려 있던 골프탑 탭: 오토매티에서 스마트뷰를 켜면 이 탭을 자동 새로고침해서 바로 적용
         //   (맨 위 화면만, 골프탑 자동등록이 이 탭에서 돌고 있으면 끝날 때까지 기다렸다가 새로고침)
         if (window.top === window) {
             try {
                 chrome.storage.onChanged.addListener((ch, area) => {
-                    if (area !== 'local' || !ch.v2_smartviewEnabled || ch.v2_smartviewEnabled.newValue === false) return;
+                    if (area !== 'local' || !(ch.v2_smartviewEnabled || ch.t82_smartview_plan_block)) return;
+                    if (ch.v2_smartviewEnabled && ch.v2_smartviewEnabled.newValue === false) return;
+                    if (ch.t82_smartview_plan_block && ch.t82_smartview_plan_block.newValue === true) return;
                     const reloadWhenIdle = () => {
                         if (document.documentElement.getAttribute('data-tee82-active') === 'true') { setTimeout(reloadWhenIdle, 2000); return; }
                         location.reload();
@@ -5420,6 +5423,13 @@
     try {
         chrome.storage.onChanged.addListener((ch, area) => {
             if (area !== 'local') return;
+            // 베이직 요금제로 바뀌면 바로 끔 (프로로 바뀌면 탭을 새로고침할 때 다시 켜짐)
+            if (ch.t82_smartview_plan_block && ch.t82_smartview_plan_block.newValue === true) {
+                __t82Off = true;
+                try { __origApply(false); } catch (e) {}
+                __setFloatVisible(false);
+                return;
+            }
             if (!ch.v2_smartviewEnabled) return;
             if (ch.v2_smartviewEnabled.newValue === false) {
                 // 오토매티에서 스마트뷰를 끄면 바로 원래 화면으로

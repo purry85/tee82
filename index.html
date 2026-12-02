@@ -120,6 +120,49 @@
         .sv-extra-shot { justify-self: center; width: 100%; max-width: 300px; border-radius: 14px; border: 1px solid var(--line);
             box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.28); background: #FFFFFF; display: block; height: auto; }
         .sv-extra-note { margin-top: 22px; font-size: 13px; color: #94A3B8; }
+
+        /* 요금제 */
+        section.block.pricing { border-top: 1px solid var(--line); }
+        .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+        .plan { position: relative; border: 1px solid var(--line); border-radius: 16px; padding: 30px 28px 28px; background: #FFFFFF; display: flex; flex-direction: column; }
+        .plan.pro { border: 2px solid transparent; background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(135deg, #10B981, #3B82F6) border-box;
+            box-shadow: 0 22px 48px -26px rgba(47, 124, 246, 0.45); }
+        .plan-tag { position: absolute; top: -12px; right: 22px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #FFFFFF;
+            background: linear-gradient(135deg, #10B981, #3B82F6); }
+        .plan-name { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: 1px; margin-bottom: 14px; align-self: flex-start; }
+        .plan.basic .plan-name { color: #475569; background: #F1F5F9; border: 1px solid #CBD5E1; }
+        .plan.pro .plan-name { color: #FFFFFF; background: linear-gradient(135deg, #10B981, #3B82F6); }
+        .plan-for { font-size: 15px; color: var(--ink-2); font-weight: 600; margin-bottom: 14px; }
+        .plan-price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+        .plan-price b { font-size: 36px; font-weight: 800; letter-spacing: -1px; }
+        .plan-price span { font-size: 15px; color: var(--muted); font-weight: 600; }
+        .plan-vat { font-size: 12.5px; color: #94A3B8; margin-bottom: 22px; }
+        .plan-list { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; flex: 1; }
+        .plan-list li { position: relative; padding-left: 27px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+        .plan-list li::before { content: ''; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%;
+            background: #ECFDF5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat; }
+        .plan-list li b { color: var(--ink); }
+        .plan-list li.plus { font-weight: 700; color: var(--ink); }
+        .plan-list li.dim { color: #94A3B8; }
+        .plan-list li.dim::before { background: #F1F5F9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") center / 10px no-repeat; }
+        .plan-btn { display: block; text-align: center; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+        .plan.basic .plan-btn { border: 1px solid var(--ink); color: var(--ink); }
+        .plan.basic .plan-btn:hover { background: var(--soft); }
+        .plan.pro .plan-btn { color: #FFFFFF; background: linear-gradient(135deg, #10B981, #3B82F6); }
+        .plan.pro .plan-btn:hover { filter: brightness(1.05); }
+        .compare-wrap { margin-top: 44px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFFFF; }
+        .compare { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+        .compare th, .compare td { padding: 13px 18px; border-bottom: 1px solid var(--line); text-align: center; }
+        .compare tr:last-child td { border-bottom: none; }
+        .compare th { background: var(--soft); font-size: 13.5px; color: var(--ink-2); font-weight: 700; }
+        .compare th:first-child, .compare td:first-child { text-align: left; }
+        .compare td:first-child b { display: block; color: var(--ink); font-weight: 700; }
+        .compare td:first-child small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+        .compare .col-pro { background: #F6FEFA; }
+        .compare th.col-pro { background: #ECFDF5; color: #047857; }
+        .compare .y { color: #10B981; font-weight: 800; font-size: 17px; }
+        .compare .n { color: #CBD5E1; font-weight: 800; }
+        .pricing-note { margin-top: 18px; font-size: 13px; color: #94A3B8; }
         .panel { border: 1px solid var(--line); border-radius: 14px; padding: 28px; background: #FFFFFF; }
         .panel h3 { font-size: 19px; letter-spacing: -0.3px; margin-bottom: 8px; }
         .panel > p { font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
@@ -167,6 +210,10 @@
             section.block { padding: 64px 0; }
             .sec-title { font-size: 25px; }
             .steps { grid-template-columns: 1fr; gap: 26px; }
+            .plans { grid-template-columns: 1fr; gap: 28px; }
+            .plan { padding: 26px 20px 22px; }
+            .compare th, .compare td { padding: 11px 10px; font-size: 13.5px; }
+            .compare td:first-child small { display: none; }
             .sv-extra { grid-template-columns: 1fr; gap: 32px; }
             .sv-feats { grid-template-columns: 1fr; gap: 18px; }
             .platforms { grid-template-columns: repeat(3, 1fr); }
@@ -189,6 +236,7 @@
         <div class="wrap">
             <a href="#" class="nav-logo"><img src="automatee_wordmark_light.png" alt="AutomaTee"></a>
             <nav class="nav-links">
+                <a href="#pricing">요금제</a>
                 <a href="#support" class="hide-sm">원격 지원</a>
                 <a href="http://pf.kakao.com/_RxbSNX/chat" target="_blank" class="nav-cta">문의하기</a>
             </nav>
@@ -272,6 +320,65 @@
                     </div>
                     <img class="sv-extra-shot" src="smartview_card_home.png" alt="스마트뷰 가까운 구장 카드" width="306" height="416" loading="lazy">
                 </div>
+            </div>
+        </section>
+
+        <section class="block pricing" id="pricing">
+            <div class="wrap">
+                <h2 class="sec-title">요금제</h2>
+                <p class="sec-desc">필요한 만큼만 고르세요. 두 요금제 모두 공지가 자동 적용이 들어 있습니다.</p>
+                <div class="plans">
+                    <div class="plan basic">
+                        <span class="plan-name">BASIC</span>
+                        <p class="plan-for">주력 플랫폼 하나로 충분한 분</p>
+                        <div class="plan-price"><b>59,900원</b><span>/ 월</span></div>
+                        <p class="plan-vat">부가세 포함</p>
+                        <ul class="plan-list">
+                            <li>주력 부킹 플랫폼 <b>1곳</b> 원클릭 자동등록</li>
+                            <li><b>공지가 자동 적용</b> (날짜·시간대별 할인가)</li>
+                            <li>날짜별 전체리셋 · 선택리셋</li>
+                            <li>구장 이름 자동 변환 (매핑사전)</li>
+                            <li>다른 탭을 보고 있어도 멈추지 않는 작업</li>
+                            <li class="dim">스마트수정 · 전체수정</li>
+                            <li class="dim">플랫폼 동시 등록 · 스마트뷰</li>
+                        </ul>
+                        <a href="http://pf.kakao.com/_RxbSNX/chat" target="_blank" class="plan-btn">베이직 상담하기</a>
+                    </div>
+                    <div class="plan pro">
+                        <span class="plan-tag">추천</span>
+                        <span class="plan-name">PRO</span>
+                        <p class="plan-for">여러 플랫폼을 함께 운영하는 분</p>
+                        <div class="plan-price"><b>89,900원</b><span>/ 월</span></div>
+                        <p class="plan-vat">부가세 포함</p>
+                        <ul class="plan-list">
+                            <li class="plus">베이직의 모든 기능 +</li>
+                            <li>주요 부킹 플랫폼 <b>6곳 전체</b> 자동등록</li>
+                            <li><b>스마트수정</b>: 바뀐 타임만 골라 다시 수정</li>
+                            <li><b>전체수정</b>: 같은 타임도 한 번에 새로 고침</li>
+                            <li><b>플랫폼 동시 등록</b>: 버튼 한 번에 여러 곳</li>
+                            <li><b>골프탑 스마트뷰</b>: 가까운 구장 · 시간대별 날씨 · 더 싼 인근타임 알림</li>
+                        </ul>
+                        <a href="http://pf.kakao.com/_RxbSNX/chat" target="_blank" class="plan-btn">프로 상담하기</a>
+                    </div>
+                </div>
+
+                <div class="compare-wrap">
+                    <table class="compare">
+                        <thead><tr><th>기능</th><th>BASIC</th><th class="col-pro">PRO</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>지원 플랫폼</b><small>티타임 자동등록 사이트 수</small></td><td>1곳</td><td class="col-pro"><b>6곳 전체</b></td></tr>
+                            <tr><td><b>원클릭 자동등록</b><small>카톡·밴드 티타임 붙여넣기 → 자동 등록</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr><td><b>공지가 자동 적용</b><small>날짜·시간대별 할인가를 알아서 입힘</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr><td><b>전체리셋 · 선택리셋</b><small>등록 글 정리 후 새로 올리기</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr><td><b>구장 이름 자동 변환</b><small>사이트마다 다른 구장 이름 맞춤</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr><td><b>스마트수정</b><small>가격·시간·인원이 바뀐 타임만 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr><td><b>전체수정</b><small>같은 타임도 모두 다시 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr><td><b>플랫폼 동시 등록</b><small>여러 사이트에 한 번에 등록</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr><td><b>골프탑 스마트뷰</b><small>가까운 구장 · 날씨 · 더 싼 인근타임 알림</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="pricing-note">· 월 이용료이며 표시 가격은 부가세 포함입니다. · 요금제 변경과 이용 방법은 카카오톡으로 문의해 주세요.</p>
             </div>
         </section>
 
