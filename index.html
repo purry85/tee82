@@ -135,7 +135,14 @@
         .plan-price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
         .plan-price b { font-size: 36px; font-weight: 800; letter-spacing: -1px; }
         .plan-price span { font-size: 15px; color: var(--muted); font-weight: 600; }
-        .plan-vat { font-size: 12.5px; color: #94A3B8; margin-bottom: 22px; }
+        .plan-vat { font-size: 12.5px; color: #94A3B8; margin-bottom: 12px; }
+        .plan-year { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 10px 12px; margin-bottom: 22px; border-radius: 10px; background: #F0FDF4; border: 1px solid #BBF7D0; }
+        .plan.pro .plan-year { background: linear-gradient(135deg, #ECFDF5, #EFF6FF); border-color: #A7F3D0; }
+        .plan-year-tag { font-size: 11.5px; font-weight: 800; color: #FFFFFF; background: #10B981; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+        .plan-year-price { font-size: 14px; color: var(--ink); white-space: nowrap; }
+        .plan-year-price del { color: #94A3B8; font-size: 12.5px; margin-right: 2px; }
+        .plan-year-price b { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+        .plan-year-mon { font-size: 12.5px; color: #047857; font-weight: 700; white-space: nowrap; }
         .plan-list { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; flex: 1; }
         .plan-list li { position: relative; padding-left: 27px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
         .plan-list li::before { content: ''; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%;
@@ -332,6 +339,7 @@
                         <p class="plan-for">주력 플랫폼 하나로 충분한 분</p>
                         <div class="plan-price"><b>59,900원</b><span>/ 월</span></div>
                         <p class="plan-vat">부가세 포함</p>
+                        <div class="plan-year"><span class="plan-year-tag">1년 결제 20% 할인</span><span class="plan-year-price"><del>718,800원</del> <b>575,040원</b></span><span class="plan-year-mon">월 47,920원 꼴</span></div>
                         <ul class="plan-list">
                             <li>주력 부킹 플랫폼 <b>1곳</b> 원클릭 자동등록</li>
                             <li><b>공지가 자동 적용</b> (날짜·시간대별 할인가)</li>
@@ -349,6 +357,7 @@
                         <p class="plan-for">여러 플랫폼을 함께 운영하는 분</p>
                         <div class="plan-price"><b>89,900원</b><span>/ 월</span></div>
                         <p class="plan-vat">부가세 포함</p>
+                        <div class="plan-year"><span class="plan-year-tag">1년 결제 20% 할인</span><span class="plan-year-price"><del>1,078,800원</del> <b>863,040원</b></span><span class="plan-year-mon">월 71,920원 꼴</span></div>
                         <ul class="plan-list">
                             <li class="plus">베이직의 모든 기능 +</li>
                             <li>주요 부킹 플랫폼 <b>6곳 전체</b> 자동등록</li>
@@ -377,7 +386,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="pricing-note">· 월 이용료이며 표시 가격은 부가세 포함입니다. · 요금제 변경과 이용 방법은 카카오톡으로 문의해 주세요.</p>
+                <p class="pricing-note">· 월 이용료이며 표시 가격은 부가세 포함입니다. · 1년 결제 금액은 월 요금 12개월분에서 20% 할인한 금액입니다. · 요금제 변경과 이용 방법은 카카오톡으로 문의해 주세요.</p>
             </div>
         </section>
 

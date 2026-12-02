@@ -226,18 +226,7 @@ return;
 chrome.action.setBadgeBackgroundColor({color:'\x23\x45\x46\x34\x34\x34\x34'});
 chrome.action.setBadgeText({text:'\x4e\x45\x57'});
 chrome.action.setTitle({title:'\uc624\ud1a0\ub9e4\ud2f0 \uc0c8 \ubc84\uc804 '+latest+' \uc774 \ub098\uc654\uc2b5\ub2c8\ub2e4 (\ub20c\ub7ec\uc11c \uc5c5\ub370\uc774\ud2b8)'});
-const st=await chrome.storage.local.get(['\x76\x32\x5f\x75\x70\x64\x61\x74\x65\x5f\x6e\x6f\x74\x69\x66\x69\x65\x64\x5f\x76\x65\x72']);
-if(st&&st.v2_update_notified_ver===latest)return;
-await chrome.storage.local.set({v2_update_notified_ver:latest});
-const title=(info.title&&String(info.title).trim()!==latest)?String(info.title).trim():'';
-chrome.notifications.create('\x74\x38\x32-\x75\x70\x64\x61\x74\x65',{
-type:'\x62\x61\x73\x69\x63',
-iconUrl:'\x69\x63\x6f\x6e\x31\x32\x38\x2e\x70\x6e\x67',
-title:'\uc624\ud1a0\ub9e4\ud2f0 \uc0c8 \ubc84\uc804 '+latest+' \uc5c5\ub370\uc774\ud2b8',
-message:(title?title+'\n':'')+'\uc774 \uc54c\ub9bc\uc744 \ub204\ub974\uba74 \uc624\ud1a0\ub9e4\ud2f0\uac00 \uc5f4\ub9ac\uace0 \uc6d0\ud074\ub9ad\uc73c\ub85c \uc5c5\ub370\uc774\ud2b8\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4\x2e (\ud604\uc7ac '+cur+')',
-priority:2,
-requireInteraction:true
-});
+try{chrome.notifications.clear('\x74\x38\x32-\x75\x70\x64\x61\x74\x65');}catch(e2){}
 }catch(e){}
 }
 try{
