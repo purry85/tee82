@@ -4,7 +4,8 @@
     "title":  "v4.6.4 주요 기능 개선",
     "releaseNotes":  [
                          "- 시간앞당기기 제거",
-                         "- 업데이트 확인 팝업제거"
+                         "- 업데이트 확인 팝업제거",
+                         "- 스마트뷰 디자인변경"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
