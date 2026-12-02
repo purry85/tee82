@@ -1,9 +1,10 @@
 {
-    "version":  "4.6.5",
+    "version":  "4.6.4",
     "releaseDate":  "2026-12-03",
-    "title":  "4.6.5",
+    "title":  "v4.6.4 주요 기능 개선",
     "releaseNotes":  [
-                         "- 스마트뷰 디자인 변경"
+                         "- 시간앞당기기 제거",
+                         "- 업데이트 확인 팝업제거"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
