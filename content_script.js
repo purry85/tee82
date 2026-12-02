@@ -2487,7 +2487,8 @@ if(conditionClicked){
 await _0x100c(_0x1010('\x71\x75\x69\x63\x6b\x5f\x63\x6c\x69\x63\x6b',stepPreset));
 if(shouldStopRegistration)break;
 }
-const peopleClicked=await _0x1033(item.sizenum||'\x34\uc778',2);
+const peopleClicked=await _0x1033(/부부|커플|남여만|남녀만/.test(String(item.condition||''))?'\x32\uba85':(item.sizenum||'\x34\uc778'),2);
+await __t82EnsureCoupleConsistent('\ub4f1\ub85d');
 if(shouldStopRegistration)break;
 if(peopleClicked){
 await _0x100c(_0x1010('\x71\x75\x69\x63\x6b\x5f\x63\x6c\x69\x63\x6b',stepPreset));
@@ -4931,6 +4932,29 @@ console.log(`[\uac00\uaca9\uc218\uc815] \uc778\uc6d0 [${targetText}] \ud074\ub9a
 await _0x1030(clickTarget,`\uc778\uc6d0:${targetText}`);
 return true;
 }
+function __t82FindFormOption(words){
+const els=Array.from(document.querySelectorAll('\x62\x75\x74\x74\x6f\x6e, \x2e\x71-\x62\x74\x6e, [\x72\x6f\x6c\x65="\x62\x75\x74\x74\x6f\x6e"], \x6c\x61\x62\x65\x6c'))
+.filter(el=>el.offsetHeight>0&&words.includes(el.textContent.trim().replace(/\s+/g,'')));
+return els.length?_0x102e(els[0]):null;
+}
+async function __t82EnsureCoupleConsistent(tag){
+try{
+for(let i=0;i<2;i++){
+const couple=__t82FindFormOption(['\ubd80\ubd80\x2f\ucee4\ud50c','\ubd80\ubd80\ucee4\ud50c']);
+if(!couple||!_0x102f(couple))return true;
+let activePeople='';
+for(const n of['\x31','\x32','\x33','\x34']){
+const b=__t82FindFormOption([n+'\uba85',n+'\uc778']);
+if(b&&_0x102f(b)){activePeople=n;break;}
+}
+if(!activePeople||activePeople==='\x32')return true;
+console.warn('['+tag+'] \ubd80\ubd80\x2f\ucee4\ud50c\uc778\ub370 \uc778\uc6d0\uc774 '+activePeople+'\uba85 \u2192 \uc870\uac74\uc744 \ubb34\uad00\uc73c\ub85c \ubc14\ub85c\uc7a1\uc74c');
+await updateJoinConditionInEditForm('\ubb34\uad00');
+await _0x100c(300);
+}
+}catch(e){}
+return true;
+}
 async function updateJoinConditionInEditForm(targetCondition='\ubb34\uad00'){
 let raw=(targetCondition||'\ubb34\uad00').toString().trim();
 let cleanTarget='\ubb34\uad00';
@@ -5371,7 +5395,7 @@ await _0x102d(Boolean(item.isMeal));
 await _0x100c(150);
 }
 const targetPeopleMatch=(item.sizenum||'').toString().match(/\d+/);
-const targetPeopleNum=targetPeopleMatch?targetPeopleMatch[0]:'';
+const targetPeopleNum=targetPeopleMatch?targetPeopleMatch[0]:(/부부|커플|남여만|남녀만/.test(String(item.condition||''))?'\x32':'');
 let resolvedCondition=item.condition||'';
 if(targetPeopleNum&&targetPeopleNum!=='\x32'){
 if(!resolvedCondition||resolvedCondition==='\ubd80\ubd80\x2f\ucee4\ud50c'||resolvedCondition.includes('\ubd80\ubd80')||resolvedCondition.includes('\ucee4\ud50c')){
@@ -5388,6 +5412,7 @@ console.log(`[\uac00\uaca9\uc218\uc815] \ubaa9\ud45c \uc778\uc6d0 \ubcc0\uacbd: 
 await updatePeopleCountInEditForm(targetPeopleNum);
 await _0x100c(250);
 }
+await __t82EnsureCoupleConsistent('\uac00\uaca9\uc218\uc815');
 console.log("[\uac00\uaca9\uc218\uc815] \ud558\ub2e8 '\uc218\uc815\ud558\uae30' \ubc84\ud2bc \ub77c\uc774\ube0c \ud0d0\uc0c9 \ubc0f \uc81c\ucd9c \uc2e4\ud589\x2e\x2e\x2e");
 const liveSubmitBtn=findEditSubmitButton();
 if(!liveSubmitBtn){
@@ -5690,7 +5715,7 @@ await _0x100c(150);
 if(item.roomType!=='\uc591\ub3c4'){
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
 const targetPeopleMatch=(item.sizenum||'').toString().match(/\d+/);
-const targetPeopleNum=targetPeopleMatch?targetPeopleMatch[0]:'';
+const targetPeopleNum=targetPeopleMatch?targetPeopleMatch[0]:(/부부|커플|남여만|남녀만/.test(String(item.condition||''))?'\x32':'');
 let resolvedCondition=item.condition||'';
 if(targetPeopleNum&&targetPeopleNum!=='\x32'){
 if(!resolvedCondition||resolvedCondition==='\ubd80\ubd80\x2f\ucee4\ud50c'||resolvedCondition.includes('\ubd80\ubd80')||resolvedCondition.includes('\ucee4\ud50c')){
@@ -5708,6 +5733,7 @@ await updatePeopleCountInEditForm(targetPeopleNum);
 await _0x100c(250);
 }
 }
+if(item.roomType!=='\uc591\ub3c4')await __t82EnsureCoupleConsistent('\uad50\uccb4\uc218\uc815');
 if(shouldStopRegistration||window.shouldStopRegistration){
 console.warn("[\uad50\uccb4\uc218\uc815] \uc989\uc2dc \uc911\ub2e8 \uac10\uc9c0 -> '\uc218\uc815\ud558\uae30' \ud074\ub9ad \ucde8\uc18c");
 return false;
@@ -6045,7 +6071,8 @@ if(conditionClicked){
 await _0x100c(_0x1010('\x71\x75\x69\x63\x6b\x5f\x63\x6c\x69\x63\x6b',stepPreset));
 if(shouldStopRegistration)return false;
 }
-const peopleClicked=await _0x1033(item.sizenum||'\x34\uc778',2);
+const peopleClicked=await _0x1033(/부부|커플|남여만|남녀만/.test(String(item.condition||''))?'\x32\uba85':(item.sizenum||'\x34\uc778'),2);
+await __t82EnsureCoupleConsistent('\ub4f1\ub85d');
 if(shouldStopRegistration)return false;
 if(peopleClicked){
 await _0x100c(_0x1010('\x71\x75\x69\x63\x6b\x5f\x63\x6c\x69\x63\x6b',stepPreset));
