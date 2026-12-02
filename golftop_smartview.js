@@ -4704,17 +4704,18 @@
     
     // ---------------------------------------------------------------------
     // 골프탑 왼쪽 메뉴 접힘 상태 유지 (2026-12-02)
-    //   메뉴를 접은 뒤 다른 메뉴로 이동해도(새 페이지) 계속 접힌 상태로 보이게. 펼치면 다시 펼친 상태로 기억
+    //   처음에는 접힌 상태로 시작. 접은 뒤 다른 메뉴로 이동해도(새 페이지) 계속 접힘. 펼치면 펼친 상태로 기억
     //   (넓은 화면에서만. 좁은 화면에서 골프탑이 자동으로 접는 것은 기억하지 않음)
     // ---------------------------------------------------------------------
     (function gtpKeepSidebarCollapsed() {
         try {
             if (window.top !== window || !document.body) return;
-            const KEY = 'gtp_sidebar_collapsed';
+            // 기본은 접힘 (처음 들어오면 접어서 보여 줌). 사용자가 펼치면 '0' 으로 기억해서 계속 펼친 상태
+            const KEY = 'gtp_sidebar_collapsed_v2';
             const wide = () => window.innerWidth >= 992;
             let saved = null;
             try { saved = localStorage.getItem(KEY); } catch (e) {}
-            if (saved === '1' && wide() && !document.body.classList.contains('sidebar-collapse')) {
+            if (saved !== '0' && wide() && !document.body.classList.contains('sidebar-collapse')) {
                 // 열렸다 접히는 움직임이 보이지 않게 잠깐 애니메이션을 끄고 접음
                 const st = document.createElement('style');
                 st.textContent = '.main-sidebar, .main-sidebar *, .content-wrapper, .main-header, .main-footer { transition: none !important; }';
