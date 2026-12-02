@@ -1559,6 +1559,22 @@
                 headerBadge.style.setProperty('visibility', 'visible', 'important');
                 headerBadge.innerText = `[${regName}]`;
     
+                // 지역 이름을 누르면 원래 화면처럼 그 지역 전체 잔여타임을 보여 줌
+                //   (골프탑 원래 지역 제목 h3[onclick="select_area(this)"] 를 대신 눌러 줌)
+                if (headerBadge.dataset.gtpAreaClick !== 'true') {
+                    headerBadge.dataset.gtpAreaClick = 'true';
+                    headerBadge.style.setProperty('cursor', 'pointer', 'important');
+                    headerBadge.title = `${regName} 전체 잔여타임 보기`;
+                    headerBadge.addEventListener('click', (ev) => {
+                        ev.preventDefault();
+                        ev.stopPropagation();
+                        const norm = (s) => String(s || '').replace(/[\s\[\]]/g, '');
+                        const orig = Array.from(document.querySelectorAll('.mm-place-group h3, h3[onclick*="select_area"]'))
+                            .find(h => !h.closest('#gtp_smart_regions_grid') && norm(h.textContent) === norm(regName));
+                        if (orig) orig.click();
+                    });
+                }
+    
                 // 카드는 구장 수에 맞춰 하단으로 자유롭게 늘어남 (내부 스크롤 제거!)
                 card.style.setProperty('width', '100%', 'important');
                 card.style.setProperty('min-width', '0', 'important');
@@ -4283,6 +4299,26 @@
         return '<div class="gtp-near-brand"><b class="gtp-near-brand-txt">GOLFTOP</b><span class="gtp-near-brand-sv">SMART VIEW</span></div>';
     }
     
+    // 구장별 코스 순서 (오토매티가 서버 구글시트 '코스순서' 탭에서 받아 chrome.storage 't82_course_order' 에 저장해 둠)
+    let __gtpCourseOrders = [];
+    try {
+        chrome.storage.local.get(['t82_course_order'], (r) => { if (r && Array.isArray(r.t82_course_order)) __gtpCourseOrders = r.t82_course_order; });
+        chrome.storage.onChanged.addListener((ch, area) => {
+            if (area === 'local' && ch.t82_course_order) __gtpCourseOrders = Array.isArray(ch.t82_course_order.newValue) ? ch.t82_course_order.newValue : [];
+        });
+    } catch (e) {}
+    // 이름 비교용: 공백·대소문자 무시, 끝의 cc/컨트리클럽 무시 (괄호 안 코스 표기는 그대로 → 클럽72(오션)·떼제베(동북) 등은 서로 섞이지 않음)
+    function gtpNearOrderKey(s) {
+        return String(s || '').toLowerCase().replace(/\s+/g, '').replace(/(컨트리클럽|골프클럽|c\.c|cc|gc)$/, '');
+    }
+    function gtpNearCourseOrderHtml(name) {
+        const k = gtpNearOrderKey(name);
+        if (!k || !__gtpCourseOrders.length) return '';
+        const hit = __gtpCourseOrders.find(o => gtpNearOrderKey(o.name) === k);
+        if (!hit || !hit.order) return '';
+        return '<div class="gtp-near-order"><b>코스</b><span>' + gtpNearEsc(hit.order) + '</span></div>';
+    }
+    
     function gtpNearEsc(s) {
         return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
@@ -4383,6 +4419,7 @@
             card.innerHTML = gtpNearBrand() +
                 '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span>' +
                 '<button type="button" class="gtp-near-toggle">' + GTP_NEAR_CHEVRON + '</button></div>' +
+                gtpNearCourseOrderHtml(hdr.name) +
                 '<span class="gtp-near-sub">' + hdr.day + (selfTxt ? ' · ' + selfTxt : '') +
                 '<span class="gtp-near-wx-self"></span><span class="gtp-near-navnote"><br>내비 기준 · 평일 오전 7시 출발 예상</span></span>' +
                 '<div class="gtp-near-list">' + rowsHtml + '</div>';
@@ -4543,7 +4580,7 @@
         st.textContent = `
             /* 오토매티 화면과 같은 색·모양 (보라 #5C479C, 초록 #10B981, 회색 글자 #6B7280, 테두리 #E5E7EB) */
             #gtp_near_card { position: fixed !important; z-index: 999999998 !important; right: 16px; bottom: 16px;
-                width: 340px !important; max-width: calc(100vw - 32px) !important; max-height: 70vh !important; overflow-y: auto !important; overflow-x: hidden !important;
+                width: 440px !important; max-width: calc(100vw - 32px) !important; max-height: 70vh !important; overflow-y: auto !important; overflow-x: hidden !important;
                 box-sizing: border-box !important; margin: 0 !important; padding: 12px 12px 12px !important; background: #ffffff !important;
                 border: 1px solid #E5E7EB !important; border-radius: 16px !important; font-size: 13px !important; color: #1F2937 !important;
                 box-shadow: 0 3px 10px rgba(92, 71, 156, 0.15), 0 12px 28px -14px rgba(15, 23, 42, 0.30) !important; text-align: left !important;
@@ -4566,6 +4603,11 @@
                 border-left: 3px solid #5C479C !important; padding-left: 8px !important; }
             #gtp_near_card .gtp-near-title { font-size: 14px !important; font-weight: 800 !important; color: #1F2937 !important; }
             #gtp_near_card .gtp-near-title small { font-size: 12px !important; font-weight: 700 !important; color: #5C479C !important; margin-left: 4px !important; }
+            #gtp_near_card .gtp-near-order { display: flex !important; gap: 6px !important; align-items: baseline !important; margin: 3px 0 4px 11px !important;
+                font-size: 12px !important; color: #1F2937 !important; line-height: 1.45 !important; }
+            #gtp_near_card .gtp-near-order b { flex: 0 0 auto !important; font-size: 10.5px !important; font-weight: 800 !important; color: #047857 !important;
+                background: #ECFDF5 !important; border: 1px solid #A7F3D0 !important; border-radius: 999px !important; padding: 1px 7px !important; }
+            #gtp_near_card .gtp-near-order span { font-weight: 700 !important; word-break: keep-all !important; }
             #gtp_near_card .gtp-near-sub { display: block !important; color: #6B7280 !important; font-size: 11.5px !important; margin: 0 0 9px 11px !important; }
             #gtp_near_card .gtp-near-toggle { margin-left: auto !important; border: none !important; background: transparent !important;
                 color: #6B7280 !important; cursor: pointer !important; line-height: 0 !important; padding: 3px !important; border-radius: 6px !important; }

@@ -500,6 +500,26 @@ chrome.alarms.get(T82_SESS_ALARM,(a)=>{if(!a)chrome.alarms.create(T82_SESS_ALARM
 __t82SessEnsureAlarm();
 chrome.runtime.onStartup.addListener(__t82SessEnsureAlarm);
 chrome.runtime.onInstalled.addListener(__t82SessEnsureAlarm);
-chrome.alarms.onAlarm.addListener((al)=>{if(al&&al.name===T82_SESS_ALARM)_0x100e();});
+let __t82CourseOrderAt=0;
+async function _0x100f(force){
+try{
+if(!force&&Date.now()-__t82CourseOrderAt<10*60*1000)return;
+const s=await chrome.storage.local.get(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x75\x73\x65\x72','\x74\x38\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x69','\x76\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x69\x5f\x75\x72\x6c']);
+const u=s.v2_auth_user,api=s.t82_auth_api||s.v2_auth_api_url;
+if(!u||!u.id||!u.pw||!api)return;
+__t82CourseOrderAt=Date.now();
+const res=await fetch(api+'?\x61\x63\x74\x69\x6f\x6e=\x67\x65\x74\x5f\x63\x6f\x75\x72\x73\x65\x5f\x6f\x72\x64\x65\x72&\x5f\x74='+Date.now(),{
+method:'\x50\x4f\x53\x54',headers:{'\x43\x6f\x6e\x74\x65\x6e\x74-\x54\x79\x70\x65':'\x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e;\x63\x68\x61\x72\x73\x65\x74=\x75\x74\x66-\x38'},redirect:'\x66\x6f\x6c\x6c\x6f\x77',
+body:JSON.stringify({'\x61\x63\x74\x69\x6f\x6e':'\x67\x65\x74\x5f\x63\x6f\x75\x72\x73\x65\x5f\x6f\x72\x64\x65\x72','\x69\x64':u.id,'\x70\x61\x73\x73\x77\x6f\x72\x64':u.pw})
+});
+const data=JSON.parse(await res.text());
+if(!data||data.success!==true||!Array.isArray(data.orders)){console.warn('[\x41\x75\x74\x6f\x6d\x61\x54\x65\x65] \ucf54\uc2a4 \uc21c\uc11c \ubc1b\uae30 \uc2e4\ud328\x3a',data&&data.message);return;}
+const list=data.orders.map(o=>({'\x6e\x61\x6d\x65':String(o.name||''),'\x6f\x72\x64\x65\x72':String(o.order||'')})).filter(o=>o.name&&o.order);
+await chrome.storage.local.set({'\x74\x38\x32\x5f\x63\x6f\x75\x72\x73\x65\x5f\x6f\x72\x64\x65\x72':list});
+}catch(e){console.warn('[\x41\x75\x74\x6f\x6d\x61\x54\x65\x65] \ucf54\uc2a4 \uc21c\uc11c \ubc1b\uae30 \uc624\ub958\x3a',e);}
+}
+chrome.alarms.onAlarm.addListener((al)=>{if(al&&al.name===T82_SESS_ALARM){_0x100e();_0x100f(false);}});
+chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.v2_auth_user&&ch.v2_auth_user.newValue)setTimeout(()=>_0x100f(true),2000);});
+setTimeout(()=>_0x100f(true),3000);
 chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.v2_auth_user&&ch.v2_auth_user.newValue)setTimeout(_0x100e,3000);});
 }catch(e){}
