@@ -5646,9 +5646,15 @@
         const url = gtpGzListUrl(ymd, seq);
         const note = (txt, color) => '<tr class="gtp-gz-row gtp-gz-note"><td colspan="6" style="text-align:center;font-size:11.5px;color:' + color + ';background:#F0FDF4;padding:5px 6px;">' + txt + '</td></tr>';
         let html = '';
+        const hasGt = gtpGzHasRealRows(tbody);
         if (r && r.ok) {
-            const list = (r.times || []).slice().sort((a, b) => String(a.time).localeCompare(String(b.time)));
-            html += note('골프존카운티 실시간 잔여타임 <b>' + list.length + '팀</b> · 골프탑 미등록 · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+            // 골프탑 표에 이미 있는 시간은 빼고 보여 줌
+            const gtTimes = new Set(Array.from(tbody.querySelectorAll('tr')).filter(tr => !tr.classList.contains('gtp-gz-row'))
+                .map(tr => ((tr.children[1] && tr.children[1].textContent) || '').trim()).filter(Boolean));
+            const list = (r.times || []).slice().sort((a, b) => String(a.time).localeCompare(String(b.time)))
+                .filter(t => !gtTimes.has(String(t.time || '').replace(/^(\d{2})(\d{2})$/, '$1:$2')));
+            if (hasGt && !list.length) return;
+            html += note('골프존카운티 실시간 잔여타임 <b>' + list.length + '팀</b>' + (hasGt ? ' (골프탑 표 외)' : ' · 골프탑 미등록') + ' · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
             list.forEach(t => {
                 const hm = String(t.time || '').replace(/^(\d{2})(\d{2})$/, '$1:$2');
                 const fee = gtpGzMan(t.amt4 || t.amt3 || t.amt2);
@@ -5664,6 +5670,8 @@
                     '</tr>';
             });
             if (!list.length) html = note('골프존카운티에도 ' + gtpGzEsc(ymd.replace(/^(\d{4})(\d{2})(\d{2})$/, '$2/$3')) + ' 잔여타임이 없습니다 · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+        } else if (hasGt) {
+            return; // 골프탑에 시간이 있으면 로그인/오류 안내는 띄우지 않음
         } else if (r && r.login) {
             html = note('골프존카운티 잔여타임을 보려면 이 크롬에서 <a href="https://www.golfzoncounty.com/login" target="_blank" rel="noopener" style="color:#B45309;font-weight:800;">골프존카운티 로그인</a> 후 구장을 다시 눌러 주세요', '#92400E');
         } else if (r && r.reason && r.reason !== 'no_bg') {
@@ -5671,8 +5679,8 @@
         } else {
             return; // 오토매티 밖(단독 스마트뷰): 골프탑 원래 화면 그대로 둠
         }
-        // 골프탑 '조회된 내용이 없습니다' 줄을 숨기고 골프존 줄을 넣음
-        Array.from(tbody.querySelectorAll('tr')).forEach(tr => { if (!tr.classList.contains('gtp-gz-row')) tr.style.display = 'none'; });
+        // 골프탑에 시간이 없으면 '조회된 내용이 없습니다' 줄을 숨기고, 있으면 그 아래에 골프존 줄을 이어 붙임
+        if (!hasGt) Array.from(tbody.querySelectorAll('tr')).forEach(tr => { if (!tr.classList.contains('gtp-gz-row')) tr.style.display = 'none'; });
         tbody.querySelectorAll('tr.gtp-gz-row').forEach(tr => tr.remove());
         tbody.insertAdjacentHTML('beforeend', html);
         tbody.dataset.gtpGzKey = key;
@@ -5686,15 +5694,15 @@
             const ymd = b.day.replace(/-/g, '');
             const key = ymd + '|' + seq;
             if (b.tbody.dataset.gtpGzKey === key && b.tbody.querySelector('tr.gtp-gz-row')) return; // 이미 표시함
-            if (gtpGzHasRealRows(b.tbody)) return; // 골프탑에 잔여타임이 있으면 그대로
+            if (b.tbody.dataset.gtpGzDone === key + '|' + b.tbody.querySelectorAll('tr').length) return; // 이 표는 이미 확인함 (더 보탤 시간 없음)
             if (__gtpGzBusy === key) return;
             __gtpGzBusy = key;
             const r = await gtpGzFetch(ymd, seq);
             __gtpGzBusy = '';
             const now = gtpGzFindBox();
             if (!now || now.tbody !== b.tbody || now.day !== b.day || now.name !== b.name) return; // 그 사이 다른 구장을 고름
-            if (gtpGzHasRealRows(b.tbody)) return;
             gtpGzRender(b.tbody, key, b.name, ymd, seq, r);
+            if (!b.tbody.querySelector('tr.gtp-gz-row')) b.tbody.dataset.gtpGzDone = key + '|' + b.tbody.querySelectorAll('tr').length;
         } catch (e) { __gtpGzBusy = ''; }
     }
     (function gtpGzStart() {
