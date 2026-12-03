@@ -2381,7 +2381,7 @@
             Array.from(block.querySelectorAll('tr')).forEach(tr => {
                 const cells = Array.from(tr.children).filter(c => c.tagName === 'TH' || c.tagName === 'TD');
                 if (cells.length >= 2) {
-                    const rowLabel = (cells[0].innerText || cells[0].textContent || '').trim().replace(/\s+/g, '');
+                    const rowLabel = (cells[0].textContent || '').trim().replace(/\s+/g, '');
                     seenCol2.add(cells[1]);
                     rowPairs.push({ rowEl: tr, col1: cells[0], col2: cells[1], col3: cells[2] || null, rowLabel });
                 }
@@ -2389,13 +2389,13 @@
     
             Array.from(block.querySelectorAll('th, td, dt, div, span, label, p, b, strong')).forEach(el => {
                 if (el.children.length > 2) return;
-                const clean = (el.innerText || el.textContent || '').trim().replace(/\s+/g, '');
+                const clean = (el.textContent || '').trim().replace(/\s+/g, '');
                 if (!RESV_ROW_LABELS.includes(clean)) return;
     
                 let col1 = el;
                 while (col1.parentElement && col1.parentElement !== block) {
                     const p = col1.parentElement;
-                    const pClean = (p.innerText || p.textContent || '').trim().replace(/\s+/g, '');
+                    const pClean = (p.textContent || '').trim().replace(/\s+/g, '');
                     const pHasCtrl = p.querySelector('input, select, textarea, button');
                     if (pClean === clean && !pHasCtrl) {
                         col1 = p;
@@ -2466,7 +2466,7 @@
     
                 // col2 내부의 우측 액션 버튼([복사], [+ 추가], [삭제], [타임리셋]) 탐색 및 슬림화
                 const actionBtns = Array.from(col2.querySelectorAll('button, a, input[type="button"], .btn, [role="button"]')).filter(b => {
-                    const t = (b.innerText || b.textContent || b.value || '').trim().replace(/\s+/g, '');
+                    const t = (b.textContent || b.value || '').trim().replace(/\s+/g, '');
                     return t.includes('복사') || t.includes('추가') || t.includes('삭제') || t.includes('타임리셋') || t.includes('리셋');
                 });
     
@@ -2600,7 +2600,7 @@
     
             // 4) 상단 '신청 구분' 바 및 하단 '[예약신청] [대기신청]' 버튼 영역 상하 여백/높이 슬림화
             Array.from(block.querySelectorAll('button, input[type="submit"], input[type="button"], a, .btn')).forEach(btn => {
-                const t = (btn.innerText || btn.textContent || btn.value || '').trim().replace(/\s+/g, '');
+                const t = (btn.textContent || btn.value || '').trim().replace(/\s+/g, '');
                 if (t === '예약/대기' || t === '홍보' || t.includes('초기화') || t === '예약신청' || t === '대기신청') {
                     markCompacted(btn);
                     btn.style.setProperty('height', '26px', 'important');
@@ -3116,6 +3116,7 @@
             }
     
             const target = first;
+            __gtp_last_gap_card = card;
             let gap = card.getBoundingClientRect().top - midBottom;
             for (let i = 0; i < 4 && Math.abs(gap - desired) > 1; i++) {
                 const curMargin = parseFloat(getComputedStyle(target).marginTop) || 0;
@@ -3184,7 +3185,33 @@
         } finally {
             applyGolftopResponsiveScale(false);
             try { gtpTrimGrowOverflow(); } catch (e) {}
+            gtpScheduleGapVerify(rowContainer, topBlock, resvBlocks);
         }
+    }
+    
+    // 간격 정리가 끝난 뒤 골프탑이 우측 잔여타임 등을 늦게 채우면(본문이 grid 배치라 좌측도 같이 밀림)
+    // 골프장 선택 칸이 예약신청란 윗줄을 덮을 수 있음 → 잠시 뒤 실제 간격을 다시 재서 어긋났으면 한 번 더 정리
+    let __gtp_last_gap_card = null;
+    let __gtp_gap_verify_timer = null;
+    let __gtp_gap_verify_fixes = 0;
+    function gtpScheduleGapVerify(rowContainer, topBlock, resvBlocks) {
+        if (__gtp_gap_verify_timer) clearTimeout(__gtp_gap_verify_timer);
+        __gtp_gap_verify_timer = setTimeout(() => {
+            __gtp_gap_verify_timer = null;
+            try {
+                if (!document.body.classList.contains('gtp-smart-layout-active')) return;
+                const wrap = document.getElementById('gtp_smart_course_wrapper');
+                const card = __gtp_last_gap_card;
+                if (!wrap || !card || !wrap.isConnected || !card.isConnected) return;
+                const z = parseFloat(document.body.style.zoom) || 1;
+                const k = (document.body.getBoundingClientRect().width / (document.body.offsetWidth || 1)) || z;
+                const gapDesign = (card.getBoundingClientRect().top - wrap.getBoundingClientRect().bottom) / (k || 1);
+                if (gapDesign >= 0 && gapDesign <= 12) { __gtp_gap_verify_fixes = 0; return; }
+                if (__gtp_gap_verify_fixes >= 2) return; // 계속 어긋나면 반복 보정 중단 (무한 반복 방지)
+                __gtp_gap_verify_fixes++;
+                collapseTopMiddleGap(rowContainer, topBlock, resvBlocks);
+            } catch (e) {}
+        }, 900);
     }
     
     // 5)번에서 '골프장 선택' 칸을 늘린 뒤, 실제 화면(배율 적용 후)에서 예약신청 버튼이 화면 아래로 넘치면 넘친 만큼 다시 줄임
@@ -3676,6 +3703,17 @@
         console.log(`[골프탑 스마트뷰] ✅ 구장 버튼 ${count}개 2줄 줄바꿈 및 클릭 핸들러 연동 완료`);
     
         return { success: true, buttonCount: count };
+    }
+    
+    // 스마트 레이아웃이 이미 화면에 제대로 붙어 있는지 (골프탑이 화면 일부를 새로 그려서 떨어져 나갔으면 false)
+    function gtpLayoutLooksIntact() {
+        const grid = document.getElementById('gtp_smart_regions_grid');
+        if (!grid || !grid.isConnected || !grid.querySelector('button, a, [data-gtp-course]')) return false;
+        if (!document.getElementById('gtp_smart_cal_box')) return false;
+        if (!__gtp_cached_row || !__gtp_cached_row.isConnected) return false;
+        if (!__gtp_cached_course_col || !__gtp_cached_course_col.isConnected) return false;
+        if (!__gtp_cached_resv_blocks || !__gtp_cached_resv_blocks.length || __gtp_cached_resv_blocks.some(b => !b || !b.isConnected)) return false;
+        return true;
     }
     
     // 간격 보정(collapseTopMiddleGap)·우측 늘리기로 넣은 고정 높이/여백만 되돌림 (재배치 전 초기화용)
@@ -4307,9 +4345,15 @@
             const runInit = () => {
                 applyGolftopSmartLayout(enabled);
                 // 늦게 렌더링되는 SPA/Vue 프레임워크 대응
-                setTimeout(() => { if (document.body.classList.contains('gtp-smart-layout-active')) optimizeGolftopLayout(); }, 400);
-                setTimeout(() => { if (document.body.classList.contains('gtp-smart-layout-active')) optimizeGolftopLayout(); }, 1000);
-                setTimeout(() => { if (document.body.classList.contains('gtp-smart-layout-active')) optimizeGolftopLayout(); }, 2000);
+                // ⚡ 성능: 이미 제대로 적용돼 있으면 다시 돌리지 않음 (전체 정리 1회 0.5초 → 예전엔 로딩 때 4번 반복)
+                const rerunIfBroken = () => {
+                    if (!document.body.classList.contains('gtp-smart-layout-active')) return;
+                    if (__gtp_is_layout_updating || gtpLayoutLooksIntact()) return;
+                    optimizeGolftopLayout();
+                };
+                setTimeout(rerunIfBroken, 400);
+                setTimeout(rerunIfBroken, 1000);
+                setTimeout(rerunIfBroken, 2000);
             };
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', runInit);

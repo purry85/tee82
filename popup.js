@@ -1628,7 +1628,23 @@ const out=[];
 (optionTexts||[]).forEach((o,i)=>{if(__t82Family(o)===tf)out.push(i);});
 return out;
 }
+let __t82MappedMemo=null;
 function getMappedName(originalName,site='\x67\x6f\x6c\x66\x6d\x6f\x6e'){
+if(!originalName)return getMappedNameRaw_(originalName,site);
+if(!__t82MappedMemo){
+__t82MappedMemo=new Map();
+Promise.resolve().then(()=>{__t82MappedMemo=null;});
+}
+const dictSize=(typeof dictionary!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&dictionary)?Object.keys(dictionary).length:0;
+const key=String(originalName)+'\u0001'+site+'\u0001'+dictSize;
+let hit=__t82MappedMemo.get(key);
+if(!hit){
+hit=getMappedNameRaw_(originalName,site);
+__t82MappedMemo.set(key,hit);
+}
+return(hit&&typeof hit==='\x6f\x62\x6a\x65\x63\x74')?{...hit}:hit;
+}
+function getMappedNameRaw_(originalName,site='\x67\x6f\x6c\x66\x6d\x6f\x6e'){
 if(!originalName){
 return{name:'',region:'',golfmon:'',golfpang:'',golmarket:'',golfrock:'',golfland:'',golftop:'',mapped:false};
 }
@@ -2210,41 +2226,69 @@ return true;
 }
 return false;
 }
+const __t82RecogNorm=s=>String(s||'').replace(/[\s\-_\[\]\(\)]|cc|gc|골프장|골프클럽/gi,'').toLowerCase();
+let __t82RecogDictCache={src:null,size:-1,list:[]};
+let __t82RecogCatCache={size:-1,list:[]};
+let __t82RecogCustomCache={src:null,size:-1,list:[]};
+let __t82RecogTick=null;
+function __t82RecogTickState(){
+if(!__t82RecogTick){
+__t82RecogTick={table:null,memo:new Map()};
+Promise.resolve().then(()=>{__t82RecogTick=null;});
+}
+return __t82RecogTick;
+}
 function isRecognizedGolfCourse(name){
 if(!name||isNonCourseWord(name))return false;
 const clean=String(name).trim();
 if(/(?:cc|gc|골프장|골프클럽|컨트리클럽|컨트리|c\.c|g\.c)$/i.test(clean))return true;
-const norm=clean.replace(/[\s\-_\[\]\(\)]|cc|gc|골프장|골프클럽/gi,'').toLowerCase();
+const norm=__t82RecogNorm(clean);
 if(!norm||norm.length<2)return false;
 const dictSource=(typeof dictionary!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&dictionary&&Object.keys(dictionary).length>0)
 ?dictionary
 :(typeof defaultDict!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'?defaultDict:{});
-for(const[k,v]of Object.entries(dictSource)){
-const nk=k.replace(/[\s\-_\[\]\(\)]|cc|gc|골프장|골프클럽/gi,'').toLowerCase();
-const nt=(typeof v==='\x73\x74\x72\x69\x6e\x67'?v:(v?.name||v?.golfmon||'')).replace(/[\s\-_\[\]\(\)]|cc|gc|골프장|골프클럽/gi,'').toLowerCase();
-if(norm===nk||norm===nt||nk.includes(norm)||nt.includes(norm))return true;
+const dictSize=Object.keys(dictSource).length;
+const tick=__t82RecogTickState();
+const memoKey=norm+'\u0001'+dictSize;
+if(tick.memo.has(memoKey))return tick.memo.get(memoKey);
+const done=v=>{tick.memo.set(memoKey,v);return v;};
+if(__t82RecogDictCache.src!==dictSource||__t82RecogDictCache.size!==dictSize){
+__t82RecogDictCache={
+src:dictSource,size:dictSize,
+list:Object.entries(dictSource).map(([k,v])=>[__t82RecogNorm(k),__t82RecogNorm(typeof v==='\x73\x74\x72\x69\x6e\x67'?v:(v?.name||v?.golfmon||''))])
+};
 }
-const tableRows=document.querySelectorAll('\x23\x64\x61\x74\x61\x54\x61\x62\x6c\x65 \x74\x62\x6f\x64\x79 \x74\x72');
-for(const tr of tableRows){
-const g=tr.cells[2]?.textContent.trim();
-const ng=(g||'').replace(/[\s\-_\[\]\(\)]|cc|gc|골프장|골프클럽/gi,'').toLowerCase();
-if(ng&&(norm===ng||ng.includes(norm)))return true;
+for(const[nk,nt]of __t82RecogDictCache.list){
+if(norm===nk||norm===nt||nk.includes(norm)||nt.includes(norm))return done(true);
+}
+if(!tick.table){
+tick.table=Array.from(document.querySelectorAll('\x23\x64\x61\x74\x61\x54\x61\x62\x6c\x65 \x74\x62\x6f\x64\x79 \x74\x72'))
+.map(tr=>__t82RecogNorm(tr.cells[2]?.textContent.trim()))
+.filter(Boolean);
+}
+for(const ng of tick.table){
+if(norm===ng||ng.includes(norm))return done(true);
 }
 if(typeof DEFAULT_NOTICE_COURSE_CATALOG!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'){
-for(const reg in DEFAULT_NOTICE_COURSE_CATALOG){
-for(const c of DEFAULT_NOTICE_COURSE_CATALOG[reg]){
-const nc=c.replace(/[\s\-_\[\]\(\)]|cc|gc|골프장|골프클럽/gi,'').toLowerCase();
-if(norm===nc||nc.includes(norm)||norm.includes(nc))return true;
+const catSize=Object.values(DEFAULT_NOTICE_COURSE_CATALOG).reduce((a,arr)=>a+(arr?arr.length:0),0);
+if(__t82RecogCatCache.size!==catSize){
+const list=[];
+for(const reg in DEFAULT_NOTICE_COURSE_CATALOG)for(const c of DEFAULT_NOTICE_COURSE_CATALOG[reg])list.push(__t82RecogNorm(c));
+__t82RecogCatCache={size:catSize,list:list};
 }
+for(const nc of __t82RecogCatCache.list){
+if(norm===nc||nc.includes(norm)||norm.includes(nc))return done(true);
 }
 }
 if(typeof customNoticeCourses!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&Array.isArray(customNoticeCourses)){
-for(const item of customNoticeCourses){
-const nc=(item?.name||'').replace(/[\s\-_\[\]\(\)]|cc|gc|골프장|골프클럽/gi,'').toLowerCase();
-if(nc&&(norm===nc||nc.includes(norm)||norm.includes(nc)))return true;
+if(__t82RecogCustomCache.src!==customNoticeCourses||__t82RecogCustomCache.size!==customNoticeCourses.length){
+__t82RecogCustomCache={src:customNoticeCourses,size:customNoticeCourses.length,list:customNoticeCourses.map(item=>__t82RecogNorm(item?.name)).filter(Boolean)};
+}
+for(const nc of __t82RecogCustomCache.list){
+if(norm===nc||nc.includes(norm)||norm.includes(nc))return done(true);
 }
 }
-return false;
+return done(false);
 }
 function timeToMinutes(tStr){
 if(!tStr)return 0;
