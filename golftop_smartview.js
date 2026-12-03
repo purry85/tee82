@@ -4204,7 +4204,19 @@
         const t = m.target && m.target.nodeType === 1 ? m.target : (m.target ? m.target.parentElement : null);
         if (!t) return true;
         if (t.closest('textarea')) return true;
+        // ★ 골프탑 알림창('복사되었습니다' 등 #alert_pop 모달)·배경막·복사용 임시 입력칸은 화면 배치와 무관
+        //   (이걸 레이아웃 변경으로 보면 기간 조회로 표가 수천 줄일 때 전체 재배치가 돌아 수 초간 멈춤)
+        const POPUP_SEL = '.modal, .modal-backdrop, #alert_pop, .swal2-container, [role="dialog"], .layer_pop, .popup';
+        if (t.closest(POPUP_SEL)) return true;
+        const popNodes = [...m.addedNodes, ...m.removedNodes];
+        if (popNodes.length > 0 && popNodes.every(n => n.nodeType === 3 || n.nodeType === 8 ||
+            (n.nodeType === 1 && (/^(TEXTAREA|INPUT|SCRIPT|STYLE|LINK)$/.test(n.tagName) || (n.matches && n.matches(POPUP_SEL)))))) return true;
         const keyEls = [__gtp_cached_course_col, __gtp_cached_row, __gtp_cached_date_col, __gtp_cached_detail_col].filter(Boolean);
+        // ★ 골프탑 '타임리스트 복사'는 body 에 이름 없는 임시 DIV 를 붙였다 바로 뗌 (복사용) → 화면 배치와 무관
+        //   (이걸 레이아웃 변경으로 보면 '복사되었습니다' 뒤 전체 재배치가 돌아 기간 조회 시 7초 넘게 멈춤)
+        if (t === document.body && popNodes.length > 0 && popNodes.every(n => n.nodeType === 3 || n.nodeType === 8 ||
+            (n.nodeType === 1 && !n.isConnected && !n.id && !n.className &&
+                !keyEls.some(k => n === k || n.contains(k)) && !(n.querySelector && n.querySelector('[id^="gtp_"], [class*="gtp-"]'))))) return true;
         // 레이아웃 핵심 컨테이너를 포함하는(상위) 요소의 변경은 레이아웃 변경으로 간주
         if (keyEls.some(k => t === k || t.contains(k))) return false;
         // 잔여타임 상자(제목·표·복사칸 통째로 다시 그림)와 공지 탭 내용은 데이터 변경 (기간 조회 때 전체 재배치 방지)
