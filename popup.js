@@ -3813,6 +3813,7 @@ const slashBackVal=multiTimeMatch[3]?normalizeNoticePrice(multiTimeMatch[3]):nul
 if(priceVal!==null){
 const timeTokens=timeListStr.split(/[,/&+]|\s+및\s+|\s+와\s+|\s+과\s+|\s+/).map(s=>s.trim()).filter(Boolean);
 let addedAny=false;
+const lineSubCourse=noticeSubCourseOf(line,true);
 timeTokens.forEach(tStr=>{
 const tMins=timeToMinutes(tStr);
 const isHourOnly=!tStr.includes('\x3a')&&!/\d{1,2}\s*분/.test(tStr)&&(tStr.replace(/\D/g,'').length<=2||/시(?:대)?$/.test(tStr));
@@ -3834,7 +3835,8 @@ price:priceVal,
 slashBackPrice:slashBackVal,
 caddyType:lineCaddyType||null,
 parts:autoParts,
-rawLine:`${tStr} ${priceVal}\ub9cc`
+rawLine:`${tStr} ${priceVal}\ub9cc`,
+...(lineSubCourse?{subCourse:lineSubCourse.key,subCourseLabel:lineSubCourse.label}:{})
 });
 addedAny=true;
 });
@@ -3961,13 +3963,35 @@ r.course=primaryCourse;
 r.course=normalizeNoticeCourseName(r.course);
 });
 }
-return rules.filter(r=>r.course&&!isNonCourseWord(r.course));
+return rules.filter(r=>r.course&&!isNonCourseWord(r.course)).map(attachNoticeSubCourse);
+}
+const NOTICE_SUB_COURSES=[
+{key:'\x4c\x41\x4b\x45',label:'\ub808\uc774\ud06c',re:'\ub808\uc774\ud06c|\x6c\x61\x6b\x65'},
+{key:'\x43\x4c\x41\x53\x53\x49\x43',label:'\ud074\ub798\uc2dd',re:'\ud074\ub798\uc2dd|\x63\x6c\x61\x73\x73\x69\x63'}
+];
+function noticeSubCourseOf(text,atStartOnly){
+const s=String(text||'');
+for(const c of NOTICE_SUB_COURSES){
+const re=atStartOnly
+?new RegExp('^[\\\x73\\-\u2022\u00b7*\u25b6\u25b7\u25a1\u25a0]*(?\x3a'+c.re+')(?\x3a\\\x73*\ucf54\uc2a4)?(?=$|[\\\x73\x3a)\\],\x2f\u00b7]|\\\x64)','\x69')
+:new RegExp('(?\x3a^|[\\\x73(\\[\u25b6\u00b7,\x2f])(?\x3a'+c.re+')(?\x3a\\\x73*\ucf54\uc2a4)?(?=$|[\\\x73)\\],\x2f\u00b7])','\x69');
+if(re.test(s))return c;
+}
+return null;
+}
+function attachNoticeSubCourse(rule){
+if(rule&&!rule.subCourse&&rule.rawLine){
+const c=noticeSubCourseOf(rule.rawLine,true);
+if(c){rule.subCourse=c.key;rule.subCourseLabel=c.label;}
+}
+return rule;
 }
 const NOTICE_HEADER_COURSE_ALIASES=[
 {re:/^[\s■□▣◆◇★☆●○▶▷\-*#]*(?:\d{1,2}\s*월\s*)?천안\s*(?:특가|할인|잔여|타임)?\s*(?:공지|안내)/,course:'\uace8\ud504\uc874\ucc9c\uc548'}
 ];
 function preprocessNoticeFormats(text){
-const lines=String(text).split(/\r?\n/).map(line=>{
+const srcLines=String(text).split(/\r?\n/);
+const lines=srcLines.map((line,idx)=>{
 for(const a of NOTICE_HEADER_COURSE_ALIASES){
 if(a.re.test(line))return a.course;
 }
@@ -3976,8 +4000,41 @@ if(/\d\s*만/.test(l)){
 const hhmm=/(^|[\s~,/])(0[5-9]|1\d|2[01])([0-5]\d)(?=[\s~,/]|$)/g;
 l=l.replace(hhmm,'$\x31$\x32\x3a$\x33').replace(hhmm,'$\x31$\x32\x3a$\x33');
 }
+if(!/\d\s*만/.test(l)&&!/\d{1,2}:\d{2}/.test(l)&&!/\d{1,2}\s*월\s*\d{1,2}|\d{1,2}\s*[\/.]\s*\d{1,2}/.test(l)&&
+/(?:습니다|니다|바랍니다|드립니다)[.!~\s]*$/.test(l))return'';
+const remainAll=l.match(/^\s*잔여\s*타임\s*(?:특가)?\s*[:：]?\s*(\d+(?:\.\d+)?)\s*만\s*원?\s*$/);
+if(remainAll){
+let k=idx-1;
+while(k>=0&&!srcLines[k].trim())k--;
+const part=k>=0?srcLines[k].match(/^[\s\-•·*▶▷]*([1-3])\s*부\s*$/):null;
+return(part?part[1]+'\ubd80 ':'\uc804\ud0c0\uc784 ')+remainAll[1]+'\ub9cc';
+}
+if(/^\s*[(（][^()（）]*(?:미운영|운영|휴장)[^()（）]*[)）]\s*$/.test(l))return'';
 return l;
 });
+const T='(?\x3a\\\x64{\x32}\x3a\\\x64{\x32}|(?\x3a\x30[\x35-\x39]|\x31\\\x64|\x32[\x30\x31])[\x30-\x35]\\\x64)';
+const timeOnlyRe=new RegExp('^\\\x73*[\uac00-\ud7a3\x41-\x5a\x61-\x7a]{\x30,\x38}\\\x73*(?\x3a'+T+'\\\x73*[\\\x2f,~\\\x73]\\\x73*)*'+T+'\\\x73*$');
+const isTimeOnly=s=>timeOnlyRe.test(s);
+const toColon=s=>s.replace(/(^|[\s~,/])(0[5-9]|1\d|2[01])([0-5]\d)(?=[\s~,/]|$)/g,'$\x31$\x32\x3a$\x33').replace(/(^|[\s~,/])(0[5-9]|1\d|2[01])([0-5]\d)(?=[\s~,/]|$)/g,'$\x31$\x32\x3a$\x33');
+for(let i=0;i<lines.length;i++){
+if(!isTimeOnly(lines[i]))continue;
+const group=[i];
+let j=i+1;
+while(j<lines.length&&(!lines[j].trim()||isTimeOnly(lines[j]))){if(lines[j].trim())group.push(j);j++;}
+if(j>=lines.length)break;
+const pm=lines[j].match(/^[\s→▶▷=\-:*·]*((?:현장|그린피|요금|가격|특가)?\s*\d+(?:\.\d+)?\s*만\s*원?)[\s★☆!.]*(?:\([^()]*\)[\s★☆!.]*)?$/);
+if(!pm){i=j-1;continue;}
+group.forEach(g=>{lines[g]=toColon(lines[g]).replace(/(\d{2}:\d{2})\s*\/\s*(?=\d{2}:\d{2})/g,'$\x31, ').replace(/\s+$/,'')+' '+pm[1].trim();});
+lines[j]='';
+i=j;
+}
+for(let i=0;i<lines.length;i++){
+if(!/^[\s★☆■□◆◇●○*\-\[(]*휴\s*장\s*(?:입니다|합니다|예정|일|안내)?[\s.!★☆■□◆◇●○*\])]*$/.test(lines[i]))continue;
+lines[i]='';
+let j=i-1;
+while(j>=0&&!lines[j].trim())j--;
+if(j>=0&&/^\s*\d{1,2}\s*[\/.]\s*\d{1,2}/.test(lines[j])&&!/\d\s*만/.test(lines[j]))lines[j]='';
+}
 return lines.join('\n');
 }
 function parseNoticeText(text){
@@ -5847,6 +5904,10 @@ if(rule.caddyType==='\x6e\x6f\x63\x61\x64\x64\x79'){
 if(!isNoCaddyTr(tr))return false;
 }else if(rule.caddyType==='\x63\x61\x64\x64\x79'){
 if(isNoCaddyTr(tr))return false;
+}
+if(rule.subCourse){
+const rowSub=noticeSubCourseOf(tr.dataset.fullRawText||'',false);
+if(rowSub&&rowSub.key!==rule.subCourse)return false;
 }
 return true;
 });
