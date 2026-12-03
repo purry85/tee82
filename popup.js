@@ -3527,6 +3527,7 @@ parsedTimes.push({h:curH,m:m,tMins:curH*60+m});
 }
 }
 if(parsedTimes.length>0){
+const ptSubCourse=noticeSubCourseOf(line,true);
 for(const pt of parsedTimes){
 const timeDesc=`${String(pt.h).padStart(2,'\x30')}:${String(pt.m).padStart(2,'\x30')}`;
 const autoParts=resolvePartsForTime(pt.tMins,pt.tMins,pendingParts);
@@ -3544,7 +3545,8 @@ slashBackPrice:null,
 caddyType:lineCaddyType||null,
 parts:autoParts,
 isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&pt.tMins<660)),
-rawLine:`${timeDesc} ${linePrice}\ub9cc`
+rawLine:`${timeDesc} ${linePrice}\ub9cc`,
+...(ptSubCourse?{subCourse:ptSubCourse.key,subCourseLabel:ptSubCourse.label}:{})
 });
 }
 continue;
@@ -3979,6 +3981,12 @@ if(re.test(s))return c;
 }
 return null;
 }
+function noticeRowSubCourseOf(text){
+const s=String(text||'');
+const found=NOTICE_SUB_COURSES.filter(c=>
+new RegExp('(?\x3a^|[\\\x73(\\[\u25b6\u00b7,\x2f])(?\x3a'+c.re+')(?\x3a\\\x73*\ucf54\uc2a4)?(?=$|[\\\x73)\\],\x2f\u00b7]|\\\x64)','\x69').test(s));
+return found.length===1?found[0]:null;
+}
 function attachNoticeSubCourse(rule){
 if(rule&&!rule.subCourse&&rule.rawLine){
 const c=noticeSubCourseOf(rule.rawLine,true);
@@ -4199,6 +4207,7 @@ if(!isCourseMatch(incoming.course,existing.course))return false;
 const isExistingMeal=existing.type==='\x6d\x65\x61\x6c'||(existing.isMeal&&(existing.price===null||existing.price===undefined));
 const isIncomingMeal=incoming.type==='\x6d\x65\x61\x6c'||(incoming.isMeal&&(incoming.price===null||incoming.price===undefined));
 if(isExistingMeal!==isIncomingMeal)return false;
+if(existing.subCourse&&incoming.subCourse&&existing.subCourse!==incoming.subCourse)return false;
 const eCaddy=existing.caddyType||'\x61\x6e\x79';
 const iCaddy=incoming.caddyType||'\x61\x6e\x79';
 if(eCaddy!=='\x61\x6e\x79'&&iCaddy!=='\x61\x6e\x79'&&eCaddy!==iCaddy)return false;
@@ -4720,7 +4729,7 @@ const timeDesc=(r.startMins===r.endMins)
 ?`${startH}\uc2dc\ub300`
 :`${String(startH).padStart(2,'\x30')}:${String(startM).padStart(2,'\x30')} ~ ${String(endH).padStart(2,'\x30')}:${String(endM).padStart(2,'\x30')}`;
 const mealSfx=r.isMeal?' [\uc2dd\uc0ac\ud3ec\ud568]':'';
-lines.push(`${r.date?`${r.date} `:''}${timeDesc} : ${r.price}\ub9cc${r.slashBackPrice?` / ${r.slashBackPrice}\ub9cc`:''}${mealSfx}`);
+lines.push(`${r.date?`${r.date} `:''}${r.subCourseLabel?`${r.subCourseLabel} `:''}${timeDesc} : ${r.price}\ub9cc${r.slashBackPrice?` / ${r.slashBackPrice}\ub9cc`:''}${mealSfx}`);
 }else if(r.type==='\x64\x69\x73\x63\x6f\x75\x6e\x74'){
 const mealSfx=r.isMeal?' [\uc2dd\uc0ac\ud3ec\ud568]':'';
 lines.push(`\ucd94\uac00 \ud560\uc778: -${r.discount}\ub9cc (${r.parts?r.parts.desc:'\uc804\ubd80'})${mealSfx}`);
@@ -5349,6 +5358,20 @@ updateManualNoticeHint();
 itemEl.appendChild(badgeEl);
 itemEl.appendChild(courseInput);
 itemEl.appendChild(dateInput);
+if(rule.subCourse&&rule.subCourseLabel){
+const subEl=document.createElement('\x73\x70\x61\x6e');
+subEl.className='\x72\x75\x6c\x65-\x69\x74\x65\x6d-\x73\x75\x62\x63\x6f\x75\x72\x73\x65';
+subEl.textContent=rule.subCourseLabel;
+subEl.title=`${rule.subCourseLabel} \ucf54\uc2a4 \ud2f0\ud0c0\uc784\uc5d0\ub9cc \uc801\uc6a9 (\ud074\ub9ad\ud558\uba74 \ucf54\uc2a4 \uad6c\ubd84 \ud574\uc81c)`;
+subEl.style.cssText='\x66\x6c\x65\x78-\x73\x68\x72\x69\x6e\x6b\x3a\x30;\x66\x6f\x6e\x74-\x73\x69\x7a\x65\x3a\x31\x30\x70\x78;\x66\x6f\x6e\x74-\x77\x65\x69\x67\x68\x74\x3a\x37\x30\x30;\x63\x6f\x6c\x6f\x72\x3a\x23\x30\x34\x37\x38\x35\x37;\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a\x23\x45\x43\x46\x44\x46\x35;\x62\x6f\x72\x64\x65\x72\x3a\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x41\x37\x46\x33\x44\x30;\x62\x6f\x72\x64\x65\x72-\x72\x61\x64\x69\x75\x73\x3a\x34\x70\x78;\x70\x61\x64\x64\x69\x6e\x67\x3a\x32\x70\x78 \x34\x70\x78;\x63\x75\x72\x73\x6f\x72\x3a\x70\x6f\x69\x6e\x74\x65\x72;\x77\x68\x69\x74\x65-\x73\x70\x61\x63\x65\x3a\x6e\x6f\x77\x72\x61\x70;';
+subEl.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
+rule.subCourse=null;
+rule.subCourseLabel='';
+subEl.remove();
+markManualNoticeModified();
+});
+itemEl.appendChild(subEl);
+}
 itemEl.appendChild(timeInput);
 itemEl.appendChild(caddySelect);
 itemEl.appendChild(priceInput);
@@ -5466,6 +5489,8 @@ discount:r.discount,
 isMeal:Boolean(r.isMeal||r.type==='\x6d\x65\x61\x6c'),
 parts:r.parts,
 caddyType:r.caddyType||null,
+subCourse:r.subCourse||null,
+subCourseLabel:r.subCourseLabel||'',
 rawLine:r.rawLine,
 fullNoticeText:cleanText
 }));
@@ -5906,7 +5931,7 @@ if(!isNoCaddyTr(tr))return false;
 if(isNoCaddyTr(tr))return false;
 }
 if(rule.subCourse){
-const rowSub=noticeSubCourseOf(tr.dataset.fullRawText||'',false);
+const rowSub=noticeRowSubCourseOf(tr.dataset.fullRawText||'');
 if(rowSub&&rowSub.key!==rule.subCourse)return false;
 }
 return true;

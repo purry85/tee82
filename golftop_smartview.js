@@ -3641,6 +3641,21 @@
         return { success: true, buttonCount: count };
     }
     
+    // 간격 보정(collapseTopMiddleGap)·우측 늘리기로 넣은 고정 높이/여백만 되돌림 (재배치 전 초기화용)
+    function gtpResetGapCollapse() {
+        document.querySelectorAll('[data-gtp-gap-collapsed="true"]').forEach(el => {
+            ['height', 'min-height', 'max-height', 'overflow', 'overflow-y', 'padding-bottom', 'margin-bottom', 'padding-top', 'margin-top', 'display', 'transform', 'flex', 'position', 'z-index'].forEach(p => el.style.removeProperty(p));
+            delete el.dataset.gtpGapCollapsed;
+            delete el.dataset.gtpShift;
+            delete el.dataset.gtpGrowShift;
+            delete el.dataset.gtpGrowExtra;
+            delete el.dataset.gtpGrowMb;
+        });
+        const grid = document.getElementById('gtp_smart_regions_grid');
+        if (grid) { grid.style.removeProperty('height'); grid.style.setProperty('max-height', '340px', 'important'); delete grid.dataset.gtpDynamicMaxH; }
+        __gtpFitCol2Cache = null;
+    }
+    
     function restoreGolftopLayout() {
         console.log("[골프탑 스마트뷰] ↩️ 원래 순정 뷰 복원 시작...");
         applyGolftopResponsiveScale(false);
@@ -4156,8 +4171,16 @@
                 const ch = window.innerHeight || 0;
                 // 가로가 그대로여도 세로가 크게 바뀌면(창 높이 조절) 골프장 선택 칸 높이를 다시 맞춤
                 if (Math.abs(cw - __gtp_last_client_width) < 4 && Math.abs(ch - (window.__gtp_last_client_height || 0)) < 30) return;
+                const widthChanged = Math.abs(cw - __gtp_last_client_width) >= 4;
                 __gtp_last_client_width = cw;
                 window.__gtp_last_client_height = ch;
+                // ★ 가로 폭이 바뀌면(모바일 분할화면 전환 등) 예전 폭 기준으로 고정해 둔 높이/여백을 모두 지우고 처음처럼 다시 배치
+                //   (안 지우면 칸 사이가 벌어지고 골프장 선택 칸이 예약신청란을 덮어 신청란이 안 보임)
+                if (widthChanged) {
+                    gtpResetGapCollapse();
+                    safeRunOptimization();
+                    return;
+                }
                 collapseTopMiddleGap(__gtp_cached_row, null, __gtp_cached_resv_blocks);
                 optimizeGolftopRightColumn(__gtp_cached_row);
                 applyGolftopResponsiveScale(false);
