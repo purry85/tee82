@@ -7520,6 +7520,25 @@ break;
 }
 return allCardsOrdered;
 };
+if(sortedGroupKeys.length>0&&!shouldStopRegistration){
+try{
+const firstGroup=courseGroups[sortedGroupKeys[0]];
+const firstCat=(firstGroup.roomType==='\uc591\ub3c4')?'\uc591\ub3c4':'\uc870\uc778';
+if(isEditPage()||isDetailPage()){
+await _0x1067(firstCat);
+await _0x100c(350);
+}
+if(_0x103f()){
+console.log("[\uc120\ud0dd\ub9ac\uc14b] \uc0c8\ub85c \uc2dc\uc791\x3a \ubaa9\ub85d \ud654\uba74\uc5d0\uc11c \ub4a4\ub85c \x31\ud68c \uc774\ub3d9 \ud6c4 '\ub0b4\uac00 \ub4f1\ub85d\ud55c \uc0c1\ud488 \ub0b4\uc5ed' \ub2e4\uc2dc \uc9c4\uc785");
+await _0x1066();
+for(let w=0;w<20&&_0x103f();w++)await _0x100c(150);
+await _0x100c(300);
+}
+if(!shouldStopRegistration)await _0x1041(firstCat);
+}catch(e){
+console.warn('[\uc120\ud0dd\ub9ac\uc14b] \ubaa9\ub85d \uc0c8\ub85c \uc9c4\uc785 \uc911 \uc624\ub958 (\uae30\uc874 \ubc29\uc2dd\uc73c\ub85c \uacc4\uc18d)',e);
+}
+}
 for(const groupKey of sortedGroupKeys){
 if(shouldStopRegistration)break;
 const group=courseGroups[groupKey];

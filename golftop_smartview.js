@@ -2772,7 +2772,7 @@
     function applyGolftopResponsiveScale(resetZoomOnly = false) {
         if (!document.body || !document.body.classList.contains('gtp-smart-layout-active')) {
             if (document.body) {
-                document.body.style.removeProperty('zoom');
+                document.body.style.removeProperty('zoom'); document.body.style.removeProperty('height');
                 document.body.style.removeProperty('width');
                 document.body.style.removeProperty('min-width');
                 document.body.style.removeProperty('max-width');
@@ -2793,7 +2793,7 @@
                 document.body.style.removeProperty('min-width');
                 document.body.style.removeProperty('max-width');
             }
-            document.body.style.removeProperty('zoom');
+            document.body.style.removeProperty('zoom'); document.body.style.removeProperty('height');
             return;
         }
     
@@ -2807,11 +2807,13 @@
             document.body.style.setProperty('min-width', designW + 'px', 'important');
             document.body.style.setProperty('max-width', designW + 'px', 'important');
             document.body.style.setProperty('zoom', scale.toFixed(4), 'important');
+            // 골프탑 body 는 화면 높이만큼의 스크롤 상자 → zoom 으로 줄면 아래가 비고 내용이 잘림. 줄인 비율만큼 키워 화면 높이를 꽉 채움
+            document.body.style.setProperty('height', 'calc(100vh / ' + scale.toFixed(4) + ')', 'important');
         } else {
             document.body.style.removeProperty('width');
             document.body.style.removeProperty('min-width');
             document.body.style.removeProperty('max-width');
-            document.body.style.removeProperty('zoom');
+            document.body.style.removeProperty('zoom'); document.body.style.removeProperty('height');
         }
     }
     
