@@ -5801,6 +5801,9 @@ break;
 }
 }
 }
+const isGzFixedPrepaid=[rowGolf,rowRawGolf,rowGolfmonGolf].some(n=>/^골프존(?:카운티)?[_-]?(?:진천|천안|화랑)(?:cc)?$/i.test(String(n||'').replace(/\s+/g,'')));
+const gzForcedPrepaid=rowPrepaidAmount<=0&&isGzFixedPrepaid&&!hasSlashFee;
+if(gzForcedPrepaid)rowPrepaidAmount=1;
 const hasPrepaidDeposit=rowPrepaidAmount>0;
 const prepaidAddAmount=rowPrepaidAmount;
 const partNumForCache=typeof getTimePartNumber==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?getTimePartNumber(rowTime):'';
@@ -5934,7 +5937,7 @@ cells[4].textContent=finalFeeStr;
 const discount=(matchedRule.discount!==null&&matchedRule.discount!==undefined&&!isNaN(Number(matchedRule.discount)))?Number(matchedRule.discount):0;
 const origTotal=parseFloat(tr.dataset.origTotalFee||tr.dataset.origBaseFee||tr.dataset.baseFee)||0;
 let origFrontPrice=origTotal;
-if(hasPrepaidDeposit){
+if(hasPrepaidDeposit&&!gzForcedPrepaid){
 origFrontPrice=Math.max(0,origTotal-prepaidAddAmount);
 }else if(hasSlashFee&&slashBackVal>0){
 origFrontPrice=parseFloat(tr.dataset.origSlashFrontVal||tr.dataset.slashFrontVal)||Math.max(0,origTotal-slashBackVal);

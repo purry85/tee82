@@ -2121,10 +2121,20 @@
     /**
      * 예약 섹션의 첫 시작 라벨('신청구분', '예약/대기', '신청일자' 등) 정밀 탐색
      */
+    let __gtpResvLabelCache = null;
     function findReservationLabel() {
+        // ⚡ 성능: 지난번에 찾은 라벨이 아직 화면에 있으면 그대로 사용 (기간 조회 때 수만 개 칸을 다시 훑지 않게)
+        if (__gtpResvLabelCache && __gtpResvLabelCache.isConnected) return __gtpResvLabelCache;
+        const found = findReservationLabelScan_();
+        if (found) __gtpResvLabelCache = found;
+        return found;
+    }
+    function findReservationLabelScan_() {
+        // 레이아웃을 강제하지 않는 textContent 로 먼저 거름
+        const quick = (el, word) => { const q = el.textContent || ""; return q.length <= 40 && q.indexOf(word.charAt(0)) !== -1; };
         const all = Array.from(document.querySelectorAll('th, td, label, div, span, p, b, strong, dt, dd, button, a'))
             .filter(el => {
-                if (el.children.length > 2) return false;
+                if (el.children.length > 2 || !quick(el, '신')) return false;
                 const t = (el.innerText || el.textContent || '').trim().replace(/[\s\-_/]/g, '');
                 return t === '신청구분' || t.startsWith('신청구분');
             });
@@ -2132,6 +2142,7 @@
     
         const btns = Array.from(document.querySelectorAll('button, .btn, a, [role="button"], span'))
             .filter(el => {
+                if (!quick(el, '예')) return false;
                 const t = (el.innerText || el.textContent || '').trim().replace(/[\s\-_/]/g, '');
                 return t === '예약/대기' || t === '예약대기';
             });
@@ -2139,7 +2150,7 @@
     
         const dateLabels = Array.from(document.querySelectorAll('th, td, label, div, span, p, b, strong'))
             .filter(el => {
-                if (el.children.length > 2) return false;
+                if (el.children.length > 2 || !quick(el, '신')) return false;
                 const t = (el.innerText || el.textContent || '').trim().replace(/[\s\-_/]/g, '');
                 return t === '신청일자' || t.startsWith('신청일자');
             });
@@ -2246,6 +2257,15 @@
             el.style.setProperty('max-width', w === 'auto' ? 'none' : w, 'important');
         };
         const col2Cols = tables.map(t => Array.from(t.querySelectorAll('col'))[1]).filter(Boolean);
+        // ⚡ 성능: 폼 내용·화면 폭·배율이 같으면 지난번 측정값 그대로 사용 (측정은 화면 전체를 다시 계산하게 해서 기간 조회 때 매우 느림)
+        const cacheKey = pairs.length + '|' + (document.body.style.zoom || '') + '|' + pairs.map(p => (p.col2.textContent || '').replace(/\s+/g, '').length).join(',');
+        if (__gtpFitCol2Cache && __gtpFitCol2Cache.key === cacheKey) {
+            const pxC = __gtpFitCol2Cache.px;
+            pairs.forEach(p => { if (p.col2.style.width !== pxC) setW(p.col2, pxC); });
+            col2Cols.forEach(c => { if (c.style.width !== pxC) setW(c, pxC); });
+            gtpFitResvCol3(pairs, tables);
+            return;
+        }
         // 넓게 펼쳐서 줄바꿈 없는 상태로 측정
         pairs.forEach(p => setW(p.col2, '1400px'));
         col2Cols.forEach(c => setW(c, '1400px'));
@@ -2287,9 +2307,14 @@
             return;
         }
         const px = Math.ceil(Math.min(need, 1000)) + 'px';
+        __gtpFitCol2Cache = { key: cacheKey, px };
         pairs.forEach(p => setW(p.col2, px));
         col2Cols.forEach(c => setW(c, px));
-        // 3열(구장명)은 남는 폭 전부. 긴 이름은 줄바꿈
+        gtpFitResvCol3(pairs, tables);
+    }
+    let __gtpFitCol2Cache = null;
+    // 3열(구장명)은 남는 폭 전부. 긴 이름은 줄바꿈
+    function gtpFitResvCol3(pairs, tables) {
         pairs.forEach(p => {
             if (!p.col3) return;
             p.col3.style.setProperty('width', 'auto', 'important');
@@ -3170,21 +3195,24 @@
         const courseWrap = document.getElementById('gtp_smart_course_wrapper');
         const leftMustNotContain = [rowContainer, calBox, startEl, courseWrap].filter(Boolean);
     
-        const candidates = Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6, div, span, p, b, strong, caption, th, td'))
+        // ⚡ 성능: 골프탑 잔여타임 상자(.mm-timebox) 제목이 있으면 그것만 봄 (기간 조회 시 수만 개 칸을 훑지 않게)
+        const quickPool = document.querySelectorAll('.mm-timebox > h3, .mm-timebox > .card-title, .mm-timebox > h3 *');
+        const pool = quickPool.length ? quickPool : document.querySelectorAll('h1, h2, h3, h4, h5, h6, div, span, p, b, strong, caption, th, td');
+        const candidates = Array.from(pool)
             .filter(el => {
                 if (el.children.length > 4) return false;
                 // ⚡ 성능: 레이아웃을 강제하지 않는 textContent로 먼저 걸러냄 (기간 길게 조회 시 수천 개 td의 innerText 계산 방지)
                 const quickTxt = el.textContent || '';
                 if (quickTxt.length > 200 || quickTxt.indexOf('잔여타임') === -1) return false;
                 if (el.closest('#gtp_smart_filter_box, #gtp_smart_cal_box, .gtp-smart-col-detail, #gtp_smart_course_wrapper, .gtp-smart-resv-container')) return false;
-                const txt = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
+                const txt = ((quickPool.length ? el.textContent : (el.innerText || el.textContent)) || '').trim().replace(/\s+/g, ' ');
                 return /\[\d{4}-\d{2}-\d{2}\]/.test(txt) && txt.includes('잔여타임') && txt.length < 70;
             });
     
         let mainHdr = null;
         let otherHdr = null;
         for (const el of candidates) {
-            const txt = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
+            const txt = ((quickPool.length ? el.textContent : (el.innerText || el.textContent)) || '').trim().replace(/\s+/g, ' ');
             if (/외\s*잔여타임/.test(txt)) {
                 if (!otherHdr || otherHdr.contains(el)) otherHdr = el;
             } else {
@@ -4072,6 +4100,8 @@
         const keyEls = [__gtp_cached_course_col, __gtp_cached_row, __gtp_cached_date_col, __gtp_cached_detail_col].filter(Boolean);
         // 레이아웃 핵심 컨테이너를 포함하는(상위) 요소의 변경은 레이아웃 변경으로 간주
         if (keyEls.some(k => t === k || t.contains(k))) return false;
+        // 잔여타임 상자(제목·표·복사칸 통째로 다시 그림)와 공지 탭 내용은 데이터 변경 (기간 조회 때 전체 재배치 방지)
+        if (t.closest('.mm-timebox, .mm-tabcontent')) return true;
         // 구장 선택 영역 내부 변경은 레이아웃 변경 (구장 목록 재렌더링)
         if (__gtp_cached_course_col && __gtp_cached_course_col.contains(t)) return false;
         // 독립된 데이터 표(레이아웃 컨테이너를 포함하지 않는 표) 내부 변경
@@ -5726,6 +5756,8 @@
         '경남': 49, '사천': 56, '더골프': 61, '감포': 1, '구미': 50, '청통': 58, '선산': 28, '이든': 70, '영암45': 59,
         '드래곤': 55, '순천': 57, '선운': 5, '무주': 54
     };
+    // 선입금(만원)이 붙는 구장: 골프탑 표처럼 '현장 / 선입' 으로 보여 주고, 복사 문구도 [현장X+선입1만] 형식 (2026-12-03 사용자 요청)
+    const GTP_GZ_PREPAID = { 4: 1, 47: 1, 52: 1 }; // 진천, 천안, 화랑
     const GTP_GZ_CACHE_MS = 60 * 1000;
     const __gtpGzCache = new Map(); // 'YYYYMMDD|seq' -> { t, r }
     let __gtpGzBusy = '';
@@ -5846,12 +5878,17 @@
         if (!copyKey) { const rg = gtpGzRegionOf(name); copyKey = name + (rg ? ' [' + rg + ']' : ''); }
         return { trName, copyKey };
     }
-    function gtpGzCopyLine(ymd, t) {
+    function gtpGzCopyLine(ymd, t, pre) {
         const d = new Date(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8));
         const md = ymd.slice(4, 6) + '/' + ymd.slice(6, 8) + '(' + '일월화수목금토'[d.getDay()] + ')';
         const fee = gtpGzMan(t.amt4 || t.amt3 || t.amt2);
         const memo = [t.inwon && t.inwon !== '4인' ? t.inwon : '', t.caddie && t.caddie !== '캐디' ? t.caddie : '', t.hole && t.hole !== '18홀' ? t.hole : '', t.discount].filter(Boolean).join(' · ');
-        return md + ' ' + gtpGzHm(t.time) + ' ' + fee + (fee ? '[현장' + fee.replace('만', '') + ']' : '') + (memo ? ' ▶ ' + memo : '');
+        let price = fee + (fee ? '[현장' + fee.replace('만', '') + ']' : '');
+        if (fee && pre) {
+            const v = Math.round((parseFloat(fee) + pre) * 10) / 10;
+            price = v + '만[현장' + fee.replace('만', '') + '+선입' + pre + '만]';
+        }
+        return md + ' ' + gtpGzHm(t.time) + ' ' + price + (memo ? ' ▶ ' + memo : '');
     }
     // 골프탑에 시간이 하나도 없으면 상자 제목에 [타임리스트 복사] 버튼이 없음 → 같은 모양의 버튼을 만들어 줌
     //   (골프탑 복사와 같은 형식: 구장 [지역] 아래에 줄마다 날짜 시간 가격)
@@ -5922,6 +5959,7 @@
             const nDays = new Set(list.map(tYmd)).size;
             const failTxt = r.failed ? ' · ' + r.failed + '일 못 받음' : '';
             note = noteHtml('골프존카운티 실시간 잔여타임 <b>' + list.length + '팀</b>' + (multi ? ' (' + nDays + '일)' : '') + (hasGt ? ' (골프탑 표 외)' : ' · 골프탑 미등록') + failTxt + ' · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+            const pre = GTP_GZ_PREPAID[seq] || 0;
             list.forEach(t => {
                 const hm = gtpGzHm(t.time);
                 const ty = tYmd(t);
@@ -5933,10 +5971,10 @@
                 rows.push({
                     min: gtpGzOrdOfYmd(ty, hm),
                     html: '<tr class="gtp-gz-row real"' + (ci.trName ? ' name="' + gtpGzEsc(ci.trName) + '"' : '') +
-                        ' data-copy-key="' + gtpGzEsc(ci.copyKey) + '" data-copy="' + gtpGzEsc(gtpGzCopyLine(ty, t)) + '">' +
+                        ' data-copy-key="' + gtpGzEsc(ci.copyKey) + '" data-copy="' + gtpGzEsc(gtpGzCopyLine(ty, t, pre)) + '">' +
                         '<td>' + gtpGzEsc(name) + '</td>' +
                         '<td class="ac fb">' + gtpGzEsc(showTime) + '</td>' +
-                        '<td class="ac">' + fee + org + '</td>' +
+                        '<td class="ac">' + fee + org + (fee && pre ? ' / ' + pre + '만' : '') + '</td>' +
                         '<td class="ac">' + gtpGzEsc(t.course) + '</td>' +
                         '<td>' + memo + '</td>' +
                         '<td><a class="btn btn-success btn-xs" href="' + tUrl + '" target="_blank" rel="noopener" title="골프존카운티 예약 화면 열기">골프존</a></td>' +
@@ -6026,6 +6064,66 @@
         } catch (e) {}
     })();
     // ===== [글씨 굵기 정리 기능 끝] =====
+    
+    // ===== [속도 측정 기능 시작] =====
+    // =====================================================================
+    // 속도 측정 (개발용, 평소에는 꺼져 있음)
+    //   골프탑 페이지 콘솔에서 localStorage.setItem('gtp_perf','1') 후 새로고침하면
+    //   스마트뷰 주요 함수/변화감지 처리 시간이 30ms 이상일 때 콘솔에 '[SV perf]' 로 남김
+    //   끄기: localStorage.removeItem('gtp_perf')
+    // =====================================================================
+    (function gtpPerfStart() {
+        try {
+            if (localStorage.getItem('gtp_perf') !== '1') return;
+            const log = (name, ms) => { if (ms >= 30) console.log('[SV perf] ' + name + ' ' + Math.round(ms) + 'ms'); };
+            const wrap = (name, fn) => {
+                if (typeof fn !== 'function' || fn.__gtpPerf) return fn;
+                const w = function () {
+                    const t0 = performance.now();
+                    const r = fn.apply(this, arguments);
+                    if (r && typeof r.then === 'function') {
+                        r.then(() => log(name + ' (async)', performance.now() - t0), () => {});
+                    } else {
+                        log(name, performance.now() - t0);
+                    }
+                    return r;
+                };
+                w.__gtpPerf = true;
+                return w;
+            };
+            try { syncGolftopCourseButtonHighlights = wrap('하이라이트동기화', syncGolftopCourseButtonHighlights); } catch (e) {}
+            try { optimizeGolftopRightColumn = wrap('우측영역재배치', optimizeGolftopRightColumn); } catch (e) {}
+            try { optimizeGolftopLayout = wrap('전체레이아웃', optimizeGolftopLayout); } catch (e) {}
+            try { applyGolftopResponsiveScale = wrap('배율적용', applyGolftopResponsiveScale); } catch (e) {}
+            try { collapseTopMiddleGap = wrap('상하간격정리', collapseTopMiddleGap); } catch (e) {}
+            try { compactGolftopReservationForm = wrap('예약폼정리', compactGolftopReservationForm); } catch (e) {}
+            try { findRightTimePanels = wrap('우측패널찾기', findRightTimePanels); } catch (e) {}
+            try { gtpGzCheck = wrap('골프존확인', gtpGzCheck); } catch (e) {}
+            // 이후 만들어지는 MutationObserver 콜백 시간
+            const MO = window.MutationObserver;
+            window.MutationObserver = function (cb) {
+                const src = String(cb).replace(/\s+/g, ' ').slice(0, 70);
+                return new MO(function (m, o) {
+                    const t0 = performance.now();
+                    try { return cb.call(this, m, o); } finally { log('변화감지[' + m.length + '건] ' + src, performance.now() - t0); }
+                });
+            };
+            window.MutationObserver.prototype = MO.prototype;
+            // 타이머 콜백 중 오래 걸린 것
+            const ST = window.setTimeout;
+            window.setTimeout = function (fn, ms) {
+                if (typeof fn !== 'function') return ST.apply(window, arguments);
+                const src = String(fn).replace(/\s+/g, ' ').slice(0, 70);
+                const rest = Array.prototype.slice.call(arguments, 2);
+                return ST.call(window, function () {
+                    const t0 = performance.now();
+                    try { return fn.apply(this, rest); } finally { log('타이머 ' + src, performance.now() - t0); }
+                }, ms);
+            };
+            console.log('[SV perf] 측정 켜짐');
+        } catch (e) {}
+    })();
+    // ===== [속도 측정 기능 끝] =====
 
     // ===================== 원본 스마트뷰 끝 =====================
 
