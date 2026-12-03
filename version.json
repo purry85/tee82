@@ -1,9 +1,10 @@
 {
-    "version":  "4.6.5",
+    "version":  "4.6.6",
     "releaseDate":  "2026-12-03",
-    "title":  "v4.6.5 주요 기능 개선",
+    "title":  "4.6.6",
     "releaseNotes":  [
-                         "- 3일내 기상정보는 기상청 초단기예보로 변경."
+                         "- 3일내 기상정보는 기상청 초단기예보로 변경",
+                         "- 레이아웃 조정"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

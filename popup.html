@@ -5010,7 +5010,25 @@
         #coursePriceModal .course-price-chip { border-color: #E2E8F0; border-radius: 8px; background: #F8FAFC; box-shadow: none; }
         #coursePriceModal .course-price-chip .adj-val-minus { color: #2F7CF6; }
         /* 특정구장 입력칸이 넘쳐서 [+ 추가] 버튼이 잘리던 문제 */
-        #coursePriceModal #inputNewCourseName, #coursePriceModal #inputNewCourseDate, #coursePriceModal #inputNewCourseDiff { min-width: 0; width: 0; }
+        #coursePriceModal #inputNewCourseName, #coursePriceModal #inputNewCourseDate, #coursePriceModal #inputNewCourseDiff { min-width: 0; width: auto; box-sizing: border-box; }
+        /* 가장 좁은 화면 기준 줄맞춤 (2026-12-03) */
+        #coursePriceModal .prepaid-modal-card, #noticeModal .notice-modal-card { width: calc(100% - 20px); box-sizing: border-box; }
+        #coursePriceModal .cp-add-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 6px; margin-bottom: 6px; }
+        #coursePriceModal .cp-part-grid { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; gap: 6px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 7px; padding: 5px 8px; font-size: 10px; }
+        #coursePriceModal .cp-part-grid label { display: flex; align-items: center; gap: 3px; cursor: pointer; font-weight: 700; color: #1E293B; white-space: nowrap; min-width: 0; }
+        #coursePriceModal .cp-part-grid small { font-size: 9px; font-weight: 600; color: #94A3B8; overflow: hidden; text-overflow: ellipsis; }
+        #coursePriceModal .cp-footer { flex-direction: column; align-items: stretch; gap: 8px; }
+        #coursePriceModal .cp-footer-top { display: flex; align-items: center; gap: 8px; }
+        #coursePriceModal .cp-footer-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; }
+        #coursePriceModal .cp-footer-btns button { white-space: nowrap; padding: 8px 10px; margin: 0; }
+        #noticeModal .nt-btn-grid { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 5px; }
+        #noticeModal .nt-btn-grid button { justify-content: center; white-space: nowrap; padding: 6px 6px !important; }
+        #noticeModal .active-notice-chip { max-width: 100%; box-sizing: border-box; align-items: flex-start; }
+        #noticeModal .active-notice-chip .chip-content { min-width: 0; line-height: 1.45; }
+        #noticeModal .active-notice-chip .chip-content > span { white-space: nowrap; }
+        #noticeModal .active-notice-chip .chip-del-btn { flex: none; }
+        #noticeModal .notice-modal-footer button { white-space: nowrap; }
+        #noticeModal .manual-notice-add-bar #manualNoticeTime { width: 96px !important; flex: none; }
 
         /* ===== 하단(빠른 메뉴 · 푸터 · 회원 정보) 심플 테마 ===== */
         .action-list-toggle {
@@ -5507,6 +5525,15 @@
         #multiPlatformModal .mp-start { border: none; color: #fff; border-radius: 8px; padding: 6px 16px; font-size: 11.5px; font-weight: 800; cursor: pointer;
             background: linear-gradient(90deg, #10B981, #0EA5E9 60%, #3B82F6); box-shadow: 0 6px 14px -6px rgba(16, 185, 129, 0.45); }
         #multiPlatformModal .mp-start:hover { filter: brightness(1.05); }
+            /* ===== 정렬바: 가장 좁은 화면 기준 윗줄 4칸(전체선택·구장명·시간순·선택만 남기기), 아랫줄 2칸(선티지정·글마감/삭제) (2026-12-03) ===== */
+        .sort-control-bar { display: flex !important; flex-wrap: wrap !important; gap: 4px; padding: 4px !important; }
+        .sort-control-bar > label, .sort-control-bar > button { flex: 1 1 auto; }
+        .sort-control-bar > #btnSortTime { flex-grow: 1.4; }
+        .sort-control-bar > #btnBatchToggleSeonti, .sort-control-bar > #btnOpenSoldOutTextModal { flex: 1 1 calc(50% - 2px) !important; }
+        .sort-control-bar .sort-bar-label, .sort-control-bar .sort-bar-divider { display: none !important; }
+        .sort-control-bar > label, .sort-control-bar > button { display: flex !important; align-items: center; justify-content: center; gap: 3px; margin: 0 !important; min-width: 0; height: 24px; box-sizing: border-box; padding: 0 4px !important; font-size: 9.5px !important; white-space: nowrap; overflow: hidden; }
+        .sort-control-bar > label input[type="checkbox"] { width: 12px; height: 12px; margin: 0; flex: none; }
+        .sort-control-bar .sort-btn-arrow { font-size: 9.5px; }
     </style>
 </head>
 <body>
@@ -5699,35 +5726,38 @@
                     <span>기준시간</span>
                 </button>
             </div>
-            <!-- 부제별 맞춤 기준시간 설정 박스 -->
-            <div id="boxPartTargetTime" style="display: none; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 10px; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap;">
-                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                    <span style="font-weight: 800; color: #1E293B;">기준시간:</span>
-                    <label style="display: flex; align-items: center; gap: 2px; font-weight: 600; color: #334155;">
-                        1부
-                        <select id="selTargetTimePart1" style="font-size: 10px; padding: 1.5px 3px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #1E40AF;">
+            <!-- 부제별 맞춤 기준시간 설정 박스 (가장 좁은 화면 기준: 윗줄 제목+버튼, 아랫줄 1·2·3부 3칸 균등) -->
+            <div id="boxPartTargetTime" style="display: none; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 10px; flex-direction: column; gap: 5px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                    <span style="font-weight: 800; color: #1E293B;">기준시간 <span style="font-weight: 600; color: #94A3B8; font-size: 9px;">기본 08:00 · 11:00 · 첫 타임</span></span>
+                    <button type="button" id="btnApplyPartTargetTimes" style="background: #4F46E5; color: white; border: none; border-radius: 4px; padding: 2.5px 8px; font-size: 9.5px; font-weight: 700; cursor: pointer; white-space: nowrap;">즉시 재선택</button>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;">
+                    <label style="display: flex; align-items: center; gap: 3px; font-weight: 700; color: #334155; min-width: 0;">
+                        <span style="flex: none;">1부</span>
+                        <select id="selTargetTimePart1" style="flex: 1; min-width: 0; width: 100%; font-size: 10px; padding: 2px 2px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #1E40AF; background: #fff;">
                             <option value="07:00">07:00</option>
                             <option value="07:30">07:30</option>
-                            <option value="08:00" selected>08:00 (기본)</option>
+                            <option value="08:00" selected>08:00</option>
                             <option value="08:30">08:30</option>
                             <option value="09:00">09:00</option>
                         </select>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 2px; font-weight: 600; color: #334155;">
-                        2부
-                        <select id="selTargetTimePart2" style="font-size: 10px; padding: 1.5px 3px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #92400E;">
+                    <label style="display: flex; align-items: center; gap: 3px; font-weight: 700; color: #334155; min-width: 0;">
+                        <span style="flex: none;">2부</span>
+                        <select id="selTargetTimePart2" style="flex: 1; min-width: 0; width: 100%; font-size: 10px; padding: 2px 2px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #92400E; background: #fff;">
                             <option value="10:30">10:30</option>
-                            <option value="11:00" selected>11:00 (기본)</option>
+                            <option value="11:00" selected>11:00</option>
                             <option value="11:30">11:30</option>
                             <option value="12:00">12:00</option>
                             <option value="12:30">12:30</option>
                             <option value="13:00">13:00</option>
                         </select>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 2px; font-weight: 600; color: #334155;">
-                        3부
-                        <select id="selTargetTimePart3" style="font-size: 10px; padding: 1.5px 3px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #6B21A8;">
-                            <option value="earliest" selected>가장 빠른 타임</option>
+                    <label style="display: flex; align-items: center; gap: 3px; font-weight: 700; color: #334155; min-width: 0;">
+                        <span style="flex: none;">3부</span>
+                        <select id="selTargetTimePart3" style="flex: 1; min-width: 0; width: 100%; font-size: 10px; padding: 2px 2px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #6B21A8; background: #fff;">
+                            <option value="earliest" selected>첫 타임</option>
                             <option value="16:30">16:30</option>
                             <option value="17:00">17:00</option>
                             <option value="17:30">17:30</option>
@@ -5736,7 +5766,6 @@
                         </select>
                     </label>
                 </div>
-                <button type="button" id="btnApplyPartTargetTimes" style="background: #4F46E5; color: white; border: none; border-radius: 4px; padding: 2.5px 7px; font-size: 9.5px; font-weight: 700; cursor: pointer; white-space: nowrap;">즉시 재선택</button>
             </div>
             <!-- 예약/조인 알림 문자 실시간 감지 배너 -->
             <div id="soldOutSmartDetectBanner" style="display: none; background: linear-gradient(135deg, #FEF2F2, #FEE2E2); border: 1px solid #FECACA; border-radius: 6px; padding: 4px 8px; margin-bottom: 5px; align-items: center; justify-content: space-between; font-size: 10.5px; color: #991B1B;">
@@ -5999,7 +6028,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 4.6.5</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 4.6.6</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6206,32 +6235,24 @@
                 <button class="unmapped-modal-close" id="btnCloseCoursePriceModalX" title="닫기">&times;</button>
             </div>
             <div class="prepaid-modal-desc" style="line-height: 1.5;">
-                지정한 구장의 <strong>최종 금액</strong>에서 입력한 금액만큼<br><strong>자동 할인(-) 또는 가산(+)</strong>되어 변환됩니다.<br>
-                (부제별[1부/2부/3부] 및 <strong>적용 날짜(예: ~11/30, 12/1~, 11/20~11/30)</strong>를<br>각각 다르게 지정할 수 있습니다)
+                지정한 구장의 <strong>최종 금액</strong>에서 입력한 금액만큼 <strong>자동 할인(-) 또는 가산(+)</strong>됩니다.
+                <span style="display: block; margin-top: 2px; font-size: 10px; color: #94A3B8;">부제(1·2·3부)와 적용 날짜(~11/30, 12/1~, 11/20~11/30)를 따로 지정할 수 있습니다.</span>
             </div>
 
             <!-- 1. 단건 빠른 추가 영역 (구장명 + 날짜 + 가감액 + 부제 선택) -->
             <div style="background: white; padding: 8px 14px 6px 14px; border-bottom: 1px solid #E2E8F0;">
-                <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 6px;">
-                    <input type="text" id="inputNewCourseName" placeholder="구장명 (예: 비에이비스타)" style="flex: 1.8; padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
-                    <input type="text" id="inputNewCourseDate" placeholder="날짜 (~11/30, 12/1~)" title="날짜 조건 (예: ~11/30, 12/1~, 11/20~11/30, 11/30). 빈칸은 전체 날짜" style="flex: 1.4; padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
-                    <input type="text" id="inputNewCourseDiff" placeholder="가감 (-2, +1)" style="flex: 1.0; text-align: center; padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
+                <div class="cp-add-grid">
+                    <input type="text" id="inputNewCourseName" placeholder="구장명 (예: 비에이비스타)" style="grid-column: 1 / -1; padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
+                    <input type="text" id="inputNewCourseDate" placeholder="날짜 (빈칸=전체)" title="날짜 조건 (예: ~11/30, 12/1~, 11/20~11/30, 11/30). 빈칸은 전체 날짜" style="padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
+                    <input type="text" id="inputNewCourseDiff" placeholder="가감 (-2, +1)" style="text-align: center; padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
                     <button type="button" id="btnAddCoursePriceDiff" style="padding: 6px 12px; background: #2563EB; color: white; border: none; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;">+ 추가</button>
                 </div>
                 <!-- 부제 선택 체크박스 (1부: 05~09시, 2부: 10~16시, 3부: 16~21시) -->
-                <div style="display: flex; align-items: center; justify-content: space-between; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 5px; padding: 4px 10px; font-size: 10px;">
-                    <span style="font-weight: 700; color: #475569;">적용 부제:</span>
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <label style="display: flex; align-items: center; gap: 3px; cursor: pointer; font-weight: 600; color: #1E293B;" title="오전 05시 ~ 09시대 (10시 이전)">
-                            <input type="checkbox" id="chkCoursePart1" checked style="cursor: pointer;"> 1부 (05~09시)
-                        </label>
-                        <label style="display: flex; align-items: center; gap: 3px; cursor: pointer; font-weight: 600; color: #1E293B;" title="10시 ~ 16시대 이전">
-                            <input type="checkbox" id="chkCoursePart2" checked style="cursor: pointer;"> 2부 (10~16시)
-                        </label>
-                        <label style="display: flex; align-items: center; gap: 3px; cursor: pointer; font-weight: 600; color: #1E293B;" title="16시 ~ 21시대 (야간)">
-                            <input type="checkbox" id="chkCoursePart3" checked style="cursor: pointer;"> 3부 (16~21시)
-                        </label>
-                    </div>
+                <div class="cp-part-grid">
+                    <span style="font-weight: 700; color: #475569; white-space: nowrap;">부제</span>
+                    <label title="오전 05시 ~ 09시대 (10시 이전)"><input type="checkbox" id="chkCoursePart1" checked style="cursor: pointer;"> 1부 <small>05~09</small></label>
+                    <label title="10시 ~ 16시대 이전"><input type="checkbox" id="chkCoursePart2" checked style="cursor: pointer;"> 2부 <small>10~16</small></label>
+                    <label title="16시 ~ 21시대 (야간)"><input type="checkbox" id="chkCoursePart3" checked style="cursor: pointer;"> 3부 <small>16~21</small></label>
                 </div>
             </div>
 
@@ -6265,17 +6286,15 @@
             </div>
 
             <!-- 4. 하단 버튼 푸터 -->
-            <div class="prepaid-modal-footer">
-                <div style="display: flex; align-items: center; gap: 6px;">
-                    <div style="font-size: 10.5px; color: #6B7280;">
-                        등록된 구장: <strong id="coursePriceModalCountText" style="color: #2563EB;">0</strong>개
+            <div class="prepaid-modal-footer cp-footer">
+                <div class="cp-footer-top">
+                    <div style="font-size: 10.5px; color: #6B7280; white-space: nowrap;">
+                        등록된 구장 <strong id="coursePriceModalCountText" style="color: #2563EB;">0</strong>개
                     </div>
-                    <button type="button" id="btnClearCoursePriceAll" style="background: none; border: none; color: #EF4444; font-size: 10px; cursor: pointer; text-decoration: underline;">전체 삭제</button>
+                    <button type="button" id="btnClearCoursePriceAll" style="background: none; border: none; color: #EF4444; font-size: 10px; cursor: pointer; text-decoration: underline; white-space: nowrap; padding: 0;">전체 삭제</button>
+                    <button type="button" id="btnCopyAllCoursePriceRules" style="margin-left: auto; background: #EEF2FF; border: 1px solid #C7D2FE; color: #4338CA; border-radius: 5px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;" title="현재 등록된 구장 가격변경 목록 전체를 클립보드로 복사합니다">목록 전체 복사</button>
                 </div>
-                <div style="display: flex; gap: 6px; align-items: center;">
-                    <button type="button" id="btnCopyAllCoursePriceRules" style="background: #EEF2FF; border: 1px solid #C7D2FE; color: #4338CA; border-radius: 5px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 3px;" title="현재 등록된 구장 가격변경 목록 전체를 클립보드로 복사합니다">
-                        <span></span> 등록목록 전체 복사
-                    </button>
+                <div class="cp-footer-btns">
                     <button type="button" id="btnCancelCoursePriceModal" class="btn-dict-cancel">취소</button>
                     <button type="button" id="btnSaveCoursePriceModal" class="btn-dict-close" style="background: #2563EB;">저장 후 닫기</button>
                 </div>
@@ -6307,9 +6326,9 @@
             </div>
 
             <div class="notice-input-wrap">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <span style="font-size: 11px; color: #475569; font-weight: 700;">공지 텍스트 붙여넣기</span>
-                    <div style="display: flex; gap: 5px; align-items: center;">
+                <div style="margin-bottom: 6px;">
+                    <span style="display: block; font-size: 11px; color: #475569; font-weight: 700; margin-bottom: 5px;">공지 텍스트 붙여넣기</span>
+                    <div class="nt-btn-grid">
                         <input type="file" id="inputNoticeOcrImageFile" accept="image/*" style="display: none;">
                         <button type="button" id="btnNoticeOcrImage" style="background: #8B5CF6; border: 1px solid #7C3AED; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);" title="공지 표 이미지를 AI/OCR로 읽어와 시간대별 공지로 자동 변환합니다">이미지 판독</button>
                         <button type="button" id="btnSearchKakaoNotice" style="background: #2563EB; border: 1px solid #1D4ED8; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);" title="골프탑 공지방에서 수집된 최신 공지를 즉시 읽어와 추가합니다">검색</button>
@@ -6330,11 +6349,9 @@
 
             <!-- 수동 직접 지정 섹션 (구장선택, 날짜, 부제, 가격) -->
             <div class="manual-notice-section" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 7px; padding: 8px 10px; margin: 0 14px 10px 14px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <span style="font-size: 11px; font-weight: 700; color: #1E293B; display: flex; align-items: center; gap: 4px;">
-                        <span>공지 직접(수동) 추가</span>
-                    </span>
-                    <span style="font-size: 9.5px; color: #64748B;" id="manualNoticeStatusHint">텍스트 미인식 시 직접 지정</span>
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; margin-bottom: 6px;">
+                    <span style="font-size: 11px; font-weight: 700; color: #1E293B; white-space: nowrap;">공지 직접(수동) 추가</span>
+                    <span style="font-size: 9.5px; color: #64748B; min-width: 0;" id="manualNoticeStatusHint">텍스트 미인식 시 직접 지정</span>
                 </div>
 
                 <!-- 1행: 구장명 & 날짜 -->
@@ -6384,7 +6401,7 @@
                         </div>
                     </div>
                     <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
-                        <input type="text" id="manualNoticeDate" list="noticeDateSuggestions" placeholder="날짜 (예: 10.27 또는 전체)" style="width: 100%; box-sizing: border-box; padding: 5px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white;">
+                        <input type="text" id="manualNoticeDate" list="noticeDateSuggestions" placeholder="날짜 (10.27 / 전체)" style="width: 100%; box-sizing: border-box; padding: 5px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white;">
                     </div>
                 </div>
 
@@ -6395,13 +6412,13 @@
 
                 <!-- 2행: 직접 입력 추가 (시간, 금액, 추가 버튼) -->
                 <div class="manual-notice-add-bar" style="display: flex; gap: 5px; align-items: center;">
-                    <input type="text" id="manualNoticeTime" placeholder="시간 (11:27, 11:00~12:00, 전체)" style="width: 88px; box-sizing: border-box; padding: 5px 6px; font-size: 10px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white; text-align: center;" title="시간 직접 지정 (예: 11:27, 11:00~12:00, 17-18시대, 19시대, 전체)">
+                    <input type="text" id="manualNoticeTime" placeholder="시간 (11:27)" style="width: 88px; box-sizing: border-box; padding: 5px 6px; font-size: 10px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white; text-align: center;" title="시간 직접 지정 (예: 11:27, 11:00~12:00, 17-18시대, 19시대, 전체)">
                     <div id="manualNoticePartsContainer" style="display: none;">
                         <input type="checkbox" id="chkManualNoticePart1" checked>
                         <input type="checkbox" id="chkManualNoticePart2" checked>
                         <input type="checkbox" id="chkManualNoticePart3" checked>
                     </div>
-                    <input type="text" id="manualNoticePrice" placeholder="금액 (7만, 10/1, -2만, 식사포함)" style="flex: 1; min-width: 50px; box-sizing: border-box; padding: 5px 6px; font-size: 10.5px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white; text-align: center;">
+                    <input type="text" id="manualNoticePrice" placeholder="금액 (7만, -2만)" style="flex: 1; min-width: 50px; box-sizing: border-box; padding: 5px 6px; font-size: 10.5px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white; text-align: center;">
                     <button type="button" id="btnAddManualNoticeRule" style="background: #2563EB; color: white; border: none; border-radius: 5px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; height: 28px; transition: background 0.15s;" title="수동 공지 규칙을 항목으로 추가합니다">+ 추가</button>
                 </div>
             </div>
@@ -6483,7 +6500,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 4.6.5 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 4.6.6 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
