@@ -5571,6 +5571,146 @@
         } catch (e) {}
     })();
     // ===== [종합상황판 더 싼 인근타임 기능 끝] =====
+    
+    // ===== [골프존카운티 실시간 잔여타임 기능 시작] =====
+    // =====================================================================
+    // 골프존카운티 실시간 잔여타임 (2026-12-03)
+    //   골프탑에 '골프존_진천' 같은 골프존카운티 구장을 눌렀는데 잔여타임이 비어 있으면
+    //   골프존카운티 사이트(golfzoncounty.com)의 실제 티타임을 받아 같은 표에 보여 줌
+    //   - 받는 곳: /reserve/multiple/teetime/getList (골프존카운티 로그인 필요)
+    //   - 오토매티 백그라운드가 대신 받음 (메시지 'T82_GOLFZON_TEETIME'). 단독 스마트뷰에서는 동작 안 함
+    //   - 사용하는 크롬이 골프존카운티에 로그인되어 있지 않으면 '로그인 필요' 안내 줄을 보여 줌
+    // =====================================================================
+    // 골프탑 구장명(골프존_ 뒤) -> 골프존카운티 구장 번호(golfclubSeq)
+    const GTP_GZ_SEQ = {
+        '진천': 4, '천안': 47, '화랑': 52, '송도': 68, '안성H': 53, '안성W': 2, '이글몬트': 64, '오라': 3, '오라(제주)': 3,
+        '경남': 49, '사천': 56, '더골프': 61, '감포': 1, '구미': 50, '청통': 58, '선산': 28, '이든': 70, '영암45': 59,
+        '드래곤': 55, '순천': 57, '선운': 5, '무주': 54
+    };
+    const GTP_GZ_CACHE_MS = 60 * 1000;
+    const __gtpGzCache = new Map(); // 'YYYYMMDD|seq' -> { t, r }
+    let __gtpGzBusy = '';
+    
+    function gtpGzSeqOf(name) {
+        const n = String(name || '').replace(/\s+/g, '');
+        const m = n.match(/^골프존(?:카운티)?[_\-]?(.+)$/);
+        if (!m) return null;
+        const k = m[1];
+        if (GTP_GZ_SEQ[k]) return GTP_GZ_SEQ[k];
+        const base = k.replace(/\(.*\)$/, '');
+        return GTP_GZ_SEQ[base] || null;
+    }
+    function gtpGzEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function gtpGzMan(won) {
+        const v = Number(won) || 0;
+        if (!v) return '';
+        const m = Math.round(v / 1000) / 10;
+        return (m % 1 === 0 ? String(m) : m.toFixed(1)) + '만';
+    }
+    function gtpGzListUrl(ymd, seq) {
+        return 'https://www.golfzoncounty.com/reserve/teetime/list?selectTimeSection=&selectDate=' + ymd + '&golfclubSeqArr=' + seq + '&selectHoleCnt=&selectPersonCnt=&selectCaddieType=';
+    }
+    // 골프탑 잔여타임 상자(외 잔여타임 제외)와 제목의 날짜·구장
+    function gtpGzFindBox() {
+        for (const h of document.querySelectorAll('.mm-timebox h3, .mm-timebox .card-title')) {
+            const t = (h.textContent || '').replace(/\s+/g, ' ');
+            if (/외\s*잔여타임/.test(t)) continue;
+            const m = t.match(/\[(\d{4}-\d{2}-\d{2})\]\s*(.*?)\s*잔여타임/);
+            if (!m || !m[2]) continue;
+            const box = h.closest('.mm-timebox');
+            const tbody = box && box.querySelector('table tbody');
+            if (tbody) return { tbody, day: m[1], name: m[2].trim() };
+        }
+        return null;
+    }
+    function gtpGzHasRealRows(tbody) {
+        return Array.from(tbody.querySelectorAll('tr')).some(tr => !tr.classList.contains('gtp-gz-row') && /\d{1,2}:\d{2}/.test((tr.children[1] && tr.children[1].textContent) || ''));
+    }
+    function gtpGzFetch(ymd, seq) {
+        const ck = ymd + '|' + seq;
+        const c = __gtpGzCache.get(ck);
+        if (c && Date.now() - c.t < GTP_GZ_CACHE_MS) return Promise.resolve(c.r);
+        return new Promise(resolve => {
+            let done = false;
+            const fin = r => { if (done) return; done = true; if (r && (r.ok || r.login)) __gtpGzCache.set(ck, { t: Date.now(), r }); resolve(r); };
+            setTimeout(() => fin({ 'ok': false, 'reason': 'timeout' }), 15000);
+            try {
+                chrome.runtime.sendMessage({ 'type': 'T82_GOLFZON_TEETIME', 'date': ymd, 'seq': seq }, r => {
+                    const le = chrome.runtime.lastError;
+                    if (le || !r) fin({ 'ok': false, 'reason': le ? ('bg: ' + (le.message || le)) : 'no_bg' }); else fin(r);
+                });
+            } catch (e) { fin({ 'ok': false, 'reason': 'no_bg' }); }
+        });
+    }
+    function gtpGzRender(tbody, key, name, ymd, seq, r) {
+        const url = gtpGzListUrl(ymd, seq);
+        const note = (txt, color) => '<tr class="gtp-gz-row gtp-gz-note"><td colspan="6" style="text-align:center;font-size:11.5px;color:' + color + ';background:#F0FDF4;padding:5px 6px;">' + txt + '</td></tr>';
+        let html = '';
+        if (r && r.ok) {
+            const list = (r.times || []).slice().sort((a, b) => String(a.time).localeCompare(String(b.time)));
+            html += note('골프존카운티 실시간 잔여타임 <b>' + list.length + '팀</b> · 골프탑 미등록 · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+            list.forEach(t => {
+                const hm = String(t.time || '').replace(/^(\d{2})(\d{2})$/, '$1:$2');
+                const fee = gtpGzMan(t.amt4 || t.amt3 || t.amt2);
+                const org = Number(t.amt4Org) > Number(t.amt4) ? ' <s style="color:#94A3B8;font-weight:400;">' + gtpGzMan(t.amt4Org) + '</s>' : '';
+                const memo = [t.part, t.inwon, t.caddie, t.hole && t.hole !== '18홀' ? t.hole : '', t.discount].filter(Boolean).map(gtpGzEsc).join(' · ');
+                html += '<tr class="gtp-gz-row real">' +
+                    '<td>' + gtpGzEsc(name) + '</td>' +
+                    '<td class="ac fb">' + gtpGzEsc(hm) + '</td>' +
+                    '<td class="ac">' + fee + org + '</td>' +
+                    '<td class="ac">' + gtpGzEsc(t.course) + '</td>' +
+                    '<td>' + memo + '</td>' +
+                    '<td><a class="btn btn-success btn-xs" href="' + url + '" target="_blank" rel="noopener" title="골프존카운티 예약 화면 열기">골프존</a></td>' +
+                    '</tr>';
+            });
+            if (!list.length) html = note('골프존카운티에도 ' + gtpGzEsc(ymd.replace(/^(\d{4})(\d{2})(\d{2})$/, '$2/$3')) + ' 잔여타임이 없습니다 · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+        } else if (r && r.login) {
+            html = note('골프존카운티 잔여타임을 보려면 이 크롬에서 <a href="https://www.golfzoncounty.com/login" target="_blank" rel="noopener" style="color:#B45309;font-weight:800;">골프존카운티 로그인</a> 후 구장을 다시 눌러 주세요', '#92400E');
+        } else if (r && r.reason && r.reason !== 'no_bg') {
+            html = note('골프존카운티 잔여타임을 받지 못했습니다 (' + gtpGzEsc(String(r.reason).slice(0, 80)) + ') · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#991B1B');
+        } else {
+            return; // 오토매티 밖(단독 스마트뷰): 골프탑 원래 화면 그대로 둠
+        }
+        // 골프탑 '조회된 내용이 없습니다' 줄을 숨기고 골프존 줄을 넣음
+        Array.from(tbody.querySelectorAll('tr')).forEach(tr => { if (!tr.classList.contains('gtp-gz-row')) tr.style.display = 'none'; });
+        tbody.querySelectorAll('tr.gtp-gz-row').forEach(tr => tr.remove());
+        tbody.insertAdjacentHTML('beforeend', html);
+        tbody.dataset.gtpGzKey = key;
+    }
+    async function gtpGzCheck() {
+        try {
+            const b = gtpGzFindBox();
+            if (!b) return;
+            const seq = gtpGzSeqOf(b.name);
+            if (!seq) return;
+            const ymd = b.day.replace(/-/g, '');
+            const key = ymd + '|' + seq;
+            if (b.tbody.dataset.gtpGzKey === key && b.tbody.querySelector('tr.gtp-gz-row')) return; // 이미 표시함
+            if (gtpGzHasRealRows(b.tbody)) return; // 골프탑에 잔여타임이 있으면 그대로
+            if (__gtpGzBusy === key) return;
+            __gtpGzBusy = key;
+            const r = await gtpGzFetch(ymd, seq);
+            __gtpGzBusy = '';
+            const now = gtpGzFindBox();
+            if (!now || now.tbody !== b.tbody || now.day !== b.day || now.name !== b.name) return; // 그 사이 다른 구장을 고름
+            if (gtpGzHasRealRows(b.tbody)) return;
+            gtpGzRender(b.tbody, key, b.name, ymd, seq, r);
+        } catch (e) { __gtpGzBusy = ''; }
+    }
+    (function gtpGzStart() {
+        try {
+            if (!document.body || !/\/Manage\/Main/i.test(location.pathname)) return;
+            let timer = 0;
+            const kick = () => { clearTimeout(timer); timer = setTimeout(gtpGzCheck, 250); };
+            new MutationObserver(muts => {
+                // 골프존 줄을 넣은 우리 변경은 무시
+                if (muts.every(m => Array.from(m.addedNodes).every(n => n.nodeType !== 1 || (n.classList && n.classList.contains('gtp-gz-row'))))) return;
+                kick();
+            }).observe(document.body, { childList: true, subtree: true });
+            kick();
+        } catch (e) {}
+    })();
+    // ===== [골프존카운티 실시간 잔여타임 기능 끝] =====
 
     // ===================== 원본 스마트뷰 끝 =====================
 
