@@ -5642,47 +5642,139 @@
             } catch (e) { fin({ 'ok': false, 'reason': 'no_bg' }); }
         });
     }
+    function gtpGzHm(t) { return String(t || '').replace(/^(\d{2})(\d{2})$/, '$1:$2'); }
+    function gtpGzMinOf(hm) { const m = String(hm || '').match(/(\d{1,2}):(\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : -1; }
+    function gtpGzRegionOf(name) {
+        const k = String(name || '').replace(/\s+/g, '');
+        const td = Array.from(document.querySelectorAll('td[data-gf_place_seq]')).find(t => String(t.dataset.place_nm || '').replace(/\s+/g, '') === k);
+        const g = td && td.closest('.mm-place-group');
+        const h = g && g.querySelector('h3');
+        const m = h && (h.textContent || '').match(/\[?\s*([가-힣]+)\s*\]?/);
+        return m ? m[1] : '';
+    }
+    // [타임리스트 복사]용: 골프탑의 복사 기능은 상자 안 textarea 의 data-tr 이름을 가진 '보이는 줄'의
+    //   data-copy-key(구장 [지역]) / data-copy(12/04(금) 07:30 14만[현장14]) 를 모아 글을 만듦
+    //   → 골프존 줄에도 같은 속성을 붙이고, 골프탑 줄 사이에 시간 순서대로 끼워 넣어 함께 복사되게 함
+    function gtpGzCopyInfo(tbody, name) {
+        const box = tbody.closest('.mm-timebox');
+        const ta = box && box.querySelector('textarea[data-tr]');
+        const trName = ta ? ta.getAttribute('data-tr') : '';
+        const gtRow = Array.from(tbody.querySelectorAll('tr[data-copy-key]')).find(tr => !tr.classList.contains('gtp-gz-row'));
+        let copyKey = gtRow ? gtRow.getAttribute('data-copy-key') : '';
+        if (!copyKey) { const rg = gtpGzRegionOf(name); copyKey = name + (rg ? ' [' + rg + ']' : ''); }
+        return { trName, copyKey };
+    }
+    function gtpGzCopyLine(ymd, t) {
+        const d = new Date(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8));
+        const md = ymd.slice(4, 6) + '/' + ymd.slice(6, 8) + '(' + '일월화수목금토'[d.getDay()] + ')';
+        const fee = gtpGzMan(t.amt4 || t.amt3 || t.amt2);
+        const memo = [t.inwon && t.inwon !== '4인' ? t.inwon : '', t.caddie && t.caddie !== '캐디' ? t.caddie : '', t.hole && t.hole !== '18홀' ? t.hole : '', t.discount].filter(Boolean).join(' · ');
+        return md + ' ' + gtpGzHm(t.time) + ' ' + fee + (fee ? '[현장' + fee.replace('만', '') + ']' : '') + (memo ? ' ▶ ' + memo : '');
+    }
+    // 골프탑에 시간이 하나도 없으면 상자 제목에 [타임리스트 복사] 버튼이 없음 → 같은 모양의 버튼을 만들어 줌
+    //   (골프탑 복사와 같은 형식: 구장 [지역] 아래에 줄마다 날짜 시간 가격)
+    function gtpGzCopyText(text) {
+        const legacy = () => {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+            ta.remove(); return ok;
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true, () => legacy());
+        return Promise.resolve(legacy());
+    }
+    function gtpGzBoxCopyText(box) {
+        const ta = box.querySelector('textarea[data-tr]');
+        const head = ta ? (ta.getAttribute('data-head') || '') : '';
+        const groups = new Map();
+        Array.from(box.querySelectorAll('tbody tr[data-copy]')).forEach(tr => {
+            if (tr.style.display === 'none' || !tr.getClientRects().length) return;
+            const k = tr.getAttribute('data-copy-key') || '';
+            if (!groups.has(k)) groups.set(k, []);
+            groups.get(k).push(tr.getAttribute('data-copy'));
+        });
+        let txt = head;
+        groups.forEach((lines, k) => { txt += k + '\n' + lines.join('\n') + '\n\n'; });
+        return groups.size ? txt : '';
+    }
+    function gtpGzEnsureCopyBtn(tbody) {
+        const box = tbody.closest('.mm-timebox');
+        const h = box && box.querySelector('h3, .card-title');
+        if (!h || h.querySelector('a[onclick*="copy_text"], .gtp-gz-copy')) return;
+        if (!tbody.querySelector('tr.gtp-gz-row[data-copy]')) return;
+        const a = document.createElement('a');
+        a.setAttribute('type', 'button');
+        a.className = 'btn btn-warning btn-xs mm-tabbtn fr gtp-gz-copy';
+        a.tabIndex = -1;
+        a.textContent = ' 타임리스트 복사';
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const txt = gtpGzBoxCopyText(box);
+            if (!txt) return;
+            gtpGzCopyText(txt).then(ok => {
+                a.textContent = ok ? ' 복사됨 ✓' : ' 복사 실패';
+                setTimeout(() => { a.textContent = ' 타임리스트 복사'; }, 1500);
+            });
+        });
+        h.appendChild(a);
+    }
     function gtpGzRender(tbody, key, name, ymd, seq, r) {
         const url = gtpGzListUrl(ymd, seq);
-        const note = (txt, color) => '<tr class="gtp-gz-row gtp-gz-note"><td colspan="6" style="text-align:center;font-size:11.5px;color:' + color + ';background:#F0FDF4;padding:5px 6px;">' + txt + '</td></tr>';
-        let html = '';
+        const noteHtml = (txt, color) => '<tr class="gtp-gz-row gtp-gz-note"><td colspan="6" style="text-align:center;font-size:11.5px;color:' + color + ';background:#F0FDF4;padding:5px 6px;">' + txt + '</td></tr>';
         const hasGt = gtpGzHasRealRows(tbody);
+        let note = '';
+        const rows = []; // { min, html }
         if (r && r.ok) {
             // 골프탑 표에 이미 있는 시간은 빼고 보여 줌
             const gtTimes = new Set(Array.from(tbody.querySelectorAll('tr')).filter(tr => !tr.classList.contains('gtp-gz-row'))
                 .map(tr => ((tr.children[1] && tr.children[1].textContent) || '').trim()).filter(Boolean));
             const list = (r.times || []).slice().sort((a, b) => String(a.time).localeCompare(String(b.time)))
-                .filter(t => !gtTimes.has(String(t.time || '').replace(/^(\d{2})(\d{2})$/, '$1:$2')));
+                .filter(t => !gtTimes.has(gtpGzHm(t.time)));
             if (hasGt && !list.length) return;
-            html += note('골프존카운티 실시간 잔여타임 <b>' + list.length + '팀</b>' + (hasGt ? ' (골프탑 표 외)' : ' · 골프탑 미등록') + ' · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+            const ci = gtpGzCopyInfo(tbody, name);
+            note = noteHtml('골프존카운티 실시간 잔여타임 <b>' + list.length + '팀</b>' + (hasGt ? ' (골프탑 표 외)' : ' · 골프탑 미등록') + ' · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
             list.forEach(t => {
-                const hm = String(t.time || '').replace(/^(\d{2})(\d{2})$/, '$1:$2');
+                const hm = gtpGzHm(t.time);
                 const fee = gtpGzMan(t.amt4 || t.amt3 || t.amt2);
                 const org = Number(t.amt4Org) > Number(t.amt4) ? ' <s style="color:#94A3B8;font-weight:400;">' + gtpGzMan(t.amt4Org) + '</s>' : '';
                 const memo = [t.part, t.inwon, t.caddie, t.hole && t.hole !== '18홀' ? t.hole : '', t.discount].filter(Boolean).map(gtpGzEsc).join(' · ');
-                html += '<tr class="gtp-gz-row real">' +
-                    '<td>' + gtpGzEsc(name) + '</td>' +
-                    '<td class="ac fb">' + gtpGzEsc(hm) + '</td>' +
-                    '<td class="ac">' + fee + org + '</td>' +
-                    '<td class="ac">' + gtpGzEsc(t.course) + '</td>' +
-                    '<td>' + memo + '</td>' +
-                    '<td><a class="btn btn-success btn-xs" href="' + url + '" target="_blank" rel="noopener" title="골프존카운티 예약 화면 열기">골프존</a></td>' +
-                    '</tr>';
+                rows.push({
+                    min: gtpGzMinOf(hm),
+                    html: '<tr class="gtp-gz-row real"' + (ci.trName ? ' name="' + gtpGzEsc(ci.trName) + '"' : '') +
+                        ' data-copy-key="' + gtpGzEsc(ci.copyKey) + '" data-copy="' + gtpGzEsc(gtpGzCopyLine(ymd, t)) + '">' +
+                        '<td>' + gtpGzEsc(name) + '</td>' +
+                        '<td class="ac fb">' + gtpGzEsc(hm) + '</td>' +
+                        '<td class="ac">' + fee + org + '</td>' +
+                        '<td class="ac">' + gtpGzEsc(t.course) + '</td>' +
+                        '<td>' + memo + '</td>' +
+                        '<td><a class="btn btn-success btn-xs" href="' + url + '" target="_blank" rel="noopener" title="골프존카운티 예약 화면 열기">골프존</a></td>' +
+                        '</tr>'
+                });
             });
-            if (!list.length) html = note('골프존카운티에도 ' + gtpGzEsc(ymd.replace(/^(\d{4})(\d{2})(\d{2})$/, '$2/$3')) + ' 잔여타임이 없습니다 · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+            if (!list.length) note = noteHtml('골프존카운티에도 ' + gtpGzEsc(ymd.replace(/^(\d{4})(\d{2})(\d{2})$/, '$2/$3')) + ' 잔여타임이 없습니다 · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
         } else if (hasGt) {
             return; // 골프탑에 시간이 있으면 로그인/오류 안내는 띄우지 않음
         } else if (r && r.login) {
-            html = note('골프존카운티 잔여타임을 보려면 이 크롬에서 <a href="https://www.golfzoncounty.com/login" target="_blank" rel="noopener" style="color:#B45309;font-weight:800;">골프존카운티 로그인</a> 후 구장을 다시 눌러 주세요', '#92400E');
+            note = noteHtml('골프존카운티 잔여타임을 보려면 이 크롬에서 <a href="https://www.golfzoncounty.com/login" target="_blank" rel="noopener" style="color:#B45309;font-weight:800;">골프존카운티 로그인</a> 후 구장을 다시 눌러 주세요', '#92400E');
         } else if (r && r.reason && r.reason !== 'no_bg') {
-            html = note('골프존카운티 잔여타임을 받지 못했습니다 (' + gtpGzEsc(String(r.reason).slice(0, 80)) + ') · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#991B1B');
+            note = noteHtml('골프존카운티 잔여타임을 받지 못했습니다 (' + gtpGzEsc(String(r.reason).slice(0, 80)) + ') · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#991B1B');
         } else {
             return; // 오토매티 밖(단독 스마트뷰): 골프탑 원래 화면 그대로 둠
         }
-        // 골프탑에 시간이 없으면 '조회된 내용이 없습니다' 줄을 숨기고, 있으면 그 아래에 골프존 줄을 이어 붙임
+        // 골프탑에 시간이 없으면 '조회된 내용이 없습니다' 줄을 숨김
         if (!hasGt) Array.from(tbody.querySelectorAll('tr')).forEach(tr => { if (!tr.classList.contains('gtp-gz-row')) tr.style.display = 'none'; });
         tbody.querySelectorAll('tr.gtp-gz-row').forEach(tr => tr.remove());
-        tbody.insertAdjacentHTML('beforeend', html);
+        // 안내 줄은 맨 위, 골프존 줄은 골프탑 줄 사이에 시간 순서대로
+        tbody.insertAdjacentHTML('afterbegin', note);
+        const gtRows = Array.from(tbody.querySelectorAll('tr')).filter(tr => !tr.classList.contains('gtp-gz-row') && tr.style.display !== 'none')
+            .map(tr => ({ tr, min: gtpGzMinOf((tr.children[1] && tr.children[1].textContent) || '') })).filter(x => x.min >= 0);
+        rows.forEach(x => {
+            const before = gtRows.find(g => g.min > x.min);
+            if (before) before.tr.insertAdjacentHTML('beforebegin', x.html);
+            else tbody.insertAdjacentHTML('beforeend', x.html);
+        });
+        gtpGzEnsureCopyBtn(tbody);
         tbody.dataset.gtpGzKey = key;
     }
     async function gtpGzCheck() {
@@ -5712,7 +5804,7 @@
             const kick = () => { clearTimeout(timer); timer = setTimeout(gtpGzCheck, 250); };
             new MutationObserver(muts => {
                 // 골프존 줄을 넣은 우리 변경은 무시
-                if (muts.every(m => Array.from(m.addedNodes).every(n => n.nodeType !== 1 || (n.classList && n.classList.contains('gtp-gz-row'))))) return;
+                if (muts.every(m => Array.from(m.addedNodes).every(n => n.nodeType !== 1 || (n.classList && (n.classList.contains('gtp-gz-row') || n.classList.contains('gtp-gz-copy')))))) return;
                 kick();
             }).observe(document.body, { childList: true, subtree: true });
             kick();
