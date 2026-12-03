@@ -2766,6 +2766,20 @@
         return 1400;
     }
     
+    // applyGolftopResponsiveScale(false) 가 적용할 zoom 배율 (zoom 을 잠시 푼 상태에서 계산용)
+    function gtpExpectedLayoutScale() {
+        try {
+            const designW = getGolftopEffectiveDesignWidth();
+            const vw = document.documentElement.clientWidth || window.innerWidth || designW;
+            const eff = __gtp_user_pinch_scale * getStoredGolftopZoomRatio();
+            if (vw < designW || eff !== 1.0) {
+                const baseScale = vw < designW ? Math.max(0.15, vw / designW) : 1.0;
+                return Math.max(0.12, Math.min(4.0, baseScale * eff));
+            }
+        } catch (e) {}
+        return 1;
+    }
+    
     /**
      * 창 크기(가로폭)에 맞춰 전체 레이아웃 모양은 그대로 유지하면서 비율(zoom)만 자동 축소/확대
      */
@@ -2813,7 +2827,9 @@
             document.body.style.removeProperty('width');
             document.body.style.removeProperty('min-width');
             document.body.style.removeProperty('max-width');
-            document.body.style.removeProperty('zoom'); document.body.style.removeProperty('height');
+            document.body.style.removeProperty('zoom');
+            // 줄이지 않을 때도 body 스크롤 상자를 화면 높이에 맞춤 (높이 auto 면 상자가 화면보다 짧아져 아래가 잘림)
+            document.body.style.setProperty('height', '100vh', 'important');
         }
     }
     
@@ -2878,6 +2894,18 @@
     
             const courseWrap = document.getElementById('gtp_smart_course_wrapper');
             const desired = 4;
+    
+            // 지난번 '화면 하단까지 늘리기'(5번) 효과를 먼저 되돌린 뒤 다시 잼
+            if (courseWrap && courseWrap.dataset.gtpGrowExtra) {
+                courseWrap.style.setProperty('margin-bottom', courseWrap.dataset.gtpGrowMb || '2px', 'important');
+                delete courseWrap.dataset.gtpGrowExtra;
+            }
+            resvBlocks.forEach(b => {
+                if (b && b.dataset && b.dataset.gtpGrowShift) {
+                    b.style.removeProperty('transform');
+                    delete b.dataset.gtpGrowShift;
+                }
+            });
     
             // 좌측 상단 3개 카드(달력, 필터, 특이사항)만의 하단 위치 측정 (우측 잔여타임 테이블 높이 영향 원천 차단)
             let rowBottom = 0;
@@ -3021,6 +3049,36 @@
                 first.style.setProperty('height', 'auto', 'important');
                 first.style.setProperty('min-height', '0px', 'important');
                 first.style.setProperty('max-height', 'none', 'important');
+            }
+    
+            // 5) ★ [사용자 요청] 화면 아래가 비면 그만큼 '골프장 선택' 칸을 위아래로 늘려 화면 하단까지 채움
+            //    (지금은 zoom 을 잠시 푼 상태이므로, 실제 적용될 배율로 나눈 화면 높이와 비교)
+            const gridEl = document.getElementById('gtp_smart_regions_grid');
+            const formEnd = findReservationBottomElement() || first;
+            if (gridEl && formEnd && document.body.contains(gridEl)) {
+                const scale = gtpExpectedLayoutScale();
+                const viewH = (window.innerHeight || document.documentElement.clientHeight || 0) / scale;
+                const scrollOff = (document.body.scrollTop || 0) + (window.scrollY || 0);
+                const formBottom = formEnd.getBoundingClientRect().bottom + scrollOff;
+                const curH = gridEl.getBoundingClientRect().height;
+                const extra = Math.floor(viewH - formBottom - 12);
+                const baseH = 340;
+                const newH = Math.max(baseH, Math.min(2000, Math.round(curH + extra)));
+                const grow = Math.round(newH - curH);
+                if (grow > 2 && courseWrap && document.body.contains(courseWrap)) {
+                    // 골프탑 본문은 grid 배치라 margin 으로 옮기면 서로 끌려 다님 →
+                    //  · 골프장 선택 칸은 늘린 만큼 아래 margin 을 빼서 '자리 차지 크기'는 그대로 두고
+                    //  · 예약신청란은 transform 으로만(배치에 영향 없음) 늘린 만큼 아래로 내림
+                    gridEl.dataset.gtpDynamicMaxH = String(newH);
+                    gridEl.style.setProperty('height', newH + 'px', 'important');
+                    gridEl.style.setProperty('max-height', newH + 'px', 'important');
+                    const baseMb = parseFloat(getComputedStyle(courseWrap).marginBottom) || 0;
+                    courseWrap.dataset.gtpGrowMb = baseMb + 'px';
+                    courseWrap.dataset.gtpGrowExtra = String(grow);
+                    courseWrap.style.setProperty('margin-bottom', (baseMb - grow) + 'px', 'important');
+                    target.dataset.gtpGrowShift = String(grow);
+                    target.style.setProperty('transform', 'translateY(' + grow + 'px)', 'important');
+                }
             }
         } catch (e) {
             console.warn('[골프탑 스마트뷰] 상단-중단-하단 여백 보정 오류:', e);
@@ -3991,8 +4049,11 @@
                 const activeEl = document.activeElement;
                 if (activeEl && /^(INPUT|TEXTAREA|SELECT)$/.test(activeEl.tagName)) return;
                 const cw = document.documentElement.clientWidth || window.innerWidth || 0;
-                if (Math.abs(cw - __gtp_last_client_width) < 4) return;
+                const ch = window.innerHeight || 0;
+                // 가로가 그대로여도 세로가 크게 바뀌면(창 높이 조절) 골프장 선택 칸 높이를 다시 맞춤
+                if (Math.abs(cw - __gtp_last_client_width) < 4 && Math.abs(ch - (window.__gtp_last_client_height || 0)) < 30) return;
                 __gtp_last_client_width = cw;
+                window.__gtp_last_client_height = ch;
                 collapseTopMiddleGap(__gtp_cached_row, null, __gtp_cached_resv_blocks);
                 optimizeGolftopRightColumn(__gtp_cached_row);
                 applyGolftopResponsiveScale(false);
