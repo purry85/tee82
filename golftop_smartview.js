@@ -714,14 +714,15 @@
                 vertical-align: middle !important;
             }
             body.gtp-smart-layout-active .gtp-smart-resv-container td:nth-child(2) {
-                width: 520px !important;
+                width: auto !important;
                 min-width: 470px !important;
                 max-width: none !important;
             }
             body.gtp-smart-layout-active .gtp-smart-resv-container td:nth-child(3) {
                 width: auto !important;
                 min-width: 70px !important;
-                max-width: 110px !important;
+                max-width: none !important;
+                white-space: normal !important;
             }
             body.gtp-smart-layout-active .gtp-smart-resv-container label,
             body.gtp-smart-layout-active .gtp-smart-resv-container span {
@@ -2234,6 +2235,73 @@
      * 중단 예약 신청란(신청일자 ~ 매니저비고 및 상/하단 버튼)의 좌측 입력칸(2열)을 넓히고
      * [복사] / [+ 추가] / [삭제] / [타임리셋] 버튼을 각 줄 우측에 1줄로 정렬하여 상하 높이를 대폭 축소
      */
+    // 예약 폼 2열 폭 = 가장 긴 줄(라디오/입력 + 우측 복사·삭제 버튼)이 한 줄로 들어가는 최소 폭
+    function gtpFitResvCol2(block, rowPairs) {
+        const pairs = (rowPairs || []).filter(p => p.col2 && p.col2.tagName === 'TD');
+        if (!pairs.length) return;
+        const tables = Array.from(new Set(pairs.map(p => p.col2.closest('table')).filter(Boolean)));
+        const setW = (el, w) => {
+            el.style.setProperty('width', w, 'important');
+            el.style.setProperty('min-width', w, 'important');
+            el.style.setProperty('max-width', w === 'auto' ? 'none' : w, 'important');
+        };
+        const col2Cols = tables.map(t => Array.from(t.querySelectorAll('col'))[1]).filter(Boolean);
+        // 넓게 펼쳐서 줄바꿈 없는 상태로 측정
+        pairs.forEach(p => setW(p.col2, '1400px'));
+        col2Cols.forEach(c => setW(c, '1400px'));
+        let need = 0;
+        pairs.forEach(({ col2 }) => {
+            const cr = col2.getBoundingClientRect();
+            if (cr.width < 10) return;
+            const k = (col2.offsetWidth > 0 ? cr.width / col2.offsetWidth : 1) || 1; // 화면 배율(zoom) 보정
+            const cs = getComputedStyle(col2);
+            const left = cr.left + (parseFloat(cs.paddingLeft) || 0);
+            const isAction = (el) => {
+                const a = el.closest ? el.closest('a, button, .btn') : null;
+                return !!(a && col2.contains(a) && getComputedStyle(a).float === 'right');
+            };
+            let right = left, floats = 0;
+            Array.from(col2.querySelectorAll('a, button, .btn')).forEach(b => {
+                if (getComputedStyle(b).float !== 'right') return;
+                const bs = getComputedStyle(b);
+                floats += b.getBoundingClientRect().width + (parseFloat(bs.marginLeft) || 0) + (parseFloat(bs.marginRight) || 0);
+            });
+            const walker = document.createTreeWalker(col2, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = walker.nextNode())) {
+                if (!n.nodeValue.trim() || !n.parentElement || isAction(n.parentElement)) continue;
+                const rg = document.createRange(); rg.selectNodeContents(n);
+                Array.from(rg.getClientRects()).forEach(r => { if (r.width > 0) right = Math.max(right, r.right); });
+            }
+            col2.querySelectorAll('input, select').forEach(el => {
+                if (isAction(el) || el.type === 'hidden') return;
+                const r = el.getBoundingClientRect();
+                if (r.width > 0) right = Math.max(right, r.right);
+            });
+            const w = (right - left) / k + floats / k + 12 + (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+            need = Math.max(need, w);
+        });
+        if (need < 200) { // 숨겨진 상태 등 측정 불가: 원래대로
+            pairs.forEach(p => setW(p.col2, 'auto'));
+            col2Cols.forEach(c => setW(c, 'auto'));
+            return;
+        }
+        const px = Math.ceil(Math.min(need, 1000)) + 'px';
+        pairs.forEach(p => setW(p.col2, px));
+        col2Cols.forEach(c => setW(c, px));
+        // 3열(구장명)은 남는 폭 전부. 긴 이름은 줄바꿈
+        pairs.forEach(p => {
+            if (!p.col3) return;
+            p.col3.style.setProperty('width', 'auto', 'important');
+            p.col3.style.setProperty('max-width', 'none', 'important');
+            p.col3.style.setProperty('white-space', 'normal', 'important');
+        });
+        tables.forEach(t => {
+            const c3 = Array.from(t.querySelectorAll('col'))[2];
+            if (c3) { c3.style.setProperty('width', 'auto', 'important'); c3.style.setProperty('max-width', 'none', 'important'); }
+        });
+    }
+    
     function compactGolftopReservationForm(resvBlocks) {
         if (!resvBlocks || resvBlocks.length === 0) return;
     
@@ -2267,7 +2335,7 @@
     
                     markCompacted(cols[1]);
                     cols[1].removeAttribute('width');
-                    cols[1].style.setProperty('width', '520px', 'important');
+                    cols[1].style.setProperty('width', 'auto', 'important');
                     cols[1].style.setProperty('min-width', '470px', 'important');
                     cols[1].style.setProperty('max-width', 'none', 'important');
     
@@ -2276,7 +2344,7 @@
                         cols[2].removeAttribute('width');
                         cols[2].style.setProperty('width', 'auto', 'important');
                         cols[2].style.setProperty('min-width', '70px', 'important');
-                        cols[2].style.setProperty('max-width', '110px', 'important');
+                        cols[2].style.setProperty('max-width', 'none', 'important');
                     }
                 }
             });
@@ -2346,7 +2414,7 @@
     
                 markCompacted(col2);
                 col2.removeAttribute('width');
-                col2.style.setProperty('width', '520px', 'important');
+                col2.style.setProperty('width', 'auto', 'important');
                 col2.style.setProperty('min-width', '470px', 'important');
                 col2.style.setProperty('max-width', 'none', 'important');
                 col2.style.setProperty('flex', '1 1 495px', 'important');
@@ -2357,8 +2425,9 @@
                     markCompacted(col3);
                     col3.removeAttribute('width');
                     col3.style.setProperty('width', 'auto', 'important');
+                    col3.style.setProperty('white-space', 'normal', 'important');
                     col3.style.setProperty('min-width', '70px', 'important');
-                    col3.style.setProperty('max-width', '110px', 'important');
+                    col3.style.setProperty('max-width', 'none', 'important');
                     col3.style.setProperty('flex', '0 1 90px', 'important');
                     col3.style.setProperty('padding', '1px 5px', 'important');
                     col3.style.setProperty('line-height', '1.15', 'important');
@@ -2491,13 +2560,18 @@
     
                     if (actionBtns.length === 1 && actionBtns[0].parentElement === col2) {
                         actionBtns[0].style.setProperty('float', 'right', 'important');
+                        actionBtns[0].style.setProperty('margin-right', '3px', 'important'); // 복사 버튼 세로 줄맞춤
                     } else if (actionBtns.length === 2 && actionBtns[0].parentElement === col2 && actionBtns[1].parentElement === col2) {
                         actionBtns[1].style.setProperty('float', 'right', 'important');
                         actionBtns[0].style.setProperty('float', 'right', 'important');
                         actionBtns[0].style.setProperty('margin-right', '3px', 'important');
+                        actionBtns[1].style.setProperty('margin-right', '6px', 'important');
                     }
                 }
             });
+    
+            // 3-1) 2열(입력칸) 폭을 "모든 줄이 한 줄로 들어가는 최소 폭"으로 맞추고, 나머지는 3열(구장명)에 준다 (2026-12-03 사용자 요청)
+            try { gtpFitResvCol2(block, rowPairs); } catch (e) {}
     
             // 4) 상단 '신청 구분' 바 및 하단 '[예약신청] [대기신청]' 버튼 영역 상하 여백/높이 슬림화
             Array.from(block.querySelectorAll('button, input[type="submit"], input[type="button"], a, .btn')).forEach(btn => {
