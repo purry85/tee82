@@ -2911,6 +2911,11 @@
         }
     
         document.documentElement.style.removeProperty('overflow-x');
+        // ★ 모바일(특히 메시지와 분할화면)에선 100vh 가 '주소창이 숨었을 때' 높이라 실제 보이는 높이보다 큼
+        //   → body 상자가 화면보다 길어져 맨 아래로 내리면 신청란 밑에 빈자리가 생김. 실제 보이는 높이(px)로 맞춤
+        //   (입력 중 키보드가 올라와 높이가 줄 때는 resize 처리에서 건너뛰므로 여기 값이 키보드 높이로 줄지 않음)
+        const viewH = Math.round(window.innerHeight || document.documentElement.clientHeight || 0);
+        const heightFor = (s) => viewH > 100 ? (viewH / s).toFixed(2) + 'px' : (s === 1 ? '100vh' : 'calc(100vh / ' + s.toFixed(4) + ')');
         const customZoomRatio = getStoredGolftopZoomRatio();
         const effectiveUserScale = __gtp_user_pinch_scale * customZoomRatio;
         if (vw < designW || effectiveUserScale !== 1.0) {
@@ -2921,14 +2926,14 @@
             document.body.style.setProperty('max-width', designW + 'px', 'important');
             document.body.style.setProperty('zoom', scale.toFixed(4), 'important');
             // 골프탑 body 는 화면 높이만큼의 스크롤 상자 → zoom 으로 줄면 아래가 비고 내용이 잘림. 줄인 비율만큼 키워 화면 높이를 꽉 채움
-            document.body.style.setProperty('height', 'calc(100vh / ' + scale.toFixed(4) + ')', 'important');
+            document.body.style.setProperty('height', heightFor(Number(scale.toFixed(4))), 'important');
         } else {
             document.body.style.removeProperty('width');
             document.body.style.removeProperty('min-width');
             document.body.style.removeProperty('max-width');
             document.body.style.removeProperty('zoom');
             // 줄이지 않을 때도 body 스크롤 상자를 화면 높이에 맞춤 (높이 auto 면 상자가 화면보다 짧아져 아래가 잘림)
-            document.body.style.setProperty('height', '100vh', 'important');
+            document.body.style.setProperty('height', heightFor(1), 'important');
         }
     }
     

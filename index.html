@@ -160,6 +160,11 @@
             background: #ECFDF5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat; }
         .plan-list li b { color: var(--ink); }
         .plan-list li.plus { font-weight: 700; color: var(--ink); }
+        .plan-list li.hl-edit { background: linear-gradient(90deg, #ECFDF5, #EFF6FF); border: 1px solid #A7F3D0; border-radius: 10px; padding: 8px 10px 8px 37px; margin: 0 -10px; }
+        .plan-list li.hl-edit::before { left: 10px; top: 10px; }
+        .plan-list li.hl-edit .free-tag { display: inline-block; background: linear-gradient(90deg, #10B981, #2F7CF6); color: #fff; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
+        .plan-list li.hl-edit small { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+        .plan-list li.hl-edit small b { color: #047857; }
         .plan-list li.dim { color: #94A3B8; }
         .plan-list li.dim::before { background: #F1F5F9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E") center / 10px no-repeat; }
         .plan-btn { display: block; text-align: center; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 15px; }
@@ -376,8 +381,7 @@
                         <ul class="plan-list">
                             <li class="plus">베이직의 모든 기능 +</li>
                             <li>주요 부킹 플랫폼 <b>6곳 전체</b> 자동등록</li>
-                            <li><b>스마트수정</b>: 바뀐 타임만 골라 다시 수정</li>
-                            <li><b>전체수정</b>: 같은 타임도 한 번에 새로 고침</li>
+                            <li class="hl-edit"><b>스마트수정 · 전체수정</b> <span class="free-tag">등록횟수 차감 없음</span><small>등록이 아닌 <b>수정 횟수</b>로 수정 · 바뀐 타임만 골라서, 또는 한 번에 전부</small></li>
                             <li><b>플랫폼 동시 등록</b>: 버튼 한 번에 여러 곳</li>
                             <li><span class="svl svl-inline" role="img" aria-label="SMART VIEW"><svg class="svl-ic" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="svlg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#2F7CF6"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="url(#svlg3)"/><rect x="26" y="32" width="76" height="62" rx="10" fill="none" stroke="#fff" stroke-width="8"/><path d="M26 50 H102" stroke="#fff" stroke-width="7"/><path d="M54 50 V94" stroke="#fff" stroke-width="7"/><rect x="62" y="60" width="30" height="6" rx="3" fill="#fff"/><rect x="62" y="72" width="22" height="6" rx="3" fill="#fff" opacity=".85"/><path d="M100 14 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#fff"/></svg><b>SMART<i>VIEW</i></b></span> : 가까운 구장 · 시간대별 날씨 · 미연동 구장 실시간 시간 · 더 싼 인근타임 알림</li>
                         </ul>
