@@ -3194,7 +3194,9 @@
     let __gtp_last_gap_card = null;
     let __gtp_gap_verify_timer = null;
     let __gtp_gap_verify_fixes = 0;
+    let __gtp_gap_verify_running = false;
     function gtpScheduleGapVerify(rowContainer, topBlock, resvBlocks) {
+        if (!__gtp_gap_verify_running) __gtp_gap_verify_fixes = 0; // 새로 정리한 경우는 재확인 횟수 초기화
         if (__gtp_gap_verify_timer) clearTimeout(__gtp_gap_verify_timer);
         __gtp_gap_verify_timer = setTimeout(() => {
             __gtp_gap_verify_timer = null;
@@ -3205,11 +3207,21 @@
                 if (!wrap || !card || !wrap.isConnected || !card.isConnected) return;
                 const z = parseFloat(document.body.style.zoom) || 1;
                 const k = (document.body.getBoundingClientRect().width / (document.body.offsetWidth || 1)) || z;
-                const gapDesign = (card.getBoundingClientRect().top - wrap.getBoundingClientRect().bottom) / (k || 1);
-                if (gapDesign >= 0 && gapDesign <= 12) { __gtp_gap_verify_fixes = 0; return; }
+                const wr = wrap.getBoundingClientRect();
+                const gapDesign = (card.getBoundingClientRect().top - wr.bottom) / (k || 1);
+                // 상단 카드(달력·필터·특이사항) 아래 ~ 골프장 선택 칸 위 간격도 확인 (위로 올라가 달력을 덮는 경우)
+                let topGapOk = true;
+                const tops = [document.getElementById('gtp_smart_cal_box'), document.getElementById('gtp_smart_filter_box')].filter(Boolean);
+                if (tops.length) {
+                    const cardsBottom = Math.max(...tops.map(c => c.getBoundingClientRect().bottom));
+                    const topGap = (wr.top - cardsBottom) / (k || 1);
+                    topGapOk = topGap >= -2 && topGap <= 14;
+                }
+                if (gapDesign >= -2 && gapDesign <= 12 && topGapOk) { __gtp_gap_verify_fixes = 0; return; }
                 if (__gtp_gap_verify_fixes >= 2) return; // 계속 어긋나면 반복 보정 중단 (무한 반복 방지)
                 __gtp_gap_verify_fixes++;
-                collapseTopMiddleGap(rowContainer, topBlock, resvBlocks);
+                __gtp_gap_verify_running = true;
+                try { collapseTopMiddleGap(rowContainer, topBlock, resvBlocks); } finally { __gtp_gap_verify_running = false; }
             } catch (e) {}
         }, 900);
     }
@@ -4171,7 +4183,12 @@
             } catch (e) {}
             __gtp_is_layout_updating = true;
             try {
-                if (__gtp_cached_row) optimizeGolftopRightColumn(__gtp_cached_row);
+                if (__gtp_cached_row) {
+                    optimizeGolftopRightColumn(__gtp_cached_row);
+                    // ★ 날짜 변경 등으로 우측 잔여타임 높이가 바뀌면 골프탑 본문(grid) 줄 높이가 달라져 좌측 골프장 선택 칸이
+                    //   위로 올라가 달력을 덮거나 아래 신청란과 벌어짐 → 우측 정리 뒤 상하 간격도 다시 맞춤 (구장 클릭 때와 같게)
+                    collapseTopMiddleGap(__gtp_cached_row, null, __gtp_cached_resv_blocks);
+                }
             } catch (e) {
                 console.warn('[골프탑 스마트뷰] 우측 영역 갱신 오류:', e);
             } finally {
