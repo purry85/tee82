@@ -5615,13 +5615,56 @@
         for (const h of document.querySelectorAll('.mm-timebox h3, .mm-timebox .card-title')) {
             const t = (h.textContent || '').replace(/\s+/g, ' ');
             if (/외\s*잔여타임/.test(t)) continue;
-            const m = t.match(/\[(\d{4}-\d{2}-\d{2})\]\s*(.*?)\s*잔여타임/);
-            if (!m || !m[2]) continue;
+            // 하루: "[2026-12-04] 골프존_천안 잔여타임" / 기간: "[2026-12-03 ~ 2027-01-02] 골프존_천안 잔여타임"
+            const m = t.match(/\[(\d{4}-\d{2}-\d{2})(?:\s*~\s*(\d{4}-\d{2}-\d{2}))?\]\s*(.*?)\s*잔여타임/);
+            if (!m || !m[3]) continue;
             const box = h.closest('.mm-timebox');
             const tbody = box && box.querySelector('table tbody');
-            if (tbody) return { tbody, day: m[1], name: m[2].trim() };
+            if (tbody) return { tbody, day: m[1], end: m[2] || m[1], name: m[3].trim() };
         }
         return null;
+    }
+    // 'YYYY-MM-DD' 두 개 → 그 사이 날짜 목록 ['YYYYMMDD', ...] (오늘 이전은 빼고, 최대 31일)
+    function gtpGzDays(day, end) {
+        const p = s => { const a = String(s).split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+        const f = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const out = [];
+        const last = p(end);
+        for (let d = p(day); d <= last && out.length < 31; d.setDate(d.getDate() + 1)) {
+            if (d >= today || day === end) out.push(f(d));
+        }
+        return out;
+    }
+    // 날짜 순서값 (기간 표에서 날짜+시간 순으로 끼워 넣기용)
+    function gtpGzDayNo(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+    function gtpGzOrdOfYmd(ymd, hm) { return gtpGzDayNo(+ymd.slice(0, 4), +ymd.slice(4, 6), +ymd.slice(6, 8)) * 1440 + gtpGzMinOf(hm); }
+    // 골프탑 줄의 시간 칸("13:14" 또는 기간 표의 "12/04 13:14") → { key:'MM/DD HH:MM', ord }
+    function gtpGzGtTime(text, firstYmd) {
+        const s = String(text || '').replace(/\s+/g, ' ').trim();
+        const tm = s.match(/(\d{1,2}):(\d{2})/);
+        if (!tm) return null;
+        const hm = tm[1].padStart(2, '0') + ':' + tm[2];
+        const y0 = +firstYmd.slice(0, 4), m0 = +firstYmd.slice(4, 6);
+        let mo = m0, dd = +firstYmd.slice(6, 8);
+        const dm = s.match(/(\d{1,2})\/(\d{1,2})/);
+        if (dm) { mo = +dm[1]; dd = +dm[2]; }
+        const y = mo < m0 ? y0 + 1 : y0;
+        return { key: String(mo).padStart(2, '0') + '/' + String(dd).padStart(2, '0') + ' ' + hm, ord: gtpGzDayNo(y, mo, dd) * 1440 + gtpGzMinOf(hm) };
+    }
+    // 여러 날짜를 4개씩 나눠 받아 합침 (각 시간에 ymd 표시)
+    async function gtpGzFetchDays(days, seq) {
+        const res = new Array(days.length);
+        let i = 0;
+        const worker = async () => { while (i < days.length) { const k = i++; res[k] = await gtpGzFetch(days[k], seq); } };
+        await Promise.all([worker(), worker(), worker(), worker()]);
+        const oks = res.map((r, k) => ({ r, ymd: days[k] })).filter(x => x.r && x.r.ok);
+        if (oks.length) {
+            const times = [];
+            oks.forEach(x => (x.r.times || []).forEach(t => times.push(Object.assign({}, t, { ymd: x.ymd }))));
+            return { 'ok': true, 'times': times, 'failed': days.length - oks.length };
+        }
+        return res.find(r => r && r.login) || res[0] || { 'ok': false, 'reason': 'no_bg' };
     }
     function gtpGzHasRealRows(tbody) {
         return Array.from(tbody.querySelectorAll('tr')).some(tr => !tr.classList.contains('gtp-gz-row') && /\d{1,2}:\d{2}/.test((tr.children[1] && tr.children[1].textContent) || ''));
@@ -5719,40 +5762,50 @@
         });
         h.appendChild(a);
     }
-    function gtpGzRender(tbody, key, name, ymd, seq, r) {
+    function gtpGzRender(tbody, key, name, days, seq, r) {
+        const ymd = days[0];
+        const multi = days.length > 1; // 기간 조회: 시간 칸에 날짜도 함께 ("12/04 13:14")
         const url = gtpGzListUrl(ymd, seq);
         const noteHtml = (txt, color) => '<tr class="gtp-gz-row gtp-gz-note"><td colspan="6" style="text-align:center;font-size:11.5px;color:' + color + ';background:#F0FDF4;padding:5px 6px;">' + txt + '</td></tr>';
         const hasGt = gtpGzHasRealRows(tbody);
         let note = '';
         const rows = []; // { min, html }
         if (r && r.ok) {
-            // 골프탑 표에 이미 있는 시간은 빼고 보여 줌
+            // 골프탑 표에 이미 있는 (날짜+)시간은 빼고 보여 줌
             const gtTimes = new Set(Array.from(tbody.querySelectorAll('tr')).filter(tr => !tr.classList.contains('gtp-gz-row'))
-                .map(tr => ((tr.children[1] && tr.children[1].textContent) || '').trim()).filter(Boolean));
-            const list = (r.times || []).slice().sort((a, b) => String(a.time).localeCompare(String(b.time)))
-                .filter(t => !gtTimes.has(gtpGzHm(t.time)));
+                .map(tr => gtpGzGtTime(tr.children[1] && tr.children[1].textContent, ymd)).filter(Boolean).map(x => x.key));
+            const tYmd = t => t.ymd || ymd;
+            const tKey = t => tYmd(t).slice(4, 6) + '/' + tYmd(t).slice(6, 8) + ' ' + gtpGzHm(t.time);
+            const list = (r.times || []).slice().sort((a, b) => (tYmd(a) + String(a.time)).localeCompare(tYmd(b) + String(b.time)))
+                .filter(t => !gtTimes.has(tKey(t)));
             if (hasGt && !list.length) return;
             const ci = gtpGzCopyInfo(tbody, name);
-            note = noteHtml('골프존카운티 실시간 잔여타임 <b>' + list.length + '팀</b>' + (hasGt ? ' (골프탑 표 외)' : ' · 골프탑 미등록') + ' · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+            const nDays = new Set(list.map(tYmd)).size;
+            const failTxt = r.failed ? ' · ' + r.failed + '일 못 받음' : '';
+            note = noteHtml('골프존카운티 실시간 잔여타임 <b>' + list.length + '팀</b>' + (multi ? ' (' + nDays + '일)' : '') + (hasGt ? ' (골프탑 표 외)' : ' · 골프탑 미등록') + failTxt + ' · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
             list.forEach(t => {
                 const hm = gtpGzHm(t.time);
+                const ty = tYmd(t);
+                const showTime = multi ? ty.slice(4, 6) + '/' + ty.slice(6, 8) + ' ' + hm : hm;
+                const tUrl = gtpGzListUrl(ty, seq);
                 const fee = gtpGzMan(t.amt4 || t.amt3 || t.amt2);
                 const org = Number(t.amt4Org) > Number(t.amt4) ? ' <s style="color:#94A3B8;font-weight:400;">' + gtpGzMan(t.amt4Org) + '</s>' : '';
                 const memo = [t.part, t.inwon, t.caddie, t.hole && t.hole !== '18홀' ? t.hole : '', t.discount].filter(Boolean).map(gtpGzEsc).join(' · ');
                 rows.push({
-                    min: gtpGzMinOf(hm),
+                    min: gtpGzOrdOfYmd(ty, hm),
                     html: '<tr class="gtp-gz-row real"' + (ci.trName ? ' name="' + gtpGzEsc(ci.trName) + '"' : '') +
-                        ' data-copy-key="' + gtpGzEsc(ci.copyKey) + '" data-copy="' + gtpGzEsc(gtpGzCopyLine(ymd, t)) + '">' +
+                        ' data-copy-key="' + gtpGzEsc(ci.copyKey) + '" data-copy="' + gtpGzEsc(gtpGzCopyLine(ty, t)) + '">' +
                         '<td>' + gtpGzEsc(name) + '</td>' +
-                        '<td class="ac fb">' + gtpGzEsc(hm) + '</td>' +
+                        '<td class="ac fb">' + gtpGzEsc(showTime) + '</td>' +
                         '<td class="ac">' + fee + org + '</td>' +
                         '<td class="ac">' + gtpGzEsc(t.course) + '</td>' +
                         '<td>' + memo + '</td>' +
-                        '<td><a class="btn btn-success btn-xs" href="' + url + '" target="_blank" rel="noopener" title="골프존카운티 예약 화면 열기">골프존</a></td>' +
+                        '<td><a class="btn btn-success btn-xs" href="' + tUrl + '" target="_blank" rel="noopener" title="골프존카운티 예약 화면 열기">골프존</a></td>' +
                         '</tr>'
                 });
             });
-            if (!list.length) note = noteHtml('골프존카운티에도 ' + gtpGzEsc(ymd.replace(/^(\d{4})(\d{2})(\d{2})$/, '$2/$3')) + ' 잔여타임이 없습니다 · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
+            const whenTxt = multi ? '기간 내' : gtpGzEsc(ymd.replace(/^(\d{4})(\d{2})(\d{2})$/, '$2/$3'));
+            if (!list.length) note = noteHtml('골프존카운티에도 ' + whenTxt + ' 잔여타임이 없습니다' + failTxt + ' · <a href="' + url + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;">골프존카운티에서 보기</a>', '#065F46');
         } else if (hasGt) {
             return; // 골프탑에 시간이 있으면 로그인/오류 안내는 띄우지 않음
         } else if (r && r.login) {
@@ -5768,7 +5821,7 @@
         // 안내 줄은 맨 위, 골프존 줄은 골프탑 줄 사이에 시간 순서대로
         tbody.insertAdjacentHTML('afterbegin', note);
         const gtRows = Array.from(tbody.querySelectorAll('tr')).filter(tr => !tr.classList.contains('gtp-gz-row') && tr.style.display !== 'none')
-            .map(tr => ({ tr, min: gtpGzMinOf((tr.children[1] && tr.children[1].textContent) || '') })).filter(x => x.min >= 0);
+            .map(tr => { const g = gtpGzGtTime(tr.children[1] && tr.children[1].textContent, ymd); return { tr, min: g ? g.ord : -1 }; }).filter(x => x.min >= 0);
         rows.forEach(x => {
             const before = gtRows.find(g => g.min > x.min);
             if (before) before.tr.insertAdjacentHTML('beforebegin', x.html);
@@ -5783,17 +5836,18 @@
             if (!b) return;
             const seq = gtpGzSeqOf(b.name);
             if (!seq) return;
-            const ymd = b.day.replace(/-/g, '');
-            const key = ymd + '|' + seq;
+            const days = gtpGzDays(b.day, b.end);
+            if (!days.length) return;
+            const key = days[0] + '~' + days[days.length - 1] + '|' + seq;
             if (b.tbody.dataset.gtpGzKey === key && b.tbody.querySelector('tr.gtp-gz-row')) return; // 이미 표시함
             if (b.tbody.dataset.gtpGzDone === key + '|' + b.tbody.querySelectorAll('tr').length) return; // 이 표는 이미 확인함 (더 보탤 시간 없음)
             if (__gtpGzBusy === key) return;
             __gtpGzBusy = key;
-            const r = await gtpGzFetch(ymd, seq);
+            const r = days.length > 1 ? await gtpGzFetchDays(days, seq) : await gtpGzFetch(days[0], seq);
             __gtpGzBusy = '';
             const now = gtpGzFindBox();
-            if (!now || now.tbody !== b.tbody || now.day !== b.day || now.name !== b.name) return; // 그 사이 다른 구장을 고름
-            gtpGzRender(b.tbody, key, b.name, ymd, seq, r);
+            if (!now || now.tbody !== b.tbody || now.day !== b.day || now.end !== b.end || now.name !== b.name) return; // 그 사이 다른 구장/날짜를 고름
+            gtpGzRender(b.tbody, key, b.name, days, seq, r);
             if (!b.tbody.querySelector('tr.gtp-gz-row')) b.tbody.dataset.gtpGzDone = key + '|' + b.tbody.querySelectorAll('tr').length;
         } catch (e) { __gtpGzBusy = ''; }
     }

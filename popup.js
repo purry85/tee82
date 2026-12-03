@@ -3963,8 +3963,26 @@ r.course=normalizeNoticeCourseName(r.course);
 }
 return rules.filter(r=>r.course&&!isNonCourseWord(r.course));
 }
+const NOTICE_HEADER_COURSE_ALIASES=[
+{re:/^[\s■□▣◆◇★☆●○▶▷\-*#]*(?:\d{1,2}\s*월\s*)?천안\s*(?:특가|할인|잔여|타임)?\s*(?:공지|안내)/,course:'\uace8\ud504\uc874\ucc9c\uc548'}
+];
+function preprocessNoticeFormats(text){
+const lines=String(text).split(/\r?\n/).map(line=>{
+for(const a of NOTICE_HEADER_COURSE_ALIASES){
+if(a.re.test(line))return a.course;
+}
+let l=line.replace(/-?\d{1,2}(?:\.\d)?\s*°\s*[cC]?(?:\s*[~\-]\s*-?\d{1,2}(?:\.\d)?\s*°\s*[cC]?)?/g,' ').replace(/\s+$/,'');
+if(/\d\s*만/.test(l)){
+const hhmm=/(^|[\s~,/])(0[5-9]|1\d|2[01])([0-5]\d)(?=[\s~,/]|$)/g;
+l=l.replace(hhmm,'$\x31$\x32\x3a$\x33').replace(hhmm,'$\x31$\x32\x3a$\x33');
+}
+return l;
+});
+return lines.join('\n');
+}
 function parseNoticeText(text){
 if(!text||!text.trim())return[];
+text=preprocessNoticeFormats(text);
 if(isNonGreenFeeEventNotice(text))return[];
 if(/---+|\*\*\*+|===+/i.test(text)&&/추가\s*병합/i.test(text)){
 const mergeParts=text.split(/(?:---+|\*\*\*+|===+)\s*\[추가\s*병합(?:된\s*공지)?\]\s*(?:---+|\*\*\*+|===+)/i);
