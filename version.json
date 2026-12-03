@@ -1,7 +1,7 @@
 {
-    "version":  "4.8.5",
+    "version":  "4.8.6",
     "releaseDate":  "2026-12-03",
-    "title":  "4.8.5",
+    "title":  "4.8.6",
     "releaseNotes":  [
                          "- 속도 최적화",
                          "- 모바일 레이아웃 수정",
