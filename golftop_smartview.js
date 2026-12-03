@@ -4686,21 +4686,21 @@
                 flex: 0 0 auto !important; margin-top: 4px !important; }
             #gtp_near_card .gtp-near-brand-svimg img { width: 190px !important; height: auto !important; max-width: none !important; display: block !important;
                 margin: -51px 0 0 -41.5px !important; pointer-events: none !important; }
-            #gtp_near_card .gtp-near-brand-txt { font-size: 16px !important; font-weight: 900 !important; color: #1F2937 !important; }
-            #gtp_near_card .gtp-near-brand-sv { font-size: 11.5px !important; font-weight: 800 !important; letter-spacing: 1.8px !important; color: #1A9E6E !important;
+            #gtp_near_card .gtp-near-brand-txt { font-size: 16px !important; font-weight: 400 !important; color: #1F2937 !important; }
+            #gtp_near_card .gtp-near-brand-sv { font-size: 11.5px !important; font-weight: 400 !important; letter-spacing: 1.8px !important; color: #1A9E6E !important;
                 white-space: nowrap !important; padding-top: 3px !important; }
             #gtp_near_card .gtp-near-head { display: flex !important; align-items: center !important; gap: 6px !important; margin-bottom: 2px !important;
                 border-left: 3px solid #5C479C !important; padding-left: 8px !important; }
-            #gtp_near_card .gtp-near-title { font-size: 14px !important; font-weight: 800 !important; color: #1F2937 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
-            #gtp_near_card .gtp-near-title small { font-size: 12px !important; font-weight: 700 !important; color: #5C479C !important; margin-left: 4px !important; }
+            #gtp_near_card .gtp-near-title { font-size: 14px !important; font-weight: 400 !important; color: #1F2937 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-title small { font-size: 12px !important; font-weight: 400 !important; color: #5C479C !important; margin-left: 4px !important; }
             /* 코스: 제목 줄 오른쪽에 붙임. 그 줄에 다 안 들어가면 통째로 다음 줄로 내려감 (접기 화살표는 항상 오른쪽 위) */
             #gtp_near_card .gtp-near-head { flex-wrap: wrap !important; row-gap: 3px !important; position: relative !important; padding-right: 26px !important; }
             #gtp_near_card .gtp-near-head .gtp-near-toggle { position: absolute !important; right: 0 !important; top: -1px !important; }
             #gtp_near_card .gtp-near-order { display: inline-flex !important; gap: 5px !important; align-items: center !important; flex: 0 0 auto !important; max-width: 100% !important;
                 margin-left: 4px !important; font-size: 12px !important; color: #1F2937 !important; line-height: 1.35 !important; }
-            #gtp_near_card .gtp-near-order b { flex: 0 0 auto !important; font-size: 10.5px !important; font-weight: 800 !important; color: #047857 !important;
+            #gtp_near_card .gtp-near-order b { flex: 0 0 auto !important; font-size: 10.5px !important; font-weight: 400 !important; color: #047857 !important;
                 background: #ECFDF5 !important; border: 1px solid #A7F3D0 !important; border-radius: 999px !important; padding: 1px 7px !important; }
-            #gtp_near_card .gtp-near-order span { font-weight: 700 !important; word-break: keep-all !important; }
+            #gtp_near_card .gtp-near-order span { font-weight: 400 !important; word-break: keep-all !important; }
             #gtp_near_card .gtp-near-sub { display: block !important; color: #6B7280 !important; font-size: 11.5px !important; margin: 0 0 13px 11px !important; }
             /* 내비 안내 줄 오른쪽 끝에 SMART VIEW 로고 (예전에는 카드 맨 위) */
             #gtp_near_card .gtp-near-navrow { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; margin-top: 2px !important; }
@@ -4725,21 +4725,23 @@
             #gtp_near_card .gtp-near-row:hover { border-color: #5C479C !important; background: #F5F3FF !important; }
             #gtp_near_card .gtp-near-row .gtp-near-part { grid-column: 1 / -1 !important; }
             #gtp_near_card .gtp-near-row .gtp-near-part.has-sunt { grid-column: 1 / 3 !important; }
-            #gtp_near_card .gtp-near-wx { color: #0369A1 !important; font-weight: 700 !important; white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-wx { color: #0369A1 !important; font-weight: 400 !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-sub .gtp-near-wx { white-space: normal !important; }
-            #gtp_near_card .gtp-near-mm { color: #1D4ED8 !important; font-weight: 800 !important; }
+            #gtp_near_card .gtp-near-mm { color: #1D4ED8 !important; font-weight: 400 !important; }
             #gtp_near_card .gtp-near-p { white-space: nowrap !important; }
             /* 확정(선티): 타임 수 배지와 같은 알약 모양, 색만 채도를 낮춘 빨간색 */
             #gtp_near_card .gtp-near-sunt { grid-column: 3 !important; justify-self: center !important; color: #ffffff !important; background: #E26D6D !important;
-                font-weight: 800 !important; font-size: 11.5px !important; padding: 2px 8px !important; border-radius: 999px !important; white-space: nowrap !important; }
-            #gtp_near_card .gtp-near-name { font-weight: 800 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-            #gtp_near_card .gtp-near-km { color: #5C479C !important; background: #F5F3FF !important; font-weight: 700 !important; font-size: 11.5px !important;
+                font-weight: 400 !important; font-size: 11.5px !important; padding: 2px 8px !important; border-radius: 999px !important; white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-name { font-weight: 400 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+            #gtp_near_card .gtp-near-km { color: #5C479C !important; background: #F5F3FF !important; font-weight: 400 !important; font-size: 11.5px !important;
                 padding: 2px 7px !important; border-radius: 999px !important; white-space: nowrap !important; }
-            #gtp_near_card .gtp-near-cnt { color: #ffffff !important; background: #10B981 !important; font-weight: 800 !important; font-size: 11.5px !important;
+            #gtp_near_card .gtp-near-cnt { color: #ffffff !important; background: #10B981 !important; font-weight: 400 !important; font-size: 11.5px !important;
                 padding: 2px 8px !important; border-radius: 999px !important; white-space: nowrap !important; }
             #gtp_near_card .gtp-near-part { color: #6B7280 !important; font-size: 11.5px !important; }
             #gtp_near_card .gtp-near-empty { color: #6B7280 !important; font-size: 12.5px !important; background: #F8F9FA !important;
                 border-radius: 10px !important; padding: 9px 10px !important; }
+            /* 카드 글씨는 모두 보통 굵기 (사용자 요청 2026-12-03) */
+            #gtp_near_card b, #gtp_near_card strong { font-weight: 400 !important; }
         `;
         (document.head || document.documentElement).appendChild(st);
     }
@@ -5867,6 +5869,28 @@
         } catch (e) {}
     })();
     // ===== [골프존카운티 실시간 잔여타임 기능 끝] =====
+    
+    // ===== [글씨 굵기 정리 기능 시작] =====
+    // =====================================================================
+    // 글씨 굵기 정리 (2026-12-03 사용자 요청)
+    //   스마트뷰가 켜진 골프탑 화면의 모든 글씨를 보통 굵기로, 골프장 선택의 구장명 버튼만 굵게
+    //   - 다른 스마트뷰 규칙(!important)보다 우선하도록 :not(#id) 로 우선순위를 높임
+    //   - body.gtp-smart-layout-active 일 때만 적용 (스마트뷰를 끄면 골프탑 원래 모양)
+    // =====================================================================
+    (function gtpFontWeightStart() {
+        try {
+            if (document.getElementById('gtp_fw_style')) return;
+            const st = document.createElement('style');
+            st.id = 'gtp_fw_style';
+            const hi = ':not(#gtp_fw_x1):not(#gtp_fw_x2)';
+            const hi3 = hi + ':not(#gtp_fw_x3)';
+            st.textContent =
+                'html body.gtp-smart-layout-active' + hi + ', html body.gtp-smart-layout-active *' + hi + ' { font-weight: 400 !important; }\n' +
+                'html body.gtp-smart-layout-active .gtp-smart-course-btn' + hi3 + ', html body.gtp-smart-layout-active .gtp-smart-course-btn *' + hi3 + ' { font-weight: 700 !important; }\n';
+            (document.head || document.documentElement).appendChild(st);
+        } catch (e) {}
+    })();
+    // ===== [글씨 굵기 정리 기능 끝] =====
 
     // ===================== 원본 스마트뷰 끝 =====================
 
