@@ -3183,7 +3183,44 @@
             console.warn('[골프탑 스마트뷰] 상단-중단-하단 여백 보정 오류:', e);
         } finally {
             applyGolftopResponsiveScale(false);
+            try { gtpTrimGrowOverflow(); } catch (e) {}
         }
+    }
+    
+    // 5)번에서 '골프장 선택' 칸을 늘린 뒤, 실제 화면(배율 적용 후)에서 예약신청 버튼이 화면 아래로 넘치면 넘친 만큼 다시 줄임
+    //   (모바일 분할화면·하단 도구막대 등으로 계산과 실제 보이는 높이가 다를 때 신청란이 가려지지 않게)
+    function gtpTrimGrowOverflow() {
+        const wrap = document.getElementById('gtp_smart_course_wrapper');
+        const gridEl = document.getElementById('gtp_smart_regions_grid');
+        if (!wrap || !gridEl || !wrap.dataset.gtpGrowExtra) return;
+        if ((document.body.scrollTop || 0) > 2 || (window.scrollY || 0) > 2) return; // 스크롤된 상태에선 위치 계산이 부정확 → 건너뜀
+        const vv = window.visualViewport;
+        if (vv && vv.scale && vv.scale > 1.05) return; // 손가락 확대 중엔 건너뜀
+        const formEnd = findReservationBottomElement();
+        if (!formEnd) return;
+        const grow = parseFloat(wrap.dataset.gtpGrowExtra) || 0;
+        if (grow <= 0) return;
+        const z = parseFloat(document.body.style.zoom) || 1;
+        const bw = document.body.offsetWidth || 1;
+        const k = (document.body.getBoundingClientRect().width / bw) || z; // 브라우저마다 zoom 좌표 기준이 달라 실측 보정
+        const bottomScreen = formEnd.getBoundingClientRect().bottom * (z / k);
+        const visH = Math.min(window.innerHeight || 99999, (vv && vv.height) ? vv.height : 99999);
+        const overDesign = (bottomScreen - (visH - 10)) / z;
+        if (overDesign <= 1) return;
+        const newGrow = Math.max(0, Math.round(grow - Math.ceil(overDesign)));
+        const reduce = grow - newGrow;
+        const curGridH = parseFloat(gridEl.style.height) || gridEl.offsetHeight;
+        const newGridH = Math.max(200, Math.round(curGridH - reduce));
+        gridEl.dataset.gtpDynamicMaxH = String(newGridH);
+        gridEl.style.setProperty('height', newGridH + 'px', 'important');
+        gridEl.style.setProperty('max-height', newGridH + 'px', 'important');
+        const baseMb = parseFloat(wrap.dataset.gtpGrowMb) || 0;
+        wrap.dataset.gtpGrowExtra = String(newGrow);
+        wrap.style.setProperty('margin-bottom', (baseMb - newGrow) + 'px', 'important');
+        document.querySelectorAll('[data-gtp-grow-shift]').forEach(t => {
+            t.dataset.gtpGrowShift = String(newGrow);
+            t.style.setProperty('transform', 'translateY(' + newGrow + 'px)', 'important');
+        });
     }
     
     /**
