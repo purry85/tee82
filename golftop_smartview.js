@@ -161,6 +161,25 @@
         return false;
     }
 
+    // 모바일 기기에서 지금 화면이 골프탑 PC 화면인지 (한 번 확인되면 그 페이지에선 계속 PC 화면으로 봄)
+    let __gtp_mobile_pc_layout_seen = false;
+    function gtpPageShowsPcLayout() {
+        if (__gtp_mobile_pc_layout_seen) return true;
+        try {
+            if (!document.body) return false;
+            if (document.body.classList.contains('gtp-smart-layout-active')) { __gtp_mobile_pc_layout_seen = true; return true; }
+            const cols = findGolftopColumns();
+            if (!cols || !cols.colDate || !cols.colCourse) return false;
+            const a = cols.colDate.getBoundingClientRect();
+            const b = cols.colCourse.getBoundingClientRect();
+            if (a.width > 0 && b.width > 0 && b.left >= a.right - 8 && Math.abs(a.top - b.top) < 80) {
+                __gtp_mobile_pc_layout_seen = true;
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
     function isTargetGolftopAllowedPage() {
         // 로그인(가입) 화면은 스마트뷰 화면 맞춤에서 제외 (원래 화면 그대로)
         if (isGolftopLoginPage()) return false;
@@ -180,7 +199,11 @@
             const params = new URLSearchParams(search);
             const pc = params.get('pc');
             if (pc === '1') return true;
-            if (pc === null || pc === '') return !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+            if (pc === null || pc === '') {
+                if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) return true;
+                // 모바일 기기라도 골프탑이 ?pc=1 없이 PC 화면(날짜·골프장 선택이 옆으로 나란히)을 보여주면 적용
+                return gtpPageShowsPcLayout();
+            }
             return false;
         } catch (e) {
             return false;
@@ -4431,6 +4454,17 @@
                 document.addEventListener('DOMContentLoaded', runInit);
             } else {
                 runInit();
+            }
+            // 모바일 기기 + 주소에 pc=1 없음: 처음엔 화면이 덜 그려져 PC 화면인지 모를 수 있으니 조금 뒤 다시 확인
+            if (!enabled && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) {
+                const retry = () => {
+                    if (!document.body || document.body.classList.contains('gtp-smart-layout-active')) return;
+                    if (!isTargetGolftopAllowedPage()) return;
+                    isGolftopSmartLayoutEnabled().then(en => {
+                        if (en && !document.body.classList.contains('gtp-smart-layout-active')) applyGolftopSmartLayout(true);
+                    });
+                };
+                [500, 1200, 2500, 5000].forEach(ms => setTimeout(retry, ms));
             }
         } catch (e) {
             console.warn("[골프탑 스마트 레이아웃] 초기화 중 예외:", e);
