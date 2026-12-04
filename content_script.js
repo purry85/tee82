@@ -1661,11 +1661,44 @@ const fields=Array.from(document.querySelectorAll('\x2e\x71-\x66\x69\x65\x6c\x64
 if(fields.length>0){
 fields[0].click();
 await _0x100c(600);
+let navMoved=false;
+try{
+const key=(typeof _0x1039==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x1039(rawDate):Number.MAX_SAFE_INTEGER;
+if(key!==Number.MAX_SAFE_INTEGER){
+const tY=Math.floor(key/10000),tM=Math.floor(key/100)%100;
+const settledNav=async()=>{
+for(let i=0;i<30;i++){
+const nav=document.querySelector('\x2e\x71-\x64\x61\x74\x65\x5f\x5f\x76\x69\x65\x77 \x2e\x71-\x64\x61\x74\x65\x5f\x5f\x6e\x61\x76\x69\x67\x61\x74\x69\x6f\x6e');
+const kids=nav?Array.from(nav.children):[];
+if(kids.length>=6&&kids[1].children.length===1&&kids[4].children.length===1)return kids;
+await _0x100c(50);
+}
+return null;
+};
+let clicks=0;
+for(let step=0;step<30;step++){
+const kids=await settledNav();
+if(!kids)break;
+const curM=parseInt((kids[1].textContent||'').replace(/[^0-9]/g,''),10);
+const curY=parseInt((kids[4].textContent||'').replace(/[^0-9]/g,''),10);
+if(!curM||!curY||curM>12)break;
+const diff=(tY*12+tM)-(curY*12+curM);
+if(diff===0){navMoved=true;break;}
+const arrowBtn=kids[diff>0?2:0].querySelector('\x62\x75\x74\x74\x6f\x6e');
+if(!arrowBtn)break;
+arrowBtn.click();
+clicks++;
+await _0x100c(80);
+}
+if(navMoved&&clicks>0)await _0x100c(350);
+console.log(`[\ub9e4\ud06c\ub85c] \ub2ec\ub825 \uc5f0-\uc6d4 \uc774\ub3d9: \ubaa9\ud45c ${tY}\ub144 ${tM}\uc6d4 ${navMoved?'\ub3c4\ub2ec':'\uc2e4\ud328(\uc6d4 \ubc84\ud2bc \ubc29\uc2dd\uc73c\ub85c \uc7ac\uc2dc\ub3c4)'}`);
+}
+}catch(e){}
 const monthHeaderBtn=document.querySelector('\x2e\x71-\x64\x61\x74\x65\x5f\x5f\x76\x69\x65\x77 \x2e\x71-\x62\x74\x6e\x5f\x5f\x63\x6f\x6e\x74\x65\x6e\x74 \x73\x70\x61\x6e')||
 document.querySelector('\x2e\x71-\x64\x61\x74\x65\x5f\x5f\x76\x69\x65\x77 \x2e\x71-\x62\x74\x6e\x5f\x5f\x63\x6f\x6e\x74\x65\x6e\x74');
 const currentMonthNum=monthHeaderBtn?monthHeaderBtn.textContent.replace(/[^0-9]/g,'').trim():"";
 console.log(`[\ub9e4\ud06c\ub85c] \ub2ec\ub825 \ud604\uc7ac \ud45c\uc2dc \uc6d4: ${currentMonthNum}\uc6d4`);
-if(currentMonthNum&&parseInt(currentMonthNum,10)!==parseInt(targetMonth,10)&&monthHeaderBtn){
+if(!navMoved&&currentMonthNum&&parseInt(currentMonthNum,10)!==parseInt(targetMonth,10)&&monthHeaderBtn){
 console.log(`[\ub9e4\ud06c\ub85c] \ubaa9\ud45c \uc6d4(${targetMonth}\uc6d4)\ub85c \ubcc0\uacbd \uc9c4\ud589`);
 monthHeaderBtn.click();
 await _0x100c(500);
@@ -2939,7 +2972,7 @@ const allItems=Array.from(document.querySelectorAll('\x2e\x71-\x64\x69\x61\x6c\x
 .filter(el=>{
 if(el.offsetHeight<=0||el.offsetWidth<=0)return false;
 const t=(el.innerText||el.textContent||'').trim().replace(/\s+/g,'');
-return t===`${cleanTargetMonth}\uc6d4`||t.startsWith(`${cleanTargetMonth}\uc6d4`);
+return new RegExp('^\x30?'+cleanTargetMonth+'\uc6d4').test(t);
 });
 if(allItems.length>0){
 allItems.sort((a,b)=>(a.offsetWidth*a.offsetHeight)-(b.offsetWidth*b.offsetHeight));

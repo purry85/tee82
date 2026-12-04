@@ -153,7 +153,17 @@
         return true; // 기본값: 체크됨 (Manage/Main?pc=1 전용)
     }
 
+    function isGolftopLoginPage() {
+        try {
+            if (/\/(login|signin|join|register)\b/i.test(window.location.pathname || '')) return true;
+            if (document.body && document.body.classList.contains('login-page')) return true;
+        } catch (e) {}
+        return false;
+    }
+
     function isTargetGolftopAllowedPage() {
+        // 로그인(가입) 화면은 스마트뷰 화면 맞춤에서 제외 (원래 화면 그대로)
+        if (isGolftopLoginPage()) return false;
         const onlyMain = isOnlyMainPc1ModeEnabled();
         if (!onlyMain) {
             // 체크 해제 시: 골프탑 전체 도메인 허용
@@ -6225,7 +6235,10 @@
             const hi3 = hi + ':not(#gtp_fw_x3)';
             st.textContent =
                 'html body.gtp-smart-layout-active' + hi + ', html body.gtp-smart-layout-active *' + hi + ' { font-weight: 400 !important; }\n' +
-                'html body.gtp-smart-layout-active .gtp-smart-course-btn' + hi3 + ', html body.gtp-smart-layout-active .gtp-smart-course-btn *' + hi3 + ' { font-weight: 700 !important; }\n';
+                'html body.gtp-smart-layout-active .gtp-smart-course-btn' + hi3 + ', html body.gtp-smart-layout-active .gtp-smart-course-btn *' + hi3 + ' { font-weight: 700 !important; }\n' +
+                // 아이콘 글꼴(Font Awesome)은 굵기로 모양을 고르므로 원래 굵기 유지 (안 그러면 왼쪽 위 메뉴(☰) 아이콘 등이 사라짐)
+                'html body.gtp-smart-layout-active .fa' + hi3 + ', html body.gtp-smart-layout-active .fas' + hi3 + ', html body.gtp-smart-layout-active .fa-solid' + hi3 + ' { font-weight: 900 !important; }\n' +
+                'html body.gtp-smart-layout-active .far' + hi3 + ', html body.gtp-smart-layout-active .fab' + hi3 + ', html body.gtp-smart-layout-active .fa-regular' + hi3 + ', html body.gtp-smart-layout-active .fa-brands' + hi3 + ' { font-weight: 400 !important; }\n';
             (document.head || document.documentElement).appendChild(st);
         } catch (e) {}
     })();
