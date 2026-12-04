@@ -1,7 +1,7 @@
 {
-    "version":  "4.8.7",
+    "version":  "4.8.8",
     "releaseDate":  "2026-12-04",
-    "title":  "4.8.7",
+    "title":  "4.8.8",
     "releaseNotes":  [
                          "- 2027년 날짜 오류 수정"
                      ],
