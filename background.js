@@ -339,17 +339,22 @@ if(j.releaseTimer)clearTimeout(j.releaseTimer);
 delete __t82Jobs[site];
 _0x100a('\x72\x65\x6c\x65\x61\x73\x65',site,j.owner);
 }
-async function _0x100c(site,tabId){
+async function _0x100c(site,tabId,force){
 const owner=await _0x1009();
+if(force&&__t82Jobs[site]){
+if(__t82Jobs[site].releaseTimer)clearTimeout(__t82Jobs[site].releaseTimer);
+delete __t82Jobs[site];
+}
 const prev=__t82Jobs[site];
 if(prev&&prev.tabId!==tabId){
 const alive=await new Promise(r=>chrome.tabs.get(prev.tabId,t=>r(!chrome.runtime.lastError&&!!t)));
 const recent=Date.now()-(prev.lastSeen||prev.lastBeat||0)<45*1000;
-if(alive&&recent)return{success:false,code:'\x4a\x4f\x42\x5f\x42\x55\x53\x59',message:'\uc774 \ube0c\ub77c\uc6b0\uc800\uc758 \ub2e4\ub978 \ud0ed\uc5d0\uc11c \uc774\ubbf8 \uc774 \uc0ac\uc774\ud2b8 \uc791\uc5c5\uc774 \uc9c4\ud589 \uc911\uc785\ub2c8\ub2e4\x2e'};
+const ended=!!prev.releaseTimer;
+if(alive&&recent&&!ended)return{success:false,code:'\x4a\x4f\x42\x5f\x42\x55\x53\x59',where:'\x74\x61\x62',message:'\uc774 \ube0c\ub77c\uc6b0\uc800\uc758 \ub2e4\ub978 \ud0ed\uc5d0\uc11c \uc774\ubbf8 \uc774 \uc0ac\uc774\ud2b8 \uc791\uc5c5\uc774 \uc9c4\ud589 \uc911\uc785\ub2c8\ub2e4\x2e'};
 if(prev.releaseTimer)clearTimeout(prev.releaseTimer);
 delete __t82Jobs[site];
 }
-const r=await _0x100a('\x61\x63\x71\x75\x69\x72\x65',site,owner);
+const r=await _0x100a(force?'\x66\x6f\x72\x63\x65':'\x61\x63\x71\x75\x69\x72\x65',site,owner);
 if(r&&r.success){
 if(!r.admin){
 if(__t82Jobs[site]&&__t82Jobs[site].releaseTimer)clearTimeout(__t82Jobs[site].releaseTimer);
@@ -358,7 +363,7 @@ __t82Jobs[site]={'\x74\x61\x62\x49\x64':tabId,'\x6f\x77\x6e\x65\x72':owner,'\x6c
 return{success:true,admin:!!r.admin};
 }
 if(!r||r.code!=='\x4a\x4f\x42\x5f\x42\x55\x53\x59')return{success:true,unchecked:true};
-return{success:false,code:'\x4a\x4f\x42\x5f\x42\x55\x53\x59',message:r.message||'\uc774\ubbf8 \ub2e4\ub978 \uacf3\uc5d0\uc11c \uc774 \uc0ac\uc774\ud2b8 \uc791\uc5c5\uc774 \uc9c4\ud589 \uc911\uc785\ub2c8\ub2e4\x2e'};
+return{success:false,code:'\x4a\x4f\x42\x5f\x42\x55\x53\x59',where:'\x73\x65\x72\x76\x65\x72',message:r.message||'\uc774\ubbf8 \ub2e4\ub978 \uacf3\uc5d0\uc11c \uc774 \uc0ac\uc774\ud2b8 \uc791\uc5c5\uc774 \uc9c4\ud589 \uc911\uc785\ub2c8\ub2e4\x2e'};
 }
 chrome.runtime.onMessage.addListener((msg,sender,sendResponse)=>{
 if(!msg||typeof msg!=='\x6f\x62\x6a\x65\x63\x74')return;
@@ -367,7 +372,7 @@ const site=String(msg.site||'');
 if(!T82_JOB_SITES.includes(site)||typeof msg.tabId!=='\x6e\x75\x6d\x62\x65\x72'){sendResponse({success:true});return;}
 (async()=>{
 if(msg.api)await chrome.storage.local.set({t82_job_api:String(msg.api)});
-sendResponse(await _0x100c(site,msg.tabId));
+sendResponse(await _0x100c(site,msg.tabId,msg.force===true));
 })();
 return true;
 }

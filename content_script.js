@@ -8144,6 +8144,22 @@ return true;
 });
 }
 (function(){
+const wrapJob=(fn)=>async function(){
+try{
+return await fn.apply(this,arguments);
+}catch(e){
+try{isRegistrationRunning=false;}catch(e2){}
+try{chrome.storage.local.set({isRegistrationRunning:false});}catch(e2){}
+try{console.warn('[\uace8\ud504\ubaac] \uc791\uc5c5 \uc911 \uc624\ub958\ub85c \uba48\ucda4 \u2192 \uc791\uc5c5 \uc911 \ud45c\uc2dc \ud574\uc81c',e);}catch(e2){}
+throw e;
+}
+};
+try{_0x103a=wrapJob(_0x103a);}catch(e){}
+try{_0x106d=wrapJob(_0x106d);}catch(e){}
+try{_0x1071=wrapJob(_0x1071);}catch(e){}
+try{_0x1072=wrapJob(_0x1072);}catch(e){}
+})();
+(function(){
 try{
 const SITE='\x67\x6f\x6c\x66\x6d\x6f\x6e';
 let last=null,warned=false;
