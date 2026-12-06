@@ -8143,8 +8143,14 @@ sendResponse({isRunning:isRegistrationRunning});
 return true;
 });
 }
+var __t82LastProgressAt=0;
+(function(){
+try{const s0=_0x100c;_0x100c=function(){__t82LastProgressAt=Date.now();return s0.apply(this,arguments);};}catch(e){}
+try{const h0=_0x100e;_0x100e=function(){__t82LastProgressAt=Date.now();return h0.apply(this,arguments);};}catch(e){}
+})();
 (function(){
 const wrapJob=(fn)=>async function(){
+__t82LastProgressAt=Date.now();
 try{
 return await fn.apply(this,arguments);
 }catch(e){
@@ -8163,10 +8169,19 @@ try{_0x1072=wrapJob(_0x1072);}catch(e){}
 try{
 const SITE='\x67\x6f\x6c\x66\x6d\x6f\x6e';
 let last=null,warned=false;
+const STUCK_MS=5*60*1000;
 const isRunning=()=>{
 try{
 if(document.documentElement.getAttribute('\x64\x61\x74\x61-\x74\x65\x65\x38\x32-\x61\x63\x74\x69\x76\x65')==='\x74\x72\x75\x65')return true;
-return(typeof isRegistrationRunning!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isRegistrationRunning===true);
+if(typeof isRegistrationRunning==='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'||isRegistrationRunning!==true)return false;
+if(!__t82LastProgressAt)__t82LastProgressAt=Date.now();
+if(Date.now()-__t82LastProgressAt>STUCK_MS){
+isRegistrationRunning=false;
+try{chrome.storage.local.set({isRegistrationRunning:false});}catch(e){}
+try{console.warn('[\uace8\ud504\ubaac] \x35\ubd84 \ub118\uac8c \uc9c4\ud589\uc774 \uc5c6\uc5b4 \uc791\uc5c5 \uc911 \ud45c\uc2dc\ub97c \ud574\uc81c\ud568');}catch(e){}
+return false;
+}
+return true;
 }catch(e){return false;}
 };
 const stopHere=(m)=>{
