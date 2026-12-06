@@ -1,7 +1,7 @@
 {
-    "version":  "4.8.9",
-    "releaseDate":  "2026-12-04",
-    "title":  "v4.8.9 주요 기능 개선",
+    "version":  "4.9.0",
+    "releaseDate":  "2026-12-06",
+    "title":  "4.9.0",
     "releaseNotes":  [
                          "- 2027년 날짜 오류 수정"
                      ],
