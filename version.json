@@ -1,9 +1,9 @@
 {
-    "version":  "4.9.2",
+    "version":  "4.9.3",
     "releaseDate":  "2026-12-06",
-    "title":  "4.9.2",
+    "title":  "4.9.3",
     "releaseNotes":  [
-                         "- 중복로그인 수정"
+                         "- bug fix"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
