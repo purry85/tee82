@@ -4965,6 +4965,40 @@ console.log(`[\uac00\uaca9\uc218\uc815] \uc778\uc6d0 [${targetText}] \ud074\ub9a
 await _0x1030(clickTarget,`\uc778\uc6d0:${targetText}`);
 return true;
 }
+function __t82NormCondition(v){
+const raw=String(v||'').replace(/\s+/g,'');
+if(/불가/.test(raw))return'\ubb34\uad00';
+if(/부부|커플|남여만|남녀만/.test(raw))return'\ubd80\ubd80\x2f\ucee4\ud50c';
+if(/남자|남성|남남만/.test(raw))return'\ub0a8\uc790';
+if(/여자|여성|여여만/.test(raw))return'\uc5ec\uc790';
+return'\ubb34\uad00';
+}
+function __t82TargetCondition(item){
+const cond=__t82NormCondition(item&&item.condition);
+const m=String((item&&item.sizenum)||'').match(/\d+/);
+if(cond==='\ubd80\ubd80\x2f\ucee4\ud50c'&&m&&m[0]!=='\x32')return'\ubb34\uad00';
+return cond;
+}
+function __t82CardOptions(rawTxt){
+const txt=String(rawTxt||'');
+const lines=txt.split(/\n+/).map(l=>l.replace(/\s+/g,''));
+const m=txt.match(/(무관|부부\s*[^\s\d가-힣]?\s*커플|남[자성]|여[자성])\s*\d\s*명/);
+return{noCady:lines.length>1?lines.includes('\ub178\uce90\ub514'):null,condition:m?__t82NormCondition(m[1]):''};
+}
+function __t82OptionsDiff(item,opts){
+const diff=[];
+if(!item||!opts)return diff;
+if(opts.noCady!==null&&opts.noCady!==undefined){
+const rawCady=String(item.cady||'\uce90\ub514');
+const wantNo=rawCady.includes('\ub178\uce90\ub514')&&!/신입|교육생|운전|드라이빙|특수|마샬/.test(rawCady);
+if(wantNo!==opts.noCady)diff.push(opts.noCady?'\ub178\uce90\ub514 \u2794 \uce90\ub514':'\uce90\ub514 \u2794 \ub178\uce90\ub514');
+}
+if(item.roomType!=='\uc591\ub3c4'&&opts.condition){
+const want=__t82TargetCondition(item);
+if(want!==opts.condition)diff.push(opts.condition+' \u2794 '+want);
+}
+return diff;
+}
 function __t82FindFormOption(words){
 const els=Array.from(document.querySelectorAll('\x62\x75\x74\x74\x6f\x6e, \x2e\x71-\x62\x74\x6e, [\x72\x6f\x6c\x65="\x62\x75\x74\x74\x6f\x6e"], \x6c\x61\x62\x65\x6c'))
 .filter(el=>el.offsetHeight>0&&words.includes(el.textContent.trim().replace(/\s+/g,'')));
@@ -4973,7 +5007,7 @@ return els.length?_0x102e(els[0]):null;
 async function __t82EnsureCoupleConsistent(tag){
 try{
 for(let i=0;i<2;i++){
-const couple=__t82FindFormOption(['\ubd80\ubd80\x2f\ucee4\ud50c','\ubd80\ubd80\ucee4\ud50c']);
+const couple=__t82FindFormOption(['\ubd80\ubd80\x2f\ucee4\ud50c','\ubd80\ubd80\ucee4\ud50c','\ubd80\ubd80\u00b7\ucee4\ud50c','\ubd80\ubd80\u318d\ucee4\ud50c']);
 if(!couple||!_0x102f(couple))return true;
 let activePeople='';
 for(const n of['\x31','\x32','\x33','\x34']){
@@ -5004,7 +5038,7 @@ console.log(`[\uc218\uc815] \uc870\uc778 \uc870\uac74 \ud0d0\uc0c9 \ubc0f \uc120
 const matchWords=[cleanTarget];
 if(cleanTarget==='\ub0a8\uc790')matchWords.push('\ub0a8\uc131','\ub0a8\uc131\ub9cc','\ub0a8\uc790\ub9cc','\ub0a8');
 if(cleanTarget==='\uc5ec\uc790')matchWords.push('\uc5ec\uc131','\uc5ec\uc131\ub9cc','\uc5ec\uc790\ub9cc','\uc5ec');
-if(cleanTarget==='\ubd80\ubd80\x2f\ucee4\ud50c')matchWords.push('\ubd80\ubd80','\ucee4\ud50c','\ubd80\ubd80\ucee4\ud50c');
+if(cleanTarget==='\ubd80\ubd80\x2f\ucee4\ud50c')matchWords.push('\ubd80\ubd80','\ucee4\ud50c','\ubd80\ubd80\ucee4\ud50c','\ubd80\ubd80\u00b7\ucee4\ud50c','\ubd80\ubd80\u318d\ucee4\ud50c');
 if(cleanTarget==='\ubb34\uad00')matchWords.push('\uc131\ubcc4\ubb34\uad00','\uc870\uac74\ubb34\uad00');
 let targetBtn=null;
 const headers=Array.from(document.querySelectorAll('\x64\x69\x76, \x73\x70\x61\x6e, \x6c\x61\x62\x65\x6c, \x70, \x68\x36, \x68\x35, \x2e\x71-\x66\x69\x65\x6c\x64\x5f\x5f\x6c\x61\x62\x65\x6c'))
@@ -5419,22 +5453,15 @@ await _0x1014(feeInput,cleanFeeNum);
 console.log(`[\uac00\uaca9\uc218\uc815] \ub2ec\ub77c\uc9c4 \uadf8\ub9b0\ud53c(${cleanFeeNum}\ub9cc\uc6d0) \ud55c \uae00\uc790\uc529 \ud0c0\uc774\ud551 \uc785\ub825 \uc644\ub8cc!`);
 await _0x100c(250);
 }
-if(item.cady){
-await _0x1031(item.cady,true);
+await _0x1031(item.cady||'\uce90\ub514',true);
 await _0x100c(200);
-}
 if(item.isMeal!==undefined){
 await _0x102d(Boolean(item.isMeal));
 await _0x100c(150);
 }
 const targetPeopleMatch=(item.sizenum||'').toString().match(/\d+/);
 const targetPeopleNum=targetPeopleMatch?targetPeopleMatch[0]:(/부부|커플|남여만|남녀만/.test(String(item.condition||''))?'\x32':'');
-let resolvedCondition=item.condition||'';
-if(targetPeopleNum&&targetPeopleNum!=='\x32'){
-if(!resolvedCondition||resolvedCondition==='\ubd80\ubd80\x2f\ucee4\ud50c'||resolvedCondition.includes('\ubd80\ubd80')||resolvedCondition.includes('\ucee4\ud50c')){
-resolvedCondition='\ubb34\uad00';
-}
-}
+const resolvedCondition=__t82TargetCondition(item);
 if(resolvedCondition){
 console.log(`[\uac00\uaca9\uc218\uc815] \uc870\uc778 \uc870\uac74 \uba3c\uc800 \ubcc0\uacbd: [${resolvedCondition}]`);
 await updateJoinConditionInEditForm(resolvedCondition);
@@ -5735,11 +5762,9 @@ console.log(`[\uad50\uccb4\uc218\uc815] \uc0c8 \uadf8\ub9b0\ud53c(${cleanFeeNum}
 await _0x100c(200);
 }
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
-if(item.cady){
-console.log(`[\uad50\uccb4\uc218\uc815] \uce90\ub514 \uc635\uc158 \ud655\uc778 \ubc0f \ubcc0\uacbd: [${item.cady}]`);
-await _0x1031(item.cady,true);
+console.log(`[\uad50\uccb4\uc218\uc815] \uce90\ub514 \uc635\uc158 \ud655\uc778 \ubc0f \ubcc0\uacbd: [${item.cady||'\uce90\ub514'}]`);
+await _0x1031(item.cady||'\uce90\ub514',true);
 await _0x100c(200);
-}
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
 if(item.isMeal!==undefined){
 await _0x102d(Boolean(item.isMeal));
@@ -5749,12 +5774,7 @@ if(item.roomType!=='\uc591\ub3c4'){
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
 const targetPeopleMatch=(item.sizenum||'').toString().match(/\d+/);
 const targetPeopleNum=targetPeopleMatch?targetPeopleMatch[0]:(/부부|커플|남여만|남녀만/.test(String(item.condition||''))?'\x32':'');
-let resolvedCondition=item.condition||'';
-if(targetPeopleNum&&targetPeopleNum!=='\x32'){
-if(!resolvedCondition||resolvedCondition==='\ubd80\ubd80\x2f\ucee4\ud50c'||resolvedCondition.includes('\ubd80\ubd80')||resolvedCondition.includes('\ucee4\ud50c')){
-resolvedCondition='\ubb34\uad00';
-}
-}
+const resolvedCondition=__t82TargetCondition(item);
 if(resolvedCondition){
 console.log(`[\uad50\uccb4\uc218\uc815] \uc870\uc778 \uc870\uac74 \uba3c\uc800 \ubcc0\uacbd: [${resolvedCondition}]`);
 await updateJoinConditionInEditForm(resolvedCondition);
@@ -5996,7 +6016,7 @@ const rect=clickableEl.getBoundingClientRect();
 const topY=rect.top;
 const leftX=rect.left;
 const postType=(typeof _0x105a==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x105a(clickableEl,rawTxt):'\x75\x6e\x6b\x6e\x6f\x77\x6e';
-matched.push({el:clickableEl,golfScore,timeMinutes,timeStr,timeDigits,feeManVal,feeStr,regStamp,peopleStr,topY,leftX,rawTxt,postId:cardPostId,postType});
+matched.push({el:clickableEl,golfScore,timeMinutes,timeStr,timeDigits,feeManVal,feeStr,regStamp,peopleStr,topY,leftX,rawTxt,postId:cardPostId,postType,options:__t82CardOptions(rawTxt)});
 }
 if(matched.length===0){
 return[];
@@ -6388,6 +6408,11 @@ if(Math.abs(itemFeeMan-cardFeeMan)>=0.05)return false;
 const cardPeopleNum=(cd.peopleStr||'').replace(/[^\d]/g,'');
 const itemPeopleNum=(it.sizenum||'').replace(/[^\d]/g,'');
 if(cardPeopleNum&&itemPeopleNum&&cardPeopleNum!==itemPeopleNum)return false;
+const optDiff=__t82OptionsDiff(it,cd.options);
+if(optDiff.length>0){
+console.log(`[${logTag}] ${it.golf} (${it.time}): \uc2dc\uac04\u00b7\uae08\uc561\u00b7\uc778\uc6d0\uc740 \uac19\uc9c0\ub9cc ${optDiff.join(', ')} \ub85c \ub2ec\ub77c \uc218\uc815\ud569\ub2c8\ub2e4.`);
+return false;
+}
 return true;
 };
 let initialCards=[];
@@ -6538,7 +6563,8 @@ reason:`\uc774\ubbf8 \uace8\ud504\ubaac\uc5d0 ${existingCount}\uac74\uc758 \uae0
 const assignedPairs=new Array(itemsToModify.length).fill(null);
 for(let idx=0;idx<itemsToModify.length;idx++){
 const itemDigits=normalizeTimeDigits(itemsToModify[idx].time);
-const exactCardIdx=unusedCards.findIndex(c=>normalizeTimeDigits(c.timeStr)===itemDigits);
+let exactCardIdx=unusedCards.findIndex(c=>isPostIdentical(itemsToModify[idx],c));
+if(exactCardIdx===-1)exactCardIdx=unusedCards.findIndex(c=>normalizeTimeDigits(c.timeStr)===itemDigits);
 if(exactCardIdx!==-1){
 const matchedCard=unusedCards.splice(exactCardIdx,1)[0];
 const isSame=!forceAllEdit&&isPostIdentical(itemsToModify[idx],matchedCard);
@@ -6616,7 +6642,7 @@ time:item.time,
 fee:item.fee
 });
 if(action==='\x73\x6b\x69\x70'){
-console.log(`[${logTag}] \u26a1 [${pIdx+1}/${plan.length}] ${item.golf} (${item.time}, ${item.fee}\ub9cc): \uace8\ud504\ubaac \uae30\uc874 \ub4f1\ub85d\uae00\uacfc \uc2dc\uac04\u00b7\uae08\uc561\u00b7\uc778\uc6d0\uc774 100% \ub3d9\uc77c\ud558\uc5ec \uc2a4\ub9c8\ud2b8 \uac74\ub108\ub6f0\uae30(0\ucd08 \ud1b5\uacfc)!`);
+console.log(`[${logTag}] \u26a1 [${pIdx+1}/${plan.length}] ${item.golf} (${item.time}, ${item.fee}\ub9cc): \uace8\ud504\ubaac \uae30\uc874 \ub4f1\ub85d\uae00\uacfc \uc2dc\uac04\u00b7\uae08\uc561\u00b7\uc778\uc6d0\u00b7\uce90\ub514\u00b7\uc870\uac74\uc774 100% \ub3d9\uc77c\ud558\uc5ec \uc2a4\ub9c8\ud2b8 \uac74\ub108\ub6f0\uae30(0\ucd08 \ud1b5\uacfc)!`);
 successCount++;
 if(targetCard&&targetCard.el)_replacedCardsSet.add(targetCard.el);
 if(targetCard&&targetCard.postId)processedPostIds.add(targetCard.postId);
@@ -7170,6 +7196,7 @@ courseName:courseName,
 teeTime:teeTime,
 feeStr:feeStr,
 peopleNum:peopleNum,
+options:__t82CardOptions(rawTxt),
 postType:postType,
 postId:cardPostId,
 sig:sig
@@ -7639,10 +7666,11 @@ usedCardSet.add(exactCard);
 const isPriceSame=isPriceIdentical(item.fee,exactCard.feeStr);
 const itemPeople=(item.sizenum||'').toString().replace(/[^\d]/g,'');
 const isPeopleSame=!itemPeople||!exactCard.peopleNum||itemPeople===exactCard.peopleNum;
-if(isPriceSame&&isPeopleSame){
+const optDiff=__t82OptionsDiff(item,exactCard.options);
+if(isPriceSame&&isPeopleSame&&optDiff.length===0){
 plan.push({item,card:exactCard,action:'\x6b\x65\x65\x70'});
 }else{
-plan.push({item,card:exactCard,action:'\x63\x68\x61\x6e\x67\x65\x5f\x66\x65\x65',peopleChanged:!isPeopleSame});
+plan.push({item,card:exactCard,action:'\x63\x68\x61\x6e\x67\x65\x5f\x66\x65\x65',peopleChanged:!isPeopleSame,optDiff});
 }
 }else{
 unassignedItems.push(item);
@@ -7658,7 +7686,7 @@ console.warn(`[\uc120\ud0dd\ub9ac\uc14b] ${item.golf} (${item.date} ${item.time}
 }
 }
 console.log(`[\uc120\ud0dd\ub9ac\uc14b] ${group.golf}: \ucd1d ${plan.length}\uac74 \uc2e4\ud589 \uacc4\ud68d \uc218\ub9bd \uc644\ub8cc (\ub0b4\uc6a9\uc720\uc9c0: ${plan.filter(p=>p.action==='\x6b\x65\x65\x70').length}\uac74, \uac00\uaca9\uc218\uc815: ${plan.filter(p=>p.action==='\x63\x68\x61\x6e\x67\x65\x5f\x66\x65\x65').length}\uac74, \ud0c0\uc784\uad50\uccb4: ${plan.filter(p=>p.action==='\x63\x68\x61\x6e\x67\x65').length}\uac74)`);
-for(const{item,card,action,peopleChanged}of plan){
+for(const{item,card,action,peopleChanged,optDiff}of plan){
 if(shouldStopRegistration)break;
 globalIndex++;
 let actionDesc='';
@@ -7666,7 +7694,8 @@ if(action==='\x6b\x65\x65\x70'){
 actionDesc='\ub9ac\uc14b (\ub0b4\uc6a9\uc720\uc9c0 \ub04c\uc62c)';
 }else if(action==='\x63\x68\x61\x6e\x67\x65\x5f\x66\x65\x65'){
 const peopleTxt=peopleChanged?` / \uc778\uc6d0 ${card.peopleNum}\uba85 \u2794 ${(item.sizenum||'').toString().replace(/[^\d]/g,'')}\uba85`:'';
-actionDesc=`\uac00\uaca9\u00b7\uc778\uc6d0 \uc218\uc815 \ub9ac\uc14b (${card.feeStr} \u2794 ${item.fee}\ub9cc${peopleTxt})`;
+const optTxt=optDiff&&optDiff.length?` / ${optDiff.join(', ')}`:'';
+actionDesc=`\ub0b4\uc6a9 \uc218\uc815 \ub9ac\uc14b (${card.feeStr} \u2794 ${item.fee}\ub9cc${peopleTxt}${optTxt})`;
 }else{
 actionDesc=`\uad50\uccb4 \ub9ac\uc14b (${card.teeTime} \u2794 ${item.time}, ${item.fee}\ub9cc)`;
 }
