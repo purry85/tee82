@@ -1,7 +1,7 @@
 {
-    "version":  "4.9.5",
-    "releaseDate":  "2026-12-08",
-    "title":  "4.9.5",
+    "version":  "4.9.6",
+    "releaseDate":  "2026-12-09",
+    "title":  "4.9.6",
     "releaseNotes":  [
                          "- 수정시 성별조건,캐디조건 미변경건 수정."
                      ],

@@ -2413,6 +2413,25 @@ val=Math.round((val/10000)*100)/100;
 }
 return val;
 }
+let __t82NoticeBaseDate=null;
+function __t82NoticeToday(){
+return __t82NoticeBaseDate||new Date();
+}
+function __t82ToNoticeBaseDate(v){
+if(!v)return null;
+if(v instanceof Date)return isNaN(v.getTime())?null:v;
+const m=String(v).match(/(?:(\d{4}|\d{2})[.\/\-])?(\d{1,2})[.\/\-](\d{1,2})(?=[T\s]|$)/);
+if(!m)return null;
+const now=new Date();
+let y=m[1]?(m[1].length===2?2000+parseInt(m[1],10):parseInt(m[1],10)):now.getFullYear();
+let d=new Date(y,parseInt(m[2],10)-1,parseInt(m[3],10));
+if(!m[1]&&d.getTime()>now.getTime()+86400000)d=new Date(y-1,d.getMonth(),d.getDate());
+return isNaN(d.getTime())?null:d;
+}
+function __t82IsTodayNoticeLine(line){
+const s=String(line||'').replace(/(?:당일|금일|오늘)\s*(?:예약\s*)?(?:건\s*)?(?:취소|캔슬|노쇼|환불|위약|변경)/g,' ').replace(/오늘\s*(?:하루|도)/g,' ');
+return/(?:^|[^\w가-힣])(?:당일|금일|오늘)(?=$|[^\w가-힣]|\s*(?:잔여|특가|공지|타임|할인|[1-3]\s*부))/.test(s);
+}
 function parseNoticeDateDetail(line,fallbackMonth=null){
 if(!line)return null;
 let m=line.match(/(?:(\d{4}|\d{2})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일?/);
@@ -2441,8 +2460,8 @@ day
 };
 }
 }
-if(/(?:^|[^\w가-힣])(?:당일|오늘)(?:$|[^\w가-힣])/i.test(line)&&!line.includes('\x3a')){
-const now=new Date();
+if(__t82IsTodayNoticeLine(line)&&!line.includes('\x3a')){
+const now=__t82NoticeToday();
 return{
 dateStr:`${now.getMonth()+1}.${now.getDate()}`,
 year:now.getFullYear(),
@@ -3202,8 +3221,8 @@ currentYear=dDet.year;
 break;
 }
 }
-if(!currentDate&&/(?:^|[^\w가-힣])(?:당일|오늘)(?:$|[^\w가-힣])/i.test(text)&&!/\d{1,2}\s*[./월\-]\s*\d{1,2}/.test(text)){
-const now=new Date();
+if(!currentDate&&lines.some(l=>__t82IsTodayNoticeLine(l))&&!/\d{1,2}\s*[./월\-]\s*\d{1,2}/.test(text.replace(/\d+\.\d+\s*(?:만|원|\))/g,' '))){
+const now=__t82NoticeToday();
 currentDate=`${now.getMonth()+1}.${now.getDate()}`;
 currentYear=now.getFullYear();
 }
@@ -4042,18 +4061,24 @@ const NOTICE_HEADER_COURSE_ALIASES=[
 {re:/^[\s■□▣◆◇★☆●○▶▷\-*#]*(?:\d{1,2}\s*월\s*)?천안\s*(?:특가|할인|잔여|타임)?\s*(?:공지|안내)/,course:'\uace8\ud504\uc874\ucc9c\uc548'}
 ];
 function preprocessNoticeFormats(text){
-const srcLines=String(text).split(/\r?\n/);
+const srcLines=String(text).replace(/새싹[ \t]*(?:캐디)?[ \t]*(?:타임)?/g,'\uce90\ub514\ud0c0\uc784').split(/\r?\n/);
+let dateSeen=false;
 const lines=srcLines.map((line,idx)=>{
+if(/추가\s*병합/.test(line))dateSeen=false;
+else if(/\d{1,2}\s*월\s*\d{1,2}|(?:^|[^\d.])\d{1,2}\s*[\/.]\s*\d{1,2}(?![\d.]|\s*(?:만|원|\)))/.test(line))dateSeen=true;
 for(const a of NOTICE_HEADER_COURSE_ALIASES){
 if(a.re.test(line))return a.course;
 }
+line=line.replace(/^\s*[·ㆍ・･∙•‧⋅]+\s*(?=\d|전타임|전부|잔여)/,'');
 let l=line.replace(/-?\d{1,2}(?:\.\d)?\s*°\s*[cC]?(?:\s*[~\-]\s*-?\d{1,2}(?:\.\d)?\s*°\s*[cC]?)?/g,' ').replace(/\s+$/,'');
 if(/\d\s*만/.test(l)){
 const hhmm=/(^|[\s~,/])(0[5-9]|1\d|2[01])([0-5]\d)(?=[\s~,/]|$)/g;
 l=l.replace(hhmm,'$\x31$\x32\x3a$\x33').replace(hhmm,'$\x31$\x32\x3a$\x33');
 }
 if(!/\d\s*만/.test(l)&&!/\d{1,2}:\d{2}/.test(l)&&!/\d{1,2}\s*월\s*\d{1,2}|\d{1,2}\s*[\/.]\s*\d{1,2}/.test(l)&&
-/(?:습니다|니다|바랍니다|드립니다)[.!~\s]*$/.test(l))return'';
+/(?:습니다|니다|바랍니다|드립니다)[.!~\s]*$/.test(l)){
+return!dateSeen&&__t82IsTodayNoticeLine(l)?'\ub2f9\uc77c':'';
+}
 const remainAll=l.match(/^\s*잔여\s*타임\s*(?:특가)?\s*[:：]?\s*(\d+(?:\.\d+)?)\s*만\s*원?\s*$/);
 if(remainAll){
 let k=idx-1;
@@ -4087,9 +4112,25 @@ let j=i-1;
 while(j>=0&&!lines[j].trim())j--;
 if(j>=0&&/^\s*\d{1,2}\s*[\/.]\s*\d{1,2}/.test(lines[j])&&!/\d\s*만/.test(lines[j]))lines[j]='';
 }
+for(let i=0;i<lines.length;i++){
+const m=lines[i].match(/^([\s\-*•▶▷□■▣★☆◆◇▲▼🔹]*)(서남서|남서남|서남|남서|동북동|북동북|동북|북동)(?:\s*코스)?\s*([(\[]\s*[0-9.]+\s*(?:만원|만|원)?\s*[)\]])?\s*(.*)$/u);
+if(!m||(m[4]&&!/^(?:[:\-]?\s*\d{1,2}:\d{2}|(?:셀프|캐디|노캐디))/.test(m[4])))continue;
+let rest=(m[4]||'').replace(/^[:\-]\s*/,'').trim();
+if(rest&&m[3]&&/^[\d:,\s\/]+$/.test(rest))rest=rest.replace(/[,\s\/]+$/,'')+' '+m[3].replace(/[^\d.]/g,'')+'\ub9cc';
+lines[i]=(/남/.test(m[2])?'\uc11c\ub0a8':'\ub3d9\ubd81')+(m[3]||'')+(rest?'\n'+rest:'');
+}
 return lines.join('\n');
 }
-function parseNoticeText(text){
+function parseNoticeText(text,baseDate=null){
+const prevBase=__t82NoticeBaseDate;
+__t82NoticeBaseDate=__t82ToNoticeBaseDate(baseDate)||prevBase;
+try{
+return __t82ParseNoticeTextCore(text);
+}finally{
+__t82NoticeBaseDate=prevBase;
+}
+}
+function __t82ParseNoticeTextCore(text){
 if(!text||!text.trim())return[];
 text=preprocessNoticeFormats(text);
 if(isNonGreenFeeEventNotice(text))return[];
@@ -6222,7 +6263,7 @@ if(!silent)showToast('\ube0c\ub7f0\uce58\x2f\ubaa8\ub2dd\ubc15\uc2a4 \ub4f1 \uc2
 return 0;
 }
 const receivedAtStr=resolveNoticeReceivedTime(text,receivedTime);
-const newRules=parseNoticeText(text);
+const newRules=parseNoticeText(text,receivedTime);
 if(!newRules||newRules.length===0){
 if(!silent)showToast('\uc801\uc6a9\ud560 \uc720\ud6a8\ud55c \uacf5\uc9c0 \uaddc\uce59\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4\x2e');
 return 0;
@@ -6624,7 +6665,7 @@ let addedCount=0;
 notices.slice(-70).reverse().forEach(item=>{
 const rawText=(item.text||'').trim();
 if(!rawText||rawText.length<5)return;
-const newRules=parseNoticeText(rawText);
+const newRules=parseNoticeText(rawText,item.collected_at);
 if(newRules&&newRules.length>0){
 const receivedAtStr=resolveNoticeReceivedTime(rawText,item.collected_at);
 const rTs=item.collected_at?new Date(item.collected_at.replace(' ','\x54')).getTime():Date.now();
