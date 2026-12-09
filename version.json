@@ -1,9 +1,9 @@
 {
-    "version":  "4.9.6",
+    "version":  "4.9.7",
     "releaseDate":  "2026-12-09",
-    "title":  "4.9.6",
+    "title":  "4.9.7",
     "releaseNotes":  [
-                         "- 수정시 성별조건,캐디조건 미변경건 수정."
+                         "- 캐디.노캐디 오류 수정"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
