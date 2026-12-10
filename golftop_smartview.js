@@ -3440,6 +3440,11 @@
                 ch.style.setProperty('min-height', '0px', 'important');
                 ch.style.setProperty('max-height', 'none', 'important');
                 box.style.setProperty('overflow-y', 'auto', 'important');
+            } else if (!ch.querySelector('table')) {
+                // 표가 없는 칸(골프탑이 새로 넣은 안내·빈 칸 등)은 원래 높이만 차지
+                //   (같이 늘리면 표 칸과 공간을 반씩 나눠 제목과 표 사이에 큰 빈 공간이 생김, 2026-12-10)
+                ch.dataset.gtpRightStretched = 'true';
+                ch.style.setProperty('flex', '0 0 auto', 'important');
             } else {
                 ch.dataset.gtpRightStretched = 'true';
                 ch.style.setProperty('flex', '1 1 0%', 'important');
@@ -3474,7 +3479,7 @@
                 el.style.setProperty('max-height', Math.max(150, targetHeight - 85) + 'px', 'important');
                 el.style.setProperty('height', 'auto', 'important');
                 el.style.setProperty('overflow-y', 'auto', 'important');
-            } else if (cs.overflowY === 'auto' || cs.overflowY === 'scroll' || (cs.maxHeight && cs.maxHeight !== 'none' && parseFloat(cs.maxHeight) > 50)) {
+            } else if (el.querySelector('table') && (cs.overflowY === 'auto' || cs.overflowY === 'scroll' || (cs.maxHeight && cs.maxHeight !== 'none' && parseFloat(cs.maxHeight) > 50))) {
                 el.dataset.gtpRightStretched = 'true';
                 el.style.setProperty('flex', '1 1 0%', 'important');
                 el.style.setProperty('height', '100%', 'important');
