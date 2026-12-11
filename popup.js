@@ -6338,7 +6338,9 @@ const h=String(now.getHours()).padStart(2,'\x30');
 const min=String(now.getMinutes()).padStart(2,'\x30');
 return`${m}/${d} ${h}:${min}`;
 }
+let __t82LastNoticeRegistered=0;
 function applyNoticeFromText(text,silent=false,receivedTime=null){
+__t82LastNoticeRegistered=0;
 if(isNonGreenFeeEventNotice(text)){
 if(!silent)showToast('\ube0c\ub7f0\uce58\x2f\ubaa8\ub2dd\ubc15\uc2a4 \ub4f1 \uc2dd\uc74c\u00b7\uc774\ubca4\ud2b8 \uacf5\uc9c0\ub294 \uadf8\ub9b0\ud53c \ud560\uc778 \uacf5\uc9c0\uac00 \uc544\ub2c8\ubbc0\ub85c \uc790\ub3d9 \uc81c\uc678\ub418\uc5c8\uc2b5\ub2c8\ub2e4\x2e');
 return 0;
@@ -6371,6 +6373,7 @@ const hasConflict=rulesToRegister.some(incoming=>isNoticeRuleSlotConflict(existi
 return!hasConflict;
 });
 activeNoticeRules.push(...rulesToRegister);
+__t82LastNoticeRegistered=rulesToRegister.length;
 }
 newCourses.forEach(cName=>{
 activeNoticeRules.forEach(ar=>{
@@ -7057,7 +7060,7 @@ const rawText=(item.text||'').trim();
 let parsed=0;
 const st=_0x1006(rawText,item.collected_at).status;
 if(st==='\x6f\x6b'){
-try{parsed=applyNoticeFromText(rawText,true,item.collected_at);}catch(e){parsed=0;}
+try{applyNoticeFromText(rawText,true,item.collected_at);parsed=__t82LastNoticeRegistered;}catch(e){parsed=0;}
 }
 if(st==='\x6e\x6f\x6e\x65'||st==='\x65\x72\x72\x6f\x72'||(st==='\x6f\x6b'&&!(parsed>0))){
 if(!failedKeys.has(keyOf(item))){
