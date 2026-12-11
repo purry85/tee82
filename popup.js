@@ -6898,12 +6898,27 @@ const arr=[...set];
 localStorage.setItem('\x76\x32\x5f\x6b\x61\x6b\x61\x6f\x41\x70\x70\x6c\x69\x65\x64\x4b\x65\x79\x73',JSON.stringify(arr.slice(-3000)));
 }catch(e){}
 }
-function _0x100c(notices,appliedKeys,keyOf){
+let __t82KakaoReportBusy=false;
+async function _0x100c(notices,appliedKeys,keyOf){
+if(__t82KakaoReportBusy)return;
+__t82KakaoReportBusy=true;
+try{
+let sent={};
+try{sent=JSON.parse(localStorage.getItem('\x76\x32\x5f\x6b\x61\x6b\x61\x6f\x43\x6f\x6e\x76\x53\x65\x6e\x74')||'{}')||{};}catch(e){sent={};}
+const now=Date.now();
+const recentCut=now-8*24*3600*1000;
+const timeOf=(item)=>{const t=Date.parse(String(item.collected_at||'').replace(' ','\x54'));return isNaN(t)?0:t;};
 const list=(notices||[]).slice(-200);
 const items=[];
-list.forEach((item,idx)=>{
+let work=0;
+for(const item of list){
 const rawText=(item.text||'').trim();
-if(!rawText||!item.id)return;
+if(!rawText||!item.id)continue;
+const h=String(item.hash||rawText.length);
+const isApplied=!!(appliedKeys&&keyOf&&appliedKeys.has(keyOf(item)));
+const prev=sent[item.id];
+const need=!prev||prev.h!==h||prev.a!==isApplied||(now-(prev.t||0)>24*3600*1000&&timeOf(item)>=recentCut);
+if(!need)continue;
 const cls=_0x1006(rawText,item.collected_at);
 const status=cls.status;
 const rules=cls.rules;
@@ -6911,7 +6926,7 @@ items.push({
 id:item.id,
 hash:item.hash||'',
 status:status,
-applied:!!(appliedKeys&&keyOf&&appliedKeys.has(keyOf(item)))&&status==='\x6f\x6b',
+applied:isApplied&&status==='\x6f\x6b',
 truncated:!!item.truncated,
 rules:rules.slice(0,60).map(r=>({
 course:normalizeNoticeCourseName(r.course)||r.course||'',
@@ -6925,13 +6940,25 @@ rawLine:String(r.rawLine||'').slice(0,80),
 expired:(()=>{try{return isNoticeRuleExpired(r);}catch(e){return false;}})()
 }))
 });
-});
+sent[item.id]={'\x68':h,'\x61':isApplied,'\x74':now};
+if(++work%10===0)await new Promise(r=>setTimeout(r,0));
+}
 if(items.length===0)return;
-fetch('\x68\x74\x74\x70\x3a\x2f\x2f\x31\x32\x37\x2e\x30\x2e\x30\x2e\x31\x3a\x31\x38\x39\x30\x30\x2f\x61\x70\x69\x2f\x63\x6f\x6e\x76\x65\x72\x74\x65\x64',{
+const keys=Object.keys(sent);
+if(keys.length>600){
+keys.sort((x,y)=>(sent[x].t||0)-(sent[y].t||0)).slice(0,keys.length-600).forEach(k=>{delete sent[k];});
+}
+try{
+await fetch('\x68\x74\x74\x70\x3a\x2f\x2f\x31\x32\x37\x2e\x30\x2e\x30\x2e\x31\x3a\x31\x38\x39\x30\x30\x2f\x61\x70\x69\x2f\x63\x6f\x6e\x76\x65\x72\x74\x65\x64',{
 method:'\x50\x4f\x53\x54',
 headers:{'\x43\x6f\x6e\x74\x65\x6e\x74-\x54\x79\x70\x65':'\x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e;\x63\x68\x61\x72\x73\x65\x74=\x55\x54\x46-\x38'},
 body:JSON.stringify({'\x63\x6f\x6e\x76\x65\x72\x74\x65\x64\x5f\x61\x74':new Date().toISOString(),'\x69\x74\x65\x6d\x73':items})
-}).catch(()=>{});
+});
+localStorage.setItem('\x76\x32\x5f\x6b\x61\x6b\x61\x6f\x43\x6f\x6e\x76\x53\x65\x6e\x74',JSON.stringify(sent));
+}catch(e){}
+}finally{
+__t82KakaoReportBusy=false;
+}
 }
 let __t82KakaoSearchBusy=false;
 let __t82KakaoAutoSig=null;
@@ -7023,7 +7050,9 @@ let appliedNoticeCount=0;
 const failedNotices=[];
 const failedKeys=_0x1009();
 const newCount=pending.filter(item=>!failedKeys.has(keyOf(item))).length;
-pending.forEach(item=>{
+let __t82Step=0;
+for(const item of pending){
+if(++__t82Step%5===0)await new Promise(r=>setTimeout(r,0));
 const rawText=(item.text||'').trim();
 let parsed=0;
 const st=_0x1006(rawText,item.collected_at).status;
@@ -7035,7 +7064,7 @@ if(!failedKeys.has(keyOf(item))){
 failedKeys.add(keyOf(item));
 failedNotices.push({'\x74\x65\x78\x74':rawText,'\x61\x74':item.collected_at||'','\x72\x65\x61\x73\x6f\x6e':st==='\x65\x72\x72\x6f\x72'?'\ubcc0\ud658 \uc911 \uc624\ub958':'\uad6c\uc7a5\u00b7\uc2dc\uac04\u00b7\uae08\uc561\uc744 \ucc3e\uc9c0 \ubabb\ud568'});
 }
-return;
+continue;
 }else if(item.truncated&&st!=='\x65\x78\x70\x69\x72\x65\x64'&&st!=='\x65\x76\x65\x6e\x74'&&st!=='\x69\x6e\x66\x6f'){
 failedNotices.push({'\x74\x65\x78\x74':rawText,'\x61\x74':item.collected_at||'','\x72\x65\x61\x73\x6f\x6e':'\uacf5\uc9c0\uac00 \uae38\uc5b4 \uce74\ud1a1\uc5d0\uc11c \uc798\ub9bc (\uc55e\ubd80\ubd84\ub9cc \uc801\uc6a9 \u00b7 \uce74\ud1a1 \uc804\uccb4\ubcf4\uae30\ub85c \ub4b7\ubd80\ubd84 \ud655\uc778)'});
 }
@@ -7045,7 +7074,7 @@ appliedNoticeCount++;
 newCourses.add(item.room||'\uacf5\uc9c0 \uad6c\uc7a5');
 newRulesAdded+=parsed;
 }
-});
+}
 _0x100b(appliedKeys);
 _0x100a(failedKeys);
 ordered.slice(-15).reverse().forEach(item=>{
