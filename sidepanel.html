@@ -5546,6 +5546,53 @@
         .sort-control-bar > label, .sort-control-bar > button { display: flex !important; align-items: center; justify-content: center; gap: 3px; margin: 0 !important; min-width: 0; height: 24px; box-sizing: border-box; padding: 0 4px !important; font-size: 9.5px !important; white-space: nowrap; overflow: hidden; }
         .sort-control-bar > label input[type="checkbox"] { width: 12px; height: 12px; margin: 0; flex: none; }
         .sort-control-bar .sort-btn-arrow { font-size: 9.5px; }
+
+        /* ===== 마지계산기 ===== */
+        #magiCalcModal { background: rgba(15, 23, 42, 0.45); }
+        .magi-card {
+            width: calc(100% - 20px); max-width: 440px; max-height: calc(100% - 20px); overflow-y: auto;
+            background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
+            box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.35); color: #0F172A;
+        }
+        .magi-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 8px; }
+        .magi-title { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+        .magi-body { padding: 0 16px 12px; }
+        .magi-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+        .magi-label small { font-size: 11px; font-weight: 500; color: #64748B; }
+        .magi-remain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 7px; }
+        .magi-remain button {
+            height: 38px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF;
+            font-family: inherit; font-size: 13px; font-weight: 700; color: #334155; cursor: pointer;
+        }
+        .magi-remain button[aria-pressed="true"] { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+        .magi-course { grid-template-columns: 1fr 1fr; }
+        .magi-course button { height: 32px; font-size: 12px; }
+        .magi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+        .magi-box { display: flex; align-items: center; height: 40px; border: 1px solid #CBD5E1; border-radius: 8px; padding: 0 10px; background: #FFFFFF; }
+        .magi-box:focus-within { border-color: #2F7CF6; box-shadow: 0 0 0 2px rgba(47, 124, 246, 0.18); }
+        .magi-box input {
+            flex: 1; width: 100%; min-width: 0; border: none; outline: none; background: transparent; text-align: right;
+            font-family: inherit; font-size: 17px; font-weight: 700; color: #0F172A;
+        }
+        .magi-box input::placeholder { color: #94A3B8; font-size: 13px; font-weight: 500; }
+        .magi-box span { margin-left: 5px; font-size: 13px; color: #475569; white-space: nowrap; }
+        .magi-echo { min-height: 16px; margin-top: 2px; font-size: 11px; line-height: 16px; color: #64748B; text-align: right; }
+        .magi-echo.bad { color: #B91C1C; font-weight: 700; }
+        .magi-field.unused .magi-box { background: #F1F5F9; border-style: dashed; }
+        .magi-field.unused .magi-box input { color: #64748B; }
+        .magi-result { margin-top: 6px; padding: 10px 14px; border-radius: 10px; background: #F1F5F9; }
+        .magi-result-cap { font-size: 12px; font-weight: 700; color: #334155; }
+        .magi-price { font-size: 34px; line-height: 1.2; font-weight: 800; letter-spacing: -1px; color: #0F172A; }
+        .magi-price.empty { font-size: 15px; line-height: 1.5; font-weight: 600; letter-spacing: 0; color: #475569; padding: 4px 0; }
+        .magi-note { font-size: 12px; line-height: 1.5; color: #334155; }
+        .magi-rows { margin-top: 8px; border-top: 1px solid #CBD5E1; padding-top: 6px; }
+        .magi-rows div { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; line-height: 1.75; color: #475569; }
+        .magi-rows b { color: #0F172A; text-align: right; }
+        .magi-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 11px; line-height: 1.45; color: #64748B; }
+        .magi-foot button {
+            flex: none; height: 32px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF;
+            font-family: inherit; font-size: 12px; font-weight: 700; color: #334155; cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -6033,6 +6080,10 @@
                 <span class="action-list-toggle-arrow" id="actionListArrow">▾ 펼치기</span>
             </button>
             <div class="action-list" id="actionListMenu" style="display: none;">
+                <button type="button" class="action-item" id="btnOpenMagiCalc" title="안 팔린 타임을 1인 얼마까지 낮춰 팔 수 있는지 계산합니다">
+                    <span class="action-label">마지계산기</span>
+                    <span class="action-arrow">›</span>
+                </button>
                 <button class="action-item" id="btnAutoSelectTwo">
                     
                     <span class="action-label">구장별 최대 2개 자동 재선택</span>
@@ -6081,7 +6132,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.0.3</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.0.4</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6553,7 +6604,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.0.3 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.0.4 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
@@ -7474,6 +7525,66 @@
                 <button type="button" class="btn-edit-item-save" id="btnSaveEditItemModal">
                     <span>변경 저장 (Enter)</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 마지계산기: 안 팔린 타임을 얼마까지 낮춰 팔 수 있는지 -->
+    <div class="dict-modal-overlay" id="magiCalcModal" style="display: none;">
+        <div class="magi-card" role="dialog" aria-modal="true" aria-labelledby="magiCalcTitle">
+            <div class="magi-head">
+                <div class="magi-title" id="magiCalcTitle">마지계산기</div>
+                <button type="button" class="unmapped-modal-close" id="btnCloseMagiCalc" title="닫기" aria-label="닫기">&times;</button>
+            </div>
+            <div class="magi-body">
+                <span class="magi-label">남은 인원 <small>아직 안 팔린 자리</small></span>
+                <div class="magi-remain" id="magiRemain">
+                    <button type="button" data-remain="1" aria-pressed="false">1명</button>
+                    <button type="button" data-remain="2" aria-pressed="false">2명</button>
+                    <button type="button" data-remain="3" aria-pressed="false">3명</button>
+                    <button type="button" data-remain="4" aria-pressed="true">4명 전부</button>
+                </div>
+                <span class="magi-label">구장 <small>누르면 카트비·캐디피가 채워집니다</small></span>
+                <div class="magi-remain magi-course">
+                    <button type="button" data-cart="10" data-caddie="15" aria-pressed="true">일반 (캐디피 15만)</button>
+                    <button type="button" data-cart="10" data-caddie="16" aria-pressed="false">양평TPC (캐디피 16만)</button>
+                </div>
+                <div class="magi-grid">
+                    <div class="magi-field" id="magiGreenField">
+                        <label class="magi-label" for="magiGreen">그린피 <small>1인 구매가</small></label>
+                        <div class="magi-box"><input type="text" inputmode="decimal" id="magiGreen" placeholder="예: 15" autocomplete="off"><span>만원</span></div>
+                        <div class="magi-echo" id="magiGreenEcho"></div>
+                    </div>
+                    <div class="magi-field" id="magiNoshowField">
+                        <label class="magi-label" for="magiNoshow">노쇼비 <small>팀 전체</small></label>
+                        <div class="magi-box"><input type="text" inputmode="decimal" id="magiNoshow" placeholder="예: 40" autocomplete="off"><span>만원</span></div>
+                        <div class="magi-echo" id="magiNoshowEcho"></div>
+                    </div>
+                    <div class="magi-field" id="magiCartField">
+                        <label class="magi-label" for="magiCart">카트비 <small>팀 전체</small></label>
+                        <div class="magi-box"><input type="text" inputmode="decimal" id="magiCart" value="10" placeholder="예: 10" autocomplete="off"><span>만원</span></div>
+                        <div class="magi-echo" id="magiCartEcho"></div>
+                    </div>
+                    <div class="magi-field" id="magiCaddieField">
+                        <label class="magi-label" for="magiCaddie">캐디피 <small>팀 전체</small></label>
+                        <div class="magi-box"><input type="text" inputmode="decimal" id="magiCaddie" value="15" placeholder="예: 15" autocomplete="off"><span>만원</span></div>
+                        <div class="magi-echo" id="magiCaddieEcho"></div>
+                    </div>
+                </div>
+                <div class="magi-result" aria-live="polite">
+                    <div class="magi-result-cap">마지 가격 (1인 그린피)</div>
+                    <div class="magi-price empty" id="magiPrice"></div>
+                    <div class="magi-note" id="magiNote"></div>
+                    <div class="magi-rows" id="magiRows" style="display: none;">
+                        <div><span>1인 최대 지원금</span><b id="magiPerSupport"></b></div>
+                        <div><span>지원금 총액</span><b id="magiTotalSupport"></b></div>
+                        <div><span>적용된 한도</span><b id="magiLimit"></b></div>
+                    </div>
+                </div>
+                <div class="magi-foot">
+                    <span>4명 전부 남으면 노쇼비까지, 1~3명 남으면 남은 인원의 카트비+캐디피까지 지원하는 기준입니다.</span>
+                    <button type="button" id="btnResetMagiCalc">처음으로</button>
+                </div>
             </div>
         </div>
     </div>
