@@ -1,9 +1,9 @@
 {
-    "version":  "4.9.8",
-    "releaseDate":  "2026-12-10",
-    "title":  "4.9.8",
+    "version":  "4.9.9",
+    "releaseDate":  "2026-12-11",
+    "title":  "4.9.9",
     "releaseNotes":  [
-                         "- 스마트뷰. 인트상 정렬안맞는문제 수정"
+                         "- 공지 자동화 fix"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
