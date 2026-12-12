@@ -710,7 +710,7 @@ return'\x30'+digits;
 return digits.padStart(4,'\x30');
 }
 function _0x1019(waitPax,waitGender,condition,fullText){
-const raw=`${waitGender||''} ${condition||''} ${fullText||''}`;
+const raw=`${waitGender||''}|${condition||''}|${fullText||''}`;
 const clean=raw.replace(/\s+/g,'');
 let pax=(typeof waitPax==='\x6e\x75\x6d\x62\x65\x72'&&!isNaN(waitPax))?waitPax:null;
 if(pax===null||pax===0){
