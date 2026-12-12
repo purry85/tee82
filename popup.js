@@ -4024,7 +4024,7 @@ rawLine:`${targetHour}\uc2dc\ub300: ${srcRule.price}\ub9cc (${sourceHour}\uc2dc\
 });
 }
 if(rules.length>0){
-if(!primaryCourse){
+if(!primaryCourse&&!__t82NoticeNoTableCourse){
 const uniqueCourses=new Set();
 document.querySelectorAll('\x23\x64\x61\x74\x61\x54\x61\x62\x6c\x65 \x74\x62\x6f\x64\x79 \x74\x72').forEach(tr=>{
 const g=tr.cells[2]?.textContent.trim();
@@ -4202,17 +4202,41 @@ lines[i]=(/남/.test(m[2])?'\uc11c\ub0a8':'\ub3d9\ubd81')+(m[3]||'')+(rest?'\n'+
 }
 return lines.join('\n');
 }
-function parseNoticeText(text,baseDate=null){
+let __t82NoticeNoTableCourse=false;
+function parseNoticeText(text,baseDate=null,autoCollected=false){
 const prevBase=__t82NoticeBaseDate;
+const prevNoTable=__t82NoticeNoTableCourse;
 __t82NoticeBaseDate=__t82ToNoticeBaseDate(baseDate)||prevBase;
+__t82NoticeNoTableCourse=autoCollected===true||prevNoTable;
 try{
 return __t82ParseNoticeTextCore(text);
 }finally{
 __t82NoticeBaseDate=prevBase;
+__t82NoticeNoTableCourse=prevNoTable;
 }
+}
+function __t82SplitKakaoMessages(text){
+const parts=String(text).split(/^(?=[ \t]*\[[^\]\r\n]{1,40}\][ \t]*\[[ \t]*(?:오전|오후|AM|PM)[ \t]*\d{1,2}:\d{2}[ \t]*\])/im).filter(p=>p.trim());
+if(parts.length<2)return parts;
+const body=(p)=>p.replace(/^\s*\[[^\]\r\n]{1,40}\]\s*\[[^\]\r\n]*\]\s*/,'').trim();
+const out=[];
+let head='';
+for(const p of parts){
+const b=body(p);
+if(b.length<=20&&!/\d\s*만|원/.test(b)&&detectCourseInLine(b)){head=b;continue;}
+out.push(head?head+'\n'+b:p);
+head='';
+}
+return out.length?out:parts;
 }
 function __t82ParseNoticeTextCore(text){
 if(!text||!text.trim())return[];
+const kakaoParts=__t82SplitKakaoMessages(text);
+if(kakaoParts.length>1){
+const allRules=[];
+for(const part of kakaoParts)allRules.push(...parseNoticeText(part,null,true));
+return allRules;
+}
 text=preprocessNoticeFormats(text);
 if(isNonGreenFeeEventNotice(text))return[];
 if(/---+|\*\*\*+|===+/i.test(text)&&/추가\s*병합/i.test(text)){
@@ -6339,14 +6363,14 @@ const min=String(now.getMinutes()).padStart(2,'\x30');
 return`${m}/${d} ${h}:${min}`;
 }
 let __t82LastNoticeRegistered=0;
-function applyNoticeFromText(text,silent=false,receivedTime=null){
+function applyNoticeFromText(text,silent=false,receivedTime=null,autoCollected=false){
 __t82LastNoticeRegistered=0;
 if(isNonGreenFeeEventNotice(text)){
 if(!silent)showToast('\ube0c\ub7f0\uce58\x2f\ubaa8\ub2dd\ubc15\uc2a4 \ub4f1 \uc2dd\uc74c\u00b7\uc774\ubca4\ud2b8 \uacf5\uc9c0\ub294 \uadf8\ub9b0\ud53c \ud560\uc778 \uacf5\uc9c0\uac00 \uc544\ub2c8\ubbc0\ub85c \uc790\ub3d9 \uc81c\uc678\ub418\uc5c8\uc2b5\ub2c8\ub2e4\x2e');
 return 0;
 }
 const receivedAtStr=resolveNoticeReceivedTime(text,receivedTime);
-const newRules=parseNoticeText(text,receivedTime);
+const newRules=parseNoticeText(text,receivedTime,autoCollected);
 if(!newRules||newRules.length===0){
 if(!silent)showToast('\uc801\uc6a9\ud560 \uc720\ud6a8\ud55c \uacf5\uc9c0 \uaddc\uce59\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4\x2e');
 return 0;
@@ -6749,7 +6773,7 @@ let addedCount=0;
 notices.slice(-70).reverse().forEach(item=>{
 const rawText=(item.text||'').trim();
 if(!rawText||rawText.length<5)return;
-const newRules=parseNoticeText(rawText,item.collected_at);
+const newRules=parseNoticeText(rawText,item.collected_at,true);
 if(newRules&&newRules.length>0){
 const receivedAtStr=resolveNoticeReceivedTime(rawText,item.collected_at);
 const rTs=item.collected_at?new Date(item.collected_at.replace(' ','\x54')).getTime():Date.now();
@@ -6794,7 +6818,7 @@ return true;
 function _0x1006(rawText,receivedAt){
 try{
 if(isNonGreenFeeEventNotice(rawText))return{'\x73\x74\x61\x74\x75\x73':'\x65\x76\x65\x6e\x74','\x72\x75\x6c\x65\x73':[]};
-const rules=parseNoticeText(rawText,receivedAt)||[];
+const rules=parseNoticeText(rawText,receivedAt,true)||[];
 if(rules.length===0){
 const priceText=String(rawText).split(/\r?\n/)
 .filter(l=>!/카트비|카트료|캐디피|휴장|위약|보증금|인당/.test(l))
@@ -7060,7 +7084,7 @@ const rawText=(item.text||'').trim();
 let parsed=0;
 const st=_0x1006(rawText,item.collected_at).status;
 if(st==='\x6f\x6b'){
-try{applyNoticeFromText(rawText,true,item.collected_at);parsed=__t82LastNoticeRegistered;}catch(e){parsed=0;}
+try{applyNoticeFromText(rawText,true,item.collected_at,true);parsed=__t82LastNoticeRegistered;}catch(e){parsed=0;}
 }
 if(st==='\x6e\x6f\x6e\x65'||st==='\x65\x72\x72\x6f\x72'||(st==='\x6f\x6b'&&!(parsed>0))){
 if(!failedKeys.has(keyOf(item))){
