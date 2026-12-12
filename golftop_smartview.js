@@ -4438,6 +4438,52 @@
         });
     } catch (e) {}
 
+    // 모바일: 예약/대기/홍보 신청 화면(/Manage/Main)을 자동으로 PC 화면(?pc=1)으로 열기 (2026-12-12)
+    //   골프탑은 모바일에서 이 메뉴를 누르면 자체 모바일 화면을 보여줘서, [PC화면]을 한 번 더 눌러야 스마트뷰가 나왔음
+    //   - 메뉴를 누르는 순간 주소에 pc=1 을 붙이고, 그래도 pc 없이 열리면 열린 뒤 바꿈. 주소에 pc 값이 이미 있으면 그대로 둠
+    //   - 스마트뷰가 꺼져 있거나 오토매티 자동등록 중이면 동작하지 않음
+    (function initGtpMobilePcView() {
+        const MARK = 'gtp_mobile_pc1_redirect';
+        const toPcUrl = (href) => {
+            try {
+                const u = new URL(href, location.href);
+                if (u.host !== location.host || !/^\/manage\/main\/?$/i.test(u.pathname) || u.searchParams.get('pc')) return '';
+                u.searchParams.set('pc', '1');
+                return u.href;
+            } catch (e) { return ''; }
+        };
+        try {
+            if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) return;
+            const KEYS = [GTP_LAYOUT_STORAGE_KEY, 'v2_smartviewEnabled', 't82_smartview_plan_block'];
+            const val = {};
+            const usable = () => val[GTP_LAYOUT_STORAGE_KEY] !== false && val['v2_smartviewEnabled'] !== false && val['t82_smartview_plan_block'] !== true
+                && document.documentElement.getAttribute('data-tee82-active') !== 'true';
+            chrome.storage.onChanged.addListener((ch, area) => {
+                if (area === 'local') KEYS.forEach(k => { if (ch[k]) val[k] = ch[k].newValue; });
+            });
+            chrome.storage.local.get(KEYS, (res) => {
+                Object.assign(val, res || {});
+                document.addEventListener('click', (e) => {
+                    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                    if (!a || !usable()) return;
+                    const next = /^(?:#|javascript:)/i.test(a.getAttribute('href') || '') ? '' : toPcUrl(a.href);
+                    if (next) a.href = next;
+                }, true);
+                if (window.top !== window) return;
+                const next = toPcUrl(location.href);
+                if (!next) {
+                    if (/[?&]pc=/i.test(location.search)) sessionStorage.removeItem(MARK);
+                    return;
+                }
+                if (!usable()) return;
+                // 골프탑이 pc=1 을 떼고 되돌려 보내는 경우 끝없이 새로 열리지 않게 함
+                if (Date.now() - Number(sessionStorage.getItem(MARK) || 0) < 15000) return;
+                sessionStorage.setItem(MARK, String(Date.now()));
+                location.replace(next);
+            });
+        } catch (e) {}
+    })();
+
     // 초기 로딩 시 레이아웃 매니저 자동 가동
     (async function initGolftopSmartLayout() {
         try {

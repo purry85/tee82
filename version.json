@@ -1,9 +1,9 @@
 {
-    "version":  "5.0.6",
+    "version":  "5.0.7",
     "releaseDate":  "2026-12-12",
-    "title":  "5.0.6",
+    "title":  "5.0.7",
     "releaseNotes":  [
-                         "- 1만 이하 .x 로 올라가게 수정."
+                         "- 모바일 수정"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
