@@ -4267,7 +4267,7 @@ if(!course)return null;
 return priceLines.map(p=>({
 '\x74\x79\x70\x65':'\x74\x61\x72\x67\x65\x74',
 '\x63\x6f\x75\x72\x73\x65':course,
-'\x64\x61\x74\x65':range.text+'('+p.week+')',
+'\x64\x61\x74\x65':p.week+' '+range.text,
 '\x79\x65\x61\x72':range.startYear||null,
 '\x64\x61\x74\x65\x52\x61\x6e\x67\x65':null,
 '\x64\x61\x74\x65\x44\x65\x73\x63':'',
@@ -5414,6 +5414,7 @@ dateInput.placeholder='\ub0a0\uc9dc';
 const displayDate=rule.date||(rule.dateRange?rule.dateRange.text:'')||(rule.dateDesc==='\ubcc4\ub3c4\uacf5\uc9c0\uc804\uae4c\uc9c0'?'\uc804\uccb4':'');
 dateInput.value=(displayDate==='\ubcc4\ub3c4\uacf5\uc9c0\uc804\uae4c\uc9c0'||displayDate==='\uc804\uccb4'||!displayDate)?'\uc804\uccb4':displayDate;
 dateInput.style.width=(dateInput.value&&dateInput.value.length>5)?'\x37\x32\x70\x78':'\x33\x38\x70\x78';
+dateInput.title=dateInput.value;
 dateInput.style.fontSize='\x31\x30\x70\x78';
 dateInput.style.fontWeight='\x37\x30\x30';
 dateInput.style.textAlign='\x63\x65\x6e\x74\x65\x72';
@@ -5433,6 +5434,7 @@ rule.dateRange=dr;
 rule.dateRange=null;
 }
 dateInput.style.width=(rule.date.length>5)?'\x37\x32\x70\x78':'\x33\x38\x70\x78';
+dateInput.title=rule.date;
 markManualNoticeModified();
 });
 const timeInput=document.createElement('\x69\x6e\x70\x75\x74');
@@ -6156,7 +6158,7 @@ const candidates=activeNoticeRules.filter(rule=>{
 if(rule.course&&!isCourseMatch(rule.course,rowGolf,rowRawGolf,rowGolfmonGolf)){
 return false;
 }
-if(rule.dateRange){
+if(rule.dateRange&&!/주중|주말|평일|휴일|공휴일/.test(rule.date||'')){
 if(!isDateInRange(rowDate,rule.dateRange))return false;
 }else if(rule.date){
 if(!isDateMatch(rule.date,rowDate))return false;
