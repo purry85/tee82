@@ -10952,7 +10952,7 @@ function balanceCaddyMixForAllday(list,picked,priority='\x6e\x6f\x6e\x65'){
 try{
 if(!Array.isArray(picked)||picked.length<2||!Array.isArray(list))return picked;
 if(typeof _0x1043!=='\x66\x75\x6e\x63\x74\x69\x6f\x6e'||!_0x1043())return picked;
-if(!picked.every(tr=>isAlldayCourseTr(tr)))return picked;
+if(picked.some(tr=>isDongSeoulCourse(tr)))return picked;
 const pickedNo=picked.filter(tr=>isNoCaddyTr(tr));
 if(pickedNo.length>0&&pickedNo.length<picked.length)return picked;
 const needNoCaddy=pickedNo.length===0;
