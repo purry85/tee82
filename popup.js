@@ -2930,11 +2930,12 @@ function isDateMatch(noticeDate,rowDate){
 if(!noticeDate)return true;
 const str=String(noticeDate).trim();
 if(str==='\uc804\uccb4'||str==='\uc804\uccb4\ub0a0\uc9dc'||str==='\uc804\uccb4 \ub0a0\uc9dc'||str==='\ubcc4\ub3c4\uacf5\uc9c0\uc804\uae4c\uc9c0'||str==='\ubcc4\ub3c4\uacf5\uc9c0\uc2dc\uae4c\uc9c0'||str==='\uc0c1\uc2dc'||str==='\ub2f9\ubd84\uac04')return true;
-if(/주중|평일|월\s*[-~]\s*금/.test(str)){
-return!isDateWeekend(rowDate);
-}
-if(/주말|휴일|토\s*[-~,/]\s*일|공휴일/.test(str)){
-return isDateWeekend(rowDate);
+const weekRe=/\(?\s*(?:주중|평일|월\s*[-~]\s*금|주말|휴일|토\s*[-~,/]\s*일|공휴일)\s*\)?/g;
+if(/주중|평일|월\s*[-~]\s*금|주말|휴일|토\s*[-~,/]\s*일|공휴일/.test(str)){
+const isWeekendRule=!/주중|평일|월\s*[-~]\s*금/.test(str);
+if(isDateWeekend(rowDate)!==isWeekendRule)return false;
+const rest=str.replace(weekRe,'').trim();
+return/\d/.test(rest)?isDateMatch(rest,rowDate):true;
 }
 if(str.includes('~')||(str.includes('-')&&!/^\d{4}[./\-]\d{1,2}/.test(str))){
 const dr=parseNoticeDateRange(str);
@@ -4238,6 +4239,47 @@ const parts=/[~\-]/.test(m[3])?[1,2,3].filter(n=>n>=Number(m[2])&&n<=Number(m[4]
 return parts.map(n=>m[1]+n+'\ubd80'+m[5]).join('\n');
 }).join('\n');
 }
+function __t82ParseWeekPartNotice(text){
+const body=String(text||'').replace(/^\s*\[[^\]\r\n]{1,40}\]\s*\[[^\]\r\n]*\]\s*/,'');
+if(/\d{1,2}:\d{2}|\d\s*시대|[1-3]\s*부/.test(body))return null;
+const lines=body.split('\n').map(l=>l.trim()).filter(Boolean);
+const priceLines=[];
+lines.forEach(l=>{
+const m=l.match(/^(?:\d+\s*[).]|[-*•·▶▷■□]|\s)*\s*(주중|평일|월\s*[~\-]\s*금|주말|휴일|토\s*[~,\-\/]\s*일)\s*(?:요금|그린피|특가)?\s*[:：=\-]?\s*(?:현장\s*)?(\d{1,2}(?:\.\d)?)\s*만\s*원?\s*$/);
+if(m)priceLines.push({'\x77\x65\x65\x6b':/주말|휴일|토/.test(m[1])?'\uc8fc\ub9d0':'\uc8fc\uc911','\x70\x72\x69\x63\x65':parseFloat(m[2]),'\x72\x61\x77':l});
+});
+if(priceLines.length===0)return null;
+let range=null;
+for(const l of lines){
+if(priceLines.some(p=>p.raw===l))continue;
+range=parseNoticeDateRange(l);
+if(range)break;
+}
+if(!range)return null;
+let course=null;
+for(const l of lines.slice(0,4)){
+const t=l.replace(/특가|안내|공지|요금|잔여\s*타임|변경|재공지|[■□▣◆◇★☆※\[\]【】]/g,' ').replace(/\s+/g,' ').trim();
+const c=t?detectCourseInLine(t):null;
+if(c&&!isNonCourseWord(c)){course=c;break;}
+}
+if(!course)course=findCourseInNoticeBlock(body);
+if(!course)return null;
+return priceLines.map(p=>({
+'\x74\x79\x70\x65':'\x74\x61\x72\x67\x65\x74',
+'\x63\x6f\x75\x72\x73\x65':course,
+'\x64\x61\x74\x65':range.text+'('+p.week+')',
+'\x79\x65\x61\x72':range.startYear||null,
+'\x64\x61\x74\x65\x52\x61\x6e\x67\x65':null,
+'\x64\x61\x74\x65\x44\x65\x73\x63':'',
+'\x73\x74\x61\x72\x74\x4d\x69\x6e\x73':0,
+'\x65\x6e\x64\x4d\x69\x6e\x73':1439,
+'\x74\x69\x6d\x65\x54\x65\x78\x74':'\uc804\ud0c0\uc784',
+'\x70\x72\x69\x63\x65':p.price,
+'\x70\x61\x72\x74\x73':null,
+'\x63\x61\x64\x64\x79\x54\x79\x70\x65':null,
+'\x72\x61\x77\x4c\x69\x6e\x65':course+' '+range.text+' '+p.week+' '+p.price+'\ub9cc'
+}));
+}
 function __t82ParseNoticeTextCore(text){
 if(!text||!text.trim())return[];
 const kakaoParts=__t82SplitKakaoMessages(text);
@@ -4246,6 +4288,8 @@ const allRules=[];
 for(const part of kakaoParts)allRules.push(...parseNoticeText(part,null,true));
 return allRules;
 }
+const weekRules=__t82ParseWeekPartNotice(text);
+if(weekRules)return weekRules;
 text=preprocessNoticeFormats(__t82SplitMultiPartLines(text));
 if(isNonGreenFeeEventNotice(text))return[];
 if(/---+|\*\*\*+|===+/i.test(text)&&/추가\s*병합/i.test(text)){
@@ -4429,6 +4473,8 @@ datesConflict=true;
 }
 }
 if(!datesConflict)return false;
+const weekOf=d=>/주말|휴일|토\s*[-~,/]\s*일|공휴일/.test(d)?'\uc8fc\ub9d0':(/주중|평일|월\s*[-~]\s*금/.test(d)?'\uc8fc\uc911':'');
+if(weekOf(eDate)&&weekOf(iDate)&&weekOf(eDate)!==weekOf(iDate))return false;
 const s1=existing.startMins!==undefined?existing.startMins:0;
 const e1=(existing.endMins!==undefined&&existing.endMins!==null)?existing.endMins:1439;
 const s2=incoming.startMins!==undefined?incoming.startMins:0;
