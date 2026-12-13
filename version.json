@@ -3,7 +3,7 @@
     "releaseDate":  "2026-12-13",
     "title":  "5.0.8",
     "releaseNotes":  [
-                         "- 가격오류 수정"
+                         "- 공지 오류 수정"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
