@@ -4893,6 +4893,12 @@
             color: #DC2626 !important;
             box-shadow: none !important;
         }
+        /* 터치 화면(휴대폰): 골프몬 수정 아이콘을 손가락 크기로 키워 옆 '자동등록' 오터치 방지 (2026-12-13) */
+        @media (pointer: coarse) {
+            .btn-refresh-inline { width: 30px !important; height: 25px !important; right: 2px !important; }
+            .btn-refresh-inline.btn-refresh-red { right: 34px !important; }
+            #btnKeepSelectedOnly { min-height: 30px; }
+        }
         /* ===== 공지적용 · 특정구장 가격변경 창 심플 테마 (2026-11-27, 하단 포함) ===== */
         #noticeModal, #coursePriceModal {
             background: rgba(15, 23, 42, 0.45);
@@ -6134,7 +6140,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.1.4</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.1.5</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6606,7 +6612,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.1.4 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.1.5 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
