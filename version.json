@@ -3,7 +3,7 @@
     "releaseDate":  "2026-12-13",
     "title":  "5.1.1",
     "releaseNotes":  [
-                         "- do not update"
+                         "- 속리산 공지 fix"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
