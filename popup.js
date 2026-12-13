@@ -4205,13 +4205,24 @@ lines[i]=(/남/.test(m[2])?'\uc11c\ub0a8':'\ub3d9\ubd81')+(m[3]||'')+(rest?'\n'+
 return lines.join('\n');
 }
 let __t82NoticeNoTableCourse=false;
+function __t82DeductCartIncluded(rules){
+(rules||[]).forEach(r=>{
+if(!r||r.__cartDeducted||r.price===null||r.price===undefined||isNaN(Number(r.price)))return;
+if(!/카포|카트\s*포함|카트비\s*포함/.test(String(r.rawLine||'')))return;
+const deduct=/양평\s*tpc/i.test(String(r.course||''))?3.0:2.5;
+r.price=Math.max(0,Math.round((Number(r.price)-deduct)*10)/10);
+r.__cartDeducted=true;
+r.cartIncludedNote='\uce74\ud3ec -'+deduct+'\ub9cc';
+});
+return rules;
+}
 function parseNoticeText(text,baseDate=null,autoCollected=false){
 const prevBase=__t82NoticeBaseDate;
 const prevNoTable=__t82NoticeNoTableCourse;
 __t82NoticeBaseDate=__t82ToNoticeBaseDate(baseDate)||prevBase;
 __t82NoticeNoTableCourse=autoCollected===true||prevNoTable;
 try{
-return __t82ParseNoticeTextCore(text);
+return __t82DeductCartIncluded(__t82ParseNoticeTextCore(text));
 }finally{
 __t82NoticeBaseDate=prevBase;
 __t82NoticeNoTableCourse=prevNoTable;
@@ -4245,7 +4256,7 @@ if(/\d{1,2}:\d{2}|\d\s*시대|[1-3]\s*부/.test(body))return null;
 const lines=body.split('\n').map(l=>l.trim()).filter(Boolean);
 const priceLines=[];
 lines.forEach(l=>{
-const m=l.match(/^(?:\d+\s*[).]|[-*•·▶▷■□]|\s)*\s*(주중|평일|월\s*[~\-]\s*금|주말|휴일|토\s*[~,\-\/]\s*일)\s*(?:요금|그린피|특가)?\s*[:：=\-]?\s*(?:현장\s*)?(\d{1,2}(?:\.\d)?)\s*만\s*원?\s*$/);
+const m=l.match(/^(?:\d+\s*[).]|[-*•·▶▷■□]|\s)*\s*(주중|평일|월\s*[~\-]\s*금|주말|휴일|토\s*[~,\-\/]\s*일)\s*(?:요금|그린피|특가)?\s*[:：=\-]?\s*(?:현장\s*)?(\d{1,2}(?:\.\d)?)\s*만\s*원?\s*(?:[(\[]\s*(?:카포|카트\s*포함)\s*[)\]])?\s*$/);
 if(m)priceLines.push({'\x77\x65\x65\x6b':/주말|휴일|토/.test(m[1])?'\uc8fc\ub9d0':'\uc8fc\uc911','\x70\x72\x69\x63\x65':parseFloat(m[2]),'\x72\x61\x77':l});
 });
 if(priceLines.length===0)return null;
@@ -4277,7 +4288,7 @@ return priceLines.map(p=>({
 '\x70\x72\x69\x63\x65':p.price,
 '\x70\x61\x72\x74\x73':null,
 '\x63\x61\x64\x64\x79\x54\x79\x70\x65':null,
-'\x72\x61\x77\x4c\x69\x6e\x65':course+' '+range.text+' '+p.week+' '+p.price+'\ub9cc'
+'\x72\x61\x77\x4c\x69\x6e\x65':course+' '+range.text+' '+p.raw
 }));
 }
 function __t82ParseNoticeTextCore(text){
