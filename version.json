@@ -1,9 +1,13 @@
 {
-    "version":  "5.1.6",
+    "version":  "5.1.7",
     "releaseDate":  "2026-12-16",
-    "title":  "5.1.6",
+    "title":  "5.1.7",
     "releaseNotes":  [
-                         "- 속리산 공지. 공휴일처리 fix."
+                         "- 공지 서식 추가",
+                         "- 선티방4인 개별수정시 양도로 전환되는문제 수정",
+                         "- 변환시 변환순간 이전타임 제거",
+                         "- 주말 공지시 공휴일 추가",
+                         "- 골프존 천안 못찾는 문제 수정"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

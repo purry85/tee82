@@ -1656,6 +1656,9 @@ __t82MappedMemo.set(key,hit);
 }
 return(hit&&typeof hit==='\x6f\x62\x6a\x65\x63\x74')?{...hit}:hit;
 }
+function __t82SangrokConflict(a,b){
+return/상록/.test(String(a||''))!==/상록/.test(String(b||''));
+}
 function getMappedNameRaw_(originalName,site='\x67\x6f\x6c\x66\x6d\x6f\x6e'){
 if(!originalName){
 return{name:'',region:'',golfmon:'',golfpang:'',golmarket:'',golfrock:'',golfland:'',golftop:'',mapped:false};
@@ -1814,6 +1817,7 @@ break;
 }
 if(!matchedKey&&normOrig.length>=3){
 for(const k of Object.keys(dictionary)){
+if(__t82SangrokConflict(cleanOrig,k))continue;
 const normK=k.replace(/[\s\-_()\[\]\/.,]/g,'').toLowerCase();
 const noParenNoCcK=k.replace(/\(.*?\)|\[.*?\]/g,'').replace(/[\s\-_]/g,'').replace(/(?:cc|gc|골프클럽|골프장)$/i,'').toLowerCase();
 if(noParenNoCcK&&noParenNoCcOrig&&(noParenNoCcK===noParenNoCcOrig||noParenNoCcK.startsWith(noParenNoCcOrig)||noParenNoCcOrig.startsWith(noParenNoCcK))){
@@ -1826,6 +1830,7 @@ break;
 }
 if(!matchedKey){
 for(const k of Object.keys(dictionary)){
+if(__t82SangrokConflict(cleanOrig,k))continue;
 const normK=k.replace(/[\s\-_()\[\]\/.,]/g,'').toLowerCase();
 if(!normOrig.includes('\uc624\uc158')&&normK.includes('\uc624\uc158'))continue;
 if(!normOrig.includes('\ud558\ub298')&&normK.includes('\ud558\ub298'))continue;
@@ -1849,6 +1854,7 @@ break;
 }
 if(!matchedKey&&noParenNoCcOrig.length>=2){
 for(const k of Object.keys(dictionary)){
+if(__t82SangrokConflict(cleanOrig,k))continue;
 const normK=k.replace(/[\s\-_()\[\]\/.,]/g,'').toLowerCase();
 if(!normOrig.includes('\uc624\uc158')&&normK.includes('\uc624\uc158'))continue;
 if(!normOrig.includes('\ud558\ub298')&&normK.includes('\ud558\ub298'))continue;
@@ -4150,6 +4156,15 @@ srcLines.push('\u25a0 \uc624\uc158');
 ln=(mo[1]+' '+mo[2]).replace(/\s+/g,' ').trim();
 }
 }
+{
+const caddyAllRe=/^[^\w가-힣]*(노\s*캐디|셀프|캐디)\s*(?:타임)?\s*전\s*(?:체\s*)?타임\s*[:：=\-→]*\s*(?:현장가?|그린피|특가)?\s*(\d+(?:\.\d+)?)\s*만\s*원?[\s.!~★☆]*$/;
+const segs=ln.split(/[\/,|]/).map(x=>x.match(caddyAllRe));
+if(segs.every(Boolean)){
+segs.forEach(m=>srcLines.push((/^캐디/.test(m[1])?'\uce90\ub514\ud0c0\uc784':'\ub178\uce90\ub514\ud0c0\uc784')+' \x30\x30\x3a\x30\x30~\x32\x33\x3a\x35\x39 '+m[2]+'\ub9cc'));
+continue;
+}
+}
+ln=ln.replace(/^[\s\-*•·▶▷■□]*전\s*타임\s*[:：]?\s*(\d+(?:\.\d+)?)\s*만\s*원?\s*$/,'\uc804\ud0c0\uc784 $\x31\ub9cc');
 ln=ln.replace(/^\s*전\s*타임\s*(?:현장가?|그린피|특가)\s*(\d+(?:\.\d+)?)\s*만\s*원?\s*$/,'\uc794\uc5ec\ud0c0\uc784 $\x31\ub9cc');
 const md=ln.match(/^\s*(\d{1,2}\s*일\s*\([월화수목금토일]\)|\d{1,2}\s*[\/.]\s*\d{1,2}(?:\s*~\s*\d{1,2})?\s*(?:\([월화수목금토일]\))?)\s+(?:잔여\s*타임|현장가?|그린피|특가)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*만\s*원?\s*$/);
 if(md){srcLines.push(md[1]);srcLines.push('\uc794\uc5ec\ud0c0\uc784 '+md[2]+'\ub9cc');continue;}
@@ -8573,7 +8588,7 @@ if(oldPeople&&newPeople&&oldPeople!==newPeople){
 peopleUpdatedCount++;
 console.log(`[\uc778\uc6d0\uc218 \ubcc0\ub3d9 \uac31\uc2e0] ${newGolf} (${newDate} ${newTime}): \uae30\uc874 [${oldPeople}] \u2794 \uc0c8 \uc778\uc6d0 [${newPeople}]`);
 }
-if(oldTr.classList.contains('\x73\x65\x6c\x65\x63\x74\x65\x64')){
+if(oldTr.classList.contains('\x73\x65\x6c\x65\x63\x74\x65\x64')&&!__t82IsPastTeeTr(item.tr)){
 item.tr.classList.add('\x73\x65\x6c\x65\x63\x74\x65\x64');
 item.isPreservedSelection=true;
 }
@@ -8585,6 +8600,7 @@ if(remIdx>=0)remainingExistingTrs.splice(remIdx,1);
 });
 const pureNewTrs=newItems.filter(it=>it.tr&&!it.isPreservedSelection).map(it=>it.tr);
 const newSelectedCount=pureNewTrs.length>0?applyAutoSelectTwoToTrs(pureNewTrs):0;
+remainingExistingTrs.forEach(tr=>{if(__t82IsPastTeeTr(tr))tr.classList.remove('\x73\x65\x6c\x65\x63\x74\x65\x64');});
 const firstExistingTr=tbody.firstElementChild;
 const prependFrag=document.createDocumentFragment();
 newItems.forEach(item=>{
@@ -9692,6 +9708,13 @@ showToast(`${failMsgs||'\uae00 \ub9c8\uac10\x2f\uc0ad\uc81c \uc2e4\ud328'}`);
 }
 }
 let currentEditingTr=null;
+function __t82EditRoomOf(tr){
+return(tr&&tr.dataset.roomType==='\uc591\ub3c4')?'\uc591\ub3c4':'\uc870\uc778';
+}
+function __t82IsSeontiRow(tr){
+const rt=String((tr&&tr.dataset.roomType)||'');
+return tr.dataset.manualSeonti==='\x74\x72\x75\x65'||tr.dataset.isSeontiOrDaegi==='\x74\x72\x75\x65'||rt.includes('\uc120\ud2f0');
+}
 function openEditItemModal(tr,focusField='\x66\x65\x65'){
 if(!tr)return;
 currentEditingTr=tr;
@@ -9704,8 +9727,8 @@ const fieldFee=tr.dataset.fieldFee||'';
 const prepaidFee=tr.dataset.prepaidFee||'';
 const sizenum=(cells[7]?.textContent?.trim()||tr.dataset.sizenum||'\x34\uc778').replace(/\s+/g,'');
 const waitGender=tr.dataset.waitGender||(tr.dataset.waitPax==='\x30'||!tr.dataset.waitPax?'\uc778\uc6d0\uc5c6\uc74c':(cells[6]?.textContent?.trim()||''));
-const roomType=tr.dataset.roomType||(cells[4]?.textContent?.includes('\uc591\ub3c4')?'\uc591\ub3c4':'\uc870\uc778');
-const isSeonti=(tr.dataset.manualSeonti==='\x74\x72\x75\x65'||tr.dataset.isSeontiOrDaegi==='\x74\x72\x75\x65'||roomType==='\uc120\ud2f0\ubc29'||roomType.includes('\uc120\ud2f0'));
+const roomType=__t82EditRoomOf(tr);
+const isSeonti=__t82IsSeontiRow(tr);
 const titleEl=document.getElementById('\x65\x64\x69\x74\x49\x74\x65\x6d\x4d\x6f\x64\x61\x6c\x54\x69\x74\x6c\x65');
 const subTitleEl=document.getElementById('\x65\x64\x69\x74\x49\x74\x65\x6d\x4d\x6f\x64\x61\x6c\x53\x75\x62\x54\x69\x74\x6c\x65');
 if(titleEl)titleEl.textContent=`[${golf}] ${time} \uc815\ubcf4 \uc218\uc815`;
@@ -9839,7 +9862,7 @@ const activeGenderBtn=document.querySelector('\x23\x65\x64\x69\x74\x49\x74\x65\x
 selectedGender=activeGenderBtn?activeGenderBtn.dataset.gender:'\uc778\uc6d0\uc5c6\uc74c';
 }
 const activeRoomBtn=document.querySelector('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x52\x6f\x6f\x6d\x54\x79\x70\x65\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x72\x6f\x6f\x6d-\x63\x68\x6f\x69\x63\x65\x2e\x61\x63\x74\x69\x76\x65');
-const selectedRoom=activeRoomBtn?activeRoomBtn.dataset.room:(selectedPax==='\x34\uc778'?'\uc591\ub3c4':'\uc870\uc778');
+const selectedRoom=activeRoomBtn?activeRoomBtn.dataset.room:__t82EditRoomOf(tr);
 const rawVal=totalFeeInput?totalFeeInput.value.trim():'';
 const newFee=parseFloat(rawVal)||0;
 const oldFee=parseFloat(tr.dataset.totalFee||tr.dataset.baseFee||cells[4]?.textContent?.replace(/[^\d.]/g,''))||0;
@@ -9908,11 +9931,18 @@ if(cells[6])cells[6].textContent=newCond;
 if(tr.dataset.fullRawText)tr.dataset.fullRawText=__t82StripWaitText(tr.dataset.fullRawText);
 if(isNoWaitSel)tr.dataset.isDaegi='\x66\x61\x6c\x73\x65';
 }
-tr.dataset.roomType=selectedRoom;
-if(chkSeonti){
-tr.dataset.manualSeonti=chkSeonti.checked?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65';
-if(chkSeonti.checked){
-tr.dataset.isSeontiOrDaegi='\x74\x72\x75\x65';
+const wasSeonti=__t82IsSeontiRow(tr);
+const nowSeonti=chkSeonti?chkSeonti.checked:wasSeonti;
+if(selectedRoom!==__t82EditRoomOf(tr)||nowSeonti!==wasSeonti||!tr.dataset.roomType||tr.dataset.roomType==='\ubbf8\ud45c\uc2dc'){
+tr.dataset.roomType=(selectedRoom==='\uc591\ub3c4')?'\uc591\ub3c4':(nowSeonti?'\uc120\ud2f0\ubc29':'\uc870\uc778');
+tr.dataset.origRoomType=selectedRoom;
+}
+if(nowSeonti!==wasSeonti){
+tr.dataset.manualSeonti=nowSeonti?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65';
+tr.dataset.isSeontiOrDaegi=nowSeonti?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65';
+if(!nowSeonti){
+tr.dataset.isConfirmed='\x66\x61\x6c\x73\x65';
+tr.dataset.isDaegi='\x66\x61\x6c\x73\x65';
 }
 }
 if(Array.isArray(lastSelectedResetItems)&&lastSelectedResetItems.length>0){
@@ -11124,12 +11154,30 @@ return out;
 return picked;
 }
 }
+function __t82IsPastTeeTr(tr,nowDate){
+if(!tr||!tr.cells)return false;
+const dm=String(tr.cells[0]?.textContent||'').match(/(\d{1,2})\s*[./\-월]\s*(\d{1,2})(?!\d)/);
+if(!dm)return false;
+const now=nowDate||new Date();
+const month=parseInt(dm[1],10),day=parseInt(dm[2],10);
+let year=now.getFullYear();
+if(now.getMonth()+1-month>6)year+=1;
+else if(month-(now.getMonth()+1)>6)year-=1;
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+const rowDay=new Date(year,month-1,day).getTime();
+if(rowDay!==today)return rowDay<today;
+const digits=String(tr.cells[3]?.textContent||'').replace(/[^\d]/g,'');
+if(digits.length<3||digits.length>4)return false;
+const mins=parseInt(digits.slice(0,-2),10)*60+parseInt(digits.slice(-2),10);
+return mins<=now.getHours()*60+now.getMinutes();
+}
 function applyAutoSelectTwoToTrs(trsList){
 if(!trsList||trsList.length===0)return 0;
 trsList.forEach(tr=>tr.classList.remove('\x73\x65\x6c\x65\x63\x74\x65\x64'));
 const groups={};
 trsList.forEach(tr=>{
 if(tr.dataset.isMapped==='\x66\x61\x6c\x73\x65')return;
+if(__t82IsPastTeeTr(tr))return;
 const totalFeeVal=parseFloat(tr.dataset.totalFee)||0;
 if(totalFeeVal<=0)return;
 const date=tr.cells[0]?.textContent||'';
@@ -11185,6 +11233,8 @@ showToast(`\uad6c\uc7a5\ubcc4 \ucd5c\ub300 ${maxPerGroup}\uac1c\uc529 \ucd1d ${c
 const unmappedTrs=trs.filter(tr=>tr.dataset.isMapped==='\x66\x61\x6c\x73\x65');
 if(unmappedTrs.length===trs.length){
 showToast('\uad6c\uc7a5\uba85\uc774 \uc5c6\uac70\ub098 \ubbf8\ub4f1\ub85d \uc0c1\ud0dc\uc5ec\uc11c \uc790\ub3d9 \uc120\ud0dd\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e');
+}else if(trs.some(tr=>__t82IsPastTeeTr(tr))){
+showToast('\uc790\ub3d9 \uc120\ud0dd\ud560 \ud0c0\uc784\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e (\uc774\ubbf8 \uc9c0\ub09c \uc2dc\uac04\uc740 \uc81c\uc678)');
 }
 }
 }
