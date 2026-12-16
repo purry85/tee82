@@ -3,7 +3,7 @@
     "releaseDate":  "2026-12-16",
     "title":  "5.1.6",
     "releaseNotes":  [
-                         "- 제주 지역 모두 선입금으로 처리."
+                         "- 속리산 공지. 공휴일처리 fix."
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
