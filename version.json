@@ -1,7 +1,7 @@
 {
-    "version":  "5.1.9",
+    "version":  "5.2.0",
     "releaseDate":  "2026-12-17",
-    "title":  "5.1.9",
+    "title":  "5.2.0",
     "releaseNotes":  [
                          "- 2.5만 이상 가격차이 있을시 알림."
                      ],

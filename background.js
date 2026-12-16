@@ -306,14 +306,19 @@ try{
 const T82_JOB_SITES=['\x67\x6f\x6c\x66\x6d\x6f\x6e','\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74','\x67\x6f\x6c\x66\x72\x6f\x63\x6b','\x67\x6f\x6c\x66\x6c\x61\x6e\x64','\x67\x6f\x6c\x66\x74\x6f\x70','\x67\x6f\x6c\x66\x70\x61\x6e\x67'];
 const __t82Jobs={};
 const T82_JOB_RENEW_MS=30*1000;
-async function _0x1009(){
+let __t82BrowserIdWait=null;
+function _0x1009(){
+if(!__t82BrowserIdWait)__t82BrowserIdWait=_0x100a().catch(e=>{__t82BrowserIdWait=null;throw e;});
+return __t82BrowserIdWait;
+}
+async function _0x100a(){
 const s=await chrome.storage.local.get(['\x74\x38\x32\x5f\x62\x72\x6f\x77\x73\x65\x72\x5f\x69\x64']);
 if(s.t82_browser_id)return s.t82_browser_id;
 const id='\x42'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 await chrome.storage.local.set({t82_browser_id:id});
 return id;
 }
-function _0x100a(){
+function _0x100b(){
 try{
 const ua=String(navigator.userAgent||'');
 const os=/Android/i.test(ua)?'\x41\x6e\x64\x72\x6f\x69\x64 \ud734\ub300\ud3f0':(/iPhone|iPad/i.test(ua)?'\x69\x50\x68\x6f\x6e\x65':(/Mac OS X/i.test(ua)?'\x4d\x61\x63':(/Windows/i.test(ua)?'\x57\x69\x6e\x64\x6f\x77\x73 \x50\x43':'\x50\x43')));
@@ -321,7 +326,7 @@ const br=/Edg\//.test(ua)?'\uc5e3\uc9c0':(/Whale\//.test(ua)?'\uc6e8\uc77c':(/OP
 return os+' \u00b7 '+br;
 }catch(e){return'';}
 }
-async function _0x100b(op,site,owner){
+async function _0x100c(op,site,owner){
 try{
 const s=await chrome.storage.local.get(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x75\x73\x65\x72','\x74\x38\x32\x5f\x6a\x6f\x62\x5f\x61\x70\x69']);
 const u=s.v2_auth_user,api=s.t82_job_api;
@@ -331,7 +336,7 @@ const t=setTimeout(()=>ctl.abort(),8000);
 try{
 const res=await fetch(api+'?\x61\x63\x74\x69\x6f\x6e=\x6a\x6f\x62\x5f\x6c\x6f\x63\x6b&\x5f\x74='+Date.now(),{
 method:'\x50\x4f\x53\x54',headers:{'\x43\x6f\x6e\x74\x65\x6e\x74-\x54\x79\x70\x65':'\x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e;\x63\x68\x61\x72\x73\x65\x74=\x75\x74\x66-\x38'},redirect:'\x66\x6f\x6c\x6c\x6f\x77',signal:ctl.signal,
-body:JSON.stringify({action:'\x6a\x6f\x62\x5f\x6c\x6f\x63\x6b',op:op,site:site,owner:owner,label:_0x100a(),id:u.id,password:u.pw})
+body:JSON.stringify({action:'\x6a\x6f\x62\x5f\x6c\x6f\x63\x6b',op:op,site:site,owner:owner,label:_0x100b(),id:u.id,password:u.pw})
 });
 const text=await res.text();
 try{return JSON.parse(text);}catch(e){return{success:true,offline:true};}
@@ -340,14 +345,14 @@ try{return JSON.parse(text);}catch(e){return{success:true,offline:true};}
 return{success:true,offline:true};
 }
 }
-function _0x100c(site){
+function _0x100d(site){
 const j=__t82Jobs[site];
 if(!j)return;
 if(j.releaseTimer)clearTimeout(j.releaseTimer);
 delete __t82Jobs[site];
-_0x100b('\x72\x65\x6c\x65\x61\x73\x65',site,j.owner);
+_0x100c('\x72\x65\x6c\x65\x61\x73\x65',site,j.owner);
 }
-async function _0x100d(site,tabId,force){
+async function _0x100e(site,tabId,force){
 const owner=await _0x1009();
 if(force&&__t82Jobs[site]){
 if(__t82Jobs[site].releaseTimer)clearTimeout(__t82Jobs[site].releaseTimer);
@@ -362,7 +367,7 @@ if(alive&&recent&&!ended)return{success:false,code:'\x4a\x4f\x42\x5f\x42\x55\x53
 if(prev.releaseTimer)clearTimeout(prev.releaseTimer);
 delete __t82Jobs[site];
 }
-const r=await _0x100b(force?'\x66\x6f\x72\x63\x65':'\x61\x63\x71\x75\x69\x72\x65',site,owner);
+const r=await _0x100c(force?'\x66\x6f\x72\x63\x65':'\x61\x63\x71\x75\x69\x72\x65',site,owner);
 if(r&&r.success){
 if(!r.admin){
 if(__t82Jobs[site]&&__t82Jobs[site].releaseTimer)clearTimeout(__t82Jobs[site].releaseTimer);
@@ -380,7 +385,7 @@ const site=String(msg.site||'');
 if(!T82_JOB_SITES.includes(site)||typeof msg.tabId!=='\x6e\x75\x6d\x62\x65\x72'){sendResponse({success:true});return;}
 (async()=>{
 if(msg.api)await chrome.storage.local.set({t82_job_api:String(msg.api)});
-sendResponse(await _0x100d(site,msg.tabId,msg.force===true));
+sendResponse(await _0x100e(site,msg.tabId,msg.force===true));
 })();
 return true;
 }
@@ -396,11 +401,11 @@ j.lastSeen=Date.now();
 if(j.releaseTimer){clearTimeout(j.releaseTimer);j.releaseTimer=null;}
 if(Date.now()-j.lastBeat<T82_JOB_RENEW_MS){sendResponse({ok:true});return;}
 }
-const r=await _0x100d(site,tabId);
+const r=await _0x100e(site,tabId);
 sendResponse(r.success?{ok:true}:{ok:false,busy:true,message:r.message});
 }else{
 if(j&&j.tabId===tabId&&!j.releaseTimer){
-j.releaseTimer=setTimeout(()=>{const cur=__t82Jobs[site];if(cur&&cur.releaseTimer)_0x100c(site);},25000);
+j.releaseTimer=setTimeout(()=>{const cur=__t82Jobs[site];if(cur&&cur.releaseTimer)_0x100d(site);},25000);
 }
 sendResponse({ok:true});
 }
@@ -409,13 +414,13 @@ return true;
 }
 });
 chrome.tabs.onRemoved.addListener((tabId)=>{
-for(const site of Object.keys(__t82Jobs))if(__t82Jobs[site].tabId===tabId)_0x100c(site);
+for(const site of Object.keys(__t82Jobs))if(__t82Jobs[site].tabId===tabId)_0x100d(site);
 });
 }catch(e){}
 try{
 const T82_LOGOUT_VOICE='\x67\x6f\x6c\x66\x6d\x6f\x6e\x5f\x6c\x6f\x67\x6f\x75\x74\x5f\x76\x6f\x69\x63\x65\x2e\x6d\x70\x33';
 let __t82OffscreenCloseTimer=null;
-async function _0x100e(src){
+async function _0x100f(src){
 if(!chrome.offscreen||!chrome.offscreen.createDocument)return{'\x70\x6c\x61\x79\x65\x64':false,'\x65\x72\x72\x6f\x72':'\x6e\x6f \x6f\x66\x66\x73\x63\x72\x65\x65\x6e'};
 try{
 let has=false;
@@ -446,7 +451,7 @@ return{'\x70\x6c\x61\x79\x65\x64':false,'\x65\x72\x72\x6f\x72':String(e&&e.messa
 chrome.runtime.onMessage.addListener((msg,sender,sendResponse)=>{
 if(!msg||typeof msg!=='\x6f\x62\x6a\x65\x63\x74')return;
 if(msg.type==='\x47\x4f\x4c\x46\x4d\x4f\x4e\x5f\x53\x45\x53\x53\x49\x4f\x4e\x5f\x45\x58\x50\x49\x52\x45\x44'){
-_0x100e(T82_LOGOUT_VOICE).then(sendResponse);
+_0x100f(T82_LOGOUT_VOICE).then(sendResponse);
 return true;
 }
 if(msg.action==='\x54\x38\x32\x5f\x4f\x46\x46\x53\x43\x52\x45\x45\x4e\x5f\x44\x4f\x4e\x45'){
@@ -460,7 +465,7 @@ const T82_SESS_ALARM='\x74\x38\x32-\x73\x65\x73\x73\x69\x6f\x6e-\x63\x68\x65\x63
 const T82_SITE_URLS=['*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*','*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*','*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74\x2e\x63\x6f\x2e\x6b\x72\x2f*','*\x3a\x2f\x2f\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74\x2e\x63\x6f\x2e\x6b\x72\x2f*','*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x72\x6f\x63\x6b\x2e\x63\x6f\x2e\x6b\x72\x2f*','*\x3a\x2f\x2f\x67\x6f\x6c\x66\x72\x6f\x63\x6b\x2e\x63\x6f\x2e\x6b\x72\x2f*',
 '*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x6c\x61\x6e\x64\x2e\x63\x6f\x2e\x6b\x72\x2f*','*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6c\x61\x6e\x64\x2e\x63\x6f\x2e\x6b\x72\x2f*','*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72\x2f*'];
 let __t82SessBusy=false;
-async function _0x100f(){
+async function _0x1010(){
 if(__t82SessBusy)return;
 __t82SessBusy=true;
 try{
@@ -473,13 +478,13 @@ let r=null;
 try{
 const res=await fetch(api+'?\x61\x63\x74\x69\x6f\x6e=\x73\x65\x73\x73\x69\x6f\x6e\x5f\x63\x68\x65\x63\x6b&\x5f\x74='+Date.now(),{
 method:'\x50\x4f\x53\x54',headers:{'\x43\x6f\x6e\x74\x65\x6e\x74-\x54\x79\x70\x65':'\x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e;\x63\x68\x61\x72\x73\x65\x74=\x75\x74\x66-\x38'},redirect:'\x66\x6f\x6c\x6c\x6f\x77',signal:ctl.signal,
-body:JSON.stringify({'\x61\x63\x74\x69\x6f\x6e':'\x73\x65\x73\x73\x69\x6f\x6e\x5f\x63\x68\x65\x63\x6b','\x69\x64':u.id,'\x64\x65\x76\x69\x63\x65\x49\x64':u.deviceId})
+body:JSON.stringify({'\x61\x63\x74\x69\x6f\x6e':'\x73\x65\x73\x73\x69\x6f\x6e\x5f\x63\x68\x65\x63\x6b','\x69\x64':u.id,'\x64\x65\x76\x69\x63\x65\x49\x64':u.deviceId,'\x73\x65\x73\x73\x69\x6f\x6e\x54\x6f\x6b\x65\x6e':u.sessionToken||''})
 });
 r=JSON.parse(await res.text());
 }catch(e){return;}finally{clearTimeout(tm);}
 if(!r||r.code!=='\x43\x4f\x4e\x43\x55\x52\x52\x45\x4e\x54\x5f\x4c\x4f\x47\x49\x4e')return;
 const now2=await chrome.storage.local.get(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x75\x73\x65\x72']);
-if(!now2.v2_auth_user||now2.v2_auth_user.deviceId!==u.deviceId)return;
+if(!now2.v2_auth_user||now2.v2_auth_user.deviceId!==u.deviceId||now2.v2_auth_user.sessionToken!==u.sessionToken)return;
 await chrome.storage.local.remove(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x75\x73\x65\x72','\x76\x32\x5f\x69\x73\x41\x64\x6d\x69\x6e','\x76\x32\x5f\x6d\x75\x6c\x74\x69\x46\x65\x61\x74\x75\x72\x65\x41\x63\x74\x69\x76\x65']);
 await chrome.storage.local.set({'\x76\x32\x5f\x61\x75\x74\x68\x5f\x69\x6e\x76\x61\x6c\x69\x64\x61\x74\x65\x64\x5f\x61\x74':Date.now(),'\x74\x38\x32\x5f\x73\x65\x73\x73\x69\x6f\x6e\x5f\x6b\x69\x63\x6b\x65\x64':{'\x61\x74':Date.now(),'\x6d\x65\x73\x73\x61\x67\x65':r.message||''}});
 try{
@@ -506,7 +511,7 @@ __t82SessEnsureAlarm();
 chrome.runtime.onStartup.addListener(__t82SessEnsureAlarm);
 chrome.runtime.onInstalled.addListener(__t82SessEnsureAlarm);
 let __t82CourseOrderAt=0;
-async function _0x1010(force){
+async function _0x1011(force){
 try{
 if(!force&&Date.now()-__t82CourseOrderAt<10*60*1000)return;
 const s=await chrome.storage.local.get(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x75\x73\x65\x72','\x74\x38\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x69','\x76\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x69\x5f\x75\x72\x6c']);
@@ -523,9 +528,9 @@ const list=data.orders.map(o=>({'\x6e\x61\x6d\x65':String(o.name||''),'\x6f\x72\
 await chrome.storage.local.set({'\x74\x38\x32\x5f\x63\x6f\x75\x72\x73\x65\x5f\x6f\x72\x64\x65\x72':list});
 }catch(e){console.warn('[\x41\x75\x74\x6f\x6d\x61\x54\x65\x65] \ucf54\uc2a4 \uc21c\uc11c \ubc1b\uae30 \uc624\ub958\x3a',e);}
 }
-chrome.alarms.onAlarm.addListener((al)=>{if(al&&al.name===T82_SESS_ALARM){_0x100f();_0x1010(false);}});
-chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.v2_auth_user&&ch.v2_auth_user.newValue)setTimeout(()=>_0x1010(true),2000);});
-setTimeout(()=>_0x1010(true),3000);
+chrome.alarms.onAlarm.addListener((al)=>{if(al&&al.name===T82_SESS_ALARM){_0x1010();_0x1011(false);}});
+chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.v2_auth_user&&ch.v2_auth_user.newValue)setTimeout(()=>_0x1011(true),2000);});
+setTimeout(()=>_0x1011(true),3000);
 let __t82KmaOffUntil=0;
 chrome.runtime.onMessage.addListener((msg,sender,sendResponse)=>{
 if(!msg||msg.type!=='\x54\x38\x32\x5f\x4b\x4d\x41\x5f\x57\x45\x41\x54\x48\x45\x52')return;
@@ -585,5 +590,5 @@ sendResponse({'\x6f\x6b':false,'\x72\x65\x61\x73\x6f\x6e':String(e&&e.message||e
 })();
 return true;
 });
-chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.v2_auth_user&&ch.v2_auth_user.newValue)setTimeout(_0x100f,3000);});
+chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.v2_auth_user&&ch.v2_auth_user.newValue)setTimeout(_0x1010,3000);});
 }catch(e){}
