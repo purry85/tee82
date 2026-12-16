@@ -2918,9 +2918,26 @@ if(cleanNotice!==cleanT)return false;
 return cleanT.includes(cleanNotice)||cleanNotice.includes(cleanT);
 });
 }
+const __t82HolidaysByYear={
+2026:['\x31\x32\x2f\x32\x35'],
+2027:['\x31\x2f\x31','\x32\x2f\x36','\x32\x2f\x37','\x32\x2f\x38','\x32\x2f\x39','\x33\x2f\x31','\x35\x2f\x31','\x35\x2f\x33','\x35\x2f\x35','\x35\x2f\x31\x33','\x36\x2f\x36','\x37\x2f\x31\x37','\x37\x2f\x31\x39','\x38\x2f\x31\x35','\x38\x2f\x31\x36',
+'\x39\x2f\x31\x34','\x39\x2f\x31\x35','\x39\x2f\x31\x36','\x31\x30\x2f\x33','\x31\x30\x2f\x34','\x31\x30\x2f\x39','\x31\x30\x2f\x31\x31','\x31\x32\x2f\x32\x35','\x31\x32\x2f\x32\x37']
+};
+const __t82FixedHolidays=['\x31\x2f\x31','\x33\x2f\x31','\x35\x2f\x31','\x35\x2f\x35','\x36\x2f\x36','\x37\x2f\x31\x37','\x38\x2f\x31\x35','\x31\x30\x2f\x33','\x31\x30\x2f\x39','\x31\x32\x2f\x32\x35'];
+function __t82IsHoliday(dateStr){
+const m=String(dateStr||'').match(/(\d{1,2})\s*[./\-월]\s*(\d{1,2})/);
+if(!m)return false;
+const month=parseInt(m[1],10),day=parseInt(m[2],10);
+const now=new Date();
+let year=now.getFullYear();
+if((now.getMonth()+1-month)>6)year+=1;
+const key=month+'\x2f'+day;
+return __t82FixedHolidays.includes(key)||(__t82HolidaysByYear[year]||[]).includes(key);
+}
 function isDateWeekend(dateStr){
 if(!dateStr)return false;
 const s=String(dateStr).trim();
+if(__t82IsHoliday(s))return true;
 if(/토|일/.test(s))return true;
 if(/월|화|수|목|금/.test(s))return false;
 const m=s.match(/(\d{1,2})[./\-](\d{1,2})/);
