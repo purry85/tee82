@@ -4460,16 +4460,17 @@ const todayM=now.getMonth()+1;
 let targetY=null;
 let targetM=null;
 let targetD=null;
+const wrapYear=(r)=>(r&&r.startM&&r.endM&&(parseInt(r.endM,10)*100+parseInt(r.endD,10))<(parseInt(r.startM,10)*100+parseInt(r.startD,10)))?1:0;
 if(rule.dateRange&&rule.dateRange.endM&&rule.dateRange.endD){
 targetM=parseInt(rule.dateRange.endM,10);
 targetD=parseInt(rule.dateRange.endD,10);
-targetY=rule.dateRange.endYear||rule.year||null;
+targetY=rule.dateRange.endYear||(rule.year?rule.year+wrapYear(rule.dateRange):null);
 }else if(rule.date){
 const dr=parseNoticeDateRange(rule.date);
 if(dr&&dr.endM&&dr.endD){
 targetM=parseInt(dr.endM,10);
 targetD=parseInt(dr.endD,10);
-targetY=dr.endYear||rule.year||null;
+targetY=dr.endYear||(rule.year?rule.year+wrapYear(dr):null);
 }else{
 const parts=String(rule.date).replace(/[^\d.]/g,'').split('\x2e');
 if(parts.length===3){
@@ -7321,6 +7322,9 @@ const keyOf=(item)=>String(item.hash||item.id||(item.text||'').slice(0,200));
 if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x31')!=='\x74\x72\x75\x65'){
 notices.forEach(item=>{if(item&&/단부제\s*(?:전\s*(?:타임|시간)|\d{1,2}\s*(?:시|[~\-–])).*\d\s*만/.test(item.text||''))appliedKeys.delete(keyOf(item));});
 }
+if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x32')!=='\x74\x72\x75\x65'){
+notices.forEach(item=>{if(item&&/(?:^|\D)1[0-2]\s*[.\/]\s*\d{1,2}[^\n~]{0,12}~\s*(?:\d{2,4}\s*[.\/]\s*)?0?[1-3]\s*[.\/]\s*\d{1,2}/.test(item.text||''))appliedKeys.delete(keyOf(item));});
+}
 const cutoff=Date.now()-7*24*3600*1000;
 const timeOf=(item)=>{const t=Date.parse(String(item.collected_at||'').replace(' ','\x54'));return isNaN(t)?0:t;};
 const ordered=notices.map((item,i)=>({'\x69\x74\x65\x6d':item,'\x69':i,'\x74':timeOf(item)}))
@@ -7374,6 +7378,7 @@ _0x100b(appliedKeys);
 _0x100a(failedKeys);
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x54\x69\x6d\x65\x46\x69\x78\x31','\x74\x72\x75\x65');}catch(e){}
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x31','\x74\x72\x75\x65');}catch(e){}
+try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x32','\x74\x72\x75\x65');}catch(e){}
 ordered.slice(-15).reverse().forEach(item=>{
 const rawText=(item.text||'').trim();
 if(!rawText||rawText.length<5)return;
