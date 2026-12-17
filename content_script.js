@@ -8292,7 +8292,6 @@ let last=null,warned=false;
 const STUCK_MS=5*60*1000;
 const isRunning=()=>{
 try{
-if(document.documentElement.getAttribute('\x64\x61\x74\x61-\x74\x65\x65\x38\x32-\x61\x63\x74\x69\x76\x65')==='\x74\x72\x75\x65')return true;
 if(typeof isRegistrationRunning==='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'||isRegistrationRunning!==true)return false;
 if(!__t82LastProgressAt)__t82LastProgressAt=Date.now();
 if(Date.now()-__t82LastProgressAt>STUCK_MS){

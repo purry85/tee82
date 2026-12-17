@@ -1485,7 +1485,6 @@ const SITE='\x67\x6f\x6c\x66\x72\x6f\x63\x6b';
 let last=null,warned=false;
 const isRunning=()=>{
 try{
-if(document.documentElement.getAttribute('\x64\x61\x74\x61-\x74\x65\x65\x38\x32-\x61\x63\x74\x69\x76\x65')==='\x74\x72\x75\x65')return true;
 return(typeof isRegistrationRunning!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isRegistrationRunning===true);
 }catch(e){return false;}
 };
