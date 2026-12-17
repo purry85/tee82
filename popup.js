@@ -4180,7 +4180,14 @@ ln=(mo[1]+' '+mo[2]).replace(/\s+/g,' ').trim();
 }
 {
 const caddyAllRe=/^[^\w가-힣]*(노\s*캐디|셀프|캐디)\s*(?:타임)?\s*전\s*(?:체\s*)?타임\s*[:：=\-→]*\s*(?:현장가?|그린피|특가)?\s*(\d+(?:\.\d+)?)\s*만\s*원?[\s.!~★☆]*$/;
-const segs=ln.split(/[\/,|]/).map(x=>x.match(caddyAllRe));
+let segs=ln.split(/[\/,|]/).map(x=>x.match(caddyAllRe));
+if(!segs.every(Boolean)&&!/\d{1,2}\s*(?::\d{2}|시)|[1-3]\s*부/.test(ln)){
+const lead=ln.match(/^[^\w가-힣]*(?:전\s*(?:체\s*)?타임\s*[:：]?\s*)?/)[0];
+const segRe=/^\s*(노\s*캐디|셀프|캐디)\s*(?:타임)?\s*(?:전\s*(?:체\s*)?타임)?\s*[:：=\-→]*\s*(?:현장가?|그린피|특가)?\s*(\d+(?:\.\d+)?)\s*만\s*원?[^\d]*$/;
+const segs2=ln.slice(lead.length).split(/[\/,|]/).map(x=>x.match(segRe));
+const kinds=new Set(segs2.filter(Boolean).map(m=>/^캐디/.test(m[1])?'\x63':'\x6e'));
+if(segs2.every(Boolean)&&(kinds.size===2||/전\s*(?:체\s*)?타임/.test(lead)))segs=segs2;
+}
 if(segs.every(Boolean)){
 segs.forEach(m=>srcLines.push((/^캐디/.test(m[1])?'\uce90\ub514\ud0c0\uc784':'\ub178\uce90\ub514\ud0c0\uc784')+' \x30\x30\x3a\x30\x30~\x32\x33\x3a\x35\x39 '+m[2]+'\ub9cc'));
 continue;
@@ -4525,8 +4532,8 @@ function isNoticeRuleSlotConflict(existing,incoming){
 if(!existing||!incoming)return false;
 if(!existing.course||!incoming.course)return false;
 if(!isCourseMatch(incoming.course,existing.course))return false;
-const isExistingMeal=existing.type==='\x6d\x65\x61\x6c'||(existing.isMeal&&(existing.price===null||existing.price===undefined));
-const isIncomingMeal=incoming.type==='\x6d\x65\x61\x6c'||(incoming.isMeal&&(incoming.price===null||incoming.price===undefined));
+const isExistingMeal=!!(existing.type==='\x6d\x65\x61\x6c'||(existing.isMeal&&(existing.price===null||existing.price===undefined)));
+const isIncomingMeal=!!(incoming.type==='\x6d\x65\x61\x6c'||(incoming.isMeal&&(incoming.price===null||incoming.price===undefined)));
 if(isExistingMeal!==isIncomingMeal)return false;
 if(existing.subCourse&&incoming.subCourse&&existing.subCourse!==incoming.subCourse)return false;
 const eCaddy=existing.caddyType||'\x61\x6e\x79';
@@ -7325,6 +7332,9 @@ notices.forEach(item=>{if(item&&/단부제\s*(?:전\s*(?:타임|시간)|\d{1,2}\
 if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x32')!=='\x74\x72\x75\x65'){
 notices.forEach(item=>{if(item&&/(?:^|\D)1[0-2]\s*[.\/]\s*\d{1,2}[^\n~]{0,12}~\s*(?:\d{2,4}\s*[.\/]\s*)?0?[1-3]\s*[.\/]\s*\d{1,2}/.test(item.text||''))appliedKeys.delete(keyOf(item));});
 }
+if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x33')!=='\x74\x72\x75\x65'){
+notices.forEach(item=>{if(item&&/(?:^|[^노])캐디[^\n\d]{0,8}\d+(?:\.\d+)?\s*만[^\n]{0,6}[\/,|][^\n]{0,4}노\s*캐디|노\s*캐디[^\n\d]{0,8}\d+(?:\.\d+)?\s*만[^\n]{0,6}[\/,|][^\n]{0,4}캐디/.test(item.text||''))appliedKeys.delete(keyOf(item));});
+}
 const cutoff=Date.now()-7*24*3600*1000;
 const timeOf=(item)=>{const t=Date.parse(String(item.collected_at||'').replace(' ','\x54'));return isNaN(t)?0:t;};
 const ordered=notices.map((item,i)=>({'\x69\x74\x65\x6d':item,'\x69':i,'\x74':timeOf(item)}))
@@ -7379,6 +7389,7 @@ _0x100a(failedKeys);
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x54\x69\x6d\x65\x46\x69\x78\x31','\x74\x72\x75\x65');}catch(e){}
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x31','\x74\x72\x75\x65');}catch(e){}
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x32','\x74\x72\x75\x65');}catch(e){}
+try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x33','\x74\x72\x75\x65');}catch(e){}
 ordered.slice(-15).reverse().forEach(item=>{
 const rawText=(item.text||'').trim();
 if(!rawText||rawText.length<5)return;
