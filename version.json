@@ -1,9 +1,9 @@
 {
-    "version":  "5.2.5",
+    "version":  "5.2.6",
     "releaseDate":  "2026-12-17",
-    "title":  "5.2.5",
+    "title":  "5.2.6",
     "releaseNotes":  [
-                         "- 증복로그인 수정"
+                         "- 로그인시 문제해결"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
