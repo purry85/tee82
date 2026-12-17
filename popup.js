@@ -1427,8 +1427,11 @@ if(!isNaN(ts)&&ts<cutoff)return;
 const f=__t82ParseNoDiscountFloor(item.text);
 if(f&&!out.some(x=>x.course===f.course&&x.date===f.date))out.push(f);
 });
-localStorage.setItem('\x76\x32\x5f\x6e\x6f\x44\x69\x73\x63\x6f\x75\x6e\x74\x46\x6c\x6f\x6f\x72\x73',JSON.stringify(out));
-}catch(e){}
+const next=JSON.stringify(out);
+if(next===(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x44\x69\x73\x63\x6f\x75\x6e\x74\x46\x6c\x6f\x6f\x72\x73')||'[]'))return false;
+localStorage.setItem('\x76\x32\x5f\x6e\x6f\x44\x69\x73\x63\x6f\x75\x6e\x74\x46\x6c\x6f\x6f\x72\x73',next);
+return true;
+}catch(e){return false;}
 }
 function __t82FloorCourseAdj(adj,basePrice,golfName,rawGolfName,golfmonGolfName,rowDate){
 if(!(adj<0)||!(basePrice>0))return adj;
@@ -6471,10 +6474,11 @@ const origTotal=parseFloat(tr.dataset.origTotalFee||tr.dataset.origBaseFee||tr.d
 const origPre=parseFloat(tr.dataset.origPrepaidFee)||0;
 let origField=parseFloat(tr.dataset.origFieldFee)||(origTotal-origPre);
 let finalVal=origTotal;
-if(rawCourseAdj!==0){
-origField=Math.max(0,Math.round((origField+rawCourseAdj)*100)/100);
+const mealAdj=__t82FloorCourseAdj(rawCourseAdj,origField,rowGolf,rowRawGolf,rowGolfmonGolf,rowDate);
+if(mealAdj!==0){
+origField=Math.max(0,Math.round((origField+mealAdj)*100)/100);
 finalVal=Math.round((origField+origPre)*100)/100;
-tr.dataset.coursePriceAdj=String(rawCourseAdj);
+tr.dataset.coursePriceAdj=String(mealAdj);
 }else{
 delete tr.dataset.coursePriceAdj;
 }
@@ -6502,10 +6506,11 @@ const origTotal=parseFloat(tr.dataset.origTotalFee||tr.dataset.origBaseFee||tr.d
 const origPre=parseFloat(tr.dataset.origPrepaidFee)||0;
 let origField=parseFloat(tr.dataset.origFieldFee)||(origTotal-origPre);
 let finalVal=origTotal;
-if(rawCourseAdj!==0){
-origField=Math.max(0,Math.round((origField+rawCourseAdj)*100)/100);
+const plainAdj=__t82FloorCourseAdj(rawCourseAdj,origField,rowGolf,rowRawGolf,rowGolfmonGolf,rowDate);
+if(plainAdj!==0){
+origField=Math.max(0,Math.round((origField+plainAdj)*100)/100);
 finalVal=Math.round((origField+origPre)*100)/100;
-tr.dataset.coursePriceAdj=String(rawCourseAdj);
+tr.dataset.coursePriceAdj=String(plainAdj);
 }else{
 delete tr.dataset.coursePriceAdj;
 }
@@ -7382,7 +7387,7 @@ notices.forEach(item=>{if(item&&/(?:^|\D)1[0-2]\s*[.\/]\s*\d{1,2}[^\n~]{0,12}~\s
 if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x33')!=='\x74\x72\x75\x65'){
 notices.forEach(item=>{if(item&&/(?:^|[^노])캐디[^\n\d]{0,8}\d+(?:\.\d+)?\s*만[^\n]{0,6}[\/,|][^\n]{0,4}노\s*캐디|노\s*캐디[^\n\d]{0,8}\d+(?:\.\d+)?\s*만[^\n]{0,6}[\/,|][^\n]{0,4}캐디/.test(item.text||''))appliedKeys.delete(keyOf(item));});
 }
-__t82ScanNoDiscountFloors(notices);
+if(__t82ScanNoDiscountFloors(notices))setTimeout(()=>{try{applyAllActiveNoticeRules();}catch(e){}},0);
 const cutoff=Date.now()-7*24*3600*1000;
 const timeOf=(item)=>{const t=Date.parse(String(item.collected_at||'').replace(' ','\x54'));return isNaN(t)?0:t;};
 const ordered=notices.map((item,i)=>({'\x69\x74\x65\x6d':item,'\x69':i,'\x74':timeOf(item)}))
