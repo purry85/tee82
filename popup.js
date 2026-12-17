@@ -20004,11 +20004,14 @@ handleAuthLoginSubmit();
 }
 const btnLogout=document.getElementById('\x62\x74\x6e\x50\x69\x6c\x6c\x4c\x6f\x67\x6f\x75\x74');
 if(btnLogout){
-btnLogout.addEventListener('\x63\x6c\x69\x63\x6b',(e)=>{
+let asking=false;
+btnLogout.addEventListener('\x63\x6c\x69\x63\x6b',async(e)=>{
 e.stopPropagation();
-if(confirm('\ub85c\uadf8\uc544\uc6c3 \ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?')){
-logoutUser(true);
-}
+if(asking)return;
+asking=true;
+try{
+if(await __t82AskConfirm('\ub85c\uadf8\uc544\uc6c3 \ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?','\ub85c\uadf8\uc544\uc6c3'))logoutUser(true);
+}finally{asking=false;}
 });
 }
 const btnOpenRegister=document.getElementById('\x62\x74\x6e\x4f\x70\x65\x6e\x52\x65\x67\x69\x73\x74\x65\x72\x4d\x6f\x64\x61\x6c');

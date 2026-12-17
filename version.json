@@ -1,7 +1,7 @@
 {
-    "version":  "5.2.2",
+    "version":  "5.2.3",
     "releaseDate":  "2026-12-17",
-    "title":  "5.2.2",
+    "title":  "5.2.3",
     "releaseNotes":  [
                          "- 증복로그인 수정"
                      ],
