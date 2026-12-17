@@ -5350,8 +5350,8 @@ showToast(`[${reg}] '${cleanName}' \uad6c\uc7a5\uc774 \uc0c8\ub85c \ucd94\uac00 
 const inputNew=document.getElementById('\x69\x6e\x70\x75\x74\x4e\x65\x77\x4e\x6f\x74\x69\x63\x65\x43\x6f\x75\x72\x73\x65\x4e\x61\x6d\x65');
 if(inputNew)inputNew.value='';
 }
-function removeCustomNoticeCourse(courseName){
-if(!confirm(`'${courseName}' \uad6c\uc7a5\uc744 \ubaa9\ub85d\uc5d0\uc11c \uc0ad\uc81c\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?`))return;
+async function removeCustomNoticeCourse(courseName){
+if(!(await __t82AskConfirm(`'${courseName}' \uad6c\uc7a5\uc744 \ubaa9\ub85d\uc5d0\uc11c \uc0ad\uc81c\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?`,'\uc0ad\uc81c')))return;
 loadCustomNoticeCourses();
 customNoticeCourses=customNoticeCourses.filter(c=>c&&c.name!==courseName);
 saveCustomNoticeCourses();
@@ -9601,9 +9601,7 @@ if(btnExecute)btnExecute.disabled=true;
 const runGolfmon=()=>new Promise((resolve)=>{
 chrome.tabs.query({url:["*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*","*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*"]},(tabs)=>{
 if(!tabs||tabs.length===0){
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f"});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?","\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f");
 return resolve({platform:'\x67\x6f\x6c\x66\x6d\x6f\x6e',success:false,message:'\uace8\ud504\ubaac \ud0ed\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'});
 }
 const selRoomType=document.getElementById('\x73\x65\x6c\x53\x6f\x6c\x64\x4f\x75\x74\x52\x6f\x6f\x6d\x54\x79\x70\x65')?.value||parsed.roomType||'\uc804\uccb4';
@@ -9641,9 +9639,7 @@ url:[
 ]
 },(tabs)=>{
 if(!tabs||tabs.length===0){
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ud0d1(\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ud0d1 \x4d\x59 \ud64d\ubcf4\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72\x2f\x4d\x61\x6e\x61\x67\x65\x2f\x50\x72\x6f\x6d\x6f\x74\x69\x6f\x6e"});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ud0d1(\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ud0d1 \x4d\x59 \ud64d\ubcf4\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?","\x68\x74\x74\x70\x73\x3a\x2f\x2f\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72\x2f\x4d\x61\x6e\x61\x67\x65\x2f\x50\x72\x6f\x6d\x6f\x74\x69\x6f\x6e");
 return resolve({platform:'\x67\x6f\x6c\x66\x74\x6f\x70',success:false,message:'\uace8\ud504\ud0d1 \ud0ed\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'});
 }
 const golftopTab=tabs[0];
@@ -9748,9 +9744,7 @@ url:[
 ]
 },(tabs)=>{
 if(!tabs||tabs.length===0){
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ub9c8\ucf13(\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74\x2e\x63\x6f\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ub9c8\ucf13 \uc870\uc778 \uac8c\uc2dc\ud310\uc744 \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x77\x77\x77\x2e\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74\x2e\x63\x6f\x2e\x6b\x72\x2f\x6a\x6f\x69\x6e\x5f\x6c\x69\x73\x74\x2e\x70\x68\x70"});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ub9c8\ucf13(\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74\x2e\x63\x6f\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ub9c8\ucf13 \uc870\uc778 \uac8c\uc2dc\ud310\uc744 \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?","\x68\x74\x74\x70\x73\x3a\x2f\x2f\x77\x77\x77\x2e\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74\x2e\x63\x6f\x2e\x6b\x72\x2f\x6a\x6f\x69\x6e\x5f\x6c\x69\x73\x74\x2e\x70\x68\x70");
 return settle({platform:'\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74',success:false,message:'\uace8\ub9c8\ucf13 \ud0ed\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'});
 }
 const golmarketTab=tabs[0];
@@ -10266,7 +10260,27 @@ closeEditItemModal();
 }
 });
 }
-function __t82AskConfirm(message,okLabel='\ud655\uc778'){
+var __t82AskQueue=Promise.resolve();
+var __t82AskPending=new Set();
+function __t82AskInTurn(message,open,skipValue){
+const key=String(message);
+if(__t82AskPending.has(key))return Promise.resolve(skipValue);
+__t82AskPending.add(key);
+const run=__t82AskQueue.then(open).finally(()=>__t82AskPending.delete(key));
+__t82AskQueue=run.catch(()=>{});
+return run;
+}
+function __t82AskConfirm(message,okLabel='\ud655\uc778',okColor='\x23\x44\x43\x32\x36\x32\x36'){
+return __t82AskInTurn(message,()=>__t82ShowAsk(message,okLabel,okColor,null),false);
+}
+function __t82AskText(message,value=''){
+return __t82AskInTurn(message,()=>__t82ShowAsk(message,'\ud655\uc778','\x23\x32\x35\x36\x33\x45\x42',String(value||'')),null);
+}
+function __t82AskOpenTab(message,url){
+__t82AskConfirm(message,'\uc0c8 \ud0ed \uc5f4\uae30','\x23\x32\x35\x36\x33\x45\x42').then(ok=>{if(ok)chrome.tabs.create({url:url});});
+}
+function __t82ShowAsk(message,okLabel,okColor,textValue){
+const isText=textValue!==null;
 return new Promise(resolve=>{
 const ov=document.createElement('\x64\x69\x76');
 ov.style.cssText='\x70\x6f\x73\x69\x74\x69\x6f\x6e\x3a\x66\x69\x78\x65\x64;\x69\x6e\x73\x65\x74\x3a\x30;\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a\x72\x67\x62\x61(\x31\x35,\x32\x33,\x34\x32,\x2e\x34\x35);\x7a-\x69\x6e\x64\x65\x78\x3a\x32\x31\x34\x37\x34\x38\x33\x30\x30\x30;\x64\x69\x73\x70\x6c\x61\x79\x3a\x66\x6c\x65\x78;\x61\x6c\x69\x67\x6e-\x69\x74\x65\x6d\x73\x3a\x63\x65\x6e\x74\x65\x72;\x6a\x75\x73\x74\x69\x66\x79-\x63\x6f\x6e\x74\x65\x6e\x74\x3a\x63\x65\x6e\x74\x65\x72;\x70\x61\x64\x64\x69\x6e\x67\x3a\x31\x36\x70\x78;';
@@ -10282,20 +10296,29 @@ const b=document.createElement('\x62\x75\x74\x74\x6f\x6e');
 b.type='\x62\x75\x74\x74\x6f\x6e';
 b.textContent=label;
 b.style.cssText='\x6d\x69\x6e-\x77\x69\x64\x74\x68\x3a\x37\x32\x70\x78;\x6d\x69\x6e-\x68\x65\x69\x67\x68\x74\x3a\x33\x36\x70\x78;\x70\x61\x64\x64\x69\x6e\x67\x3a\x36\x70\x78 \x31\x32\x70\x78;\x62\x6f\x72\x64\x65\x72-\x72\x61\x64\x69\x75\x73\x3a\x37\x70\x78;\x66\x6f\x6e\x74-\x73\x69\x7a\x65\x3a\x31\x33\x70\x78;\x66\x6f\x6e\x74-\x77\x65\x69\x67\x68\x74\x3a\x37\x30\x30;\x63\x75\x72\x73\x6f\x72\x3a\x70\x6f\x69\x6e\x74\x65\x72;'+
-(primary?'\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a\x23\x44\x43\x32\x36\x32\x36;\x63\x6f\x6c\x6f\x72\x3a\x23\x66\x66\x66;\x62\x6f\x72\x64\x65\x72\x3a\x6e\x6f\x6e\x65;':'\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a\x23\x66\x66\x66;\x63\x6f\x6c\x6f\x72\x3a\x23\x33\x33\x34\x31\x35\x35;\x62\x6f\x72\x64\x65\x72\x3a\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x43\x42\x44\x35\x45\x31;');
+(primary?'\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a'+okColor+';\x63\x6f\x6c\x6f\x72\x3a\x23\x66\x66\x66;\x62\x6f\x72\x64\x65\x72\x3a\x6e\x6f\x6e\x65;':'\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a\x23\x66\x66\x66;\x63\x6f\x6c\x6f\x72\x3a\x23\x33\x33\x34\x31\x35\x35;\x62\x6f\x72\x64\x65\x72\x3a\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x43\x42\x44\x35\x45\x31;');
 return b;
 };
 const cancel=mk('\ucde8\uc18c',false);
 const ok=mk(okLabel,true);
+let input=null;
+if(isText){
+input=document.createElement('\x69\x6e\x70\x75\x74');
+input.type='\x74\x65\x78\x74';
+input.value=textValue;
+input.style.cssText='\x77\x69\x64\x74\x68\x3a\x31\x30\x30%;\x62\x6f\x78-\x73\x69\x7a\x69\x6e\x67\x3a\x62\x6f\x72\x64\x65\x72-\x62\x6f\x78;\x68\x65\x69\x67\x68\x74\x3a\x33\x38\x70\x78;\x70\x61\x64\x64\x69\x6e\x67\x3a\x30 \x31\x30\x70\x78;\x6d\x61\x72\x67\x69\x6e-\x62\x6f\x74\x74\x6f\x6d\x3a\x31\x34\x70\x78;\x62\x6f\x72\x64\x65\x72\x3a\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x43\x42\x44\x35\x45\x31;\x62\x6f\x72\x64\x65\x72-\x72\x61\x64\x69\x75\x73\x3a\x37\x70\x78;\x66\x6f\x6e\x74-\x73\x69\x7a\x65\x3a\x31\x36\x70\x78;\x63\x6f\x6c\x6f\x72\x3a\x23\x30\x46\x31\x37\x32\x41;';
+input.addEventListener('\x6b\x65\x79\x64\x6f\x77\x6e',(e)=>{if(e.key==='\x45\x6e\x74\x65\x72'&&!e.isComposing){e.preventDefault();done(input.value);}});
+}
 const done=(v)=>{try{ov.remove();}catch(e){}resolve(v);};
-cancel.addEventListener('\x63\x6c\x69\x63\x6b',()=>done(false));
-ok.addEventListener('\x63\x6c\x69\x63\x6b',()=>done(true));
-ov.addEventListener('\x63\x6c\x69\x63\x6b',(e)=>{if(e.target===ov)done(false);});
+cancel.addEventListener('\x63\x6c\x69\x63\x6b',()=>done(isText?null:false));
+ok.addEventListener('\x63\x6c\x69\x63\x6b',()=>done(isText?input.value:true));
+ov.addEventListener('\x63\x6c\x69\x63\x6b',(e)=>{if(e.target===ov&&!isText)done(false);});
+ov.addEventListener('\x6b\x65\x79\x64\x6f\x77\x6e',(e)=>{if(e.key==='\x45\x73\x63\x61\x70\x65'){e.stopPropagation();done(isText?null:false);}});
 row.append(cancel,ok);
-box.append(msg,row);
+if(input)box.append(msg,input,row);else box.append(msg,row);
 ov.appendChild(box);
 document.body.appendChild(ov);
-try{ok.focus();}catch(e){}
+try{if(input){input.focus();input.select();}else ok.focus();}catch(e){}
 });
 }
 (function __t82MobileAlertShim(){
@@ -11860,9 +11883,7 @@ _0x1023(1,items.length,items[0].golf,items[0].date,items[0].time,items[0].fee);
 });
 });
 }else{
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f"});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?","\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f");
 }
 });
 }
@@ -11995,9 +12016,7 @@ _0x1023(1,items.length,items[0].golf,items[0].date,items[0].time,items[0].fee);
 });
 });
 }else{
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f"});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?","\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f");
 }
 });
 }
@@ -12307,9 +12326,7 @@ _0x1020(items.length,'\x73\x65\x6c\x65\x63\x74\x65\x64\x5f\x72\x65\x73\x65\x74',
 });
 });
 }else{
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f"});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?","\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f");
 }
 });
 }
@@ -12417,9 +12434,7 @@ _0x1020(0,'\x64\x61\x74\x65\x5f\x72\x65\x73\x65\x74',cycleLabel);
 });
 });
 }else{
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f"});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?","\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f");
 }
 });
 }
@@ -12766,9 +12781,7 @@ _0x1020(items.length,mode);
 });
 });
 }else{
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:"\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f"});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ubaac(\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ubaac \uc0ac\uc774\ud2b8\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?","\x68\x74\x74\x70\x73\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f");
 }
 });
 }
@@ -13028,9 +13041,7 @@ console.log("[\x54\x65\x65\x38\x32] \uace8\ud504\ub77d \ub4f1\ub85d \ud3fc\uc73c
 });
 }
 }else{
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ub77d(\x67\x6f\x6c\x66\x72\x6f\x63\x6b\x2e\x63\x6f\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ub77d \ub4f1\ub85d \ud398\uc774\uc9c0\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:targetUrl});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ub77d(\x67\x6f\x6c\x66\x72\x6f\x63\x6b\x2e\x63\x6f\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ub77d \ub4f1\ub85d \ud398\uc774\uc9c0\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",targetUrl);
 }
 });
 }
@@ -13160,9 +13171,7 @@ console.log("[\x54\x65\x65\x38\x32] \uace8\ud504\ub79c\ub4dc \ubd80\ud0b9\ud504\
 });
 }
 }else{
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ub79c\ub4dc(\x67\x6f\x6c\x66\x6c\x61\x6e\x64\x2e\x63\x6f\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ub79c\ub4dc \ubd80\ud0b9\ud504\ub77c\uc790 \ud398\uc774\uc9c0\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:targetUrl});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ub79c\ub4dc(\x67\x6f\x6c\x66\x6c\x61\x6e\x64\x2e\x63\x6f\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ub79c\ub4dc \ubd80\ud0b9\ud504\ub77c\uc790 \ud398\uc774\uc9c0\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",targetUrl);
 }
 });
 }
@@ -13296,9 +13305,7 @@ console.log("[\x54\x65\x65\x38\x32] \uace8\ud504\ud0d1 \uad00\ub9ac \ud398\uc774
 });
 }
 }else{
-if(confirm("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ud0d1(\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ud0d1 \uad00\ub9ac \ud398\uc774\uc9c0\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?")){
-chrome.tabs.create({url:targetUrl});
-}
+__t82AskOpenTab("\uc5f4\ub824 \uc788\ub294 \uace8\ud504\ud0d1(\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72) \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e\n\uace8\ud504\ud0d1 \uad00\ub9ac \ud398\uc774\uc9c0\ub97c \uc0c8 \ud0ed\uc73c\ub85c \uc5ec\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",targetUrl);
 }
 });
 }
@@ -14835,8 +14842,8 @@ delBtn.type='\x62\x75\x74\x74\x6f\x6e';
 delBtn.style.cssText='\x62\x6f\x72\x64\x65\x72\x3a \x6e\x6f\x6e\x65; \x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a \x6e\x6f\x6e\x65; \x63\x6f\x6c\x6f\x72\x3a \x23\x45\x46\x34\x34\x34\x34; \x66\x6f\x6e\x74-\x73\x69\x7a\x65\x3a \x31\x31\x70\x78; \x63\x75\x72\x73\x6f\x72\x3a \x70\x6f\x69\x6e\x74\x65\x72; \x70\x61\x64\x64\x69\x6e\x67\x3a \x30 \x33\x70\x78;';
 delBtn.title='\uc774 \uad6c\uc7a5 \uc804\uc6a9 \ubb38\uad6c \uc0ad\uc81c';
 delBtn.textContent='\ud83d\uddd1\ufe0f';
-delBtn.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
-if(confirm(`[${courseName}] \uc804\uc6a9 \ub4f1\ub85d\ubb38\uad6c\ub97c \uc0ad\uc81c\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?`)){
+delBtn.addEventListener('\x63\x6c\x69\x63\x6b',async()=>{
+if(await __t82AskConfirm(`[${courseName}] \uc804\uc6a9 \ub4f1\ub85d\ubb38\uad6c\ub97c \uc0ad\uc81c\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?`,'\uc0ad\uc81c')){
 delete customCourseMemos[courseName];
 _0x1054(true);
 }
@@ -15257,13 +15264,13 @@ if(btnApplyBatchCoursePrice){
 btnApplyBatchCoursePrice.addEventListener('\x63\x6c\x69\x63\x6b',_0x105c);
 }
 if(btnReplaceBatchCoursePrice){
-btnReplaceBatchCoursePrice.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
+btnReplaceBatchCoursePrice.addEventListener('\x63\x6c\x69\x63\x6b',async()=>{
 if(!textBatchCoursePrice||!textBatchCoursePrice.value.trim()){
 showToast('\ubd99\uc5ec\ub123\uc744 \ud14d\uc2a4\ud2b8\uac00 \uc5c6\uc2b5\ub2c8\ub2e4\x2e');
 return;
 }
 if(tempCoursePriceAdjustments.length>0){
-if(!confirm(`\uae30\uc874\uc5d0 \ub4f1\ub85d\ub41c ${tempCoursePriceAdjustments.length}\uac1c \uaddc\uce59\uc744 \ubaa8\ub450 \uc9c0\uc6b0\uace0, \uc785\ub825\ucc3d\uc758 \ub0b4\uc6a9\uc73c\ub85c \uc0c8\ub85c \ub4f1\ub85d\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?`)){
+if(!(await __t82AskConfirm(`\uae30\uc874\uc5d0 \ub4f1\ub85d\ub41c ${tempCoursePriceAdjustments.length}\uac1c \uaddc\uce59\uc744 \ubaa8\ub450 \uc9c0\uc6b0\uace0, \uc785\ub825\ucc3d\uc758 \ub0b4\uc6a9\uc73c\ub85c \uc0c8\ub85c \ub4f1\ub85d\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?`,'\uc0c8\ub85c \ub4f1\ub85d'))){
 return;
 }
 }
@@ -15307,9 +15314,9 @@ textBatchCoursePrice.focus();
 });
 }
 if(btnClearCoursePriceAll){
-btnClearCoursePriceAll.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
+btnClearCoursePriceAll.addEventListener('\x63\x6c\x69\x63\x6b',async()=>{
 if(tempCoursePriceAdjustments.length===0)return;
-if(confirm('\ub4f1\ub85d\ub41c \ubaa8\ub4e0 \ud2b9\uc815\uad6c\uc7a5 \uac00\uaca9\ubcc0\uacbd \uaddc\uce59\uc744 \uc0ad\uc81c\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?')){
+if(await __t82AskConfirm('\ub4f1\ub85d\ub41c \ubaa8\ub4e0 \ud2b9\uc815\uad6c\uc7a5 \uac00\uaca9\ubcc0\uacbd \uaddc\uce59\uc744 \uc0ad\uc81c\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?','\ubaa8\ub450 \uc0ad\uc81c')){
 tempCoursePriceAdjustments=[];
 _0x105a();
 }
@@ -17850,9 +17857,9 @@ showToast(`\ube44\uc815\uc0c1 \ud56d\ubaa9 ${junkKeys.length}\uac74(${junkKeys.s
 });
 }
 if(btnAddNewDict){
-btnAddNewDict.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
+btnAddNewDict.addEventListener('\x63\x6c\x69\x63\x6b',async()=>{
 flushAndSaveDictTable(false);
-const raw=prompt("\ucd94\uac00\ud560 \uc6d0\ubcf8 \uad6c\uc7a5\uba85\uc744 \uc785\ub825\ud558\uc138\uc694\x3a\n(\uc608\x3a \ubca8\ub77c\uc2a4\ud1a4, \ub9c8\ub860\ub274\ub370\uc774 \ub4f1)");
+const raw=await __t82AskText("\ucd94\uac00\ud560 \uc6d0\ubcf8 \uad6c\uc7a5\uba85\uc744 \uc785\ub825\ud558\uc138\uc694\x3a\n(\uc608\x3a \ubca8\ub77c\uc2a4\ud1a4, \ub9c8\ub860\ub274\ub370\uc774 \ub4f1)");
 if(raw&&raw.trim()){
 const clean=raw.trim();
 if(dictionary[clean]){
@@ -19420,7 +19427,7 @@ const apiUrl=(typeof _0x107e==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?_0x107e():'')|
 if(!apiUrl){if(!silent&&typeof showToast==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')showToast('\uc778\uc99d\uc11c\ubc84 \x55\x52\x4c\uc774 \uc124\uc815\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e');return;}
 const count=Object.keys(dictionary||{}).length;
 if(count<1){if(!silent&&typeof showToast==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')showToast('\ub3d9\uae30\ud654\ud560 \uc0ac\uc804\uc774 \ube44\uc5b4 \uc788\uc2b5\ub2c8\ub2e4\x2e');return;}
-if(!silent&&!confirm(`\ud604\uc7ac \uc0ac\uc804 ${count}\uac1c \uad6c\uc7a5\uc744 \ubaa8\ub4e0 \uc0ac\uc6a9\uc790\uc5d0\uac8c \ub3d9\uae30\ud654\ud560\uae4c\uc694?`))return;
+if(!silent&&!(await __t82AskConfirm(`\ud604\uc7ac \uc0ac\uc804 ${count}\uac1c \uad6c\uc7a5\uc744 \ubaa8\ub4e0 \uc0ac\uc6a9\uc790\uc5d0\uac8c \ub3d9\uae30\ud654\ud560\uae4c\uc694?`,'\ub3d9\uae30\ud654','\x23\x32\x35\x36\x33\x45\x42')))return;
 const cleanUrl=_0x107c(apiUrl);
 const version='\x44'+Date.now();
 const text=await _0x108e(cleanUrl,{
@@ -21776,9 +21783,9 @@ localStorage.setItem('\x67\x65\x6d\x69\x6e\x69\x5f\x61\x70\x69\x5f\x6b\x65\x79',
 showToast('\x47\x65\x6d\x69\x6e\x69 \x41\x50\x49 \ud0a4\uac00 \uc800\uc7a5\ub418\uc5c8\uc2b5\ub2c8\ub2e4\x2e');
 });
 }
-const promptGeminiKey=()=>{
+const promptGeminiKey=async()=>{
 const cur=localStorage.getItem('\x67\x65\x6d\x69\x6e\x69\x5f\x61\x70\x69\x5f\x6b\x65\x79')||DEFAULT_GEMINI_API_KEY;
-const key=prompt('\x47\x6f\x6f\x67\x6c\x65 \x41\x49 \x53\x74\x75\x64\x69\x6f(\x61\x69\x73\x74\x75\x64\x69\x6f\x2e\x67\x6f\x6f\x67\x6c\x65\x2e\x63\x6f\x6d)\uc5d0\uc11c \ubc1c\uae09\ubc1b\uc740 \x47\x65\x6d\x69\x6e\x69 \x41\x50\x49 \ud0a4\ub97c \uc785\ub825\ud558\uc138\uc694\x2e\n(\uae30\ubcf8 \uc81c\uacf5 \ud0a4\uac00 \uc790\ub3d9 \ub4f1\ub85d\ub418\uc5b4 \uc788\uc2b5\ub2c8\ub2e4)\x3a',cur);
+const key=await __t82AskText('\x47\x6f\x6f\x67\x6c\x65 \x41\x49 \x53\x74\x75\x64\x69\x6f(\x61\x69\x73\x74\x75\x64\x69\x6f\x2e\x67\x6f\x6f\x67\x6c\x65\x2e\x63\x6f\x6d)\uc5d0\uc11c \ubc1c\uae09\ubc1b\uc740 \x47\x65\x6d\x69\x6e\x69 \x41\x50\x49 \ud0a4\ub97c \uc785\ub825\ud558\uc138\uc694\x2e\n(\uae30\ubcf8 \uc81c\uacf5 \ud0a4\uac00 \uc790\ub3d9 \ub4f1\ub85d\ub418\uc5b4 \uc788\uc2b5\ub2c8\ub2e4)\x3a',cur);
 if(key!==null){
 const trimmed=key.trim()||DEFAULT_GEMINI_API_KEY;
 localStorage.setItem('\x67\x65\x6d\x69\x6e\x69\x5f\x61\x70\x69\x5f\x6b\x65\x79',trimmed);
@@ -21970,8 +21977,8 @@ showToast('\ubcf5\uc0ac\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4\x2e \uad8c\ud
 });
 });
 }
-function resetDailyStatsConfirm(){
-if(!confirm("\uc624\ub298\uc758 \ub204\uc801 \ud1b5\uacc4\ub97c \ubaa8\ub450 \x30\uac74\uc73c\ub85c \ucd08\uae30\ud654\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?"))return;
+async function resetDailyStatsConfirm(){
+if(!(await __t82AskConfirm("\uc624\ub298\uc758 \ub204\uc801 \ud1b5\uacc4\ub97c \ubaa8\ub450 \x30\uac74\uc73c\ub85c \ucd08\uae30\ud654\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?",'\ucd08\uae30\ud654')))return;
 const today=getTodayDateKey();
 const emptyStats={
 date:today,
