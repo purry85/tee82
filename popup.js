@@ -4110,10 +4110,31 @@ return rule;
 const NOTICE_HEADER_COURSE_ALIASES=[
 {re:/^[\s■□▣◆◇★☆●○▶▷\-*#\[(]*(?:\d{1,2}\s*월\s*)?천안\s*(?:당일|금일|오늘|내일|명일)?\s*(?:특가|할인|잔여|타임)?\s*(?:공지|안내)/,course:'\uace8\ud504\uc874\ucc9c\uc548'}
 ];
+function __t82FillBareRemain(lines){
+const bareRe=/^(\s*[-*•·▶▷]?\s*)(?:([1-3])\s*)?잔여\s*[:：]\s*(?:현장가?\s*)?(\d{1,2}(?:\.\d+)?)\s*만\s*원?\s*(?:\(\s*현장가?\s*\))?\s*$/;
+const isDateLine=(l)=>/(?:^|[^\d.])\d{1,2}\s*\/\s*\d{1,2}(?!\d)|\d{1,2}\s*월\s*\d{1,2}|^[^\w가-힣]*\d{1,2}\s*일\s*\(|^[^\w가-힣]*(?:당일|금일|오늘|내일|명일)/.test(l);
+for(let i=0;i<lines.length;i++){
+if(!bareRe.test(lines[i]))continue;
+let s=i,e=i;
+while(s>0&&!isDateLine(lines[s]))s--;
+while(e+1<lines.length&&!isDateLine(lines[e+1]))e++;
+const block=lines.slice(s,e+1);
+const nums=new Set(block.map(l=>l.match(bareRe)).filter(m=>m&&m[2]).map(m=>m[2]));
+const asPart=nums.size>1||block.some(l=>/(?:^|[^\d])[1-3]\s*부/.test(l));
+for(let k=s;k<=e;k++){
+const m=lines[k].match(bareRe);
+if(!m)continue;
+if(m[2]&&asPart)lines[k]=`${m[1]}${m[2]}\ubd80 \uc794\uc5ec: ${m[3]}\ub9cc`;
+else if(!asPart)lines[k]=`${m[1]}\uc804\ud0c0\uc784: ${m[3]}\ub9cc`;
+}
+i=e;
+}
+}
 function preprocessNoticeFormats(text){
 text=String(text).replace(/^\s*\[[^\]\r\n]{1,40}\]\s*\[\s*(?:오전|오후|AM|PM)?\s*\d{1,2}:\d{2}\s*\]\s*/i,'');
 text=text.replace(/\s*[-–~]\s*\d{1,2}\s*일\s*전(?=\s|$|[^\d])/g,' ').replace(/(^|\s)\d{1,2}\s*일\s*전(?=\s)/g,'$\x31');
 const srcLines0=String(text).replace(/새싹[ \t]*(?:캐디)?[ \t]*(?:타임)?/g,'\uce90\ub514\ud0c0\uc784').split(/\r?\n/);
+__t82FillBareRemain(srcLines0);
 const srcLines=[];
 {
 let seen=false;
@@ -4128,6 +4149,7 @@ const v=parseInt(a.replace(/,/g,''),10);
 return(v>=10000&&v<=999999&&v%100===0)?(v/10000)+'\ub9cc':m0;
 });
 ln=ln.replace(/^(\s*[■□▣◆◇★☆●○▶▷#\[]+\s*)([가-힣A-Za-z0-9]{2,12})\s*(?:잔여\s*타임|잔여)\s*(?:요금|안내|공지)\s*\]?\s*$/,'$\x31$\x32');
+ln=ln.replace(/^([^\w가-힣]*)단부제\s*(?:타임\s*)?(?=(?:전\s*(?:타임|시간)|\d{1,2}\s*(?:시|[~\-–]\s*\d{1,2}\s*시)|[1-3]\s*부).*\d\s*만)/,'$\x31').replace(/^([^\w가-힣]*)전\s*시간(?=.*\d\s*만)/,'$\x31\uc804\ud0c0\uc784');
 ln=ln.replace(/^\s*\d{1,2}\s*[.)]\s+(?=\d{1,2}\s*일)/,'');
 if(/\d\s*만/.test(ln)){
 ln=ln.replace(/\s*원?\s*(?:예약\s*)?(?:입니다|이에요|예요|조정\s*(?:했습니다|하였습니다|합니다|완료)|진행\s*(?:합니다|해\s*주세요|부탁드려요|부탁드립니다)|가능\s*합니다|가능해요|가능|공지\s*드립니다|공지합니다)\s*[.!~^\s]*$/,'');
@@ -7296,6 +7318,9 @@ const newCourses=new Set();
 const appliedKeys=_0x1008();
 if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x54\x69\x6d\x65\x46\x69\x78\x31')!=='\x74\x72\x75\x65')appliedKeys.clear();
 const keyOf=(item)=>String(item.hash||item.id||(item.text||'').slice(0,200));
+if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x31')!=='\x74\x72\x75\x65'){
+notices.forEach(item=>{if(item&&/단부제\s*(?:전\s*(?:타임|시간)|\d{1,2}\s*(?:시|[~\-–])).*\d\s*만/.test(item.text||''))appliedKeys.delete(keyOf(item));});
+}
 const cutoff=Date.now()-7*24*3600*1000;
 const timeOf=(item)=>{const t=Date.parse(String(item.collected_at||'').replace(' ','\x54'));return isNaN(t)?0:t;};
 const ordered=notices.map((item,i)=>({'\x69\x74\x65\x6d':item,'\x69':i,'\x74':timeOf(item)}))
@@ -7348,6 +7373,7 @@ newRulesAdded+=parsed;
 _0x100b(appliedKeys);
 _0x100a(failedKeys);
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x54\x69\x6d\x65\x46\x69\x78\x31','\x74\x72\x75\x65');}catch(e){}
+try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x31','\x74\x72\x75\x65');}catch(e){}
 ordered.slice(-15).reverse().forEach(item=>{
 const rawText=(item.text||'').trim();
 if(!rawText||rawText.length<5)return;
@@ -22170,7 +22196,9 @@ const old=document.getElementById('\x74\x38\x32\x4a\x6f\x62\x42\x75\x73\x79\x44\
 if(old)old.remove();
 const holder=(r&&r.holder)?String(r.holder).replace(/[<>&"']/g,''):'';
 const where=(r&&r.where==='\x74\x61\x62')?'\uc774 \ube0c\ub77c\uc6b0\uc800\uc758 \ub2e4\ub978 \ud0ed'
-:(holder?'\uac19\uc740 \uc544\uc774\ub514\ub85c \ub85c\uadf8\uc778\ud55c \ub2e4\ub978 \uacf3('+holder+')':'\uac19\uc740 \uc544\uc774\ub514\uc758 \ub2e4\ub978 \ube0c\ub77c\uc6b0\uc800(\ub610\ub294 \ub2e4\ub978 \ucc3d\u00b7\ucef4\ud4e8\ud130\u00b7\ud734\ub300\ud3f0)');
+:(holder?'\uac19\uc740 \uc544\uc774\ub514\ub85c \ub85c\uadf8\uc778\ud55c \ub2e4\ub978 \uacf3('+holder+')':'\uac19\uc740 \uc544\uc774\ub514\uc758 \ub2e4\ub978 \ube0c\ub77c\uc6b0\uc800(\ub610\ub294 \ub2e4\ub978 \ucc3d\u00b7\ucef4\ud4e8\ud130\u00b7\ud734\ub300\ud3f0)')
++((r&&r.samePc)?' \u2014 \uac19\uc740 \x50\x43 \uc785\ub2c8\ub2e4\x2e \uc774 \x50\x43\uc758 \ub2e4\ub978 \ud06c\ub86c \ud504\ub85c\ud544\u00b7\ucc3d\uc774\ub098 \uc624\ud1a0\ub9e4\ud2f0\uac00 \ub450 \uac1c \uc124\uce58\ub418\uc5b4 \uc788\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694':'')
++((r&&r.here)?'<\x62\x72><\x73\x70\x61\x6e \x73\x74\x79\x6c\x65="\x66\x6f\x6e\x74-\x73\x69\x7a\x65\x3a\x31\x31\x70\x78;\x63\x6f\x6c\x6f\x72\x3a\x23\x39\x34\x41\x33\x42\x38;">\uc774 \uacf3\x3a '+String(r.here).replace(/[<>&"\']/g,'')+'<\x2f\x73\x70\x61\x6e>':'');
 const wrap=document.createElement('\x64\x69\x76');
 wrap.id='\x74\x38\x32\x4a\x6f\x62\x42\x75\x73\x79\x44\x69\x61\x6c\x6f\x67';
 wrap.style.cssText='\x70\x6f\x73\x69\x74\x69\x6f\x6e\x3a\x66\x69\x78\x65\x64;\x69\x6e\x73\x65\x74\x3a\x30;\x7a-\x69\x6e\x64\x65\x78\x3a\x32\x31\x34\x37\x34\x38\x33\x36\x34\x36;\x64\x69\x73\x70\x6c\x61\x79\x3a\x66\x6c\x65\x78;\x61\x6c\x69\x67\x6e-\x69\x74\x65\x6d\x73\x3a\x63\x65\x6e\x74\x65\x72;\x6a\x75\x73\x74\x69\x66\x79-\x63\x6f\x6e\x74\x65\x6e\x74\x3a\x63\x65\x6e\x74\x65\x72;\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a\x72\x67\x62\x61(\x31\x35,\x32\x33,\x34\x32,\x30\x2e\x35);\x70\x61\x64\x64\x69\x6e\x67\x3a\x31\x36\x70\x78;';
