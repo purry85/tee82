@@ -6118,7 +6118,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.2.8</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.2.9</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6590,7 +6590,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.2.8 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.2.9 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
@@ -6785,14 +6785,14 @@
                     <div class="auth-field-group">
                         <label class="auth-label" for="authInputId">아이디</label>
                         <div class="auth-input-wrap">
-                            <input type="text" id="authInputId" class="auth-input" placeholder="아이디" autocomplete="username">
+                            <input type="text" id="authInputId" class="auth-input" placeholder="아이디" autocomplete="username" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                         </div>
                     </div>
 
                     <div class="auth-field-group">
                         <label class="auth-label" for="authInputPw">비밀번호</label>
                         <div class="auth-input-wrap">
-                            <input type="password" id="authInputPw" class="auth-input" placeholder="비밀번호" autocomplete="current-password">
+                            <input type="password" id="authInputPw" class="auth-input" placeholder="비밀번호" autocomplete="current-password" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                             <button type="button" class="btn-toggle-pw" id="btnToggleAuthPw" title="비밀번호 보기/숨기기"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
                         </div>
                     </div>
@@ -6856,7 +6856,7 @@
                             <span style="font-size: 9.5px; color: #64748B; font-weight: 400;">영문/숫자 3자 이상</span>
                         </label>
                         <div class="auth-input-wrap">
-                            <input type="text" id="inputRegisterId" class="auth-input" placeholder="사용할 아이디 입력" autocomplete="username">
+                            <input type="text" id="inputRegisterId" class="auth-input" placeholder="사용할 아이디 입력" autocomplete="username" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                         </div>
                     </div>
                     <div class="auth-field-group" style="margin-top: 8px;">
@@ -6865,7 +6865,7 @@
                             <span style="font-size: 9.5px; color: #64748B; font-weight: 400;">2자 이상</span>
                         </label>
                         <div class="auth-input-wrap">
-                            <input type="password" id="inputRegisterPw" class="auth-input" placeholder="비밀번호 입력" autocomplete="new-password">
+                            <input type="password" id="inputRegisterPw" class="auth-input" placeholder="비밀번호 입력" autocomplete="new-password" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                             <button type="button" class="btn-toggle-pw" id="btnToggleRegisterPw" title="비밀번호 보기/숨기기" style="opacity: 0.7;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
                         </div>
                     </div>
@@ -6875,7 +6875,7 @@
                             <span style="font-size: 9.5px; color: #64748B; font-weight: 400;">일치 확인</span>
                         </label>
                         <div class="auth-input-wrap">
-                            <input type="password" id="inputRegisterConfirm" class="auth-input" placeholder="비밀번호 재입력" autocomplete="new-password">
+                            <input type="password" id="inputRegisterConfirm" class="auth-input" placeholder="비밀번호 재입력" autocomplete="new-password" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                         </div>
                     </div>
                     <div class="auth-field-group" style="margin-top: 8px;">
@@ -6902,7 +6902,7 @@
                             <span style="font-size: 9.5px; color: #64748B; font-weight: 400;">선택 사항</span>
                         </label>
                         <div class="auth-input-wrap">
-                            <input type="text" id="inputRegisterReferral" class="auth-input" placeholder="추천인 아이디 입력 (추천인 & 본인 모두 +15일)">
+                            <input type="text" id="inputRegisterReferral" class="auth-input" placeholder="추천인 아이디 입력 (추천인 & 본인 모두 +15일)" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                         </div>
                     </div>
 
@@ -6932,25 +6932,25 @@
                     <div class="auth-field-group">
                         <label class="auth-label" for="inputChangePwId">아이디</label>
                         <div class="auth-input-wrap">
-                            <input type="text" id="inputChangePwId" class="auth-input" placeholder="아이디 입력" autocomplete="username">
+                            <input type="text" id="inputChangePwId" class="auth-input" placeholder="아이디 입력" autocomplete="username" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                         </div>
                     </div>
                     <div class="auth-field-group" style="margin-top: 8px;">
                         <label class="auth-label" for="inputChangePwOld">현재 비밀번호</label>
                         <div class="auth-input-wrap">
-                            <input type="password" id="inputChangePwOld" class="auth-input" placeholder="현재 비밀번호 입력" autocomplete="current-password">
+                            <input type="password" id="inputChangePwOld" class="auth-input" placeholder="현재 비밀번호 입력" autocomplete="current-password" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                         </div>
                     </div>
                     <div class="auth-field-group" style="margin-top: 8px;">
                         <label class="auth-label" for="inputChangePwNew">새 비밀번호</label>
                         <div class="auth-input-wrap">
-                            <input type="password" id="inputChangePwNew" class="auth-input" placeholder="새 비밀번호 입력" autocomplete="new-password">
+                            <input type="password" id="inputChangePwNew" class="auth-input" placeholder="새 비밀번호 입력" autocomplete="new-password" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                         </div>
                     </div>
                     <div class="auth-field-group" style="margin-top: 8px;">
                         <label class="auth-label" for="inputChangePwConfirm">새 비밀번호 확인</label>
                         <div class="auth-input-wrap">
-                            <input type="password" id="inputChangePwConfirm" class="auth-input" placeholder="새 비밀번호 재입력" autocomplete="new-password">
+                            <input type="password" id="inputChangePwConfirm" class="auth-input" placeholder="새 비밀번호 재입력" autocomplete="new-password" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false">
                         </div>
                     </div>
                     <div id="changePwStatusBox" class="auth-admin-status" style="display: none; margin-top: 8px;"></div>

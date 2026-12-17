@@ -1396,6 +1396,51 @@ return rowMD.m===singleMD.m&&rowMD.d===singleMD.d;
 }
 return false;
 }
+function __t82LoadNoDiscountFloors(){
+try{const a=JSON.parse(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x44\x69\x73\x63\x6f\x75\x6e\x74\x46\x6c\x6f\x6f\x72\x73')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}
+}
+function __t82ParseNoDiscountFloor(text){
+const t=String(text||'');
+const m=t.match(/최저\s*가?\s*(?:인|은|의)?\s*(\d+(?:\.\d+)?)\s*만\s*(?:(\d)\s*천)?\s*원?\s*(?:타임|시간)?\s*(?:은|는|에는)?\s*(?:추가\s*)?할인\s*(?:이|은)?\s*(?:적용\s*(?:되지|이?\s*안)|제외|없)/);
+if(!m)return null;
+const price=parseFloat(m[1])+(m[2]?parseInt(m[2],10)/10:0);
+const course=typeof detectGolfCourseInText==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?detectGolfCourseInText(t):'';
+if(!course||!(price>0))return null;
+const r=t.match(/(\d{1,2})\s*[월.\/]\s*(\d{1,2})\s*일?\s*(?:\([^)]*\))?\s*[~\-–]\s*(?:(\d{1,2})\s*[월.\/]\s*)?(\d{1,2})\s*일?/);
+let date='';
+if(r)date=`${parseInt(r[1],10)}.${parseInt(r[2],10)}~${parseInt(r[3]||r[1],10)}.${parseInt(r[4],10)}`;
+else{
+const one=t.match(/(\d{1,2})\s*[월.\/]\s*(\d{1,2})\s*일?/);
+if(!one)return null;
+date=`${parseInt(one[1],10)}.${parseInt(one[2],10)}`;
+}
+return{'\x63\x6f\x75\x72\x73\x65':course,'\x64\x61\x74\x65':date,'\x70\x72\x69\x63\x65':price};
+}
+function __t82ScanNoDiscountFloors(notices){
+try{
+const cutoff=Date.now()-30*24*3600*1000;
+const out=[];
+(notices||[]).forEach(item=>{
+if(!item||!/할인/.test(item.text||''))return;
+const ts=Date.parse(String(item.collected_at||'').replace(' ','\x54'));
+if(!isNaN(ts)&&ts<cutoff)return;
+const f=__t82ParseNoDiscountFloor(item.text);
+if(f&&!out.some(x=>x.course===f.course&&x.date===f.date))out.push(f);
+});
+localStorage.setItem('\x76\x32\x5f\x6e\x6f\x44\x69\x73\x63\x6f\x75\x6e\x74\x46\x6c\x6f\x6f\x72\x73',JSON.stringify(out));
+}catch(e){}
+}
+function __t82FloorCourseAdj(adj,basePrice,golfName,rawGolfName,golfmonGolfName,rowDate){
+if(!(adj<0)||!(basePrice>0))return adj;
+const floors=__t82LoadNoDiscountFloors();
+for(const f of floors){
+if(!f||!f.course||!(f.price>0))continue;
+if(!isCoursePriceExactMatch(f.course,golfName,rawGolfName,golfmonGolfName))continue;
+if(f.date&&!isCoursePriceDateMatch(f.date,rowDate))continue;
+if(basePrice<=f.price+0.001)return 0;
+}
+return adj;
+}
 function getCoursePriceAdjustment(golfName,rawGolfName='',golfmonGolfName='',rowTime='',rowDate=''){
 if(!isCoursePriceRulesActive)return 0;
 if(!customCoursePriceAdjustments||customCoursePriceAdjustments.length===0)return 0;
@@ -6341,9 +6386,10 @@ if(noticePrice===null){
 }else{
 let noticeFieldFee=noticePrice;
 let noticePrepaidFee=hasPrepaidDeposit?prepaidAddAmount:0;
-if(effectiveCourseAdj!==0){
-noticeFieldFee=Math.max(0,Math.round((noticeFieldFee+effectiveCourseAdj)*100)/100);
-tr.dataset.coursePriceAdj=String(effectiveCourseAdj);
+const targetAdj=__t82FloorCourseAdj(effectiveCourseAdj,noticeFieldFee,rowGolf,rowRawGolf,rowGolfmonGolf,rowDate);
+if(targetAdj!==0){
+noticeFieldFee=Math.max(0,Math.round((noticeFieldFee+targetAdj)*100)/100);
+tr.dataset.coursePriceAdj=String(targetAdj);
 }else{
 delete tr.dataset.coursePriceAdj;
 }
@@ -6385,9 +6431,10 @@ origFrontPrice=Math.max(0,origTotal-prepaidAddAmount);
 origFrontPrice=parseFloat(tr.dataset.origSlashFrontVal||tr.dataset.slashFrontVal)||Math.max(0,origTotal-slashBackVal);
 }
 let discountedFront=Math.max(0,Math.round((origFrontPrice-discount)*100)/100);
-if(effectiveCourseAdj!==0){
-discountedFront=Math.max(0,Math.round((discountedFront+effectiveCourseAdj)*100)/100);
-tr.dataset.coursePriceAdj=String(effectiveCourseAdj);
+const discAdj=__t82FloorCourseAdj(effectiveCourseAdj,origFrontPrice,rowGolf,rowRawGolf,rowGolfmonGolf,rowDate);
+if(discAdj!==0){
+discountedFront=Math.max(0,Math.round((discountedFront+discAdj)*100)/100);
+tr.dataset.coursePriceAdj=String(discAdj);
 }else{
 delete tr.dataset.coursePriceAdj;
 }
@@ -6744,9 +6791,9 @@ const rowGolf=cells[2]?.textContent.trim()||'';
 const rowRawGolf=tr.dataset.rawGolf||rowGolf;
 const rowGolfmonGolf=tr.dataset.golfmonGolf||'';
 const rowTime=cells[3]?.textContent.trim()||'';
-const courseAdj=!isSeontiOrDaegi?getCoursePriceAdjustment(rowGolf,rowRawGolf,rowGolfmonGolf,rowTime,rowDate):0;
-let finalVal=origVal;
 let adjField=parseFloat(origField)||(origVal-(parseFloat(origPre)||0));
+const courseAdj=!isSeontiOrDaegi?__t82FloorCourseAdj(getCoursePriceAdjustment(rowGolf,rowRawGolf,rowGolfmonGolf,rowTime,rowDate),adjField,rowGolf,rowRawGolf,rowGolfmonGolf,rowDate):0;
+let finalVal=origVal;
 if(courseAdj!==0){
 adjField=Math.max(0,Math.round((adjField+courseAdj)*100)/100);
 finalVal=Math.round((adjField+(parseFloat(origPre)||0))*100)/100;
@@ -7335,6 +7382,7 @@ notices.forEach(item=>{if(item&&/(?:^|\D)1[0-2]\s*[.\/]\s*\d{1,2}[^\n~]{0,12}~\s
 if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x33')!=='\x74\x72\x75\x65'){
 notices.forEach(item=>{if(item&&/(?:^|[^노])캐디[^\n\d]{0,8}\d+(?:\.\d+)?\s*만[^\n]{0,6}[\/,|][^\n]{0,4}노\s*캐디|노\s*캐디[^\n\d]{0,8}\d+(?:\.\d+)?\s*만[^\n]{0,6}[\/,|][^\n]{0,4}캐디/.test(item.text||''))appliedKeys.delete(keyOf(item));});
 }
+__t82ScanNoDiscountFloors(notices);
 const cutoff=Date.now()-7*24*3600*1000;
 const timeOf=(item)=>{const t=Date.parse(String(item.collected_at||'').replace(' ','\x54'));return isNaN(t)?0:t;};
 const ordered=notices.map((item,i)=>({'\x69\x74\x65\x6d':item,'\x69':i,'\x74':timeOf(item)}))

@@ -1,9 +1,9 @@
 {
-    "version":  "5.2.8",
+    "version":  "5.2.9",
     "releaseDate":  "2026-12-17",
-    "title":  "5.2.8",
+    "title":  "5.2.9",
     "releaseNotes":  [
-                         "- 속리산 공지관련"
+                         "- 올데이 18-20 특가 3.5만 예외적용"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
