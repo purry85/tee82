@@ -2961,6 +2961,7 @@
             document.body.style.setProperty('min-width', designW + 'px', 'important');
             document.body.style.setProperty('max-width', designW + 'px', 'important');
             document.body.style.setProperty('zoom', scale.toFixed(4), 'important');
+            document.documentElement.style.setProperty('--gtp-view-h', heightFor(Number(scale.toFixed(4)))); // 좁은 화면 왼쪽 아이콘 메뉴 높이용
             // 골프탑 body 는 화면 높이만큼의 스크롤 상자 → zoom 으로 줄면 아래가 비고 내용이 잘림. 줄인 비율만큼 키워 화면 높이를 꽉 채움
             document.body.style.setProperty('height', heightFor(Number(scale.toFixed(4))), 'important');
         } else {
@@ -2968,6 +2969,7 @@
             document.body.style.removeProperty('min-width');
             document.body.style.removeProperty('max-width');
             document.body.style.removeProperty('zoom');
+            document.documentElement.style.removeProperty('--gtp-view-h');
             // 줄이지 않을 때도 body 스크롤 상자를 화면 높이에 맞춤 (높이 auto 면 상자가 화면보다 짧아져 아래가 잘림)
             document.body.style.setProperty('height', heightFor(1), 'important');
         }
@@ -5353,6 +5355,30 @@
             mark();
             let n = 0;
             const timer = setInterval(() => { mark(); if (++n > 10) clearInterval(timer); }, 1000); // 메뉴가 늦게 그려지는 경우 대비 (10초)
+        } catch (e) {}
+    })();
+
+    // ---------------------------------------------------------------------
+    // 좁은 화면(휴대폰 분할화면 등)에서도 왼쪽 메뉴를 아이콘 줄로 보여 줌 (2026-12-18)
+    //   골프탑은 화면 폭이 992px 미만이면 왼쪽 메뉴를 아예 숨김(display:none) → PC 처럼 접힌 아이콘 메뉴로 표시
+    //   ☰ 를 눌러 펼친 상태(sidebar-open)는 골프탑 원래 모습 그대로
+    // ---------------------------------------------------------------------
+    (function gtpNarrowIconRail() {
+        try {
+            if (window.top !== window) return;
+            const B = 'body.gtp-smart-layout-active.sidebar-collapse:not(.sidebar-open)';
+            const css = document.createElement('style');
+            css.id = 'gtp_narrow_rail_style';
+            css.textContent = `@media (max-width: 991.98px) {
+                ${B} .main-sidebar { display: block !important; margin-left: 0 !important; width: 4.6rem !important; transform: none !important; overflow-x: hidden !important; height: var(--gtp-view-h, 100vh) !important; bottom: auto !important; }
+                ${B} .main-sidebar .nav-sidebar .nav-link p, ${B} .main-sidebar .brand-text, ${B} .main-sidebar .nav-header, ${B} .main-sidebar .user-panel .info { display: none !important; }
+                ${B} .main-sidebar .brand-link { width: 4.6rem !important; overflow: hidden !important; }
+                ${B} .main-sidebar .brand-image { width: 17px !important; height: 54px !important; max-width: none !important; object-fit: none !important; object-position: -5px 50% !important; }
+                ${B} .content-wrapper, ${B} .main-header, ${B} .main-footer { margin-left: 4.6rem !important; }
+            }`;
+            const add = () => { if (!document.getElementById('gtp_narrow_rail_style')) (document.head || document.documentElement).appendChild(css); };
+            add();
+            setTimeout(add, 1500);
         } catch (e) {}
     })();
 
