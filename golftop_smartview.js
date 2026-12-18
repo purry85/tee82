@@ -5366,7 +5366,7 @@
     (function gtpNarrowIconRail() {
         try {
             if (window.top !== window) return;
-            const B = 'body.gtp-smart-layout-active.sidebar-collapse:not(.sidebar-open)';
+            const B = 'body.gtp-smart-layout-active:not(.sidebar-open)'; // 좁은 화면에서 새로 열면 골프탑이 sidebar-collapse 를 안 붙임
             const css = document.createElement('style');
             css.id = 'gtp_narrow_rail_style';
             css.textContent = `@media (max-width: 991.98px) {
