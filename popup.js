@@ -4183,6 +4183,19 @@ text=String(text).replace(/^\s*\[[^\]\r\n]{1,40}\]\s*\[\s*(?:오전|오후|AM|PM
 text=text.replace(/\s*[-–~]\s*\d{1,2}\s*일\s*전(?=\s|$|[^\d])/g,' ').replace(/(^|\s)\d{1,2}\s*일\s*전(?=\s)/g,'$\x31');
 const srcLines0=String(text).replace(/새싹[ \t]*(?:캐디)?[ \t]*(?:타임)?/g,'\uce90\ub514\ud0c0\uc784').split(/\r?\n/);
 __t82FillBareRemain(srcLines0);
+for(let i=0;i<srcLines0.length-1;i++){
+const cur=srcLines0[i];
+if(/\d\s*만/.test(cur))continue;
+const stripped=cur.replace(/(?:티\s*타임|타임)?\s*(?:추가\s*)?(?:오픈|open)?/gi,'').replace(/[\s,\/·~\-]+/g,' ').trim();
+if(!/^(?:(?:[01]?\d|2[0-3]):[0-5]\d|(?:0\d|1\d|2[0-3])[0-5]\d)(?:\s+(?:(?:[01]?\d|2[0-3]):[0-5]\d|(?:0\d|1\d|2[0-3])[0-5]\d))*$/.test(stripped))continue;
+let j=i+1;
+while(j<srcLines0.length&&!srcLines0[j].trim())j++;
+if(j>=srcLines0.length||j-i>2)continue;
+const pm=srcLines0[j].match(/^\s*[→=➡>:\-]*\s*((?:현장가?|그린피|특가|캐디|노캐디|셀프)?\s*\d+(?:\.\d+)?\s*만\s*원?)\s*[.!~]*\s*$/);
+if(!pm)continue;
+srcLines0[i]=cur.replace(/\s+$/,'')+' '+pm[1];
+srcLines0.splice(i+1,j-i);
+}
 const srcLines=[];
 {
 let seen=false;
@@ -4198,6 +4211,7 @@ return(v>=10000&&v<=999999&&v%100===0)?(v/10000)+'\ub9cc':m0;
 });
 ln=ln.replace(/^(\s*[■□▣◆◇★☆●○▶▷#\[]+\s*)([가-힣A-Za-z0-9]{2,12})\s*(?:잔여\s*타임|잔여)\s*(?:요금|안내|공지)\s*\]?\s*$/,'$\x31$\x32');
 ln=ln.replace(/^([^\w가-힣]*)단부제\s*(?:타임\s*)?(?=(?:전\s*(?:타임|시간)|\d{1,2}\s*(?:시|[~\-–]\s*\d{1,2}\s*시)|[1-3]\s*부).*\d\s*만)/,'$\x31').replace(/^([^\w가-힣]*)전\s*시간(?=.*\d\s*만)/,'$\x31\uc804\ud0c0\uc784');
+if(/\d\s*만/.test(ln))ln=ln.replace(/[★☆⭐✨🔥❤♥♡]+/gu,' ').replace(/[ \t]{2,}/g,' ').replace(/\s+$/,'');
 ln=ln.replace(/^\s*\d{1,2}\s*[.)]\s+(?=\d{1,2}\s*일)/,'');
 if(/\d\s*만/.test(ln)){
 ln=ln.replace(/\s*원?\s*(?:예약\s*)?(?:입니다|이에요|예요|조정\s*(?:했습니다|하였습니다|합니다|완료)|진행\s*(?:합니다|해\s*주세요|부탁드려요|부탁드립니다)|가능\s*합니다|가능해요|가능|공지\s*드립니다|공지합니다)\s*[.!~^\s]*$/,'');
@@ -7388,6 +7402,12 @@ if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x7
 notices.forEach(item=>{if(item&&/(?:^|[^노])캐디[^\n\d]{0,8}\d+(?:\.\d+)?\s*만[^\n]{0,6}[\/,|][^\n]{0,4}노\s*캐디|노\s*캐디[^\n\d]{0,8}\d+(?:\.\d+)?\s*만[^\n]{0,6}[\/,|][^\n]{0,4}캐디/.test(item.text||''))appliedKeys.delete(keyOf(item));});
 }
 if(__t82ScanNoDiscountFloors(notices))setTimeout(()=>{try{applyAllActiveNoticeRules();}catch(e){}},0);
+if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x34')!=='\x74\x72\x75\x65'){
+notices.forEach(item=>{if(item&&/\d{1,2}:?\d{2}[^\n만]*\n(?:\s*\n)?\s*[→=➡>:\-]*\s*(?:현장가?|그린피|특가|캐디|노캐디|셀프)?\s*\d+(?:\.\d+)?\s*만\s*원?\s*[.!~]*\s*(?:\n|$)/.test(item.text||''))appliedKeys.delete(keyOf(item));});
+}
+if(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x35')!=='\x74\x72\x75\x65'){
+notices.forEach(item=>{if(item&&/[★☆⭐✨🔥❤♥♡][^\n]{0,12}\d\s*만|\d\s*만\s*원?\s*[★☆⭐✨🔥❤♥♡]/u.test(item.text||''))appliedKeys.delete(keyOf(item));});
+}
 const cutoff=Date.now()-7*24*3600*1000;
 const timeOf=(item)=>{const t=Date.parse(String(item.collected_at||'').replace(' ','\x54'));return isNaN(t)?0:t;};
 const ordered=notices.map((item,i)=>({'\x69\x74\x65\x6d':item,'\x69':i,'\x74':timeOf(item)}))
@@ -7443,6 +7463,8 @@ try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x54\x69\x6d\x65\x
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x31','\x74\x72\x75\x65');}catch(e){}
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x32','\x74\x72\x75\x65');}catch(e){}
 try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x33','\x74\x72\x75\x65');}catch(e){}
+try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x34','\x74\x72\x75\x65');}catch(e){}
+try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x52\x65\x70\x61\x72\x73\x65\x35','\x74\x72\x75\x65');}catch(e){}
 ordered.slice(-15).reverse().forEach(item=>{
 const rawText=(item.text||'').trim();
 if(!rawText||rawText.length<5)return;
