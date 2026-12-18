@@ -4808,6 +4808,7 @@
                 card.id = 'gtp_near_card';
             }
             card.dataset.key = key;
+            card.dataset.wxReady = '0'; // 새 구장: 목록이 다 그려진 뒤에 날씨를 붙임
             __gtpNearShownKey = key;
             card.innerHTML = '<div class="gtp-near-head"><span class="gtp-near-title">' + gtpNearEsc(hdr.name) + '<small>가까운 구장</small></span></div>' +
                 '<span class="gtp-near-sub">' + hdr.day + ' 잔여타임 확인 중...</span>';
@@ -4836,6 +4837,13 @@
                 if (b.route) return 1;
                 return a.km - b.km;
             });
+            // ⚡ 날씨는 잔여타임 확인을 기다리지 않고 지금 바로 요청 (가까운 12곳 + 이 구장, 2026-12-18)
+            let wxEarly = null;
+            const wxPre = gtpNearWeather(hdr.day, [hdr.name, ...list.slice(0, GTP_NEAR_BATCH).map(x => x.name)], e => {
+                wxEarly = e;
+                const c = document.getElementById('gtp_near_card');
+                if (c && c.dataset.key === key && c.dataset.wxReady === '1') gtpNearRenderWeather(c, hdr.name, e);
+            }).catch(() => null);
             const selfTd = gtpNearPlaceCell(hdr.name);
             const selfPromise = selfTd ? gtpNearCount(selfTd, hdr.day).catch(() => null) : Promise.resolve(null);
 
@@ -4902,7 +4910,7 @@
             gtpNearApplyCollapse(card);
             gtpNearPlaceCard(card);
             // 날씨는 카드를 먼저 보여 준 뒤 받아서 채움 (느려도 카드가 늦게 뜨지 않게)
-            gtpNearFillWeather(card, key, hdr.day, hdr.name, avail.map(x => x.name));
+            gtpNearFillWeather(card, key, hdr.day, hdr.name, avail.map(x => x.name), wxPre, () => wxEarly);
         } catch (e) {
             console.warn('[골프탑 스마트뷰] 가까운 구장 표시 오류:', e);
         }
@@ -5010,7 +5018,7 @@
         });
     }
 
-    async function gtpNearWeather(day, names) {
+    async function gtpNearWeather(day, names, onEarly) {
         const out = {};
         let need = [];
         for (const n of names) {
@@ -5024,6 +5032,16 @@
         // ⚡ Open-Meteo 를 기상청 응답을 기다리지 않고 동시에 요청 (예전엔 기상청 → Open-Meteo 차례로, 2026-12-18)
         const omAll = gtpOmWeather(day, need.slice());
         omAll.catch(() => {});
+        // ⚡ 기상청(서버 경유, 몇 초 걸림)을 기다리는 동안 Open-Meteo 결과를 먼저 화면에 보여 줌 → 기상청이 오면 바꿔 그림 (2026-12-18)
+        let finalDone = false;
+        if (typeof onEarly === 'function' && diffDays <= 3) {
+            omAll.then(om => {
+                if (finalDone) return;
+                const early = Object.assign({}, out);
+                need.forEach(n => { if (om[n]) early[n] = om[n]; });
+                try { onEarly(early); } catch (e) {}
+            }).catch(() => {});
+        }
         // 1) 오늘~3일 뒤: 기상청 단기예보 먼저
         const kmaPart = {}; // 기상청으로 일부 부만 채워진 구장 (나머지 부는 Open-Meteo)
         if (diffDays <= 3) {
@@ -5039,6 +5057,7 @@
                 });
             }
         }
+        finalDone = true;
         if (!need.length) return out;
         // 2) 나머지: Open-Meteo
         try {
@@ -5105,10 +5124,10 @@
     }
     function gtpWxPartTxt(w) { return w && (w.code !== null || w.rain !== null) ? gtpWxIcon(w.code) + (w.rain !== null ? w.rain + '%' : '') + gtpWxMm(w.mm, w.lt) : ''; }
 
-    async function gtpNearFillWeather(card, key, day, selfName, names) {
-        try {
-            const wx = await gtpNearWeather(day, [selfName, ...names]);
-            if (!document.contains(card) || card.dataset.key !== key) return; // 그 사이 다른 구장을 고름
+    // 카드에 날씨를 그림 (이미 그려진 날씨가 있으면 새 것으로 바꿈: Open-Meteo 먼저 → 기상청으로 교체)
+    function gtpNearRenderWeather(card, selfName, wx) {
+        if (!card || !wx) return;
+        {
             // 맨 위: 선택한 구장의 1·2·3부 날씨와 기온
             const me = wx[selfName];
             const selfEl = card.querySelector('.gtp-near-wx-self');
@@ -5123,9 +5142,29 @@
                 if (!w) return;
                 row.querySelectorAll('.gtp-near-p').forEach(sp => {
                     const t = gtpWxPartTxt(w.parts[Number(sp.dataset.part)]);
-                    if (t && !sp.querySelector('.gtp-near-wx')) sp.insertAdjacentHTML('beforeend', ' <span class="gtp-near-wx">' + t + '</span>');
+                    if (!t) return;
+                    const old = sp.querySelector('.gtp-near-wx');
+                    if (old) { old.innerHTML = t; return; }
+                    sp.insertAdjacentHTML('beforeend', ' <span class="gtp-near-wx">' + t + '</span>');
                 });
             });
+        }
+    }
+    // wxPre: 카드 계산을 시작할 때 미리 보내 둔 날씨 요청 (가까운 구장 12곳 + 이 구장). getEarly: 그 요청의 Open-Meteo 먼저 결과
+    async function gtpNearFillWeather(card, key, day, selfName, names, wxPre, getEarly) {
+        try {
+            const alive = () => document.contains(card) && card.dataset.key === key; // 그 사이 다른 구장을 고르면 그만
+            card.dataset.wxReady = '1';
+            const early = getEarly ? getEarly() : null;
+            if (early) gtpNearRenderWeather(card, selfName, early);
+            const pre = wxPre ? await wxPre : null;
+            if (!alive()) return;
+            if (pre) gtpNearRenderWeather(card, selfName, pre);
+            const rest = [selfName, ...names].filter(n => !(pre && pre[n]));
+            if (!rest.length) return;
+            const wx = await gtpNearWeather(day, rest, e => { if (alive()) gtpNearRenderWeather(card, selfName, e); });
+            if (!alive()) return;
+            gtpNearRenderWeather(card, selfName, wx);
         } catch (e) {
             console.warn('[골프탑 스마트뷰] 날씨 불러오기 실패(카드는 그대로 표시):', e);
         }
