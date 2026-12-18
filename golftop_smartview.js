@@ -4268,6 +4268,19 @@
         if (tbl && tbl.dataset.gtpRightStretched !== 'true') return false;
         return true;
     }
+    // 맨 아래 잔여타임 상자 끝이 예약신청란 끝과 맞는지 (화면 크기만 한 번 읽음). 많이 어긋나면 전체를 다시 맞춰야 함
+    function gtpRightBottomMisaligned(pnl, hasOther) {
+        try {
+            const box = hasOther ? pnl.otherBox : pnl.mainBox;
+            const formEnd = findReservationBottomElement();
+            if (!box || !formEnd) return false;
+            const bw = document.body.offsetWidth || 1;
+            const k = (document.body.getBoundingClientRect().width / bw) || 1;
+            const diff = (formEnd.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom) / k;
+            return Math.abs(diff) > 16;
+        } catch (e) { return false; }
+    }
+    let __gtp_right_followup_at = 0;
     function scheduleGolftopRightColumnRefresh() {
         if (__gtp_right_refresh_timer) clearTimeout(__gtp_right_refresh_timer);
         __gtp_right_refresh_timer = setTimeout(() => {
@@ -4280,14 +4293,14 @@
                 if (pnl && pnl.mainBox) {
                     const hasOtherNow = !!(pnl.otherBox && pnl.otherBox !== pnl.mainBox && pnl.otherBox.offsetHeight > 0);
                     const sameShape = __gtp_last_right_has_other === hasOtherNow;
-                    if (sameShape && isGolftopRightBoxStillStretched(pnl.mainBox) && (!hasOtherNow || isGolftopRightBoxStillStretched(pnl.otherBox))) {
+                    if (sameShape && isGolftopRightBoxStillStretched(pnl.mainBox) && (!hasOtherNow || isGolftopRightBoxStillStretched(pnl.otherBox)) && !gtpRightBottomMisaligned(pnl, hasOtherNow)) {
                         syncGolftopCourseButtonHighlights();
                         return;
                     }
                     // ⚡ 상자는 그대로이고 골프탑이 안의 표만 새로 그린 경우: 상자에 이미 정해 둔 높이로 표만 다시 맞춤
                     //   (예전엔 확대 풀기 → 전체 크기 다시 재기 → 다시 확대를 매번 해서 클릭마다 0.1초 넘게 화면이 멈춤, 2026-12-18)
                     const boxKept = (b) => !!(b && b.isConnected && b.dataset.gtpRightStretched === 'true' && /px$/.test(b.style.height || '') && parseFloat(b.style.height) > 0);
-                    if (sameShape && boxKept(pnl.mainBox) && (!hasOtherNow || boxKept(pnl.otherBox))) {
+                    if (sameShape && boxKept(pnl.mainBox) && (!hasOtherNow || boxKept(pnl.otherBox)) && !gtpRightBottomMisaligned(pnl, hasOtherNow)) {
                         __gtp_is_layout_updating = true;
                         try {
                             [pnl.mainBox, hasOtherNow ? pnl.otherBox : null].forEach(b => {
@@ -4318,6 +4331,11 @@
                 __gtp_is_layout_updating = false;
             }
             syncGolftopCourseButtonHighlights();
+            // 상자 모양이 바뀐 직후(구장을 처음 고를 때 등)에는 높이가 덜 맞을 수 있어 잠시 뒤 한 번 더 확인 (2초에 한 번까지만: 무한 반복 방지)
+            if (Date.now() - __gtp_right_followup_at > 2000) {
+                __gtp_right_followup_at = Date.now();
+                setTimeout(scheduleGolftopRightColumnRefresh, 350);
+            }
         }, 40); // ⚡ 예전 0.4초 → 0.04초: 골프탑이 표를 다시 그린 직후 바로 맞춤 (0.5초 뒤 화면이 한 번 더 움직이던 것, 2026-12-18)
     }
 
