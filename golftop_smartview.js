@@ -1725,7 +1725,8 @@
                 e.stopPropagation();
 
                 // 1. UI 선택 하이라이트 반영 (필터 하이라이트는 유지하면서 선택 상태만 갱신)
-                document.querySelectorAll('.gtp-smart-course-btn').forEach(b => {
+                // ⚡ 선택돼 있던 버튼만 풀어 줌 (예전엔 90여 개 전부를 매번 다시 씀)
+                document.querySelectorAll('.gtp-smart-course-btn.active, .gtp-smart-course-btn.selected').forEach(b => {
                     b.__gtpHlState = ''; // 여기서 직접 바꾸므로 다음 동기화 때 다시 맞추게 함
                     b.classList.remove('active', 'selected');
                     if (!b.classList.contains('gtp-filter-lit')) {
@@ -1735,6 +1736,7 @@
                         b.style.removeProperty('border');
                     }
                 });
+                gridBtn.__gtpHlState = '';
                 gridBtn.classList.add('active', 'selected');
                 if (!gridBtn.classList.contains('gtp-filter-lit')) {
                     gridBtn.style.setProperty('background', '#2563eb', 'important');
@@ -1774,20 +1776,13 @@
                         } catch (err) {}
                     }
                     await humanClick(origBtn);
-                    setTimeout(() => {
+                    // ⚡ 예전엔 0.2초·0.5초 뒤 무조건 오른쪽 칸 전체를 다시 맞춤(클릭마다 두 번 멈춤) → 필요할 때만 맞추는 확인으로 바꿈 (2026-12-18)
+                    [200, 500].forEach(ms => setTimeout(() => {
                         if (document.body.classList.contains('gtp-smart-layout-active')) {
                             syncGolftopCourseButtonHighlights();
-                            optimizeGolftopRightColumn(__gtp_cached_row);
-                            collapseTopMiddleGap(__gtp_cached_row, null, __gtp_cached_resv_blocks);
+                            scheduleGolftopRightColumnRefresh();
                         }
-                    }, 200);
-                    setTimeout(() => {
-                        if (document.body.classList.contains('gtp-smart-layout-active')) {
-                            syncGolftopCourseButtonHighlights();
-                            optimizeGolftopRightColumn(__gtp_cached_row);
-                            collapseTopMiddleGap(__gtp_cached_row, null, __gtp_cached_resv_blocks);
-                        }
-                    }, 500);
+                    }, ms));
                 }
             });
 
