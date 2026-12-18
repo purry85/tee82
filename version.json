@@ -1,9 +1,9 @@
 {
-    "version":  "5.4.0",
+    "version":  "5.4.1",
     "releaseDate":  "2026-12-18",
-    "title":  "5.4.0",
+    "title":  "5.4.1",
     "releaseNotes":  [
-                         "- test. do not update."
+                         "- 스마트뷰 골프탑 사이트원본과 동일한속도로 변경."
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
