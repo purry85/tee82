@@ -11,6 +11,8 @@
     try { __opt = await new Promise(r => chrome.storage.local.get(['v2_smartviewEnabled', 't82_smartview_plan_block'], r)); } catch (e) {}
     // 베이직 요금제(t82_smartview_plan_block)도 꺼진 것과 같이 처리
     if (__opt && (__opt.v2_smartviewEnabled === false || __opt.t82_smartview_plan_block === true)) {
+        // 꺼져 있으면 다음에 열 때 화면을 미리 가리지 않게 기억을 지우고, 지금 가려 둔 것도 바로 걷음
+        try { localStorage.removeItem('t82_sv_cloak'); const c = document.getElementById('t82_sv_cloak'); if (c) c.remove(); } catch (e) {}
         // 꺼진 상태로 열려 있던 골프탑 탭: 오토매티에서 스마트뷰를 켜면 이 탭을 자동 새로고침해서 바로 적용
         //   (맨 위 화면만, 골프탑 자동등록이 이 탭에서 돌고 있으면 끝날 때까지 기다렸다가 새로고침)
         if (window.top === window) {
@@ -42,8 +44,9 @@
         __hideSt.textContent = '#gtp_smartview_float_wrap{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}';
         (document.head || document.documentElement).appendChild(__hideSt);
     } catch (e) {}
-    await new Promise(r => setTimeout(r, 400));
-    if (document.getElementById('gtp_smartview_float_wrap')) return; // 예전 단독 스마트뷰가 이미 화면을 만든 경우
+    // ⚡ 예전엔 0.4초 기다렸음 → 0.05초 (단독 스마트뷰 확장이 먼저 화면을 만들었는지만 확인, 2026-12-18)
+    await new Promise(r => setTimeout(r, 50));
+    if (document.getElementById('gtp_smartview_float_wrap')) { try { const c = document.getElementById('t82_sv_cloak'); if (c) c.remove(); } catch (e) {} return; } // 예전 단독 스마트뷰가 이미 화면을 만든 경우
 
     // ===================== 원본 스마트뷰 시작 =====================
     /**
@@ -4188,6 +4191,33 @@
         updateGolftopZoomDisplay();
     }
 
+    // ⚡ 처음 화면 바꿀 때 깜빡임 없애기 (2026-12-18)
+    //   오토매티는 페이지가 그려지기 전(document_start)에 화면을 잠깐 가려 둠(#t82_sv_cloak). 정리가 끝나면 걷어냄.
+    //   켜져 있었는지는 골프탑 페이지 localStorage 't82_sv_cloak' 로 기억 (다음에 열 때 미리 가릴지 판단)
+    function gtpSvUncloak(rememberOn) {
+        try {
+            if (rememberOn === true) localStorage.setItem('t82_sv_cloak', '1');
+            else if (rememberOn === false) localStorage.removeItem('t82_sv_cloak');
+        } catch (e) {}
+        try { const c = document.getElementById('t82_sv_cloak'); if (c) c.remove(); } catch (e) {}
+    }
+    let __gtp_first_opt_done = false;
+    function runGolftopOptimizationNow() {
+        if (__gtp_is_layout_updating) return;
+        if (__gtp_layout_debounce_timer) { clearTimeout(__gtp_layout_debounce_timer); __gtp_layout_debounce_timer = null; }
+        if (!document.body.classList.contains('gtp-smart-layout-active')) return;
+        __gtp_is_layout_updating = true;
+        try {
+            optimizeGolftopLayout();
+        } catch (e) {
+            console.warn("[골프탑 스마트 레이아웃 최적화 오류]:", e);
+        } finally {
+            if (__gtp_smart_layout_observer) __gtp_smart_layout_observer.takeRecords();
+            __gtp_is_layout_updating = false;
+            gtpSvUncloak(true);
+        }
+    }
+
     function safeRunOptimization() {
         if (__gtp_is_layout_updating) return;
         if (__gtp_layout_debounce_timer) clearTimeout(__gtp_layout_debounce_timer);
@@ -4321,6 +4351,7 @@
 
     function applyGolftopSmartLayout(enabled) {
         if (!isTargetGolftopAllowedPage()) {
+            gtpSvUncloak(null);
             document.body.classList.remove('gtp-smart-layout-active');
             restoreGolftopLayout();
             const existingPill = document.getElementById('gtp_layout_toggle_pill');
@@ -4372,7 +4403,9 @@
             document.body.style.setProperty('padding-bottom', '70px', 'important');
             __gtp_last_client_width = document.documentElement.clientWidth || window.innerWidth || 0;
             applyGolftopResponsiveScale(false);
-            safeRunOptimization();
+            // ⚡ 처음 한 번은 기다리지 않고 바로 정리 (예전엔 0.25초 뒤)
+            if (!__gtp_first_opt_done) { __gtp_first_opt_done = true; runGolftopOptimizationNow(); }
+            else safeRunOptimization();
 
             // DOM 변화 감지 (원본 구장 버튼 class/style 변화 및 잔여타임 테이블 갱신 시 구장 불 들어오기 즉시 동기화)
             if (!__gtp_smart_layout_observer) {
@@ -4409,6 +4442,7 @@
                 });
             }
         } else {
+            gtpSvUncloak(null);
             document.body.classList.remove('gtp-smart-layout-active');
             restoreGolftopLayout();
 
@@ -6449,6 +6483,7 @@
             if (ch.v2_smartviewEnabled.newValue === false) {
                 // 오토매티에서 스마트뷰를 끄면 바로 원래 화면으로
                 __t82Off = true;
+                try { localStorage.removeItem('t82_sv_cloak'); } catch (e) {}
                 try { __origApply(false); } catch (e) {}
                 __setFloatVisible(false);
             } else {

@@ -1,9 +1,9 @@
 {
-    "version":  "5.3.1",
+    "version":  "5.3.2",
     "releaseDate":  "2026-12-18",
-    "title":  "5.3.1",
+    "title":  "5.3.2",
     "releaseNotes":  [
-                         "- 클럽72 공지서식 추가"
+                         "- 스마트뷰 속도 최적화"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
