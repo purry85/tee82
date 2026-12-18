@@ -1,9 +1,9 @@
 {
-    "version":  "5.3.6",
+    "version":  "5.3.7",
     "releaseDate":  "2026-12-18",
-    "title":  "5.3.6",
+    "title":  "5.3.7",
     "releaseNotes":  [
-                         "- 스마트뷰 최적화"
+                         "- test. do not update."
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

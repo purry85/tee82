@@ -4284,6 +4284,22 @@
                         syncGolftopCourseButtonHighlights();
                         return;
                     }
+                    // ⚡ 상자는 그대로이고 골프탑이 안의 표만 새로 그린 경우: 상자에 이미 정해 둔 높이로 표만 다시 맞춤
+                    //   (예전엔 확대 풀기 → 전체 크기 다시 재기 → 다시 확대를 매번 해서 클릭마다 0.1초 넘게 화면이 멈춤, 2026-12-18)
+                    const boxKept = (b) => !!(b && b.isConnected && b.dataset.gtpRightStretched === 'true' && /px$/.test(b.style.height || '') && parseFloat(b.style.height) > 0);
+                    if (sameShape && boxKept(pnl.mainBox) && (!hasOtherNow || boxKept(pnl.otherBox))) {
+                        __gtp_is_layout_updating = true;
+                        try {
+                            [pnl.mainBox, hasOtherNow ? pnl.otherBox : null].forEach(b => {
+                                if (b && !isGolftopRightBoxStillStretched(b)) stretchTimeBoxInternals(b, parseFloat(b.style.height));
+                            });
+                        } finally {
+                            if (__gtp_smart_layout_observer) __gtp_smart_layout_observer.takeRecords();
+                            __gtp_is_layout_updating = false;
+                        }
+                        syncGolftopCourseButtonHighlights();
+                        return;
+                    }
                     __gtp_last_right_has_other = hasOtherNow;
                 }
             } catch (e) {}
