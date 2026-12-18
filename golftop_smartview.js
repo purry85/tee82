@@ -1726,6 +1726,7 @@
 
                 // 1. UI 선택 하이라이트 반영 (필터 하이라이트는 유지하면서 선택 상태만 갱신)
                 document.querySelectorAll('.gtp-smart-course-btn').forEach(b => {
+                    b.__gtpHlState = ''; // 여기서 직접 바꾸므로 다음 동기화 때 다시 맞추게 함
                     b.classList.remove('active', 'selected');
                     if (!b.classList.contains('gtp-filter-lit')) {
                         b.style.removeProperty('background');
@@ -2004,6 +2005,10 @@
 
                 const isFilterLit = anyFilterChecked && (isOrigFilterLit || isTableFilterLit);
                 const isSelected = isOrigSelected || gridBtn.classList.contains('selected') || origBtn.classList.contains('selected');
+                // ⚡ 상태가 그대로면 손대지 않음 (예전엔 클릭마다 버튼 90여 개의 class·style 을 다시 써서 화면 변화 감지가 계속 깨어남, 2026-12-18)
+                const hlState = (isFilterLit ? 'F' : '-') + (isSelected ? 'S' : '-');
+                if (gridBtn.__gtpHlState === hlState) return;
+                gridBtn.__gtpHlState = hlState;
 
                 if (isFilterLit) {
                     gridBtn.classList.add('gtp-filter-lit');
@@ -4297,7 +4302,7 @@
                 __gtp_is_layout_updating = false;
             }
             syncGolftopCourseButtonHighlights();
-        }, 400);
+        }, 40); // ⚡ 예전 0.4초 → 0.04초: 골프탑이 표를 다시 그린 직후 바로 맞춤 (0.5초 뒤 화면이 한 번 더 움직이던 것, 2026-12-18)
     }
 
     // 잔여타임 표 행/셀, 복사용 텍스트영역 등 레이아웃과 무관한 데이터 변경인지 판별
