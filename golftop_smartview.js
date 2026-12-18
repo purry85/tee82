@@ -4660,7 +4660,18 @@
     }
 
     // 한 구장의 그날 잔여타임 수 (부별 개수 포함)
-    async function gtpNearCount(td, day) {
+    // ⚡ 같은 날짜·구장 잔여타임 수는 1분 동안 다시 묻지 않음 (구장을 다시 누르거나 오가도 바로 표시, 2026-12-18)
+    const __gtpNearCountCache = new Map();
+    function gtpNearCount(td, day) {
+        const k = day + '|' + (td.dataset.gf_place_seq || td.dataset.place_nm || '');
+        const c = __gtpNearCountCache.get(k);
+        if (c && Date.now() - c.t < 60000) return c.p;
+        const p = gtpNearCountFetch(td, day);
+        __gtpNearCountCache.set(k, { 't': Date.now(), 'p': p });
+        p.catch(() => __gtpNearCountCache.delete(k));
+        return p;
+    }
+    async function gtpNearCountFetch(td, day) {
         const body = new URLSearchParams({
             day: day, day_to: '', gf_place_seq: td.dataset.gf_place_seq || '',
             place_nm: td.dataset.place_nm || '', cate: '', cate_nm: ''
@@ -4883,7 +4894,7 @@
                     const x = avail[Number(btn.dataset.i)];
                     if (x && x.td && document.contains(x.td)) x.td.click();
                     else { const td = gtpNearPlaceCell(x && x.name); if (td) td.click(); }
-                    gtpNearSchedule(900);
+                    gtpNearSchedule(2500);
                 });
             });
             const toggleBtn = card.querySelector('.gtp-near-toggle');
@@ -4990,7 +5001,7 @@
         return new Promise(resolve => {
             let done = false;
             const fin = v => { if (!done) { done = true; resolve(v); } };
-            setTimeout(() => fin(null), 15000);
+            setTimeout(() => fin(null), 6000); // ⚡ 기상청이 늦으면 6초만 기다리고 Open-Meteo 로 (예전 15초)
             try {
                 chrome.runtime.sendMessage({ 'type': 'T82_KMA_WEATHER', 'day': day, 'points': pts }, r => {
                     if (chrome.runtime.lastError || !r || !r.ok || !r.days) fin(null); else fin(r.days);
@@ -5010,6 +5021,9 @@
         // 오늘~15일 뒤 날짜만 예보가 있음
         const diffDays = Math.round((new Date(day + 'T00:00:00') - new Date(new Date().toDateString())) / 86400000);
         if (!need.length || diffDays < 0 || diffDays > 15) return out;
+        // ⚡ Open-Meteo 를 기상청 응답을 기다리지 않고 동시에 요청 (예전엔 기상청 → Open-Meteo 차례로, 2026-12-18)
+        const omAll = gtpOmWeather(day, need.slice());
+        omAll.catch(() => {});
         // 1) 오늘~3일 뒤: 기상청 단기예보 먼저
         const kmaPart = {}; // 기상청으로 일부 부만 채워진 구장 (나머지 부는 Open-Meteo)
         if (diffDays <= 3) {
@@ -5028,7 +5042,7 @@
         if (!need.length) return out;
         // 2) 나머지: Open-Meteo
         try {
-            const om = await gtpOmWeather(day, need);
+            const om = await omAll;
             need.forEach(n => {
                 let v = om[n] || null;
                 const k = kmaPart[n];
@@ -5118,8 +5132,18 @@
     }
 
     function gtpNearSchedule(ms) {
+        // ⚡ 예전엔 클릭 뒤 무조건 0.9초 기다림 → 0.1초마다 제목(날짜·구장)이 바뀌었는지 보고 바뀌는 즉시 계산 (2026-12-18)
+        //   ms 안에 안 바뀌면 그때 한 번 계산 (예전과 같은 안전장치)
         clearTimeout(__gtpNearTimer);
-        __gtpNearTimer = setTimeout(() => gtpNearUpdate(false), ms);
+        const startKey = __gtpNearLastKey;
+        const until = Date.now() + ms;
+        const step = () => {
+            let key = '';
+            try { const h = gtpNearReadHeader(); key = h && h.name ? h.day + '|' + h.name : ''; } catch (e) {}
+            if ((key && key !== startKey) || Date.now() >= until) { gtpNearUpdate(false); return; }
+            __gtpNearTimer = setTimeout(step, 100);
+        };
+        __gtpNearTimer = setTimeout(step, 60);
     }
 
     function gtpNearInjectStyles() {
@@ -5213,7 +5237,7 @@
             // 구장·날짜를 누르면 화면이 바뀐 뒤 다시 계산 (골프탑이 표를 다시 그리는 시간을 기다림)
             document.addEventListener('click', (ev) => {
                 if (ev.target && ev.target.closest && ev.target.closest('#gtp_near_card')) return;
-                gtpNearSchedule(900);
+                gtpNearSchedule(2500);
             }, true);
             // 표가 다시 그려지며 카드가 사라졌거나, 스마트뷰를 켜고 끈 경우를 위한 가벼운 점검
             setInterval(() => {
@@ -5224,7 +5248,7 @@
                 if (__gtpNearShownKey && !card && __gtpNearShownKey !== __gtpNearClosedKey) { __gtpNearLastKey = ''; gtpNearUpdate(false); }
             }, 2000);
             window.addEventListener('resize', gtpNearPosition);
-            setTimeout(() => gtpNearUpdate(false), 1500);
+            gtpNearSchedule(5000); // ⚡ 예전엔 1.5초 뒤 → 제목이 보이는 즉시
         } catch (e) {}
     })();
 
