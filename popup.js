@@ -1433,9 +1433,10 @@ localStorage.setItem('\x76\x32\x5f\x6e\x6f\x44\x69\x73\x63\x6f\x75\x6e\x74\x46\x
 return true;
 }catch(e){return false;}
 }
+const __T82_FIXED_NO_DISCOUNT_FLOORS=[{'\x63\x6f\x75\x72\x73\x65':'\uc62c\ub370\uc774\x63\x63','\x64\x61\x74\x65':'','\x70\x72\x69\x63\x65':3.5}];
 function __t82FloorCourseAdj(adj,basePrice,golfName,rawGolfName,golfmonGolfName,rowDate){
 if(!(adj<0)||!(basePrice>0))return adj;
-const floors=__t82LoadNoDiscountFloors();
+const floors=__T82_FIXED_NO_DISCOUNT_FLOORS.concat(__t82LoadNoDiscountFloors());
 for(const f of floors){
 if(!f||!f.course||!(f.price>0))continue;
 if(!isCoursePriceExactMatch(f.course,golfName,rawGolfName,golfmonGolfName))continue;
