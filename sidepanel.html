@@ -5514,6 +5514,52 @@
     
         /* 공지적용 · 특정구장 가격변경: 상단바에서 원클릭 줄 아래로 옮김 */
         .top-nav .nav-actions { margin-left: auto; }
+        /* 옵션 탭 (2026-12-21 새로 꾸밈) */
+        #tabSettings.active { overflow-y: auto; gap: 8px; padding: 1px 1px 6px; }
+        .opt-card { flex: none; padding: 12px; border: 1px solid #DFE7F0; border-radius: 12px; background: #FFFFFF; box-shadow: 0 6px 16px -14px rgba(15,23,42,.45); color: #0F172A; }
+        .opt-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+        .opt-ic { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #E3F8EF, #E1ECFE); color: #1877B8; }
+        .opt-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .opt-head > div { flex: 1; min-width: 0; }
+        .opt-head b { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; }
+        .opt-head small { display: block; font-size: 10.5px; line-height: 1.4; color: #64748B; }
+        .opt-count { flex: none; padding: 2px 8px; border-radius: 99px; background: #ECFDF5; color: #047857; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+        .opt-field { display: block; }
+        .opt-field + .opt-field { margin-top: 9px; }
+        .opt-field > span { display: block; margin-bottom: 4px; font-size: 11.5px; font-weight: 700; color: #334155; }
+        .opt-card :is(input[type="text"], textarea) { display: block; width: 100%; box-sizing: border-box; border: 1px solid #D5DEE9; border-radius: 8px; background: #F8FAFC; color: #0F172A; font: inherit; font-size: 12px; line-height: 1.5; text-align: left; outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
+        .opt-card input[type="text"] { height: 34px; padding: 0 10px; }
+        .opt-card textarea { padding: 8px 10px; resize: vertical; }
+        .opt-card :is(input[type="text"], textarea):focus { border-color: #2F7CF6; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(47,124,246,.16); }
+        .opt-card :is(input, textarea)::placeholder { color: #708096; }
+        .opt-sub { margin-top: 12px; padding-top: 12px; border-top: 1px solid #E8EEF4; }
+        .opt-btn { flex: none; height: 28px; padding: 0 11px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #334155; font: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .opt-btn:hover { border-color: #2F7CF6; color: #1D4ED8; }
+        .opt-btn.main { border-color: #1D4ED8; background: #1D4ED8; color: #FFFFFF; }
+        .opt-btn.main:hover { background: #1E40AF; color: #FFFFFF; }
+        #courseMemoAddBox { margin-bottom: 8px; padding: 10px; border-radius: 10px; background: #F1F6FC; }
+        #courseMemoAddBox textarea { margin: 6px 0; background: #FFFFFF; }
+        #courseMemoAddBox input[type="text"] { background: #FFFFFF; }
+        .opt-acts { display: flex; justify-content: flex-end; gap: 6px; }
+        #courseMemoListContainer { display: grid; gap: 6px; }
+        .opt-empty { padding: 11px; border-radius: 10px; background: #F6F9FC; color: #64748B; font-size: 11px; line-height: 1.5; text-align: center; }
+        .opt-memo { padding: 8px 10px 10px; border: 1px solid #DFE7F0; border-radius: 10px; }
+        .opt-memo > div { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; font-size: 12px; font-weight: 700; }
+        .opt-memo > div button { height: 24px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: #B91C1C; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .opt-memo > div button:hover { background: #FEF2F2; }
+        .opt-speed { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 7px; }
+        .opt-speed button { display: grid; justify-items: center; gap: 1px; padding: 9px 4px 10px; border: 1.5px solid #DFE7F0; border-radius: 11px; background: #FFFFFF; color: #475569; font: inherit; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+        .opt-speed button[hidden] { display: none; }
+        .opt-speed svg { width: 38px; height: 23px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+        .opt-speed svg path:first-child { opacity: .28; }
+        .opt-speed svg path:last-child { transform-origin: 20px 20px; transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+        .opt-speed b { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; }
+        .opt-speed small { font-size: 10.5px; color: #64748B; }
+        .opt-speed button:hover { border-color: #93B8EE; }
+        .opt-speed button[aria-checked="true"] { border-color: transparent; background: linear-gradient(120deg, #07805A, #1D5FDB); color: #FFFFFF; box-shadow: 0 8px 16px -10px rgba(29,95,219,.8); }
+        .opt-speed button[aria-checked="true"] small { color: #FFFFFF; }
+        :is(.opt-btn, .opt-speed button, .opt-memo button):focus-visible { outline: 2px solid #2F7CF6; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .opt-speed svg path:last-child { transition: none; } }
         /* 접기: 붙여넣기 칸과 변환된 티타임 목록만 크게 (2026-12-21) */
         .input-tools { display: none; gap: 5px; margin-bottom: 5px; }
         body.t82-mobile .input-tools, body.t82-focus .input-tools { display: flex; }
@@ -5961,165 +6007,69 @@
 
         <!-- 4-2. 탭 2: 세부 옵션 -->
         <div class="tab-panel" id="tabSettings">
-            <!-- 등록문구 설정 (기본 등록문구 + 특정 골프장별 전용 문구) -->
-            <div class="settings-card" id="memoDrawer" style="margin-bottom: 8px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <span style="font-size: 11px; font-weight: 800; color: #1E1B4B;">등록문구 설정</span>
-                    <span style="font-size: 9px; color: #6366F1;">* 수정 시 즉시 자동 저장됩니다.</span>
+            <!-- 등록문구 (기본 + 특정 구장 전용) -->
+            <section class="opt-card" id="memoDrawer">
+                <div class="opt-head">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+                    <div><b>등록문구</b><small>모든 타임에 들어갑니다. 쓰면 바로 저장됩니다.</small></div>
                 </div>
-
-                <!-- 1. 기본 등록문구 -->
-                <div style="margin-bottom: 7px;">
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px;">
-                        <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #1E40AF;">
-                            <span class="card-source-badge source-top" style="cursor: default; background: #2563EB; color: white;">기본</span>
-                            <span>등록문구</span>
-                        </span>
-                        <span style="font-size: 9px; color: #64748B;">모든 타임에 기본 자동 적용</span>
-                    </div>
-                    <textarea id="golftopMemo" rows="3" placeholder="등록할 문구를 입력하세요 (비어 있으면 등록·수정이 실행되지 않습니다)" style="width: 100%; box-sizing: border-box; font-size: 10.5px; padding: 5px; border: 1px solid #93C5FD; border-radius: 4px; resize: vertical; line-height: 1.35; background: #F0F7FF; font-family: inherit;"></textarea>
-                </div>
+                <textarea id="golftopMemo" rows="4" aria-label="기본 등록문구" placeholder="등록할 문구를 입력하세요 (비어 있으면 등록·수정이 실행되지 않습니다)"></textarea>
 
                 <!-- 하위 호환 숨겨진 필드 -->
                 <textarea id="golfrockMemo" style="display: none;"></textarea>
                 <textarea id="golfmonMemo" style="display: none;"></textarea>
 
-                <!-- 2. 특정 골프장 전용 등록문구 설정 -->
-                <div style="border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 5px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                        <span style="font-size: 10.5px; font-weight: 700; color: #047857; display: inline-flex; align-items: center; gap: 4px;">
-                            <span>특정 골프장 전용 등록문구</span>
-                            <span id="courseMemoCountBadge" style="font-size: 9px; background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; padding: 1px 5px; border-radius: 8px; font-weight: 600;">0개 설정됨</span>
-                        </span>
-                        <button type="button" id="btnAddCourseMemoRow" style="font-size: 9.5px; padding: 2px 7px; background: #ECFDF5; color: #047857; border: 1px solid #6EE7B7; border-radius: 4px; cursor: pointer; font-weight: 700;">+ 구장 추가</button>
+                <div class="opt-sub">
+                    <div class="opt-head">
+                        <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V4l10 4-10 4"/><path d="M5 21h9"/></svg></span>
+                        <div><b>구장별 문구 <span class="opt-count" id="courseMemoCountBadge">0개</span></b><small>이 구장에만 다른 문구를 씁니다.</small></div>
+                        <button type="button" class="opt-btn" id="btnAddCourseMemoRow">구장 추가</button>
                     </div>
-
-                    <!-- 특정 구장 문구 신규 추가 입력 박스 -->
-                    <div id="courseMemoAddBox" style="display: none; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 5px; padding: 6px; margin-bottom: 6px;">
-                        <div style="display: flex; gap: 4px; margin-bottom: 4px;">
-                            <input type="text" id="inputNewCourseMemoName" list="courseMemoDatalist" placeholder="골프장명 입력 (예: 360도)" style="flex: 1; height: 24px; font-size: 10.5px; border: 1px solid #CBD5E1; border-radius: 4px; padding: 0 6px; box-sizing: border-box;">
-                            <datalist id="courseMemoDatalist"></datalist>
-                            <button type="button" id="btnSaveNewCourseMemo" style="height: 24px; padding: 0 8px; font-size: 10px; font-weight: 700; background: #059669; color: white; border: none; border-radius: 4px; cursor: pointer;">저장</button>
-                            <button type="button" id="btnCancelNewCourseMemo" style="height: 24px; padding: 0 6px; font-size: 10px; background: #E2E8F0; color: #475569; border: none; border-radius: 4px; cursor: pointer;">취소</button>
+                    <div id="courseMemoAddBox" style="display: none;">
+                        <input type="text" id="inputNewCourseMemoName" list="courseMemoDatalist" aria-label="골프장명" placeholder="골프장명 (예: 360도)">
+                        <datalist id="courseMemoDatalist"></datalist>
+                        <textarea id="inputNewCourseMemoText" rows="2" aria-label="구장 전용 문구" placeholder="이 골프장에만 들어갈 문구"></textarea>
+                        <div class="opt-acts">
+                            <button type="button" class="opt-btn" id="btnCancelNewCourseMemo">취소</button>
+                            <button type="button" class="opt-btn main" id="btnSaveNewCourseMemo">저장</button>
                         </div>
-                        <textarea id="inputNewCourseMemoText" rows="2" placeholder="해당 골프장 타임에만 들어갈 전용 등록문구를 입력하세요" style="width: 100%; box-sizing: border-box; font-size: 10px; padding: 4px; border: 1px solid #CBD5E1; border-radius: 4px; resize: vertical; line-height: 1.3; font-family: inherit;"></textarea>
                     </div>
+                    <div id="courseMemoListContainer"></div>
+                </div>
+            </section>
 
-                    <!-- 설정된 특정 구장별 등록문구 리스트 -->
-                    <div id="courseMemoListContainer" style="display: flex; flex-direction: column; gap: 5px; max-height: 180px; overflow-y: auto;">
-                        <!-- 동적 카드 항목 렌더링 -->
-                    </div>
+            <section class="opt-card">
+                <div class="opt-head">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></span>
+                    <div><b id="optSpeedTitle">등록 속도</b><small>다음 등록·수정부터 적용됩니다.</small></div>
                 </div>
-            </div>
+                <div class="opt-speed" id="speedPicker" role="radiogroup" aria-labelledby="optSpeedTitle">
+                    <button type="button" role="radio" aria-checked="false" data-speed="slow"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M5 20a15 15 0 0 1 30 0"/><path d="M20 20V9" style="transform: rotate(-55deg)"/></svg><b>기본속도</b><small>여유 있게</small></button>
+                    <button type="button" role="radio" aria-checked="false" data-speed="fast"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M5 20a15 15 0 0 1 30 0"/><path d="M20 20V9" style="transform: rotate(10deg)"/></svg><b>빠른속도</b><small>신속하게</small></button>
+                    <button type="button" role="radio" aria-checked="false" data-speed="turbo" hidden><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M5 20a15 15 0 0 1 30 0"/><path d="M20 20V9" style="transform: rotate(62deg)"/></svg><b>초고속</b><small>관리자 전용</small></button>
+                </div>
+            </section>
 
-            <div class="settings-card">
-                <div class="settings-row">
-                    <label>특정구장 필터:</label>
-                    <input type="text" id="targetGolfs" placeholder="구장명" style="width: 75px;">
+            <section class="opt-card">
+                <div class="opt-head">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></span>
+                    <div><b>구장 골라내기</b><small>여러 곳은 쉼표(,)로 나눠 적습니다.</small></div>
                 </div>
-                <div class="settings-row">
-                    <label>제외구장 필터:</label>
-                    <input type="text" id="excludeGolfs" placeholder="제외" style="width: 75px;">
-                </div>
-                <div class="settings-row">
-                    <label>단계별 속도 (클릭/입력):</label>
-                    <select id="selStepDelay" style="padding: 2px 4px; font-size: 10px; border: 1px solid #ccc; border-radius: 4px; outline: none; background: white; max-width: 155px;">
-                        <option value="slow">신중한 사람 (0.8~1.8초 여유)</option>
-                        <option value="fast" selected>빠른 손 (0.2~0.5초 신속)</option>
-                    </select>
-                </div>
-                <div class="settings-row">
-                    <label>타임 간 대기 (건별 쿨다운):</label>
-                    <select id="selRandomDelay" style="padding: 2px 4px; font-size: 10px; border: 1px solid #ccc; border-radius: 4px; outline: none; background: white; max-width: 155px;">
-                        <option value="stealth">특급 위장 (3.5~7.5초 불규칙)</option>
-                        <option value="fast" selected>빠른 진행 (1.2~2.6초 단축)</option>
-                    </select>
-                </div>
-                <div class="settings-row">
-                    <label>추출 시간대:</label>
-                    <div class="filter-parts">
-                        <label><input type="checkbox" id="chkFilter1" checked> 1부</label>
-                        <label><input type="checkbox" id="chkFilter2" checked> 2부</label>
-                        <label><input type="checkbox" id="chkFilter3" checked> 3부</label>
-                    </div>
-                </div>
-                <div class="settings-row">
-                    <label>구장 매칭 안전확인:</label>
-                    <label style="display: flex; align-items: center; gap: 4px; font-size: 10px; cursor: pointer; color: #1E293B; font-weight: 600;">
-                        <input type="checkbox" id="chkConfirmCourseMismatch" checked>
-                        <span>수정 시 불일치 확인창 띄우기 (오등록 방지)</span>
-                    </label>
-                </div>
-                <div class="settings-row">
-                    <label>중단 후 타임추가:</label>
-                    <label style="display: flex; align-items: center; gap: 4px; font-size: 10px; cursor: pointer; color: #1E293B; font-weight: 600;" title="등록/수정 중단 후 새 타임 입력 시, 미체크 항목은 삭제하고 신규 타임을 상단에 우선 배치하여 기존 체크 항목과 이어서 진행합니다">
-                        <input type="checkbox" id="chkSmartPrependOnPaste" checked>
-                        <span>미체크 삭제 &amp; 신규타임 상단 우선 추가 (이어서 연속 진행)</span>
-                    </label>
-                </div>
-                <div class="settings-row" style="display: none !important;"><!-- 사용자 요청으로 옵션에서 숨김 (상단 스마트뷰 아이콘으로 켜고 끔) -->
-                    <label>스마트뷰:</label>
-                    <label style="display: flex; align-items: center; gap: 4px; font-size: 10px; cursor: pointer; color: #1E293B; font-weight: 600;" title="골프탑 인트라넷 화면을 보기 좋게 바꿔 주는 스마트뷰를 오토매티에서 켭니다. 골프탑 자동등록 중에는 자동으로 멈춥니다. 켜면 열려 있는 골프탑 탭이 자동으로 새로고침됩니다.">
-                        <input type="checkbox" id="chkSmartviewEnabled">
-                        <span>스마트뷰 사용 (골프탑 화면)</span>
-                    </label>
-                </div>
-                <div class="settings-row" style="display: none !important;"><!-- 사용자 요청으로 옵션에서 숨김 (Gemini 키 입력칸) -->
-                    <label title="캡처 이미지 분석 시 사용할 Gemini API 키 (미입력 시 기본 고성능 OCR 엔진으로 자동 분석)">Gemini API 키 (선택):</label>
-                    <input type="password" id="inputGeminiApiKey" placeholder="AI 초정밀 인식용 API Key (선택)" style="flex: 1; max-width: 155px; font-size: 10px; padding: 2px 4px; border: 1px solid #ccc; border-radius: 4px;">
-                </div>
-                <div class="settings-row" id="rowLabMode" style="display: none; border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 5px;">
-                    <label style="color: #4F46E5; font-weight: 700; display: flex; align-items: center; gap: 4px;">
-                        <span>실험실</span>
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 4px; font-size: 10px; cursor: pointer; color: #4338CA; font-weight: 600;">
-                        <input type="checkbox" id="chkLabMode">
-                        <span>실험실 열기 (관리자 전용)</span>
-                    </label>
-                </div>
-                <div class="lab-settings-panel" id="labSettingsPanel" style="display: none; background: #EEF2FF; border: 1px solid #C7D2FE; border-radius: 6px; padding: 7px 10px; margin-top: 4px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                        <span style="font-size: 10px; font-weight: 700; color: #3730A3;">실험실 고급 설정</span>
-                        <span style="font-size: 8.5px; background: #C7D2FE; color: #312E81; padding: 1px 5px; border-radius: 4px; font-weight: 700;">인증됨</span>
-                    </div>
-                    <label style="display: flex; align-items: center; gap: 6px; font-size: 10px; cursor: pointer; color: #1E1B4B; font-weight: 700;">
-                        <input type="checkbox" id="chkOpenUpdateActions">
-                        <span>골프몬 스마트수정 기능 오픈 (골프몬 자동등록 우측 수정(⟳) 아이콘 노출)</span>
-                    </label>
-                    <div style="font-size: 9px; color: #6366F1; margin-top: 3px; line-height: 1.35;">
-                        * 체크 시 메인 화면 [골프몬 자동등록] 우측에 수정(⟳) 아이콘이 노출됩니다. (부여기능 '수정' 보유 회원에게는 상시 자동 노출)
-                    </div>
-                    <label style="display: flex; align-items: center; gap: 6px; font-size: 10px; cursor: pointer; color: #1E1B4B; font-weight: 700; margin-top: 6px; border-top: 1px dashed #C7D2FE; padding-top: 5px;">
-                        <input type="checkbox" id="chkOpenDateReset">
-                        <span>골프몬 전체리셋 기능 오픈 (메인 화면에 전체리셋 바 노출)</span>
-                    </label>
-                    <div style="font-size: 9px; color: #6366F1; margin-top: 3px; line-height: 1.35;">
-                        * 체크 시 메인 화면에 [전체리셋] 날짜 선택 및 리셋 바가 노출됩니다.
-                    </div>
-                    <label style="display: flex; align-items: center; gap: 6px; font-size: 10px; cursor: pointer; color: #1E1B4B; font-weight: 700; margin-top: 6px; border-top: 1px dashed #C7D2FE; padding-top: 5px;">
-                        <input type="checkbox" id="chkOpenNoticeFeature">
-                        <span>공지등록 기능 오픈 (헤더에 공지적용 버튼 노출)</span>
-                    </label>
-                    <div style="font-size: 9px; color: #6366F1; margin-top: 3px; line-height: 1.35;">
-                        * 체크 시 상단 헤더에 [공지적용] 버튼이 노출됩니다.
-                    </div>
-                    <label style="display: flex; align-items: center; gap: 6px; font-size: 10px; cursor: pointer; color: #1E1B4B; font-weight: 700; margin-top: 6px; border-top: 1px dashed #C7D2FE; padding-top: 5px;">
-                        <input type="checkbox" id="chkOpenMultiFeature">
-                        <span>플랫폼 동시 등록 기능 오픈 (메인 화면에 동시 등록 버튼 노출)</span>
-                    </label>
-                    <div style="font-size: 9px; color: #6366F1; margin-top: 3px; line-height: 1.35;">
-                        * 체크 시 메인 화면에 [플랫폼 동시 등록] 버튼이 노출됩니다. (부여기능 '동시등록' 보유 회원에게는 상시 자동 노출)
-                    </div>
-                    <label style="display: flex; align-items: center; gap: 6px; font-size: 10px; cursor: pointer; color: #1E1B4B; font-weight: 700; margin-top: 6px; border-top: 1px dashed #C7D2FE; padding-top: 5px;">
-                        <input type="checkbox" id="chkAllowF12">
-                        <span>F12 / 개발자 도구 차단 해제 (F12 및 우클릭 검사 허용)</span>
-                    </label>
-                    <div style="font-size: 9px; color: #6366F1; margin-top: 3px; line-height: 1.35;">
-                        * 부여기능에 [f12]가 등록되어 있거나 체크 시 모든 웹페이지 및 팝업창에서 F12 키와 우클릭 개발자 도구 검사가 정상 동작합니다.
-                    </div>
+                <label class="opt-field"><span>이 구장만 가져오기</span><input type="text" id="targetGolfs" placeholder="비워 두면 모든 구장"></label>
+                <label class="opt-field"><span>이 구장은 빼기</span><input type="text" id="excludeGolfs" placeholder="예: 안성H, 안성W"></label>
+            </section>
 
-
-                </div>
+            <!-- 화면에는 안 보이는 값 (사용자 요청으로 숨김: 추출 시간대는 1·2·3부 모두, 구장 매칭 안전확인과 중단 후 이어붙이기는 항상 켜짐) -->
+            <div style="display: none !important;">
+                <select id="selStepDelay"><option value="slow"></option><option value="fast" selected></option></select>
+                <select id="selRandomDelay"><option value="stealth"></option><option value="fast" selected></option></select>
+                <input type="checkbox" id="chkFilter1" checked><input type="checkbox" id="chkFilter2" checked><input type="checkbox" id="chkFilter3" checked>
+                <input type="checkbox" id="chkConfirmCourseMismatch" checked>
+                <input type="checkbox" id="chkSmartPrependOnPaste" checked>
+                <input type="checkbox" id="chkSmartviewEnabled">
+                <input type="password" id="inputGeminiApiKey">
+                <div id="rowLabMode"><input type="checkbox" id="chkLabMode"></div>
+                <div id="labSettingsPanel"><input type="checkbox" id="chkOpenUpdateActions"><input type="checkbox" id="chkOpenDateReset"><input type="checkbox" id="chkOpenNoticeFeature"><input type="checkbox" id="chkOpenMultiFeature"><input type="checkbox" id="chkAllowF12"></div>
             </div>
         </div>
 
@@ -6199,7 +6149,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.4.9</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.5.0</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6671,7 +6621,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.4.9 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.0 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
