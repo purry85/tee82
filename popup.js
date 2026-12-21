@@ -4950,18 +4950,18 @@ return'';
 if(dates.length>0){
 validUntilStr=dates[dates.length-1];
 }
-const validityTag=validUntilStr?` <span style="opacity:0.85; font-size:11px; color:#2563EB;">(~${validUntilStr})</span>`:'';
+const validityTag=validUntilStr?`~${validUntilStr}\uae4c\uc9c0`:'';
 const receivedAtStr=formatNoticeReceivedTime(subItems[0]?.receivedAt,subItems[0]?.receivedTimestamp);
-const receivedTag=receivedAtStr?` <span style="opacity:0.9; font-size:10.5px; color:#D97706; font-weight:600;" title="\uacf5\uc9c0 \uc218\uc2e0 \uc77c\uc2dc: ${receivedAtStr}">${receivedAtStr}</span>`:'';
+const receivedTag=receivedAtStr?`${receivedAtStr} \ubc1b\uc74c`:'';
 const domainLabel=domain==='\x70\x72\x69\x63\x65'?' [\uac00\uaca9]':(domain==='\x6d\x65\x61\x6c'?' [\uc2dd\uc0ac]':'');
 const chip=document.createElement('\x64\x69\x76');
-chip.className='\x61\x63\x74\x69\x76\x65-\x6e\x6f\x74\x69\x63\x65-\x63\x68\x69\x70';
+chip.className='\x6e\x74-\x63\x68\x69\x70';
 chip.dataset.course=courseName;
 chip.dataset.domain=domain;
 chip.title=`[${courseName}${domainLabel}] \ud074\ub9ad \uc2dc \uacf5\uc9c0 \uc804\ubb38 \ubcf4\uae30 (\uc218\uc2e0: ${receivedAtStr||'\ucd5c\uadfc'})`;
 chip.innerHTML=`
-                <span class="chip-content" style="cursor: pointer;"><strong>${courseName}</strong> (${desc})${receivedTag}${validityTag}</span>
-                <button type="button" class="chip-del-btn" data-course="${courseName}" data-domain="${domain}" title="${courseName}${domainLabel} \uacf5\uc9c0\ub9cc \ud574\uc81c">\u2715</button>
+                <button type="button" class="chip-content"><b>${escapeHtml(courseName)}</b><span>${escapeHtml(desc)}</span><small>${escapeHtml([receivedTag,validityTag].filter(Boolean).join(' \u00b7 '))}</small></button>
+                <button type="button" class="row-x chip-del-btn" data-course="${escapeHtml(courseName)}" data-domain="${domain}" title="${escapeHtml(courseName)}${domainLabel} \uacf5\uc9c0\ub9cc \ud574\uc81c">\u2715</button>
             `;
 chip.addEventListener('\x63\x6c\x69\x63\x6b',(e)=>{
 if(e.target.closest('\x2e\x63\x68\x69\x70-\x64\x65\x6c-\x62\x74\x6e')){
@@ -5170,9 +5170,9 @@ const typeTitle=domainType==='\x6d\x65\x61\x6c'?' [\uc2dd\uc0ac\ud3ec\ud568]':(d
 if(titleEl)titleEl.textContent=`${stdCourse}${typeTitle} \uacf5\uc9c0 \uc804\ubb38`;
 if(metaEl){
 metaEl.innerHTML=`
-            <span style="background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 10px; font-weight: 700;">\uc218\uc2e0: ${escapeHtml(receivedAt)}</span>
-            ${validUntil?`<span style="background: #DBEAFE; color: #1E40AF; padding: 2px 7px; border-radius: 10px; font-weight: 600;">\uc720\ud6a8: ~${escapeHtml(validUntil)}</span>`:''}
-            <span style="background: #DCFCE7; color: #166534; padding: 2px 7px; border-radius: 10px; font-weight: 600;">\uaddc\uce59: ${matchingRules.length}\uac74</span>
+            <span>\ubc1b\uc740 \ub54c <b>${escapeHtml(receivedAt)}</b></span>
+            ${validUntil?`<span>\uae30\ud55c <b>~${escapeHtml(validUntil)}</b></span>`:''}
+            <span>\uaddc\uce59 <b>${matchingRules.length}\uac74</b></span>
         `;
 }
 const fullText=getFullNoticeTextForCourse(courseName);
@@ -5517,9 +5517,9 @@ const hasCourse=Boolean(courseInput?.value.trim());
 if(currentParsedNoticeRules.length>0){
 hintEl.innerHTML=`<span style="color: #16A34A; font-weight: 700;">${currentParsedNoticeRules.length}\uac1c \ud0c0\uc784 \uc778\uc2dd\ub428</span> <span style="color: #64748B;">(\uac01 \ud589\uc5d0\uc11c \uc2dc\uac04\u00b7\uae08\uc561 \uc218\uc815 \uac00\ub2a5)</span>`;
 }else if(isManualNoticeModified){
-hintEl.innerHTML=`<span style="color: #2563EB; font-weight: 600;">\uc0ac\uc6a9\uc790 \uc9c1\uc811 \uc218\uc815\ub428</span> <span style="color: #64748B;">([+ \ucd94\uac00] \ub610\ub294 \uc77c\uad04\uc801\uc6a9 \ud074\ub9ad)</span>`;
+hintEl.innerHTML=`<span style="color: #2563EB; font-weight: 600;">\uc0ac\uc6a9\uc790 \uc9c1\uc811 \uc218\uc815\ub428</span> <span style="color: #64748B;">([\ucd94\uac00] \ub610\ub294 \uc77c\uad04 \uc801\uc6a9 \ud074\ub9ad)</span>`;
 }else if(hasCourse){
-hintEl.innerHTML=`<span style="color: #D97706; font-weight: 600;">\uad6c\uc7a5 \uac10\uc9c0\ub428</span> <span style="color: #64748B;">(\uc2dc\uac04\u00b7\ubd80\uc81c\u00b7\uae08\uc561 \uc785\ub825 \ud6c4 [+ \ucd94\uac00])</span>`;
+hintEl.innerHTML=`<span style="color: #D97706; font-weight: 600;">\uad6c\uc7a5 \uac10\uc9c0\ub428</span> <span style="color: #64748B;">(\uc2dc\uac04\u00b7\uae08\uc561 \uc785\ub825 \ud6c4 [\ucd94\uac00])</span>`;
 }else{
 hintEl.innerHTML=`<span style="color: #64748B;">\ud14d\uc2a4\ud2b8 \ubbf8\uc778\uc2dd \uc2dc \uc9c1\uc811 \uc9c0\uc815</span>`;
 }
@@ -5547,17 +5547,6 @@ courseInput.className='\x72\x75\x6c\x65-\x69\x74\x65\x6d-\x63\x6f\x75\x72\x73\x6
 courseInput.title='\uad6c\uc7a5\uba85 (\uc608\x3a \uc62c\ub370\uc774, \uc784\ud398\ub9ac\uc5bc, \ub5bc\uc81c\ubca0(\uc11c\ub0a8), \ub5bc\uc81c\ubca0(\ub3d9\ubd81))';
 courseInput.placeholder='\uad6c\uc7a5';
 courseInput.value=rule.course||'';
-courseInput.style.width='\x35\x32\x70\x78';
-courseInput.style.fontSize='\x31\x30\x70\x78';
-courseInput.style.fontWeight='\x36\x30\x30';
-courseInput.style.textAlign='\x63\x65\x6e\x74\x65\x72';
-courseInput.style.borderRadius='\x34\x70\x78';
-courseInput.style.border='\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x43\x42\x44\x35\x45\x31';
-courseInput.style.background='\x23\x46\x38\x46\x41\x46\x43';
-courseInput.style.color='\x23\x31\x45\x32\x39\x33\x42';
-courseInput.style.flexShrink='\x30';
-courseInput.style.boxSizing='\x62\x6f\x72\x64\x65\x72-\x62\x6f\x78';
-courseInput.style.padding='\x33\x70\x78 \x31\x70\x78';
 courseInput.addEventListener('\x69\x6e\x70\x75\x74',(e)=>{
 rule.course=e.target.value.trim();
 markManualNoticeModified();
@@ -5569,18 +5558,7 @@ dateInput.title='\ub0a0\uc9dc (\uc608\x3a \uc804\uccb4, \x31\x31\x2e\x32, \x31\x
 dateInput.placeholder='\ub0a0\uc9dc';
 const displayDate=rule.date||(rule.dateRange?rule.dateRange.text:'')||(rule.dateDesc==='\ubcc4\ub3c4\uacf5\uc9c0\uc804\uae4c\uc9c0'?'\uc804\uccb4':'');
 dateInput.value=(displayDate==='\ubcc4\ub3c4\uacf5\uc9c0\uc804\uae4c\uc9c0'||displayDate==='\uc804\uccb4'||!displayDate)?'\uc804\uccb4':displayDate;
-dateInput.style.width=(dateInput.value&&dateInput.value.length>5)?'\x37\x32\x70\x78':'\x33\x38\x70\x78';
 dateInput.title=dateInput.value;
-dateInput.style.fontSize='\x31\x30\x70\x78';
-dateInput.style.fontWeight='\x37\x30\x30';
-dateInput.style.textAlign='\x63\x65\x6e\x74\x65\x72';
-dateInput.style.borderRadius='\x34\x70\x78';
-dateInput.style.border='\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x43\x42\x44\x35\x45\x31';
-dateInput.style.background='\x23\x46\x38\x46\x41\x46\x43';
-dateInput.style.color='\x23\x32\x35\x36\x33\x45\x42';
-dateInput.style.flexShrink='\x30';
-dateInput.style.boxSizing='\x62\x6f\x72\x64\x65\x72-\x62\x6f\x78';
-dateInput.style.padding='\x33\x70\x78 \x31\x70\x78';
 dateInput.addEventListener('\x69\x6e\x70\x75\x74',(e)=>{
 rule.date=e.target.value.trim();
 const dr=parseNoticeDateRange(rule.date);
@@ -5589,7 +5567,6 @@ rule.dateRange=dr;
 }else{
 rule.dateRange=null;
 }
-dateInput.style.width=(rule.date.length>5)?'\x37\x32\x70\x78':'\x33\x38\x70\x78';
 dateInput.title=rule.date;
 markManualNoticeModified();
 });
@@ -5600,15 +5577,6 @@ timeInput.title='\uc2dc\uac04 \ubcc0\uacbd \uac00\ub2a5 (\uc608\x3a \x31\x31\x3a
 timeInput.placeholder='\uc2dc\uac04';
 const displayTime=rule.timeText||formatMinutesToTime(rule.startMins,rule.endMins);
 timeInput.value=displayTime;
-timeInput.style.width='\x36\x34\x70\x78';
-timeInput.style.fontSize='\x31\x30\x70\x78';
-timeInput.style.textAlign='\x63\x65\x6e\x74\x65\x72';
-timeInput.style.borderRadius='\x34\x70\x78';
-timeInput.style.border='\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x43\x42\x44\x35\x45\x31';
-timeInput.style.background='\x23\x46\x38\x46\x41\x46\x43';
-timeInput.style.flexShrink='\x30';
-timeInput.style.boxSizing='\x62\x6f\x72\x64\x65\x72-\x62\x6f\x78';
-timeInput.style.padding='\x33\x70\x78 \x31\x70\x78';
 timeInput.addEventListener('\x69\x6e\x70\x75\x74',(e)=>{
 const rawT=e.target.value.trim();
 rule.timeText=rawT;
@@ -5631,17 +5599,8 @@ markManualNoticeModified();
 const caddySelect=document.createElement('\x73\x65\x6c\x65\x63\x74');
 caddySelect.className='\x72\x75\x6c\x65-\x69\x74\x65\x6d-\x63\x61\x64\x64\x79';
 caddySelect.title='\uce90\ub514\x2f\ub178\uce90\ub514 \uad6c\ubd84 (\ubb34\uad00, \uce90\ub514, \ub178\uce90\ub514)';
-caddySelect.style.width='\x35\x32\x70\x78';
-caddySelect.style.fontSize='\x39\x2e\x35\x70\x78';
-caddySelect.style.fontWeight='\x36\x30\x30';
-caddySelect.style.borderRadius='\x34\x70\x78';
-caddySelect.style.border='\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x43\x42\x44\x35\x45\x31';
 caddySelect.style.background='\x23\x46\x46\x46\x46\x46\x46';
 caddySelect.style.color='\x23\x33\x33\x34\x31\x35\x35';
-caddySelect.style.cursor='\x70\x6f\x69\x6e\x74\x65\x72';
-caddySelect.style.flexShrink='\x30';
-caddySelect.style.boxSizing='\x62\x6f\x72\x64\x65\x72-\x62\x6f\x78';
-caddySelect.style.padding='\x32\x70\x78 \x31\x70\x78';
 const optAll=document.createElement('\x6f\x70\x74\x69\x6f\x6e');
 optAll.value='';
 optAll.textContent='\ubb34\uad00';
@@ -5680,26 +5639,14 @@ const priceInput=document.createElement('\x69\x6e\x70\x75\x74');
 priceInput.type='\x74\x65\x78\x74';
 priceInput.className='\x72\x75\x6c\x65-\x69\x74\x65\x6d-\x70\x72\x69\x63\x65';
 priceInput.title='\uae08\uc561 \ubcc0\uacbd \uac00\ub2a5 (\uc608\x3a \x37\ub9cc, \x36\x2e\x35\ub9cc, \x31\x30\x2f\x31, -\x32\ub9cc, \uc2dd\uc0ac\ud3ec\ud568)';
-priceInput.style.width='\x34\x34\x70\x78';
-priceInput.style.flex='\x31';
-priceInput.style.minWidth='\x34\x30\x70\x78';
-priceInput.style.fontSize='\x31\x30\x70\x78';
-priceInput.style.fontWeight='\x37\x30\x30';
-priceInput.style.textAlign='\x63\x65\x6e\x74\x65\x72';
-priceInput.style.borderRadius='\x34\x70\x78';
-priceInput.style.border='\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x43\x42\x44\x35\x45\x31';
 priceInput.style.background='\x23\x46\x38\x46\x41\x46\x43';
 priceInput.style.color='\x23\x44\x43\x32\x36\x32\x36';
-priceInput.style.boxSizing='\x62\x6f\x72\x64\x65\x72-\x62\x6f\x78';
-priceInput.style.padding='\x33\x70\x78 \x32\x70\x78';
 let displayPrice='';
 if(rule.type==='\x6d\x65\x61\x6c'||rule.isMeal){
 displayPrice='\uc2dd\uc0ac\ud3ec\ud568';
 priceInput.style.color='\x23\x45\x41\x35\x38\x30\x43';
-priceInput.style.fontWeight='\x38\x30\x30';
 priceInput.style.background='\x23\x46\x46\x46\x37\x45\x44';
 priceInput.style.borderColor='\x23\x46\x44\x42\x41\x37\x34';
-priceInput.style.minWidth='\x36\x32\x70\x78';
 }else if(rule.type==='\x64\x69\x73\x63\x6f\x75\x6e\x74'){
 displayPrice=`-${rule.discount}\ub9cc`;
 }else if(rule.slashBackPrice){
@@ -5750,8 +5697,8 @@ markManualNoticeModified();
 });
 const delBtn=document.createElement('\x62\x75\x74\x74\x6f\x6e');
 delBtn.type='\x62\x75\x74\x74\x6f\x6e';
-delBtn.className='\x62\x74\x6e-\x72\x75\x6c\x65-\x69\x74\x65\x6d-\x64\x65\x6c';
-delBtn.innerHTML='&\x74\x69\x6d\x65\x73;';
+delBtn.className='\x72\x6f\x77-\x78 \x62\x74\x6e-\x72\x75\x6c\x65-\x69\x74\x65\x6d-\x64\x65\x6c';
+delBtn.textContent='\u2715';
 delBtn.title='\uc774 \uaddc\uce59 \uc81c\uac70';
 delBtn.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
 currentParsedNoticeRules.splice(idx,1);
@@ -5766,7 +5713,6 @@ const subEl=document.createElement('\x73\x70\x61\x6e');
 subEl.className='\x72\x75\x6c\x65-\x69\x74\x65\x6d-\x73\x75\x62\x63\x6f\x75\x72\x73\x65';
 subEl.textContent=rule.subCourseLabel;
 subEl.title=`${rule.subCourseLabel} \ucf54\uc2a4 \ud2f0\ud0c0\uc784\uc5d0\ub9cc \uc801\uc6a9 (\ud074\ub9ad\ud558\uba74 \ucf54\uc2a4 \uad6c\ubd84 \ud574\uc81c)`;
-subEl.style.cssText='\x66\x6c\x65\x78-\x73\x68\x72\x69\x6e\x6b\x3a\x30;\x66\x6f\x6e\x74-\x73\x69\x7a\x65\x3a\x31\x30\x70\x78;\x66\x6f\x6e\x74-\x77\x65\x69\x67\x68\x74\x3a\x37\x30\x30;\x63\x6f\x6c\x6f\x72\x3a\x23\x30\x34\x37\x38\x35\x37;\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a\x23\x45\x43\x46\x44\x46\x35;\x62\x6f\x72\x64\x65\x72\x3a\x31\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x41\x37\x46\x33\x44\x30;\x62\x6f\x72\x64\x65\x72-\x72\x61\x64\x69\x75\x73\x3a\x34\x70\x78;\x70\x61\x64\x64\x69\x6e\x67\x3a\x32\x70\x78 \x34\x70\x78;\x63\x75\x72\x73\x6f\x72\x3a\x70\x6f\x69\x6e\x74\x65\x72;\x77\x68\x69\x74\x65-\x73\x70\x61\x63\x65\x3a\x6e\x6f\x77\x72\x61\x70;';
 subEl.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
 rule.subCourse=null;
 rule.subCourseLabel='';
@@ -7512,7 +7458,7 @@ return 0;
 __t82KakaoSearchBusy=false;
 if(btnSearch){
 btnSearch.disabled=false;
-btnSearch.innerText='\uac80\uc0c9';
+btnSearch.innerText='\uacf5\uc9c0\ubc29 \uac80\uc0c9';
 }
 }
 }
@@ -9591,7 +9537,9 @@ const extraBox=document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x45\x78\x74
 const valReq=document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x56\x61\x6c\x52\x65\x71\x75\x65\x73\x74\x65\x72');
 const valPrice=document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x56\x61\x6c\x50\x72\x69\x63\x65');
 const btnExecute=document.getElementById('\x62\x74\x6e\x45\x78\x65\x63\x75\x74\x65\x53\x6f\x6c\x64\x4f\x75\x74');
-if(!parsed||(!parsed.courseName&&!parsed.time)){
+const isEmpty=!parsed||(!parsed.courseName&&!parsed.time);
+document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x50\x61\x72\x73\x65\x64\x42\x6f\x78')?.classList.toggle('\x66\x69\x6c\x6c\x65\x64',!isEmpty);
+if(isEmpty){
 if(badge){
 badge.className='\x73\x6f\x6c\x64\x6f\x75\x74-\x62\x61\x64\x67\x65 \x73\x6f\x6c\x64\x6f\x75\x74-\x62\x61\x64\x67\x65-\x77\x61\x69\x74\x69\x6e\x67';
 badge.textContent='\ubb38\uc790 \ub300\uae30\uc911';
@@ -9601,6 +9549,7 @@ if(valDate)valDate.textContent='-';
 if(valTime)valTime.textContent='-';
 if(valType)valType.textContent='-';
 if(selType)selType.value='\uc804\uccb4';
+__t82SyncSoldOutRoom();
 if(extraBox)extraBox.style.display='\x6e\x6f\x6e\x65';
 if(btnExecute)btnExecute.disabled=true;
 return;
@@ -9615,6 +9564,7 @@ selType.value=parsed.roomType;
 selType.value='\uc804\uccb4';
 }
 }
+__t82SyncSoldOutRoom();
 if(valType)valType.textContent=parsed.roomType||'\uc804\uccb4';
 if(extraBox&&(parsed.requester||parsed.price)){
 extraBox.style.display='\x66\x6c\x65\x78';
@@ -9656,6 +9606,14 @@ chk.closest('\x6c\x61\x62\x65\x6c')?.classList.toggle('\x61\x63\x74\x69\x76\x65'
 });
 }
 }
+}
+function __t82SyncSoldOutRoom(){
+const v=document.getElementById('\x73\x65\x6c\x53\x6f\x6c\x64\x4f\x75\x74\x52\x6f\x6f\x6d\x54\x79\x70\x65')?.value||'\uc804\uccb4';
+document.querySelectorAll('\x23\x73\x6f\x6c\x64\x4f\x75\x74\x52\x6f\x6f\x6d\x53\x65\x67 \x62\x75\x74\x74\x6f\x6e').forEach(b=>{
+const on=b.dataset.room===v;
+b.setAttribute('\x61\x72\x69\x61-\x63\x68\x65\x63\x6b\x65\x64',on?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65');
+b.tabIndex=on?0:-1;
+});
 }
 function openSoldOutTextModal(initialText=''){
 const modal=document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x54\x65\x78\x74\x4d\x6f\x64\x61\x6c');
@@ -9711,15 +9669,16 @@ const progressTitle=document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x50\x7
 const progressDesc=document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x50\x72\x6f\x67\x72\x65\x73\x73\x44\x65\x73\x63');
 const btnExecute=document.getElementById('\x62\x74\x6e\x45\x78\x65\x63\x75\x74\x65\x53\x6f\x6c\x64\x4f\x75\x74');
 if(progressBox){
-progressBox.style.display='\x62\x6c\x6f\x63\x6b';
+progressBox.style.display='\x62\x6c\x6f\x63\x6b';setTimeout(()=>progressBox.scrollIntoView({block:'\x6e\x65\x61\x72\x65\x73\x74'}),0);
 progressBox.style.background='\x23\x45\x46\x46\x36\x46\x46';
 progressBox.style.borderColor='\x23\x42\x46\x44\x42\x46\x45';
 }
 if(progressTitle){
-progressTitle.innerHTML=`<span style="animation: spinNoticeSync 1s linear infinite; display: inline-block;">\u23f3</span> [${parsed.courseName} ${parsed.dateDisplay||parsed.date} ${parsed.time}] \uae00 ${actionLabel} \uc9c4\ud589 \uc911...`;
+progressTitle.innerHTML=`<span class="so-spin"></span><span>${parsed.courseName} ${parsed.time} \uae00 ${actionLabel} \uc911\uc785\ub2c8\ub2e4</span>`;
 }
 if(progressDesc){
-progressDesc.textContent=`\ub300\uc0c1 \ud50c\ub7ab\ud3fc: ${selectedPlatforms.map(p=>p.toUpperCase()).join(', ')}`;
+const siteNames={'\x67\x6f\x6c\x66\x6d\x6f\x6e':'\uace8\ud504\ubaac','\x67\x6f\x6c\x66\x70\x61\x6e\x67':'\uace8\ud321','\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74':'\uace8\ub9c8\ucf13','\x67\x6f\x6c\x66\x74\x6f\x70':'\uace8\ud504\ud0d1','\x67\x6f\x6c\x66\x6c\x61\x6e\x64':'\uace8\ud504\ub79c\ub4dc','\x67\x6f\x6c\x66\x72\x6f\x63\x6b':'\uace8\ud504\ub77d'};
+progressDesc.textContent=selectedPlatforms.map(p=>siteNames[p]).join(', ');
 }
 if(btnExecute)btnExecute.disabled=true;
 const runGolfmon=()=>new Promise((resolve)=>{
@@ -10575,6 +10534,32 @@ if(lastParsedSoldOutData){
 lastParsedSoldOutData.roomType=e.target.value;
 }
 });
+const roomSeg=document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x52\x6f\x6f\x6d\x53\x65\x67');
+if(roomSeg){
+const pickRoom=(btn)=>{
+const sel=document.getElementById('\x73\x65\x6c\x53\x6f\x6c\x64\x4f\x75\x74\x52\x6f\x6f\x6d\x54\x79\x70\x65');
+sel.value=btn.dataset.room;
+sel.dispatchEvent(new Event('\x63\x68\x61\x6e\x67\x65'));
+__t82SyncSoldOutRoom();
+};
+roomSeg.addEventListener('\x63\x6c\x69\x63\x6b',(e)=>{
+const btn=e.target.closest('\x62\x75\x74\x74\x6f\x6e');
+if(btn)pickRoom(btn);
+});
+roomSeg.addEventListener('\x6b\x65\x79\x64\x6f\x77\x6e',(e)=>{
+const step={'\x41\x72\x72\x6f\x77\x52\x69\x67\x68\x74':1,'\x41\x72\x72\x6f\x77\x44\x6f\x77\x6e':1,'\x41\x72\x72\x6f\x77\x4c\x65\x66\x74':-1,'\x41\x72\x72\x6f\x77\x55\x70':-1}[e.key];
+if(!step)return;
+e.preventDefault();
+const list=Array.from(roomSeg.querySelectorAll('\x62\x75\x74\x74\x6f\x6e'));
+const next=list[(list.indexOf(document.activeElement)+step+list.length)%list.length];
+pickRoom(next);
+next.focus();
+});
+}
+document.querySelectorAll('\x69\x6e\x70\x75\x74[\x6e\x61\x6d\x65="\x73\x6f\x6c\x64\x4f\x75\x74\x41\x63\x74\x69\x6f\x6e\x4d\x6f\x64\x65"]').forEach(r=>r.addEventListener('\x63\x68\x61\x6e\x67\x65',()=>{
+const label=document.getElementById('\x73\x6f\x6c\x64\x4f\x75\x74\x45\x78\x65\x63\x4c\x61\x62\x65\x6c');
+if(label&&r.checked)label.textContent=r.value==='\x73\x6f\x6c\x64\x6f\x75\x74'?'\uae00 \ub9c8\uac10\ud558\uae30':'\uae00 \uc0ad\uc81c\ud558\uae30';
+}));
 document.getElementById('\x62\x74\x6e\x45\x78\x65\x63\x75\x74\x65\x53\x6f\x6c\x64\x4f\x75\x74')?.addEventListener('\x63\x6c\x69\x63\x6b',(e)=>{
 e.preventDefault();
 executeSoldOutPostDeletion();
@@ -15348,7 +15333,7 @@ const fullExportText=formattedLines.join('\n');
 copyTextToClipboard(fullExportText);
 if(batchCoursePriceWrap){
 batchCoursePriceWrap.style.display='\x62\x6c\x6f\x63\x6b';
-if(btnToggleBatchCoursePrice)btnToggleBatchCoursePrice.innerText='\uc811\uae30 \u25b2';
+if(btnToggleBatchCoursePrice)btnToggleBatchCoursePrice.innerText='\uc811\uae30';
 }
 if(textBatchCoursePrice){
 textBatchCoursePrice.value=fullExportText;
@@ -15357,31 +15342,43 @@ textBatchCoursePrice.select();
 }
 showToast(`${listToExport.length}\uac1c \uad6c\uc7a5 \uac00\uaca9\ubcc0\uacbd \ubaa9\ub85d\uc774 \ubcf5\uc0ac\ub418\uc5c8\uc2b5\ub2c8\ub2e4!\n\ub2e4\ub978 \ucc3d\uc774\ub098 PC\uc5d0\uc11c \ubd99\uc5ec\ub123\uc5b4(Ctrl+V) \uc77c\uad04 \ub4f1\ub85d\ud558\uc138\uc694.`);
 }
+const coursePriceQuick=document.getElementById('\x63\x6f\x75\x72\x73\x65\x50\x72\x69\x63\x65\x51\x75\x69\x63\x6b');
+function syncCoursePriceQuick(){
+if(!coursePriceQuick||!inputNewCourseDiff)return;
+const now=inputNewCourseDiff.value.trim();
+coursePriceQuick.querySelectorAll('\x62\x75\x74\x74\x6f\x6e').forEach(b=>b.setAttribute('\x61\x72\x69\x61-\x70\x72\x65\x73\x73\x65\x64',String(now!==''&&Number(now)===Number(b.dataset.diff))));
+}
+if(coursePriceQuick&&inputNewCourseDiff){
+coursePriceQuick.addEventListener('\x63\x6c\x69\x63\x6b',(e)=>{
+const b=e.target.closest('\x62\x75\x74\x74\x6f\x6e');
+if(!b)return;
+inputNewCourseDiff.value=b.getAttribute('\x61\x72\x69\x61-\x70\x72\x65\x73\x73\x65\x64')==='\x74\x72\x75\x65'?'':b.dataset.diff;
+syncCoursePriceQuick();
+});
+inputNewCourseDiff.addEventListener('\x69\x6e\x70\x75\x74',syncCoursePriceQuick);
+}
 function renderCoursePriceChips(){
+syncCoursePriceQuick();
 if(!coursePriceChipContainer)return;
 coursePriceChipContainer.innerHTML='';
 const modalCount=document.getElementById('\x63\x6f\x75\x72\x73\x65\x50\x72\x69\x63\x65\x4d\x6f\x64\x61\x6c\x43\x6f\x75\x6e\x74\x54\x65\x78\x74');
 if(modalCount)modalCount.innerText=tempCoursePriceAdjustments.length;
 if(tempCoursePriceAdjustments.length===0){
 coursePriceChipContainer.innerHTML=`
-                <div class="prepaid-empty-notice">
-                    \ub4f1\ub85d\ub41c \uad6c\uc7a5\ubcc4 \uac00\uaca9 \ubcc0\uacbd \uaddc\uce59\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.<br>
-                    (\uad6c\uc7a5\uba85\uacfc \uac00\uaca9 \uac00\uac10 \uc218\uce58[-2, -1, +1, +2], \ubd80\uc81c\ub97c \uc120\ud0dd\ud558\uc5ec \uc785\ub825\ud558\uc138\uc694)
-                </div>
+                <div class="opt-empty">\ub4f1\ub85d\ub41c \uad6c\uc7a5\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.</div>
             `;
 return;
 }
 tempCoursePriceAdjustments.forEach((item,idx)=>{
 const chip=document.createElement('\x64\x69\x76');
-chip.className='\x63\x6f\x75\x72\x73\x65-\x70\x72\x69\x63\x65-\x63\x68\x69\x70';
+chip.className='\x63\x70-\x72\x6f\x77';
 const signStr=item.diff>0?`+${item.diff}\ub9cc`:`${item.diff}\ub9cc`;
-const valClass=item.diff>0?'\x61\x64\x6a-\x76\x61\x6c-\x70\x6c\x75\x73':'\x61\x64\x6a-\x76\x61\x6c-\x6d\x69\x6e\x75\x73';
+const valClass=item.diff>0?'\x70\x6c\x75\x73':'\x6d\x69\x6e\x75\x73';
 const partDesc=getCourseAdjPartDesc(item);
-const partBadge=`<span style="font-size: 9px; background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; padding: 1px 4px; border-radius: 4px; font-weight: 700; margin-left: 3px;">${partDesc}</span>`;
-const dateBadge=item.date?`<span style="font-size: 9px; background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; padding: 1px 4px; border-radius: 4px; font-weight: 700; margin-left: 3px;">${escapeHtml(item.date)}</span>`:'';
 chip.innerHTML=`
-                <span><strong>${escapeHtml(item.course)}</strong> ${partBadge}${dateBadge}: <span class="${valClass}">${signStr}</span></span>
-                <button type="button" class="prepaid-chip-del" data-idx="${idx}" title="\uc0ad\uc81c">\u2715</button>
+                <div><b>${escapeHtml(item.course)}</b><small>${partDesc==='\uc804\ubd80'?'\ubaa8\ub4e0 \uc2dc\uac04':partDesc} \u00b7 ${item.date?escapeHtml(item.date):'\ubaa8\ub4e0 \ub0a0\uc9dc'}</small></div>
+                <strong class="${valClass}">${signStr}</strong>
+                <button type="button" class="row-x prepaid-chip-del" data-idx="${idx}" title="\uc0ad\uc81c" aria-label="${escapeHtml(item.course)} \uc0ad\uc81c">\u2715</button>
             `;
 coursePriceChipContainer.appendChild(chip);
 });
@@ -15533,7 +15530,7 @@ if(chk2)chk2.checked=true;
 if(chk3)chk3.checked=true;
 if(textBatchCoursePrice)textBatchCoursePrice.value='';
 if(batchCoursePriceWrap)batchCoursePriceWrap.style.display='\x6e\x6f\x6e\x65';
-if(btnToggleBatchCoursePrice)btnToggleBatchCoursePrice.innerText='\ud3bc\uce58\uae30 \u25bc';
+if(btnToggleBatchCoursePrice)btnToggleBatchCoursePrice.innerText='\uc5ec\ub7ec \uac1c \ubd99\uc5ec\ub123\uae30';
 renderCoursePriceChips();
 if(coursePriceModal){
 coursePriceModal.style.display='\x66\x6c\x65\x78';
@@ -15601,7 +15598,7 @@ if(btnToggleBatchCoursePrice&&batchCoursePriceWrap){
 btnToggleBatchCoursePrice.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
 const isHidden=batchCoursePriceWrap.style.display==='\x6e\x6f\x6e\x65';
 batchCoursePriceWrap.style.display=isHidden?'\x62\x6c\x6f\x63\x6b':'\x6e\x6f\x6e\x65';
-btnToggleBatchCoursePrice.innerText=isHidden?'\uc811\uae30 \u25b2':'\ud3bc\uce58\uae30 \u25bc';
+btnToggleBatchCoursePrice.innerText=isHidden?'\uc811\uae30':'\uc5ec\ub7ec \uac1c \ubd99\uc5ec\ub123\uae30';
 if(isHidden&&textBatchCoursePrice){
 setTimeout(()=>textBatchCoursePrice.focus(),50);
 }

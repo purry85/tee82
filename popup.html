@@ -3282,44 +3282,6 @@
         }
 
         /* 공지 금액 자동 조정 모달 */
-        .notice-modal-card {
-            background: white;
-            border-radius: 10px;
-            width: 90%;
-            max-width: 460px;
-            max-height: 94vh;
-            overflow-y: auto;
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-            display: flex;
-            flex-direction: column;
-            animation: modalPop 0.18s ease-out;
-            border: 1px solid #E2E8F0;
-        }
-        .notice-modal-header {
-            background: #F0FDF4;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #DCFCE7;
-        }
-        .notice-modal-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: #166534;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .notice-modal-desc {
-            padding: 8px 14px;
-            font-size: 10px;
-            color: #4B5563;
-            background: #FAFAFA;
-            border-bottom: 1px solid #E5E7EB;
-            line-height: 1.4;
-        }
-
         /* 수동 공지 구장 선택 지역별 커스텀 드롭다운 */
         .notice-course-dropdown {
             position: absolute;
@@ -3595,262 +3557,6 @@
         }
 
 
-        /* 적용 중인 공지 목록 영역 */
-        .active-notice-section {
-            padding: 8px 14px;
-            background: #F0FDF4;
-            border-bottom: 1px solid #DCFCE7;
-        }
-        .active-notice-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 5px;
-        }
-        .active-notice-title {
-            font-size: 11px;
-            font-weight: 700;
-            color: #166534;
-        }
-        .btn-clear-all-notices {
-            background: #FEF2F2;
-            border: 1px solid #FECACA;
-            color: #DC2626;
-            font-size: 9.5px;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-        .btn-clear-all-notices:hover {
-            background: #FEE2E2;
-        }
-        .active-notice-chip-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            max-height: 90px;
-            overflow-y: auto;
-        }
-        .active-notice-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: white;
-            border: 1px solid #86EFAC;
-            color: #166534;
-            padding: 2.5px 7px;
-            border-radius: 12px;
-            font-size: 10.5px;
-            font-weight: 600;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .active-notice-chip:hover {
-            background: #F0FDF4;
-            border-color: #22C55E;
-            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
-            transform: translateY(-1px);
-        }
-        .active-notice-chip .chip-del-btn {
-            background: none;
-            border: none;
-            color: #94A3B8;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-            padding: 0 2px;
-            margin-left: 2px;
-            line-height: 1;
-            transition: color 0.15s;
-        }
-        .active-notice-chip .chip-del-btn:hover {
-            color: #DC2626;
-        }
-
-        .notice-input-wrap {
-            padding: 10px 14px;
-            display: flex;
-            flex-direction: column;
-        }
-        .notice-textarea {
-            width: 100%;
-            height: 80px;
-            min-height: 55px;
-            padding: 8px 10px;
-            font-size: 11px;
-            border: 1px solid #CBD5E1;
-            border-radius: 6px;
-            resize: vertical;
-            box-sizing: border-box;
-            font-family: inherit;
-            line-height: 1.45;
-        }
-        .notice-textarea:focus {
-            outline: none;
-            border-color: #10B981;
-            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
-        }
-        .parsed-notice-rules-list {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            margin-bottom: 6px;
-            max-height: 145px;
-            overflow-y: auto;
-            overflow-x: hidden;
-            padding-right: 1px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .parsed-rule-item {
-            display: flex;
-            gap: 3px;
-            align-items: center;
-            background: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            border-radius: 5px;
-            padding: 3px 2px;
-            width: 100%;
-            box-sizing: border-box;
-            transition: border-color 0.15s;
-        }
-        .parsed-rule-item:hover {
-            border-color: #94A3B8;
-        }
-        .parsed-rule-item .rule-idx-badge {
-            background: #EFF6FF;
-            color: #2563EB;
-            font-size: 10px;
-            font-weight: 800;
-            border-radius: 4px;
-            padding: 2px 3px;
-            line-height: 1;
-            flex-shrink: 0;
-            min-width: 16px;
-            text-align: center;
-            box-sizing: border-box;
-        }
-        .parsed-rule-item .rule-item-course {
-            width: 52px;
-            box-sizing: border-box;
-            padding: 3px 1px;
-            font-size: 10px;
-            font-weight: 700;
-            border: 1px solid #CBD5E1;
-            border-radius: 4px;
-            text-align: center;
-            background: #F8FAFC;
-            color: #1E293B;
-            flex-shrink: 0;
-        }
-        .parsed-rule-item .rule-item-course:focus {
-            background: #FFFFFF;
-            border-color: #2563EB;
-        }
-        .parsed-rule-item .rule-item-date {
-            width: 38px !important;
-            box-sizing: border-box;
-            padding: 3px 1px;
-            font-size: 10px;
-            border: 1px solid #CBD5E1;
-            border-radius: 4px;
-            outline: none;
-            background: #F8FAFC;
-            font-weight: 700;
-            color: #2563EB;
-            text-align: center;
-            flex-shrink: 0;
-        }
-        .parsed-rule-item .rule-item-date:focus {
-            background: #FFFFFF;
-            border-color: #2563EB;
-        }
-        .parsed-rule-item .rule-item-time {
-            width: 64px;
-            box-sizing: border-box;
-            padding: 3px 1px;
-            font-size: 10px;
-            border: 1px solid #CBD5E1;
-            border-radius: 4px;
-            outline: none;
-            background: #F8FAFC;
-            font-weight: 600;
-            color: #1E293B;
-            text-align: center;
-            flex-shrink: 0;
-        }
-        .parsed-rule-item .rule-item-time:focus {
-            background: #FFFFFF;
-            border-color: #2563EB;
-        }
-        .parsed-rule-item .rule-item-parts {
-            display: none !important;
-        }
-        .parsed-rule-item .rule-item-caddy {
-            width: 52px;
-            box-sizing: border-box;
-            padding: 2px 1px;
-            font-size: 9.5px;
-            font-weight: 600;
-            border-radius: 4px;
-            border: 1px solid #CBD5E1;
-            background: #FFFFFF;
-            color: #334155;
-            flex-shrink: 0;
-            cursor: pointer;
-        }
-        .parsed-rule-item .rule-item-price {
-            flex: 1;
-            min-width: 40px;
-            box-sizing: border-box;
-            padding: 3px 2px;
-            font-size: 10px;
-            font-weight: 700;
-            color: #DC2626;
-            border: 1px solid #CBD5E1;
-            border-radius: 4px;
-            outline: none;
-            background: #F8FAFC;
-            text-align: center;
-        }
-        .parsed-rule-item .rule-item-price:focus {
-            background: #FFFFFF;
-            border-color: #2563EB;
-        }
-        .parsed-rule-item .btn-rule-item-del {
-            background: none;
-            border: none;
-            color: #94A3B8;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 0;
-            width: 16px;
-            height: 20px;
-            line-height: 1;
-            border-radius: 3px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.15s;
-            flex-shrink: 0;
-        }
-        .parsed-rule-item .btn-rule-item-del:hover {
-            color: #EF4444;
-            background: #FEE2E2;
-        }
-        .notice-modal-footer {
-            padding: 8px 14px;
-            background: #F8FAFC;
-            border-top: 1px solid #E2E8F0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-        }
         .btn-notice-revert {
             background: #FEE2E2;
             color: #DC2626;
@@ -4910,152 +4616,6 @@
             .user-membership-pill .btn-pill-pw, .user-membership-pill .btn-pill-logout { height: 32px; padding: 0 8px !important; font-size: 12px !important; }
             .user-membership-pill .btn-pill-logout { color: #475569 !important; }
         }
-        /* ===== 공지적용 · 특정구장 가격변경 창 심플 테마 (2026-11-27, 하단 포함) ===== */
-        #noticeModal, #coursePriceModal {
-            background: rgba(15, 23, 42, 0.45);
-            backdrop-filter: blur(3px);
-        }
-        #noticeModal .notice-modal-card, #coursePriceModal .prepaid-modal-card {
-            border-radius: 14px;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.35);
-        }
-        #noticeModal .notice-modal-header, #coursePriceModal .prepaid-modal-header {
-            background: #FFFFFF;
-            border-bottom: 1px solid #F1F5F9;
-            padding: 12px 16px;
-        }
-        #noticeModal .notice-modal-title, #coursePriceModal .prepaid-modal-title {
-            color: #0F172A;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: -0.2px;
-        }
-        #noticeModal .unmapped-modal-close, #coursePriceModal .unmapped-modal-close { color: #94A3B8; border-radius: 6px; }
-        #noticeModal .unmapped-modal-close:hover, #coursePriceModal .unmapped-modal-close:hover { background: #F1F5F9; color: #0F172A; }
-        #noticeModal .notice-modal-desc, #coursePriceModal .prepaid-modal-desc {
-            background: #FFFFFF;
-            color: #64748B;
-            border-bottom: 1px solid #F1F5F9;
-            padding: 0 16px 10px 16px;
-        }
-        #noticeModal .notice-modal-desc strong, #coursePriceModal .prepaid-modal-desc strong { color: #0F172A; }
-
-        /* 공통 입력칸 */
-        #noticeModal input[type="text"], #coursePriceModal input[type="text"] {
-            border: 1px solid #E2E8F0 !important;
-            border-radius: 7px !important;
-            background: #FFFFFF !important;
-            color: #0F172A;
-        }
-        #noticeModal input[type="text"]:focus, #coursePriceModal input[type="text"]:focus {
-            border-color: #10B981 !important;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
-        }
-        #noticeModal input[type="checkbox"], #coursePriceModal input[type="checkbox"] { accent-color: #2F7CF6; }
-
-        /* 공지적용: 적용 중인 공지 */
-        #noticeModal .active-notice-section { background: #FFFFFF; border-bottom: 1px solid #F1F5F9; padding: 10px 16px; }
-        #noticeModal .active-notice-title { color: #0F172A; }
-        #noticeModal .active-notice-chip {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            color: #0F172A;
-            border-radius: 8px;
-            box-shadow: none;
-        }
-        #noticeModal .active-notice-chip:hover { background: #F0FDF9; border-color: #10B981; box-shadow: none; transform: none; }
-
-        /* 공지적용: 붙여넣기 영역 버튼 */
-        #noticeModal .notice-input-wrap { padding: 12px 16px; }
-        #noticeModal #btnNoticeOcrImage {
-            background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; color: #334155 !important;
-            border-radius: 7px !important; box-shadow: none !important;
-        }
-        #noticeModal #btnNoticeOcrImage:hover { background: #F8FAFC !important; border-color: #CBD5E1 !important; }
-        #noticeModal #btnSearchKakaoNotice {
-            background: #2F7CF6 !important; border: 1px solid #2F7CF6 !important; color: #FFFFFF !important;
-            border-radius: 7px !important; box-shadow: none !important;
-        }
-        #noticeModal #btnSearchKakaoNotice:hover { background: #1D4ED8 !important; }
-        #noticeModal #btnPasteNoticeClipboard {
-            background: linear-gradient(90deg, #10B981, #0EA5E9 60%, #3B82F6) !important; border: none !important;
-            color: #FFFFFF !important; border-radius: 7px !important; box-shadow: 0 4px 10px -5px rgba(16, 185, 129, 0.5) !important;
-        }
-        #noticeModal .notice-textarea {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 9px;
-        }
-        #noticeModal .notice-textarea:focus { background: #FFFFFF; border-color: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
-
-        /* 공지적용: 수동 추가 */
-        #noticeModal .manual-notice-section {
-            background: #F8FAFC !important;
-            border: 1px solid #E2E8F0 !important;
-            border-radius: 10px !important;
-            margin: 0 16px 12px 16px !important;
-        }
-        #noticeModal #btnAddManualNoticeRule { background: #2F7CF6 !important; border-radius: 7px !important; }
-        #noticeModal #btnAddManualNoticeRule:hover { background: #1D4ED8 !important; }
-
-        /* 공지적용: 하단 */
-        #noticeModal .notice-modal-footer, #coursePriceModal .prepaid-modal-footer {
-            background: #FFFFFF;
-            border-top: 1px solid #F1F5F9;
-            padding: 10px 16px;
-        }
-        #noticeModal .btn-notice-sync {
-            background: #FFFFFF; color: #334155; border: 1px solid #E2E8F0; border-radius: 7px;
-        }
-        #noticeModal .btn-notice-sync:hover { background: #F8FAFC; border-color: #CBD5E1; color: #0F172A; }
-        #noticeModal .btn-dict-cancel, #coursePriceModal .btn-dict-cancel {
-            background: #FFFFFF; color: #334155; border: 1px solid #E2E8F0; border-radius: 7px;
-        }
-        #noticeModal .btn-dict-cancel:hover, #coursePriceModal .btn-dict-cancel:hover { background: #F8FAFC; color: #0F172A; }
-        #noticeModal .btn-notice-apply, #coursePriceModal #btnSaveCoursePriceModal {
-            background: linear-gradient(90deg, #10B981, #0EA5E9 60%, #3B82F6) !important;
-            color: #FFFFFF; border: none; border-radius: 7px;
-            box-shadow: 0 6px 14px -6px rgba(16, 185, 129, 0.5);
-        }
-        #noticeModal .btn-notice-apply:hover, #coursePriceModal #btnSaveCoursePriceModal:hover { filter: brightness(1.06); }
-
-        /* 특정구장 가격변경 */
-        #coursePriceModal #btnAddCoursePriceDiff { background: #2F7CF6 !important; border-radius: 7px !important; }
-        #coursePriceModal #btnAddCoursePriceDiff:hover { background: #1D4ED8 !important; }
-        #coursePriceModal #btnQuickCopyCoursePrice {
-            background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; color: #334155 !important; border-radius: 6px !important; padding: 2px 8px !important;
-        }
-        #coursePriceModal #btnToggleBatchCoursePrice { color: #2F7CF6 !important; }
-        #coursePriceModal #btnApplyBatchCoursePrice { background: #2F7CF6 !important; border-radius: 6px !important; }
-        #coursePriceModal #textBatchCoursePrice { border: 1px solid #E2E8F0 !important; border-radius: 8px !important; }
-        #coursePriceModal #btnCopyAllCoursePriceRules {
-            background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; color: #334155 !important; border-radius: 7px !important;
-        }
-        #coursePriceModal #btnCopyAllCoursePriceRules:hover { background: #F8FAFC !important; }
-        #coursePriceModal .course-price-chip { border-color: #E2E8F0; border-radius: 8px; background: #F8FAFC; box-shadow: none; }
-        #coursePriceModal .course-price-chip .adj-val-minus { color: #2F7CF6; }
-        /* 특정구장 입력칸이 넘쳐서 [+ 추가] 버튼이 잘리던 문제 */
-        #coursePriceModal #inputNewCourseName, #coursePriceModal #inputNewCourseDate, #coursePriceModal #inputNewCourseDiff { min-width: 0; width: auto; box-sizing: border-box; }
-        /* 가장 좁은 화면 기준 줄맞춤 (2026-12-03) */
-        #coursePriceModal .prepaid-modal-card, #noticeModal .notice-modal-card { width: calc(100% - 20px); box-sizing: border-box; }
-        #coursePriceModal .cp-add-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 6px; margin-bottom: 6px; }
-        #coursePriceModal .cp-part-grid { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; gap: 6px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 7px; padding: 5px 8px; font-size: 10px; }
-        #coursePriceModal .cp-part-grid label { display: flex; align-items: center; gap: 3px; cursor: pointer; font-weight: 700; color: #1E293B; white-space: nowrap; min-width: 0; }
-        #coursePriceModal .cp-part-grid small { font-size: 9px; font-weight: 600; color: #94A3B8; overflow: hidden; text-overflow: ellipsis; }
-        #coursePriceModal .cp-footer { flex-direction: column; align-items: stretch; gap: 8px; }
-        #coursePriceModal .cp-footer-top { display: flex; align-items: center; gap: 8px; }
-        #coursePriceModal .cp-footer-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; }
-        #coursePriceModal .cp-footer-btns button { white-space: nowrap; padding: 8px 10px; margin: 0; }
-        #noticeModal .nt-btn-grid { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 5px; }
-        #noticeModal .nt-btn-grid button { justify-content: center; white-space: nowrap; padding: 6px 6px !important; }
-        #noticeModal .active-notice-chip { max-width: 100%; box-sizing: border-box; align-items: flex-start; }
-        #noticeModal .active-notice-chip .chip-content { min-width: 0; line-height: 1.45; }
-        #noticeModal .active-notice-chip .chip-content > span { white-space: nowrap; }
-        #noticeModal .active-notice-chip .chip-del-btn { flex: none; }
-        #noticeModal .notice-modal-footer button { white-space: nowrap; }
-        #noticeModal .manual-notice-add-bar #manualNoticeTime { width: 96px !important; flex: none; }
-
         /* ===== 하단(빠른 메뉴 · 푸터 · 회원 정보) 심플 테마 ===== */
         .action-list-toggle {
             background: #FFFFFF;
@@ -5566,6 +5126,184 @@
         .bt-times button:hover { border-color: #93B8EE; }
         .bt-times button[aria-checked="true"] { border-color: transparent; background: linear-gradient(120deg, #07805A, #1D5FDB); color: #FFFFFF; }
         .bt-times button:focus-visible, .btn-part-time-gear:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 2px; }
+        /* 글마감·삭제 창 (2026-12-21 새로 꾸밈) */
+        #soldOutTextModal .soldout-modal-card { max-width: 420px; border: 0; border-radius: 16px; color: #0F172A; }
+        #soldOutTextModal .soldout-modal-header { gap: 10px; padding: 14px 14px 12px; background: #FFFFFF; border-bottom: 1px solid #E8EEF4; }
+        #soldOutTextModal .soldout-modal-header .opt-head { flex: 1; margin: 0; }
+        #soldOutTextModal .soldout-modal-header b { font-size: 15px; }
+        #soldOutTextModal .so-x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 9px; background: #F1F5F9; color: #475569; cursor: pointer; }
+        #soldOutTextModal .so-x:hover { background: #E2E8F0; color: #0F172A; }
+        #soldOutTextModal .so-x svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+        #soldOutTextModal .soldout-modal-body { gap: 14px; padding: 14px; }
+        #soldOutTextModal .so-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; }
+        #soldOutTextModal .so-line > span:last-child { display: flex; gap: 5px; }
+        #soldOutTextModal textarea { display: block; width: 100%; height: 78px; box-sizing: border-box; padding: 9px 11px; border: 1px solid #D5DEE9; border-radius: 10px; background: #F8FAFC; color: #0F172A; font: inherit; font-size: 12px; line-height: 1.5; resize: vertical; outline: none; }
+        #soldOutTextModal textarea::placeholder { color: #708096; }
+        #soldOutTextModal textarea:focus { border-color: #2F7CF6; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(47,124,246,.16); }
+        /* 읽어 낸 티타임: 왼쪽 시간, 오른쪽 구장·날짜 */
+        #soldOutTextModal .so-ticket { border-radius: 12px; background: #EEF4FB; }
+        #soldOutTextModal .so-ticket > p { margin: 0; padding: 17px 12px; color: #526377; font-size: 12px; text-align: center; }
+        #soldOutTextModal .so-ticket > div { display: none; }
+        #soldOutTextModal .so-ticket.filled > p { display: none; }
+        #soldOutTextModal .so-ticket.filled > .so-main { display: flex; align-items: center; gap: 12px; padding: 12px 12px 10px; }
+        #soldOutTextModal #soldOutValTime { flex: none; color: #1D4ED8; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+        #soldOutTextModal .so-main > div { flex: 1; min-width: 0; }
+        #soldOutTextModal #soldOutValCourse { display: block; font-size: 14px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
+        #soldOutTextModal #soldOutValDate { font-size: 12px; font-weight: 600; color: #475569; }
+        #soldOutTextModal .soldout-badge { flex: none; border: 0; padding: 3px 9px; font-size: 10.5px; }
+        #soldOutTextModal .soldout-badge-success { background: #D7F5E6; color: #05603F; }
+        #soldOutTextModal .soldout-badge-warn { background: #FDECC8; color: #7A4A00; }
+        #soldOutTextModal .so-ticket.filled > .so-room { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-top: 1.5px dashed #C6D5E6; font-size: 12px; font-weight: 700; }
+        #soldOutTextModal .so-seg { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+        #soldOutTextModal .so-seg button { height: 28px; padding: 0; border: 1px solid #CFDBE8; border-radius: 8px; background: #FFFFFF; color: #334155; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+        #soldOutTextModal .so-seg button[aria-checked="true"] { border-color: #1D4ED8; background: #1D4ED8; color: #FFFFFF; }
+        #soldOutTextModal .soldout-extra-info { margin: 0; padding: 0 12px 11px; border: 0; gap: 4px 12px; flex-wrap: wrap; font-size: 11.5px; color: #475569; }
+        /* 사이트와 처리 방식: 눌러서 고르는 카드 (체크박스는 눈에만 안 보임) */
+        #soldOutTextModal :is(.so-sites, .so-modes) input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+        #soldOutTextModal :is(.so-sites, .so-modes) label { position: relative; display: block; border: 1.5px solid #DFE7F0; border-radius: 10px; background: #FFFFFF; color: #475569; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+        #soldOutTextModal :is(.so-sites, .so-modes) label:hover { border-color: #93B8EE; }
+        #soldOutTextModal .so-sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+        #soldOutTextModal .so-sites label { padding: 8px 4px; font-size: 12.5px; font-weight: 700; text-align: center; white-space: nowrap; }
+        #soldOutTextModal .so-sites label:has(input:checked) { border-color: transparent; background: linear-gradient(120deg, #07805A, #1D5FDB); color: #FFFFFF; }
+        #soldOutTextModal .so-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+        #soldOutTextModal .so-modes label { padding: 10px 11px; }
+        #soldOutTextModal .so-modes b { display: block; font-size: 13px; font-weight: 800; color: #0F172A; }
+        #soldOutTextModal .so-modes small { display: block; font-size: 11px; line-height: 1.4; color: #64748B; }
+        #soldOutTextModal .so-modes label:has([value="delete"]:checked) { border-color: #DC2626; background: #FEF3F2; }
+        #soldOutTextModal .so-modes label:has([value="delete"]:checked) b { color: #B42318; }
+        #soldOutTextModal .so-modes label:has([value="soldout"]:checked) { border-color: #1D4ED8; background: #EFF5FF; }
+        #soldOutTextModal .so-modes label:has([value="soldout"]:checked) b { color: #1D4ED8; }
+        #soldOutTextModal .so-modes label:has(input:checked) small { color: #475569; }
+        #soldOutTextModal label:has(input:focus-visible), #soldOutTextModal button:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 2px; }
+        #soldOutTextModal #soldOutProgressBox { padding: 11px 12px; border: 1px solid #BFDBFE; border-radius: 10px; font-size: 12.5px; line-height: 1.45; }
+        #soldOutTextModal #soldOutProgressTitle { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+        #soldOutTextModal #soldOutProgressDesc { margin-top: 3px; font-size: 11.5px; color: #475569; }
+        #soldOutTextModal .so-spin { flex: none; width: 14px; height: 14px; border: 2.5px solid #BFD5F7; border-top-color: #1D4ED8; border-radius: 50%; animation: spinNoticeSync .8s linear infinite; }
+        #soldOutTextModal .soldout-modal-footer { gap: 8px; padding: 12px 14px 14px; background: #FFFFFF; border-top: 1px solid #E8EEF4; }
+        #soldOutTextModal .soldout-modal-footer button { height: 42px; margin: 0; border-radius: 11px; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+        #soldOutTextModal #btnCancelSoldOutModal { flex: 0 0 84px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; }
+        #soldOutTextModal #btnExecuteSoldOut { flex: 1; border: 0; background: #1D4ED8; color: #FFFFFF; box-shadow: none; }
+        #soldOutTextModal #btnExecuteSoldOut:hover { background: #1E40AF; }
+        #soldOutTextModal:has([value="delete"]:checked) #btnExecuteSoldOut { background: #C81E1E; }
+        #soldOutTextModal:has([value="delete"]:checked) #btnExecuteSoldOut:hover { background: #A51616; }
+        #soldOutTextModal #btnExecuteSoldOut:disabled, #soldOutTextModal:has([value="delete"]:checked) #btnExecuteSoldOut:disabled { background: #E2E8F0; color: #5B6B7F; opacity: 1; cursor: not-allowed; }
+        /* 공지적용 · 공지 전문 · 특정구장 가격변경 창 (2026-12-21 새로 꾸밈) */
+        .win-card { display: flex; flex-direction: column; width: calc(100% - 20px); max-width: 460px; max-height: calc(100vh - 20px); box-sizing: border-box; overflow: hidden; border-radius: 16px; background: #FFFFFF; color: #0F172A; box-shadow: 0 24px 48px -16px rgba(15,23,42,.45); animation: modalPop .18s ease-out; }
+        .win-top { flex: none; display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px; border-bottom: 1px solid #E8EEF4; }
+        .win-top .opt-head { flex: 1; min-width: 0; margin: 0; }
+        .win-top b { font-size: 15px; }
+        .win-x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 9px; background: #F1F5F9; color: #475569; cursor: pointer; }
+        .win-x:hover { background: #E2E8F0; color: #0F172A; }
+        .win-x svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+        .win-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; overflow: hidden auto; padding: 14px; }
+        .win-body > div { flex: none; }
+        .win-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; margin-bottom: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; }
+        .win-line > span:last-child { display: flex; gap: 5px; }
+        .win-line > :is(label, span):first-child { white-space: nowrap; }
+        .win-line em { margin-left: 3px; color: #1D4ED8; font-style: normal; }
+        .win-line small { min-width: 0; font-size: 11px; font-weight: 500; color: #64748B; text-align: right; letter-spacing: 0; }
+        .win-card :is(input[type="text"], textarea) { display: block; width: 100%; min-width: 0; height: 34px; box-sizing: border-box; padding: 0 10px; border: 1px solid #D5DEE9; border-radius: 9px; background: #F8FAFC; color: #0F172A; font: inherit; font-size: 12px; outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
+        .win-card .win-body textarea { height: 88px; padding: 8px 10px; line-height: 1.5; resize: vertical; }
+        .win-card :is(input, textarea)::placeholder { color: #708096; }
+        .win-card :is(input[type="text"], textarea):focus { border-color: #2F7CF6; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(47,124,246,.16); }
+        .win-add { display: block; width: 100%; height: 36px; margin-top: 8px; border: 0; border-radius: 10px; background: linear-gradient(120deg, #07805A, #1D5FDB); color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+        .win-add:hover { filter: brightness(1.08); }
+        .win-box { padding: 10px; border-radius: 12px; background: #EEF4FB; }
+        .win-card .win-box :is(input[type="text"], textarea) { background: #FFFFFF; }
+        .win-acts { display: grid; grid-template-columns: repeat(4, auto); gap: 5px; margin-top: 7px; }
+        .win-acts .opt-btn { padding: 0 4px; }
+        .opt-btn.win-del { color: #B91C1C; }
+        .opt-btn.win-del:hover { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
+        .win-card .opt-btn:disabled { color: #64748B; background: #F1F5F9; cursor: wait; }
+        .win-foot { flex: none; display: flex; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid #E8EEF4; }
+        .win-foot button { flex: none; height: 42px; padding: 0 14px; border: 1px solid #CBD5E1; border-radius: 11px; background: #FFFFFF; color: #334155; font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .win-foot button:hover { border-color: #2F7CF6; color: #1D4ED8; }
+        .win-foot button:disabled { opacity: .6; cursor: wait; }
+        .win-foot button.main { flex: 1; min-width: 0; border: 0; background: #1D4ED8; color: #FFFFFF; font-size: 13.5px; font-weight: 800; }
+        .win-foot button.main:hover { background: #1E40AF; }
+        .win-card button:focus-visible, .win-card label:has(input:focus-visible) { outline: 2px solid #2F7CF6; outline-offset: 2px; }
+        .row-x { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: none; color: #708096; font: inherit; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
+        .row-x:hover { background: #FEE2E2; color: #B91C1C; }
+        /* 특정구장 가격변경: 입력칸, 금액 바로 고르기, 시간대, 목록 */
+        #batchCoursePriceWrap { margin-bottom: 10px; }
+        .cp-add { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+        .cp-add > :first-child { grid-column: 1 / -1; }
+        .cp-quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+        .cp-quick button { height: 30px; padding: 0; border: 1px solid #DFE7F0; border-radius: 8px; background: #FFFFFF; color: #1D4ED8; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .cp-quick button[data-diff^="+"] { color: #B45309; }
+        .cp-quick button:hover { border-color: #93B8EE; }
+        .cp-quick button[aria-pressed="true"] { border-color: #1D4ED8; background: #1D4ED8; color: #FFFFFF; }
+        .cp-quick button[data-diff^="+"][aria-pressed="true"] { border-color: #B45309; background: #B45309; }
+        .cp-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+        .cp-parts label { position: relative; display: flex; align-items: baseline; justify-content: center; gap: 5px; padding: 8px 4px; border: 1.5px solid #DFE7F0; border-radius: 10px; background: #FFFFFF; color: #475569; white-space: nowrap; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+        .cp-parts label:hover { border-color: #93B8EE; }
+        .cp-parts input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+        .cp-parts b { font-size: 13px; font-weight: 800; }
+        .cp-parts small { font-size: 10.5px; color: #64748B; }
+        .cp-parts label:has(input:checked) { border-color: #1D4ED8; background: #EFF5FF; color: #1D4ED8; }
+        .cp-parts label:has(input:checked) small { color: #475569; }
+        .cp-row { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 5px 2px 5px 4px; box-sizing: border-box; border-bottom: 1px solid #E8EEF4; }
+        .cp-row:last-child { border-bottom: 0; }
+        .cp-row > div { flex: 1; min-width: 0; }
+        .cp-row b { display: block; font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+        .cp-row small { display: block; font-size: 11px; line-height: 1.4; color: #64748B; }
+        .cp-row strong { flex: none; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+        .cp-row .minus { color: #1D4ED8; }
+        .cp-row .plus { color: #B45309; }
+        /* 공지적용: 직접 추가 */
+        .nt-where { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px; }
+        .nt-course { position: relative; }
+        .win-card .nt-course input[type="text"] { padding-right: 32px; }
+        #btnToggleCourseDropdown { position: absolute; right: 2px; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; background: none; color: #475569; cursor: pointer; }
+        #btnToggleCourseDropdown svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+        .nt-add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; margin-top: 6px; }
+        .nt-add .opt-btn { height: 34px; padding: 0 14px; border-radius: 9px; font-size: 12px; }
+        .parsed-notice-rules-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+        .parsed-rule-item { display: flex; align-items: center; gap: 4px; padding: 5px 4px 5px 7px; border-radius: 9px; background: #FFFFFF; }
+        .rule-idx-badge { flex: none; min-width: 14px; color: #1D4ED8; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; }
+        .win-card .win-box .parsed-rule-item :is(input[type="text"], select) { flex: 1 1 0; height: 28px; padding: 0 3px; border: 1px solid #DFE7F0; border-radius: 7px; background: #F8FAFC; font: inherit; font-size: 11.5px; font-weight: 600; text-align: center; letter-spacing: -.02em; }
+        .win-card .win-box .parsed-rule-item input.rule-item-course { flex-grow: 1.25; }
+        .win-card .win-box .parsed-rule-item input.rule-item-time { flex-grow: 1.3; }
+        .win-card .win-box .parsed-rule-item input.rule-item-price { font-weight: 800; }
+        .win-card .win-box .parsed-rule-item select.rule-item-caddy { flex: none; width: 60px; color: #475569; cursor: pointer; }
+        .rule-item-subcourse { flex: none; padding: 3px 5px; border-radius: 6px; background: #D7F5E6; color: #05603F; font-size: 10.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        @media (max-width: 440px) {
+            .parsed-rule-item { flex-wrap: wrap; }
+            .parsed-rule-item::before { content: ""; order: 1; flex: 0 0 100%; height: 0; margin-top: -4px; }
+            .parsed-rule-item :is(.rule-item-time, .rule-item-caddy, .rule-item-price) { order: 2; }
+            .win-foot { gap: 6px; }
+            .win-foot button { padding: 0 9px; }
+        }
+        /* 공지적용: 구장 고르는 메뉴 */
+        #noticeModal .notice-course-dropdown { right: 0; width: auto; max-height: 280px; border-color: #C6D5E6; border-radius: 12px; }
+        #noticeModal .notice-course-dd-header { gap: 7px; padding: 9px 10px 8px; background: #FFFFFF; }
+        #noticeModal :is(.notice-dd-region-sel, .notice-dd-new-name, .notice-dd-btn-add) { height: 28px; padding: 0 7px; border-radius: 8px; font: inherit; font-size: 11.5px; }
+        #noticeModal .notice-dd-region-sel { flex: none; width: 82px; border: 1px solid #D5DEE9; }
+        #noticeModal .notice-dd-btn-add { flex: none; background: #1D4ED8; font-weight: 700; }
+        #noticeModal .notice-region-filter-tabs { flex-wrap: wrap; gap: 4px; padding: 0; }
+        #noticeModal .region-tab-btn { height: 24px; padding: 0 8px; border-color: #DFE7F0; border-radius: 7px; font-size: 11px; }
+        #noticeModal .region-tab-btn.active { border-color: #1D4ED8; background: #1D4ED8; }
+        #noticeModal .notice-direct-add-prompt { padding: 7px 10px; font-size: 11.5px; }
+        #noticeModal .btn-quick-register-prompt { padding: 4px 10px; border-radius: 7px; background: #1D4ED8; font-size: 11px; }
+        #noticeModal .notice-region-title { font-size: 11px; border-bottom: 0; }
+        #noticeModal .region-badge { padding: 0; border: 0; background: none; color: #0F172A; font-size: 11.5px; }
+        #noticeModal .region-count { font-size: 11px; color: #64748B; }
+        #noticeModal .btn-course-chip { height: 28px; padding: 0 8px; border-color: #DFE7F0; border-radius: 8px; font-size: 11.5px; }
+        #noticeModal .btn-course-chip:hover { border-color: #2F7CF6; background: #EFF5FF; color: #1D4ED8; transform: none; box-shadow: none; }
+        /* 공지적용: 적용 중인 공지 */
+        .nt-active { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+        .nt-chip { display: flex; align-items: flex-start; border: 1px solid #DFE7F0; border-radius: 11px; background: #FFFFFF; transition: border-color .15s, background .15s; }
+        .nt-chip:hover { border-color: #93B8EE; background: #F6FAFF; }
+        .nt-chip .chip-content { flex: 1; min-width: 0; padding: 8px 0 9px 11px; border: 0; border-radius: 10px; background: none; color: #0F172A; font: inherit; text-align: left; cursor: pointer; }
+        .nt-chip .chip-content > * { display: block; overflow-wrap: anywhere; }
+        .nt-chip b { font-size: 13px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
+        .nt-chip span { font-size: 11.5px; font-weight: 700; line-height: 1.45; color: #1D4ED8; }
+        .nt-chip small { font-size: 10.5px; line-height: 1.45; color: #64748B; }
+        .nt-chip .row-x { margin: 4px 4px 0 0; }
+        /* 공지 전문 */
+        .nv-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: #475569; }
+        .nv-meta b { color: #0F172A; }
+        #noticeViewBody { margin: 0; padding: 12px; border-radius: 12px; background: #EEF4FB; color: #0F172A; font: inherit; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; user-select: text; }
         /* 접기: 붙여넣기 칸과 변환된 티타임 목록만 크게 (2026-12-21) */
         .input-tools { display: none; gap: 5px; margin-bottom: 5px; }
         body.t82-mobile .input-tools, body.t82-focus .input-tools { display: flex; }
@@ -6322,237 +6060,181 @@
 
     <!-- 특정구장 가격 일괄 가감 모달 -->
     <div class="dict-modal-overlay" id="coursePriceModal" style="display: none; z-index: 1065;">
-        <div class="prepaid-modal-card" style="max-width: 460px;">
-            <div class="prepaid-modal-header">
-                <div class="prepaid-modal-title">
-                    <span>특정구장 가격 변경 (일괄 가감)</span>
+        <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="coursePriceTitle">
+            <div class="win-top">
+                <div class="opt-head">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7.5 7.5z"/><circle cx="7.8" cy="8.8" r="1.2"/></svg></span>
+                    <div><b id="coursePriceTitle">특정구장 가격 변경</b><small>구장마다 정한 금액을 빼거나 더합니다.</small></div>
                 </div>
-                <button class="unmapped-modal-close" id="btnCloseCoursePriceModalX" title="닫기">&times;</button>
-            </div>
-            <div class="prepaid-modal-desc" style="line-height: 1.5;">
-                지정한 구장의 <strong>최종 금액</strong>에서 입력한 금액만큼 <strong>자동 할인(-) 또는 가산(+)</strong>됩니다.
-                <span style="display: block; margin-top: 2px; font-size: 10px; color: #94A3B8;">부제(1·2·3부)와 적용 날짜(~11/30, 12/1~, 11/20~11/30)를 따로 지정할 수 있습니다.</span>
+                <button type="button" class="win-x" id="btnCloseCoursePriceModalX" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
             </div>
 
-            <!-- 1. 단건 빠른 추가 영역 (구장명 + 날짜 + 가감액 + 부제 선택) -->
-            <div style="background: white; padding: 8px 14px 6px 14px; border-bottom: 1px solid #E2E8F0;">
-                <div class="cp-add-grid">
-                    <input type="text" id="inputNewCourseName" placeholder="구장명 (예: 비에이비스타)" style="grid-column: 1 / -1; padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
-                    <input type="text" id="inputNewCourseDate" placeholder="날짜 (빈칸=전체)" title="날짜 조건 (예: ~11/30, 12/1~, 11/20~11/30, 11/30). 빈칸은 전체 날짜" style="padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
-                    <input type="text" id="inputNewCourseDiff" placeholder="가감 (-2, +1)" style="text-align: center; padding: 6px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none;">
-                    <button type="button" id="btnAddCoursePriceDiff" style="padding: 6px 12px; background: #2563EB; color: white; border: none; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;">+ 추가</button>
-                </div>
-                <!-- 부제 선택 체크박스 (1부: 05~09시, 2부: 10~16시, 3부: 16~21시) -->
-                <div class="cp-part-grid">
-                    <span style="font-weight: 700; color: #475569; white-space: nowrap;">부제</span>
-                    <label title="오전 05시 ~ 09시대 (10시 이전)"><input type="checkbox" id="chkCoursePart1" checked style="cursor: pointer;"> 1부 <small>05~09</small></label>
-                    <label title="10시 ~ 16시대 이전"><input type="checkbox" id="chkCoursePart2" checked style="cursor: pointer;"> 2부 <small>10~16</small></label>
-                    <label title="16시 ~ 21시대 (야간)"><input type="checkbox" id="chkCoursePart3" checked style="cursor: pointer;"> 3부 <small>16~21</small></label>
-                </div>
-            </div>
-
-            <!-- 2. 텍스트 일괄 입력 / 복사 / 붙여넣기 영역 -->
-            <div style="padding: 6px 14px 0 14px; background: #F8FAFC; border-bottom: 1px solid #E5E7EB;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <span style="font-size: 10.5px; font-weight: 700; color: #475569;">텍스트 일괄 등록 / 복사 &middot; 붙여넣기</span>
-                    <div style="display: flex; gap: 6px; align-items: center;">
-                        <button type="button" id="btnQuickCopyCoursePrice" style="background: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; font-size: 10px; cursor: pointer; font-weight: 700; border-radius: 3px; padding: 1px 6px;" title="현재 등록된 구장 목록을 텍스트로 복사">목록 복사</button>
-                        <button type="button" id="btnToggleBatchCoursePrice" style="background: none; border: none; color: #2563EB; font-size: 10px; cursor: pointer; font-weight: 600;">펼치기 ▼</button>
-                    </div>
-                </div>
-                <div id="batchCoursePriceWrap" style="display: none; padding-bottom: 8px;">
-                    <textarea id="textBatchCoursePrice" placeholder="여러 줄을 한 번에 붙여넣으세요:&#10;비에이비스타 1~2부 ~11/30 -2&#10;비에이비스타 1~2부 12/1~ -3&#10;또는:&#10;비에이비스타(1-2부) -2만을 11/30까지&#10;12/1부터는 -3만으로&#10;남양주cc 11/20~11/30 -2&#10;클럽72(레이크/클래식) +1" style="width: 100%; height: 85px; font-size: 10.5px; border: 1px solid #CBD5E1; border-radius: 4px; padding: 4px 6px; box-sizing: border-box; resize: vertical; font-family: monospace;"></textarea>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px; gap: 4px;">
-                        <div style="display: flex; gap: 4px;">
-                            <button type="button" id="btnPasteClipboardBatch" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #1E293B; border-radius: 4px; padding: 3px 8px; font-size: 10px; font-weight: 700; cursor: pointer;">붙여넣기</button>
-                            <button type="button" id="btnClearBatchText" style="background: #FFFFFF; border: 1px solid #E2E8F0; color: #64748B; border-radius: 4px; padding: 3px 6px; font-size: 10px; cursor: pointer;">비우기</button>
-                        </div>
-                        <div style="display: flex; gap: 4px;">
-                            <button type="button" id="btnReplaceBatchCoursePrice" style="background: #F8FAFC; border: 1px solid #CBD5E1; color: #475569; border-radius: 4px; padding: 3px 8px; font-size: 10px; font-weight: 600; cursor: pointer;" title="기존 목록을 모두 지우고 이 내용으로 교체">기존목록 교체</button>
-                            <button type="button" id="btnApplyBatchCoursePrice" style="background: #2563EB; color: white; border: none; border-radius: 4px; padding: 3px 10px; font-size: 10px; font-weight: 700; cursor: pointer;">텍스트 일괄 등록</button>
+            <div class="win-body">
+                <!-- 1. 구장 하나 추가 -->
+                <div>
+                    <div class="win-line"><label for="inputNewCourseName">구장 추가</label><span><button type="button" id="btnToggleBatchCoursePrice" class="opt-btn">여러 개 붙여넣기</button></span></div>
+                    <div id="batchCoursePriceWrap" class="win-box" style="display: none;">
+                        <textarea id="textBatchCoursePrice" aria-label="여러 구장 붙여넣기" placeholder="한 줄에 하나씩 넣으세요.&#10;비에이비스타 1~2부 ~11/30 -2&#10;남양주cc 11/20~11/30 -2&#10;클럽72(레이크/클래식) +1"></textarea>
+                        <div class="win-acts">
+                            <button type="button" id="btnPasteClipboardBatch" class="opt-btn">붙여넣기</button>
+                            <button type="button" id="btnClearBatchText" class="opt-btn">비우기</button>
+                            <button type="button" id="btnReplaceBatchCoursePrice" class="opt-btn" title="지금 목록을 모두 지우고 이 내용으로 바꿉니다">목록 교체</button>
+                            <button type="button" id="btnApplyBatchCoursePrice" class="opt-btn main">목록에 추가</button>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- 3. 등록된 구장 목록 칩 영역 -->
-            <div class="prepaid-list-wrap" id="coursePriceChipContainer" style="max-height: 180px; min-height: 80px;">
-                <!-- 동적 칩 렌더링 -->
-            </div>
-
-            <!-- 4. 하단 버튼 푸터 -->
-            <div class="prepaid-modal-footer cp-footer">
-                <div class="cp-footer-top">
-                    <div style="font-size: 10.5px; color: #6B7280; white-space: nowrap;">
-                        등록된 구장 <strong id="coursePriceModalCountText" style="color: #2563EB;">0</strong>개
+                    <div class="cp-add">
+                        <input type="text" id="inputNewCourseName" placeholder="구장명 (예: 비에이비스타)">
+                        <input type="text" id="inputNewCourseDate" aria-label="날짜" placeholder="날짜 (비우면 전체)" title="예: ~11/30, 12/1~, 11/20~11/30, 11/30">
+                        <input type="text" id="inputNewCourseDiff" aria-label="빼거나 더할 금액 (만원)" placeholder="금액 (-2, +1)">
                     </div>
-                    <button type="button" id="btnClearCoursePriceAll" style="background: none; border: none; color: #EF4444; font-size: 10px; cursor: pointer; text-decoration: underline; white-space: nowrap; padding: 0;">전체 삭제</button>
-                    <button type="button" id="btnCopyAllCoursePriceRules" style="margin-left: auto; background: #EEF2FF; border: 1px solid #C7D2FE; color: #4338CA; border-radius: 5px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;" title="현재 등록된 구장 가격변경 목록 전체를 클립보드로 복사합니다">목록 전체 복사</button>
+                    <div class="cp-quick" id="coursePriceQuick" role="group" aria-label="금액 빨리 고르기"><button type="button" data-diff="-3">-3만</button><button type="button" data-diff="-2">-2만</button><button type="button" data-diff="-1">-1만</button><button type="button" data-diff="+1">+1만</button><button type="button" data-diff="+2">+2만</button></div>
+                    <div class="cp-parts" role="group" aria-label="적용할 시간대">
+                        <label title="10시 이전"><input type="checkbox" id="chkCoursePart1" checked><b>1부</b><small>05~09시</small></label>
+                        <label title="10시부터 16시 이전"><input type="checkbox" id="chkCoursePart2" checked><b>2부</b><small>10~16시</small></label>
+                        <label title="16시 이후 (야간)"><input type="checkbox" id="chkCoursePart3" checked><b>3부</b><small>16~21시</small></label>
+                    </div>
+                    <button type="button" id="btnAddCoursePriceDiff" class="win-add">추가</button>
                 </div>
-                <div class="cp-footer-btns">
-                    <button type="button" id="btnCancelCoursePriceModal" class="btn-dict-cancel">취소</button>
-                    <button type="button" id="btnSaveCoursePriceModal" class="btn-dict-close" style="background: #2563EB;">저장 후 닫기</button>
+
+                <!-- 2. 등록된 구장 -->
+                <div>
+                    <div class="win-line"><span>등록된 구장 <em id="coursePriceModalCountText">0</em></span><span><button type="button" id="btnCopyAllCoursePriceRules" class="opt-btn" title="목록 전체를 글자로 복사합니다">목록 복사</button><button type="button" id="btnClearCoursePriceAll" class="opt-btn win-del">전체 삭제</button><button type="button" id="btnQuickCopyCoursePrice" style="display: none;">목록 복사</button></span></div>
+                    <div id="coursePriceChipContainer" class="cp-list"></div>
                 </div>
+            </div>
+
+            <div class="win-foot">
+                <button type="button" id="btnCancelCoursePriceModal">취소</button>
+                <button type="button" id="btnSaveCoursePriceModal" class="main">저장 후 닫기</button>
             </div>
         </div>
     </div>
 
     <!-- 구장 공지 금액 자동 조정 모달 -->
     <div class="dict-modal-overlay" id="noticeModal" style="display: none; z-index: 1070;">
-        <div class="notice-modal-card">
-            <div class="notice-modal-header">
-                <div class="notice-modal-title">
-                    <span>구장 공지 금액 자동 조정</span>
+        <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+            <div class="win-top">
+                <div class="opt-head">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5l-8 5z"/><path d="M18.5 9a4 4 0 0 1 0 6"/></svg></span>
+                    <div><b id="noticeTitle">공지 적용</b><small>카톡 공지대로 티타임 금액을 바꿉니다.</small></div>
                 </div>
-                <button class="unmapped-modal-close" id="btnCloseNoticeModalX" title="닫기">&times;</button>
-            </div>
-            <div class="notice-modal-desc">
-                카톡으로 전달받은 <strong>구장별 공지</strong>를 복사한 후, 붙여넣기해서 적용하세요.
+                <button type="button" class="win-x" id="btnCloseNoticeModalX" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
             </div>
 
-            <!-- 현재 적용 중인 공지 목록 컨테이너 -->
-            <div class="active-notice-section" id="activeNoticeSection" style="display: none;">
-                <div class="active-notice-header">
-                    <span class="active-notice-title">적용 중인 공지 (<span id="activeNoticeCount">0</span>개 구장)</span>
-                </div>
-                <div class="active-notice-chip-list" id="activeNoticeChipList">
-                    <!-- 동적 생성: 칩들 -->
-                </div>
-            </div>
-
-            <div class="notice-input-wrap">
-                <div style="margin-bottom: 6px;">
-                    <span style="display: block; font-size: 11px; color: #475569; font-weight: 700; margin-bottom: 5px;">공지 텍스트 붙여넣기</span>
-                    <div class="nt-btn-grid">
-                        <input type="file" id="inputNoticeOcrImageFile" accept="image/*" style="display: none;">
-                        <button type="button" id="btnNoticeOcrImage" style="background: #8B5CF6; border: 1px solid #7C3AED; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);" title="공지 표 이미지를 AI/OCR로 읽어와 시간대별 공지로 자동 변환합니다">이미지 판독</button>
-                        <button type="button" id="btnSearchKakaoNotice" style="background: #2563EB; border: 1px solid #1D4ED8; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);" title="골프탑 공지방에서 수집된 최신 공지를 즉시 읽어와 추가합니다">검색</button>
-                        <button type="button" id="btnPasteNoticeClipboard" style="background: #10B981; border: 1px solid #059669; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);" title="클립보드에 복사된 공지를 가져와 즉시 적용합니다">복사한 내용 바로 적용</button>
-                    </div>
-                </div>
-                <textarea id="noticeInputText" class="notice-textarea" placeholder="[공지 텍스트 붙여넣기 또는 이미지 드래그 / Ctrl+V]
-카카오톡 공지 표 이미지를 여기에 드래그하거나 [이미지 복사 후 Ctrl+V] 하셔도 자동으로 시간대별 금액으로 인식됩니다!
-
-[예시]
-솔트베이
-10월 18일(일)
-6시대 현장 10만
+            <div class="win-body">
+                <!-- 1. 공지 글 -->
+                <div>
+                    <div class="win-line"><label for="noticeInputText">공지 글</label><span><button type="button" id="btnSearchKakaoNotice" class="opt-btn" title="골프탑 공지방에서 모은 최신 공지를 가져옵니다">공지방 검색</button><button type="button" id="btnNoticeOcrImage" class="opt-btn" title="공지 표 사진을 읽어 시간대별 금액으로 바꿉니다">이미지 판독</button></span></div>
+                    <input type="file" id="inputNoticeOcrImageFile" accept="image/*" style="display: none;">
+                    <textarea id="noticeInputText" placeholder="카톡 공지를 붙여넣으세요. 공지 표 사진도 됩니다.
+솔트베이 10월 18일(일)
 7시대 현장 12만
-05:46 ~ 06:07 - 10.9
 06:35 ~ 07:31 - 23.9"></textarea>
-            </div>
-
-            <!-- 수동 직접 지정 섹션 (구장선택, 날짜, 부제, 가격) -->
-            <div class="manual-notice-section" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 7px; padding: 8px 10px; margin: 0 14px 10px 14px;">
-                <div style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; margin-bottom: 6px;">
-                    <span style="font-size: 11px; font-weight: 700; color: #1E293B; white-space: nowrap;">공지 직접(수동) 추가</span>
-                    <span style="font-size: 9.5px; color: #64748B; min-width: 0;" id="manualNoticeStatusHint">텍스트 미인식 시 직접 지정</span>
+                    <button type="button" id="btnPasteNoticeClipboard" class="win-add" title="복사해 둔 공지를 가져와 바로 적용합니다">복사한 내용 바로 적용</button>
                 </div>
 
-                <!-- 1행: 구장명 & 날짜 -->
-                <div style="display: flex; gap: 6px; margin-bottom: 6px;">
-                    <div style="flex: 1.4; display: flex; flex-direction: column; gap: 2px; position: relative;">
-                        <div style="position: relative; display: flex; align-items: center;">
-                            <input type="text" id="manualNoticeCourse" placeholder="구장명 선택/입력 (예: 클럽72)" autocomplete="off" style="width: 100%; box-sizing: border-box; padding: 5px 24px 5px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white;">
-                            <button type="button" id="btnToggleCourseDropdown" style="position: absolute; right: 2px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 9px; color: #64748B; cursor: pointer; padding: 4px 6px; line-height: 1;" title="구장 목록 펼치기/접기">▼</button>
-                        </div>
+                <!-- 2. 직접 추가와 읽어 낸 공지 -->
+                <div>
+                    <div class="win-line"><label for="manualNoticeCourse">직접 추가</label><small id="manualNoticeStatusHint">텍스트 미인식 시 직접 지정</small></div>
+                    <div class="win-box">
+                        <div class="nt-where">
+                            <div class="nt-course">
+                                <input type="text" id="manualNoticeCourse" placeholder="구장명 선택/입력" autocomplete="off">
+                                <button type="button" id="btnToggleCourseDropdown" title="구장 목록 펼치기/접기" aria-label="구장 목록 펼치기/접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                            </div>
+                            <input type="text" id="manualNoticeDate" list="noticeDateSuggestions" aria-label="날짜" placeholder="날짜 (10.27)" title="예: 10.27, 10.27~10.29, 전체">
 
-                        <!-- 지역별 구장 선택 커스텀 드롭다운 메뉴 -->
-                        <div id="noticeCourseDropdownMenu" class="notice-course-dropdown" style="display: none;">
-                            <div class="notice-course-dd-header">
-                                <div class="notice-course-add-row">
-                                    <select id="selNewCourseRegion" class="notice-dd-region-sel" title="추가할 구장의 지역 선택">
-                                        <option value="경기북부">경기북부</option>
-                                        <option value="경기남부" selected>경기남부</option>
-                                        <option value="충청도">충청도</option>
-                                        <option value="강원도">강원도</option>
-                                        <option value="경상도">경상도</option>
-                                        <option value="전라도">전라도</option>
-                                        <option value="제주도">제주도</option>
-                                        <option value="기타">기타</option>
-                                    </select>
-                                    <input type="text" id="inputNewNoticeCourseName" class="notice-dd-new-name" placeholder="새 구장명 입력...">
-                                    <button type="button" id="btnAddNewCourseToCatalog" class="notice-dd-btn-add">+ 구장 등록</button>
+                            <!-- 지역별 구장 선택 메뉴 -->
+                            <div id="noticeCourseDropdownMenu" class="notice-course-dropdown" style="display: none;">
+                                <div class="notice-course-dd-header">
+                                    <div class="notice-course-add-row">
+                                        <select id="selNewCourseRegion" class="notice-dd-region-sel" title="추가할 구장의 지역 선택">
+                                            <option value="경기북부">경기북부</option>
+                                            <option value="경기남부" selected>경기남부</option>
+                                            <option value="충청도">충청도</option>
+                                            <option value="강원도">강원도</option>
+                                            <option value="경상도">경상도</option>
+                                            <option value="전라도">전라도</option>
+                                            <option value="제주도">제주도</option>
+                                            <option value="기타">기타</option>
+                                        </select>
+                                        <input type="text" id="inputNewNoticeCourseName" class="notice-dd-new-name" placeholder="새 구장명">
+                                        <button type="button" id="btnAddNewCourseToCatalog" class="notice-dd-btn-add">구장 등록</button>
+                                    </div>
+                                    <div class="notice-region-filter-tabs" id="noticeRegionTabs">
+                                        <button type="button" class="region-tab-btn active" data-region="ALL">전체</button>
+                                        <button type="button" class="region-tab-btn" data-region="경기북부">경기북부</button>
+                                        <button type="button" class="region-tab-btn" data-region="경기남부">경기남부</button>
+                                        <button type="button" class="region-tab-btn" data-region="충청도">충청도</button>
+                                        <button type="button" class="region-tab-btn" data-region="강원도">강원도</button>
+                                        <button type="button" class="region-tab-btn" data-region="경상도">경상도</button>
+                                        <button type="button" class="region-tab-btn" data-region="전라도">전라도</button>
+                                        <button type="button" class="region-tab-btn" data-region="제주도">제주도</button>
+                                        <button type="button" class="region-tab-btn" data-region="CUSTOM" id="tabNoticeCustomRegion" style="display: none;">직접등록</button>
+                                    </div>
                                 </div>
-                                <div class="notice-region-filter-tabs" id="noticeRegionTabs">
-                                    <button type="button" class="region-tab-btn active" data-region="ALL">전체</button>
-                                    <button type="button" class="region-tab-btn" data-region="경기북부">경기북부</button>
-                                    <button type="button" class="region-tab-btn" data-region="경기남부">경기남부</button>
-                                    <button type="button" class="region-tab-btn" data-region="충청도">충청도</button>
-                                    <button type="button" class="region-tab-btn" data-region="강원도">강원도</button>
-                                    <button type="button" class="region-tab-btn" data-region="경상도">경상도</button>
-                                    <button type="button" class="region-tab-btn" data-region="전라도">전라도</button>
-                                    <button type="button" class="region-tab-btn" data-region="제주도">제주도</button>
-                                    <button type="button" class="region-tab-btn" data-region="CUSTOM" id="tabNoticeCustomRegion" style="display: none;">직접등록</button>
+                                <div id="noticeCourseDirectAddPrompt" class="notice-direct-add-prompt" style="display: none;">
+                                    <span id="noticeCourseDirectAddText">새 구장으로 바로 등록하기</span>
+                                    <button type="button" id="btnQuickRegisterPrompt" class="btn-quick-register-prompt">등록</button>
                                 </div>
-                            </div>
-                            <div id="noticeCourseDirectAddPrompt" class="notice-direct-add-prompt" style="display: none;">
-                                <span id="noticeCourseDirectAddText">새 구장으로 바로 등록하기</span>
-                                <button type="button" id="btnQuickRegisterPrompt" class="btn-quick-register-prompt">등록</button>
-                            </div>
-                            <div class="notice-course-dd-body" id="noticeCourseDDBody">
-                                <!-- 지역별 구장 목록 동적 렌더링 -->
+                                <div class="notice-course-dd-body" id="noticeCourseDDBody">
+                                    <!-- 지역별 구장 목록 동적 렌더링 -->
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
-                        <input type="text" id="manualNoticeDate" list="noticeDateSuggestions" placeholder="날짜 (10.27 / 전체)" style="width: 100%; box-sizing: border-box; padding: 5px 8px; font-size: 11px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white;">
+                        <datalist id="noticeDateSuggestions"></datalist>
+
+                        <!-- 읽어 낸 공지 (행마다 수정 가능) -->
+                        <div id="parsedNoticeRulesList" class="parsed-notice-rules-list" style="display: none;"></div>
+
+                        <div class="nt-add">
+                            <input type="text" id="manualNoticeTime" aria-label="시간" placeholder="시간 (11:27)" title="예: 11:27, 11:00~12:00, 17-18시대, 19시대, 전체">
+                            <div id="manualNoticePartsContainer" style="display: none;">
+                                <input type="checkbox" id="chkManualNoticePart1" checked>
+                                <input type="checkbox" id="chkManualNoticePart2" checked>
+                                <input type="checkbox" id="chkManualNoticePart3" checked>
+                            </div>
+                            <input type="text" id="manualNoticePrice" aria-label="금액" placeholder="금액 (7만, -2만)">
+                            <button type="button" id="btnAddManualNoticeRule" class="opt-btn main">추가</button>
+                        </div>
                     </div>
                 </div>
 
-                <datalist id="noticeDateSuggestions"></datalist>
-
-                <!-- 파싱된 공지 규칙 목록 (복수 타임 분할 표시 및 개별 수정) -->
-                <div id="parsedNoticeRulesList" class="parsed-notice-rules-list" style="display: none;"></div>
-
-                <!-- 2행: 직접 입력 추가 (시간, 금액, 추가 버튼) -->
-                <div class="manual-notice-add-bar" style="display: flex; gap: 5px; align-items: center;">
-                    <input type="text" id="manualNoticeTime" placeholder="시간 (11:27)" style="width: 88px; box-sizing: border-box; padding: 5px 6px; font-size: 10px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white; text-align: center;" title="시간 직접 지정 (예: 11:27, 11:00~12:00, 17-18시대, 19시대, 전체)">
-                    <div id="manualNoticePartsContainer" style="display: none;">
-                        <input type="checkbox" id="chkManualNoticePart1" checked>
-                        <input type="checkbox" id="chkManualNoticePart2" checked>
-                        <input type="checkbox" id="chkManualNoticePart3" checked>
-                    </div>
-                    <input type="text" id="manualNoticePrice" placeholder="금액 (7만, -2만)" style="flex: 1; min-width: 50px; box-sizing: border-box; padding: 5px 6px; font-size: 10.5px; border: 1px solid #CBD5E1; border-radius: 5px; outline: none; background: white; text-align: center;">
-                    <button type="button" id="btnAddManualNoticeRule" style="background: #2563EB; color: white; border: none; border-radius: 5px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; height: 28px; transition: background 0.15s;" title="수동 공지 규칙을 항목으로 추가합니다">+ 추가</button>
+                <!-- 3. 적용 중인 공지 -->
+                <div id="activeNoticeSection" style="display: none;">
+                    <div class="win-line"><span>적용 중인 공지 <em id="activeNoticeCount">0</em></span><small>누르면 전문이 보입니다</small></div>
+                    <div class="nt-active" id="activeNoticeChipList"></div>
                 </div>
             </div>
 
-            <div class="notice-modal-footer">
-                <div style="display: flex; gap: 6px; align-items: center;">
-                    <button type="button" id="btnSyncNoticeCloud" class="btn-notice-sync" title="다른 사용자들이 등록한 공지와 내 공지를 상호 동기화(업로드 및 취합 다운로드)합니다">공지 동기화</button>
-                </div>
-                <div style="display: flex; gap: 6px; margin-left: auto;">
-                    <button type="button" id="btnCancelNoticeModal" class="btn-dict-cancel">닫기</button>
-                    <button type="button" id="btnApplyNotice" class="btn-notice-apply">공지 일괄 적용 / 누적</button>
-                </div>
+            <div class="win-foot">
+                <button type="button" id="btnSyncNoticeCloud" title="다른 사용자와 공지를 주고받아 맞춥니다">공지 동기화</button>
+                <button type="button" id="btnCancelNoticeModal">닫기</button>
+                <button type="button" id="btnApplyNotice" class="main">공지 일괄 적용</button>
             </div>
         </div>
     </div>
 
     <!-- 공지 전문 확인 모달 -->
     <div class="dict-modal-overlay" id="noticeViewModal" style="display: none; z-index: 1090;">
-        <div class="unmapped-modal-card" style="max-width: 480px; width: 92%;">
-            <div class="unmapped-modal-header" style="background: #F0FDF4; border-bottom: 1px solid #DCFCE7;">
-                <div class="unmapped-modal-title" style="color: #166534;">
-                    <span id="noticeViewTitle">공지 전문</span>
+        <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="noticeViewTitle">
+            <div class="win-top">
+                <div class="opt-head">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9.5 11h6M9.5 15h6"/></svg></span>
+                    <div><b id="noticeViewTitle">공지 전문</b></div>
                 </div>
-                <button class="unmapped-modal-close" id="btnCloseNoticeViewModalX" title="닫기">&times;</button>
+                <button type="button" class="win-x" id="btnCloseNoticeViewModalX" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
             </div>
-            
-            <div style="padding: 8px 14px 6px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: #475569; border-bottom: 1px solid #E2E8F0; background: #FAFAFA;">
-                <div id="noticeViewMeta" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;"></div>
-                <button type="button" id="btnCopyNoticeViewText" style="background: white; border: 1px solid #CBD5E1; color: #334155; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; cursor: pointer;" title="공지 전문을 클립보드에 복사합니다">복사</button>
+            <div class="win-body">
+                <div>
+                    <div class="win-line"><div id="noticeViewMeta" class="nv-meta"></div><span><button type="button" id="btnCopyNoticeViewText" class="opt-btn">복사</button></span></div>
+                    <pre id="noticeViewBody"></pre>
+                </div>
             </div>
-
-            <div style="padding: 10px 14px; max-height: 320px; overflow-y: auto;">
-                <pre id="noticeViewBody" style="margin: 0; padding: 10px 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; font-family: inherit; font-size: 11px; line-height: 1.5; color: #1E293B; white-space: pre-wrap; word-break: break-all; user-select: text;"></pre>
-            </div>
-
-            <div class="unmapped-modal-footer" style="padding: 8px 14px; background: #F8FAFC; border-top: 1px solid #E2E8F0; display: flex; gap: 6px; align-items: center;">
-                <button type="button" id="btnPasteNoticeToInput" style="background: #3B82F6; color: white; border: none; padding: 5px 12px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer;">입력창에 넣기</button>
-                <button type="button" id="btnApplyFromNoticeView" style="background: #10B981; color: white; border: none; padding: 5px 12px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer;">공지 재적용</button>
-                <button type="button" class="btn-dict-cancel" id="btnCloseNoticeViewModal" style="margin-left: auto;">닫기</button>
+            <div class="win-foot">
+                <button type="button" id="btnCloseNoticeViewModal">닫기</button>
+                <button type="button" id="btnPasteNoticeToInput">입력창에 넣기</button>
+                <button type="button" id="btnApplyFromNoticeView" class="main">공지 재적용</button>
             </div>
         </div>
     </div>
@@ -7270,141 +6952,70 @@
 
     <!-- 문자/알림톡 붙여넣기 원클릭 글마감/삭제 모달 -->
     <div class="dict-modal-overlay" id="soldOutTextModal" style="display: none; z-index: 1080;">
-        <div class="soldout-modal-card">
-            <!-- 헤더 -->
+        <div class="soldout-modal-card" role="dialog" aria-modal="true" aria-labelledby="soldOutTitle">
             <div class="soldout-modal-header">
-                <div style="display: flex; align-items: center; gap: 7px;">
-                    <div>
-                        <h3 style="margin: 0; font-size: 13px; font-weight: 800; color: #1E293B;">문자 붙여넣기 원클릭 글마감·삭제</h3>
-                        <div style="font-size: 10px; color: #64748B;">문자/알림톡을 붙여넣으면 해당 티타임 글을 찾아 즉시 삭제/마감합니다</div>
-                    </div>
+                <div class="opt-head">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 9l5 5M14.5 9l-5 5"/></svg></span>
+                    <div><b id="soldOutTitle">글 마감·삭제</b><small>예약 문자로 올린 글을 찾습니다.</small></div>
                 </div>
-                <button type="button" class="unmapped-modal-close" id="btnCloseSoldOutTextModalX" title="닫기">&times;</button>
+                <button type="button" class="so-x" id="btnCloseSoldOutTextModalX" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
             </div>
 
-            <!-- 본문 -->
             <div class="soldout-modal-body">
-                <!-- 1. 문자 내용 붙여넣기 영역 -->
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                        <label for="txtSoldOutRaw" style="font-size: 11px; font-weight: 700; color: #334155;">
-                            예약 / 조인 알림 문자 내용 붙여넣기
-                        </label>
-                        <button type="button" id="btnPasteSoldOutClipboard" class="soldout-btn-paste-clip" title="클립보드 내용 바로 붙여넣기">
-                            클립보드 붙여넣기
-                        </button>
-                    </div>
-                    <textarea id="txtSoldOutRaw" class="soldout-textarea" placeholder="예시)
-골프몬 / 옥스필드cc 조인
-
+                    <div class="so-line"><label for="txtSoldOutRaw">예약 문자</label><span><button type="button" id="btnPasteSoldOutClipboard" class="opt-btn">붙여넣기</button></span></div>
+                    <textarea id="txtSoldOutRaw" placeholder="골프몬 / 옥스필드cc 조인
 일정 : 11/15(일)
-티업 : 17:52
-금액 : 1인 45,000원
-요청자명 : 박진호..."></textarea>
+티업 : 17:52"></textarea>
                 </div>
 
-                <!-- 2. 실시간 자동 분석 결과 카드 -->
-                <div class="soldout-parsed-box" id="soldOutParsedBox">
-                    <div class="soldout-parsed-header">
-                        <span style="font-size: 11px; font-weight: 700; color: #0F172A;">자동 분석된 티타임 정보</span>
+                <!-- 문자에서 읽어 낸 티타임 -->
+                <div class="so-ticket" id="soldOutParsedBox" aria-live="polite">
+                    <p>문자를 넣으면 구장과 시간이 여기에 나옵니다.</p>
+                    <div class="so-main">
+                        <span id="soldOutValTime">-</span>
+                        <div><span id="soldOutValCourse">-</span><span id="soldOutValDate">-</span></div>
                         <span id="soldOutParseStatusBadge" class="soldout-badge soldout-badge-waiting">문자 대기중</span>
                     </div>
-                    
-                    <div class="soldout-parsed-grid" id="soldOutParsedGrid">
-                        <div class="soldout-grid-item">
-                            <span class="soldout-item-label">골프장</span>
-                            <span class="soldout-item-val" id="soldOutValCourse">-</span>
-                        </div>
-                        <div class="soldout-grid-item">
-                            <span class="soldout-item-label">일정(날짜)</span>
-                            <span class="soldout-item-val" id="soldOutValDate">-</span>
-                        </div>
-                        <div class="soldout-grid-item">
-                            <span class="soldout-item-label">티업 시간</span>
-                            <span class="soldout-item-val" id="soldOutValTime" style="color: #EF4444; font-weight: 800;">-</span>
-                        </div>
-                        <div class="soldout-grid-item">
-                            <span class="soldout-item-label">구분</span>
-                            <select id="selSoldOutRoomType" class="soldout-item-select" title="조인 / 양도 / 전체 선택">
-                                <option value="전체" selected>전체 (자동)</option>
-                                <option value="조인">조인</option>
-                                <option value="양도">양도</option>
-                            </select>
-                            <span class="soldout-item-val" id="soldOutValType" style="display: none;">-</span>
-                        </div>
-                    </div>
-
-                    <!-- 부가 정보 (요청자, 금액) -->
-                    <div class="soldout-extra-info" id="soldOutExtraInfo" style="display: none;">
-                        <span id="soldOutValRequester"></span>
-                        <span id="soldOutValPrice"></span>
+                    <div class="soldout-extra-info" id="soldOutExtraInfo" style="display: none;"><span id="soldOutValRequester"></span><span id="soldOutValPrice"></span></div>
+                    <div class="so-room">
+                        <span id="soldOutRoomLabel">찾을 글</span>
+                        <div class="so-seg" id="soldOutRoomSeg" role="radiogroup" aria-labelledby="soldOutRoomLabel"><button type="button" role="radio" data-room="전체">전체</button><button type="button" role="radio" data-room="조인">조인</button><button type="button" role="radio" data-room="양도">양도</button></div>
+                        <select id="selSoldOutRoomType" style="display: none;"><option value="전체" selected>전체</option><option value="조인">조인</option><option value="양도">양도</option></select>
+                        <span id="soldOutValType" style="display: none;">-</span>
                     </div>
                 </div>
 
-                <!-- 3. 삭제/마감 대상 사이트 선택 -->
-                <div class="soldout-platform-section">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                        <span style="font-size: 11px; font-weight: 700; color: #334155;">삭제/마감 대상 사이트 선택</span>
-                        <div style="display: flex; gap: 4px;">
-                            <button type="button" id="btnSoldOutSelectAllPlatforms" class="soldout-btn-sub">전체선택</button>
-                            <button type="button" id="btnSoldOutClearPlatforms" class="soldout-btn-sub">해제</button>
-                        </div>
-                    </div>
-                    
-                    <div class="soldout-platform-grid">
-                        <label class="soldout-pf-chk active" id="lblPfGolfmon">
-                            <input type="checkbox" id="chkPfGolfmon" checked>
-                            <span>골프몬</span>
-                        </label>
-                        <label class="soldout-pf-chk" id="lblPfGolfpang">
-                            <input type="checkbox" id="chkPfGolfpang">
-                            <span>골팡</span>
-                        </label>
-                        <label class="soldout-pf-chk" id="lblPfGolmarket">
-                            <input type="checkbox" id="chkPfGolmarket">
-                            <span>골마켓</span>
-                        </label>
-                        <label class="soldout-pf-chk" id="lblPfGolftop">
-                            <input type="checkbox" id="chkPfGolftop">
-                            <span>골프탑</span>
-                        </label>
-                        <label class="soldout-pf-chk" id="lblPfGolfland">
-                            <input type="checkbox" id="chkPfGolfland">
-                            <span>골프랜드</span>
-                        </label>
-                        <label class="soldout-pf-chk" id="lblPfGolfrock">
-                            <input type="checkbox" id="chkPfGolfrock">
-                            <span>골프락</span>
-                        </label>
+                <div>
+                    <div class="so-line"><span id="soldOutSiteLabel">어느 사이트에서</span><span><button type="button" id="btnSoldOutSelectAllPlatforms" class="opt-btn">모두</button><button type="button" id="btnSoldOutClearPlatforms" class="opt-btn">해제</button></span></div>
+                    <div class="so-sites" role="group" aria-labelledby="soldOutSiteLabel">
+                        <label id="lblPfGolfmon" class="active"><input type="checkbox" id="chkPfGolfmon" checked><span>골프몬</span></label>
+                        <label id="lblPfGolfpang"><input type="checkbox" id="chkPfGolfpang"><span>골팡</span></label>
+                        <label id="lblPfGolmarket"><input type="checkbox" id="chkPfGolmarket"><span>골마켓</span></label>
+                        <label id="lblPfGolftop"><input type="checkbox" id="chkPfGolftop"><span>골프탑</span></label>
+                        <label id="lblPfGolfland"><input type="checkbox" id="chkPfGolfland"><span>골프랜드</span></label>
+                        <label id="lblPfGolfrock"><input type="checkbox" id="chkPfGolfrock"><span>골프락</span></label>
                     </div>
                 </div>
 
-                <!-- 4. 삭제 모드 선택 -->
-                <div class="soldout-mode-row">
-                    <span style="font-size: 10.5px; font-weight: 700; color: #334155;">처리 방식:</span>
-                    <label class="soldout-radio-label" title="게시글을 목록에서 완전히 삭제합니다 (가장 안전)">
-                        <input type="radio" name="soldOutActionMode" value="delete" checked>
-                        <span>게시글 완전 삭제</span>
-                    </label>
-                    <label class="soldout-radio-label" title="글을 지우지 않고 마감 처리합니다">
-                        <input type="radio" name="soldOutActionMode" value="soldout">
-                        <span>마감(완료) 처리</span>
-                    </label>
+                <div>
+                    <div class="so-line"><span id="soldOutModeLabel">어떻게 할까요</span></div>
+                    <div class="so-modes" role="radiogroup" aria-labelledby="soldOutModeLabel">
+                        <label><input type="radio" name="soldOutActionMode" value="delete" checked><b>글 삭제</b><small>완전히 지웁니다</small></label>
+                        <label><input type="radio" name="soldOutActionMode" value="soldout"><b>마감 처리</b><small>글은 남겨 둡니다</small></label>
+                    </div>
                 </div>
 
-                <!-- 5. 실행 진행 상태 및 결과 피드백 -->
-                <div id="soldOutProgressBox" style="display: none; padding: 8px 10px; border-radius: 6px; font-size: 11px; line-height: 1.4; border: 1px solid #CBD5E1; background: #F8FAFC;">
-                    <div id="soldOutProgressTitle" style="font-weight: 700; display: flex; align-items: center; gap: 5px;"></div>
-                    <div id="soldOutProgressDesc" style="color: #475569; font-size: 10px; margin-top: 2px;"></div>
+                <!-- 진행 상태와 결과 -->
+                <div id="soldOutProgressBox" role="status" style="display: none;">
+                    <div id="soldOutProgressTitle"></div>
+                    <div id="soldOutProgressDesc"></div>
                 </div>
             </div>
 
-            <!-- 푸터 액션 버튼 -->
             <div class="soldout-modal-footer">
-                <button type="button" class="btn-dict-cancel" id="btnCancelSoldOutModal">취소</button>
-                <button type="button" class="btn-soldout-execute" id="btnExecuteSoldOut">
-                    <span>해당 글 즉시 삭제/마감 실행</span>
-                </button>
+                <button type="button" id="btnCancelSoldOutModal">취소</button>
+                <button type="button" id="btnExecuteSoldOut"><span id="soldOutExecLabel">글 삭제하기</span></button>
             </div>
         </div>
     </div>
