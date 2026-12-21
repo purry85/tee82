@@ -5560,6 +5560,21 @@
         .opt-speed button[aria-checked="true"] small { color: #FFFFFF; }
         :is(.opt-btn, .opt-speed button, .opt-memo button):focus-visible { outline: 2px solid #2F7CF6; outline-offset: 2px; }
         @media (prefers-reduced-motion: reduce) { .opt-speed svg path:last-child { transition: none; } }
+        /* 기준시간 창 (2026-12-21): 아래 내용을 밀지 않고 위에 떠서 열림 */
+        .input-card { position: relative; }
+        .btn-part-time-gear { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; height: 24px; padding: 0 8px; border: 1px solid #CBD5E1; border-radius: 7px; background: #FFFFFF; color: #334155; font: inherit; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .btn-part-time-gear svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .btn-part-time-gear:hover { border-color: #2F7CF6; color: #1D4ED8; }
+        .btn-part-time-gear[aria-expanded="true"] { border-color: #1D4ED8; background: #1D4ED8; color: #FFFFFF; }
+        #boxPartTargetTime { position: absolute; left: 6px; right: 6px; z-index: 60; flex-direction: column; gap: 7px; box-shadow: 0 20px 36px -14px rgba(15,23,42,.5); }
+        #boxPartTargetTime .opt-head { margin-bottom: 2px; }
+        .bt-row { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; align-items: center; }
+        .bt-row > b { font-size: 12.5px; font-weight: 800; }
+        .bt-times { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+        .bt-times button { height: 30px; padding: 0; border: 1px solid #DFE7F0; border-radius: 8px; background: #F8FAFC; color: #334155; font: inherit; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; cursor: pointer; transition: border-color .15s, background .15s; }
+        .bt-times button:hover { border-color: #93B8EE; }
+        .bt-times button[aria-checked="true"] { border-color: transparent; background: linear-gradient(120deg, #07805A, #1D5FDB); color: #FFFFFF; }
+        .bt-times button:focus-visible, .btn-part-time-gear:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 2px; }
         /* 접기: 붙여넣기 칸과 변환된 티타임 목록만 크게 (2026-12-21) */
         .input-tools { display: none; gap: 5px; margin-bottom: 5px; }
         body.t82-mobile .input-tools, body.t82-focus .input-tools { display: flex; }
@@ -5726,7 +5741,7 @@
                 <button class="nav-icon-btn" id="btnOpenPopupMode" title="팝업으로 열기 (툴바 아이콘 아래 작은 창)" style="display:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="12" y="6" width="6" height="7" rx="1"></rect></svg></button>
                 <button class="nav-icon-btn" id="btnOpenMagiCalc" title="마지계산기" aria-label="마지계산기" style="display:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="7" x2="16" y2="7"></line><path d="M8 12h.01M12 12h.01M16 12h.01M8 17h.01M12 17h.01M16 17h.01" stroke-width="2.6"></path></svg></button>
                 <button class="nav-icon-btn" id="btnToggleSmartview" title="스마트뷰 켜기/끄기"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><text x="11.2" y="17.4" text-anchor="middle" font-family="Montserrat, Arial Black, Arial, sans-serif" font-size="13.5" font-weight="900" letter-spacing="-0.6">SV</text><path d="M21 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></button>
-                <button class="nav-icon-btn" id="btnOpenDict" title="매핑사전 설정"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                <button class="nav-icon-btn" id="btnOpenDict" title="매핑사전 설정 (관리자 전용)" style="display: none !important;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
             </div>
         </header>
 
@@ -5898,50 +5913,18 @@
                 <label class="part-chk-label active" id="lblPrefPart3" title="3부(오후 16시 이후) 우선 선택">
                     <input type="checkbox" id="chkPrefPart3" checked> 3부
                 </label>
-                <button type="button" class="btn-part-time-gear" id="btnTogglePartTargetTime" title="부제별 맞춤 기준시간 설정 (1부/2부/3부)" style="margin-left: auto; background: none; border: 1px solid #D1D5DB; border-radius: 4px; padding: 1.5px 6px; font-size: 10px; color: #4B5563; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 3px;">
-                    <span>기준시간</span>
-                </button>
+                <button type="button" class="btn-part-time-gear" id="btnTogglePartTargetTime" title="1부·2부·3부에서 먼저 고를 시간" aria-expanded="false" aria-controls="boxPartTargetTime"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>기준시간</span></button>
             </div>
-            <!-- 부제별 맞춤 기준시간 설정 박스 (가장 좁은 화면 기준: 윗줄 제목+버튼, 아랫줄 1·2·3부 3칸 균등) -->
-            <div id="boxPartTargetTime" style="display: none; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 10px; flex-direction: column; gap: 5px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                    <span style="font-weight: 800; color: #1E293B;">기준시간 <span style="font-weight: 600; color: #94A3B8; font-size: 9px;">기본 08:00 · 11:00 · 첫 타임</span></span>
-                    <button type="button" id="btnApplyPartTargetTimes" style="background: #4F46E5; color: white; border: none; border-radius: 4px; padding: 2.5px 8px; font-size: 9.5px; font-weight: 700; cursor: pointer; white-space: nowrap;">즉시 재선택</button>
+            <!-- 부제별 기준시간 (시간 버튼은 popup.js 가 아래 숨은 select 를 보고 만듦) -->
+            <div class="opt-card" id="boxPartTargetTime" style="display: none;">
+                <div class="opt-head">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                    <div><b>기준시간</b><small>이 시간과 가까운 타임부터</small></div>
+                    <button type="button" class="opt-btn main" id="btnApplyPartTargetTimes">다시 고르기</button>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;">
-                    <label style="display: flex; align-items: center; gap: 3px; font-weight: 700; color: #334155; min-width: 0;">
-                        <span style="flex: none;">1부</span>
-                        <select id="selTargetTimePart1" style="flex: 1; min-width: 0; width: 100%; font-size: 10px; padding: 2px 2px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #1E40AF; background: #fff;">
-                            <option value="07:00">07:00</option>
-                            <option value="07:30">07:30</option>
-                            <option value="08:00" selected>08:00</option>
-                            <option value="08:30">08:30</option>
-                            <option value="09:00">09:00</option>
-                        </select>
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 3px; font-weight: 700; color: #334155; min-width: 0;">
-                        <span style="flex: none;">2부</span>
-                        <select id="selTargetTimePart2" style="flex: 1; min-width: 0; width: 100%; font-size: 10px; padding: 2px 2px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #92400E; background: #fff;">
-                            <option value="10:30">10:30</option>
-                            <option value="11:00" selected>11:00</option>
-                            <option value="11:30">11:30</option>
-                            <option value="12:00">12:00</option>
-                            <option value="12:30">12:30</option>
-                            <option value="13:00">13:00</option>
-                        </select>
-                    </label>
-                    <label style="display: flex; align-items: center; gap: 3px; font-weight: 700; color: #334155; min-width: 0;">
-                        <span style="flex: none;">3부</span>
-                        <select id="selTargetTimePart3" style="flex: 1; min-width: 0; width: 100%; font-size: 10px; padding: 2px 2px; border: 1px solid #CBD5E1; border-radius: 4px; font-weight: 700; color: #6B21A8; background: #fff;">
-                            <option value="earliest" selected>첫 타임</option>
-                            <option value="16:30">16:30</option>
-                            <option value="17:00">17:00</option>
-                            <option value="17:30">17:30</option>
-                            <option value="18:00">18:00</option>
-                            <option value="18:30">18:30</option>
-                        </select>
-                    </label>
-                </div>
+                <div class="bt-row"><b>1부</b><div class="bt-times" id="btTimes1" role="radiogroup" aria-label="1부 기준시간"></div><select id="selTargetTimePart1" style="display: none;"><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00" selected>08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option></select></div>
+                <div class="bt-row"><b>2부</b><div class="bt-times" id="btTimes2" role="radiogroup" aria-label="2부 기준시간"></div><select id="selTargetTimePart2" style="display: none;"><option value="10:30">10:30</option><option value="11:00" selected>11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option></select></div>
+                <div class="bt-row"><b>3부</b><div class="bt-times" id="btTimes3" role="radiogroup" aria-label="3부 기준시간"></div><select id="selTargetTimePart3" style="display: none;"><option value="earliest" selected>첫 타임</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option></select></div>
             </div>
             <!-- 예약/조인 알림 문자 실시간 감지 배너 -->
             <div id="soldOutSmartDetectBanner" style="display: none; background: linear-gradient(135deg, #FEF2F2, #FEE2E2); border: 1px solid #FECACA; border-radius: 6px; padding: 4px 8px; margin-bottom: 5px; align-items: center; justify-content: space-between; font-size: 10.5px; color: #991B1B;">
@@ -6149,7 +6132,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.5.0</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.5.1</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6621,7 +6604,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.0 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.1 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>

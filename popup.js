@@ -11650,11 +11650,48 @@ const selP2=document.getElementById('\x73\x65\x6c\x54\x61\x72\x67\x65\x74\x54\x6
 const selP3=document.getElementById('\x73\x65\x6c\x54\x61\x72\x67\x65\x74\x54\x69\x6d\x65\x50\x61\x72\x74\x33');
 const btnApplyTimes=document.getElementById('\x62\x74\x6e\x41\x70\x70\x6c\x79\x50\x61\x72\x74\x54\x61\x72\x67\x65\x74\x54\x69\x6d\x65\x73');
 if(btnToggle&&boxTime){
-btnToggle.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
-const isHidden=boxTime.style.display==='\x6e\x6f\x6e\x65'||!boxTime.style.display;
-boxTime.style.display=isHidden?'\x66\x6c\x65\x78':'\x6e\x6f\x6e\x65';
+const showBox=(open)=>{
+if(open)boxTime.style.top=(btnToggle.parentElement.offsetTop+btnToggle.parentElement.offsetHeight+4)+'\x70\x78';
+boxTime.style.display=open?'\x66\x6c\x65\x78':'\x6e\x6f\x6e\x65';
+btnToggle.setAttribute('\x61\x72\x69\x61-\x65\x78\x70\x61\x6e\x64\x65\x64',open?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65');
+};
+btnToggle.addEventListener('\x63\x6c\x69\x63\x6b',()=>showBox(boxTime.style.display==='\x6e\x6f\x6e\x65'));
+document.addEventListener('\x63\x6c\x69\x63\x6b',(e)=>{
+if(boxTime.style.display!=='\x6e\x6f\x6e\x65'&&!boxTime.contains(e.target)&&!btnToggle.contains(e.target))showBox(false);
+},true);
+document.addEventListener('\x6b\x65\x79\x64\x6f\x77\x6e',(e)=>{
+if(e.key==='\x45\x73\x63\x61\x70\x65'&&boxTime.style.display!=='\x6e\x6f\x6e\x65'){showBox(false);btnToggle.focus();}
 });
+btnApplyTimes?.addEventListener('\x63\x6c\x69\x63\x6b',()=>showBox(false));
 }
+const drawTimes=(sel,n)=>{
+const wrap=document.getElementById('\x62\x74\x54\x69\x6d\x65\x73'+n);
+if(!sel||!wrap)return;
+const btns=Array.from(sel.options).map(o=>{
+const b=document.createElement('\x62\x75\x74\x74\x6f\x6e');
+b.type='\x62\x75\x74\x74\x6f\x6e';
+b.textContent=o.textContent;
+b.setAttribute('\x72\x6f\x6c\x65','\x72\x61\x64\x69\x6f');
+b.addEventListener('\x63\x6c\x69\x63\x6b',()=>pick(o.value));
+wrap.appendChild(b);
+return b;
+});
+const mark=()=>btns.forEach((b,i)=>{
+const on=i===sel.selectedIndex;
+b.setAttribute('\x61\x72\x69\x61-\x63\x68\x65\x63\x6b\x65\x64',on?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65');
+b.tabIndex=on?0:-1;
+});
+const pick=(v)=>{sel.value=v;sel.dispatchEvent(new Event('\x63\x68\x61\x6e\x67\x65'));mark();};
+wrap.addEventListener('\x6b\x65\x79\x64\x6f\x77\x6e',(e)=>{
+const step={'\x41\x72\x72\x6f\x77\x52\x69\x67\x68\x74':1,'\x41\x72\x72\x6f\x77\x44\x6f\x77\x6e':1,'\x41\x72\x72\x6f\x77\x4c\x65\x66\x74':-1,'\x41\x72\x72\x6f\x77\x55\x70':-1}[e.key];
+if(!step)return;
+e.preventDefault();
+const i=(sel.selectedIndex+step+btns.length)%btns.length;
+pick(sel.options[i].value);
+btns[i].focus();
+});
+mark();
+};
 if(selP1){
 const saved1=localStorage.getItem('\x76\x32\x5f\x74\x61\x72\x67\x65\x74\x54\x69\x6d\x65\x50\x61\x72\x74\x31')||'\x30\x38\x3a\x30\x30';
 selP1.value=saved1;
@@ -11676,6 +11713,7 @@ selP3.addEventListener('\x63\x68\x61\x6e\x67\x65',()=>{
 try{localStorage.setItem('\x76\x32\x5f\x74\x61\x72\x67\x65\x74\x54\x69\x6d\x65\x50\x61\x72\x74\x33',selP3.value);}catch(e){}
 });
 }
+[selP1,selP2,selP3].forEach((sel,i)=>drawTimes(sel,i+1));
 if(btnApplyTimes){
 btnApplyTimes.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
 const t1=selP1?selP1.value:'\x30\x38\x3a\x30\x30';
@@ -14181,6 +14219,9 @@ if(rowLabMode)rowLabMode.style.display='\x6e\x6f\x6e\x65';
 if(labPanel)labPanel.style.display='\x6e\x6f\x6e\x65';
 if(chkLabMode)chkLabMode.checked=false;
 _0x104a(isAdmin);
+const btnDictAdmin=document.getElementById('\x62\x74\x6e\x4f\x70\x65\x6e\x44\x69\x63\x74');
+if(btnDictAdmin)btnDictAdmin.style.setProperty('\x64\x69\x73\x70\x6c\x61\x79',isAdmin?'\x69\x6e\x6c\x69\x6e\x65-\x66\x6c\x65\x78':'\x6e\x6f\x6e\x65','\x69\x6d\x70\x6f\x72\x74\x61\x6e\x74');
+if(!isAdmin)document.getElementById('\x64\x69\x63\x74\x4d\x61\x6e\x61\x67\x65\x72\x4d\x6f\x64\x61\x6c')?.style.setProperty('\x64\x69\x73\x70\x6c\x61\x79','\x6e\x6f\x6e\x65');
 const isLabActive=isAdmin&&localStorage.getItem('\x76\x32\x5f\x6c\x61\x62\x4d\x6f\x64\x65\x41\x63\x74\x69\x76\x65')==='\x74\x72\x75\x65';
 _0x104b(isLabActive);
 const cardMobileUpdate=document.getElementById('\x63\x61\x72\x64\x4d\x6f\x62\x69\x6c\x65\x55\x70\x64\x61\x74\x65');
@@ -18062,6 +18103,7 @@ showToast('\u2753 \uc9c0\uc5ed\x2f\ubcc0\ud658\uba85 \ubbf8\uc785\ub825 \ud56d\u
 });
 if(btnOpenDict&&dictModal){
 btnOpenDict.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
+if(!_0x1044())return;
 dictSnapshot=JSON.parse(JSON.stringify(dictionary));
 const isLab=localStorage.getItem('\x76\x32\x5f\x6c\x61\x62\x4d\x6f\x64\x65\x41\x63\x74\x69\x76\x65')==='\x74\x72\x75\x65';
 _0x104b(isLab);
