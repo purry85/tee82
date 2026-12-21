@@ -1,9 +1,9 @@
 {
-    "version":  "5.4.4",
-    "releaseDate":  "2026-12-19",
-    "title":  "5.4.4",
+    "version":  "5.4.5",
+    "releaseDate":  "2026-12-21",
+    "title":  "5.4.5",
     "releaseNotes":  [
-                         "- 올데이 최저가 수정"
+                         "- icon fix"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
