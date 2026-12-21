@@ -2646,13 +2646,23 @@ return null;
 function isTimeInPart(timeMins,parts){
 if(!parts)return true;
 if(!parts.hasPart1&&!parts.hasPart2&&!parts.hasPart3)return true;
-if(timeMins<660){
+if(timeMins<600){
 return Boolean(parts.hasPart1);
 }else if(timeMins<960){
 return Boolean(parts.hasPart2);
 }else{
 return Boolean(parts.hasPart3);
 }
+}
+function __t82NoticeRuleHitsTime(rule,mins){
+let s=rule.startMins,e=rule.endMins;
+const whole=String(rule.timeText||'').match(/^\s*([12])부(?:\s*(?:전체|잔여|전타임))?\s*$/);
+if(whole&&whole[1]==='\x31')e=599;
+if(whole&&whole[1]==='\x32')s=600;
+if(mins<s||mins>e)return false;
+if(!rule.parts||isTimeInPart(mins,rule.parts))return true;
+const isAllDay=!(s>0)&&!(e<1439);
+return!whole&&!isAllDay&&mins>=600&&mins<660&&Boolean(rule.parts.hasPart1);
 }
 const NOTICE_COURSE_SHORT_MAP={
 '\ud074\uc544':'\ud074\ub7fd\x37\x32',
@@ -3042,8 +3052,8 @@ return cleanNotice===cleanRow;
 function resolvePartsForTime(startMins,endMins,fallbackParts=null){
 const sM=startMins!==undefined?startMins:0;
 const eM=endMins!==undefined?endMins:sM;
-const p1=sM<660;
-const p2=(sM<960&&eM>=660);
+const p1=sM<600;
+const p2=(sM<960&&eM>=600);
 const p3=eM>=960;
 if(fallbackParts&&(fallbackParts.hasPart1||fallbackParts.hasPart2||fallbackParts.hasPart3)){
 const isCompatible=(p1&&fallbackParts.hasPart1)||(p2&&fallbackParts.hasPart2)||(p3&&fallbackParts.hasPart3);
@@ -3705,7 +3715,7 @@ price:linePrice,
 slashBackPrice:null,
 caddyType:lineCaddyType||null,
 parts:autoParts,
-isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&pt.tMins<660)),
+isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&pt.tMins<600)),
 rawLine:`${timeDesc} ${linePrice}\ub9cc`,
 ...(ptSubCourse?{subCourse:ptSubCourse.key,subCourseLabel:ptSubCourse.label}:{})
 });
@@ -3748,7 +3758,7 @@ price:priceVal,
 slashBackPrice:slashBackVal,
 caddyType:lineCaddyType||null,
 parts:autoParts,
-isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&sMins<660)),
+isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&sMins<600)),
 rawLine:line
 });
 continue;
@@ -3781,7 +3791,7 @@ price:priceVal,
 slashBackPrice:slashBackVal,
 caddyType:lineCaddyType||null,
 parts:autoParts,
-isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&h<11)),
+isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&h<10)),
 rawLine:`${h}\uc2dc\ub300: ${priceVal}\ub9cc`
 });
 });
@@ -3836,7 +3846,7 @@ price:priceVal,
 slashBackPrice:slashBackVal,
 caddyType:lineCaddyType||null,
 parts:autoParts,
-isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&tMins<660)),
+isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&tMins<600)),
 rawLine:line
 });
 continue;
@@ -3863,7 +3873,7 @@ price:priceVal,
 slashBackPrice:slashBackVal,
 caddyType:lineCaddyType||null,
 parts:autoParts,
-isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&tMins<660)),
+isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&tMins<600)),
 rawLine:line
 });
 continue;
@@ -3890,7 +3900,7 @@ price:priceVal,
 slashBackPrice:slashBackVal,
 caddyType:lineCaddyType||null,
 parts:autoParts,
-isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&tMins<660)),
+isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&tMins<600)),
 rawLine:line
 });
 continue;
@@ -4070,7 +4080,7 @@ price:priceVal,
 slashBackPrice:slashBackVal,
 caddyType:lineCaddyType||null,
 parts:autoParts,
-isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&tMins<660)),
+isMeal:Boolean(pendingIsMeal||isMealInLine||(blockHasMeal&&tMins<600)),
 rawLine:line
 });
 continue;
@@ -5608,8 +5618,8 @@ const parsed=parseTimeInputToMinutes(rawT);
 rule.startMins=parsed.startMins;
 rule.endMins=parsed.endMins;
 if(!parsed.isAll){
-const hasP1=parsed.startMins<660;
-const hasP2=parsed.startMins<960&&parsed.endMins>=660;
+const hasP1=parsed.startMins<600;
+const hasP2=parsed.startMins<960&&parsed.endMins>=600;
 const hasP3=parsed.endMins>=960;
 rule.parts={
 hasPart1:hasP1,
@@ -6336,13 +6346,11 @@ if(!isDateInRange(rowDate,rule.dateRange))return false;
 if(!isDateMatch(rule.date,rowDate))return false;
 }
 if(rule.type==='\x74\x61\x72\x67\x65\x74'){
-if(rowTimeMins<rule.startMins||rowTimeMins>rule.endMins)return false;
-if(rule.parts&&!isTimeInPart(rowTimeMins,rule.parts))return false;
+if(!__t82NoticeRuleHitsTime(rule,rowTimeMins))return false;
 }else if(rule.type==='\x64\x69\x73\x63\x6f\x75\x6e\x74'){
 if(!isTimeInPart(rowTimeMins,rule.parts))return false;
 }else if(rule.type==='\x6d\x65\x61\x6c'){
-if(rowTimeMins<rule.startMins||rowTimeMins>rule.endMins)return false;
-if(rule.parts&&!isTimeInPart(rowTimeMins,rule.parts))return false;
+if(!__t82NoticeRuleHitsTime(rule,rowTimeMins))return false;
 }
 if(rule.caddyType==='\x6e\x6f\x63\x61\x64\x64\x79'){
 if(!isNoCaddyTr(tr))return false;
@@ -10732,7 +10740,7 @@ return false;
 }
 function getTrPart(tr){
 const mins=getTrMinutes(tr);
-if(mins<660)return 1;
+if(mins<600)return 1;
 if(mins<960)return 2;
 return 3;
 }
@@ -15885,8 +15893,8 @@ const parsedT=parseTimeInputToMinutes(timeVal);
 if(!parsedT.isAll){
 const sM=parsedT.startMins;
 const eM=parsedT.endMins;
-const hasP1=(sM<660);
-const hasP2=(sM<960&&eM>=660);
+const hasP1=(sM<600);
+const hasP2=(sM<960&&eM>=600);
 const hasP3=(eM>=960);
 if(chkManualNoticePart1)chkManualNoticePart1.checked=hasP1;
 if(chkManualNoticePart2)chkManualNoticePart2.checked=hasP2;
