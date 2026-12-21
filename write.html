@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <title>오토매티 - 크게 쓰기</title>
+    <link rel="icon" href="icon48.png">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body { display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #F1F5F9; color: #0F172A; font-family: 'Pretendard', -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        textarea { flex: 1 1 auto; min-height: 80px; width: 100%; padding: 14px; border: 1.5px solid #CBD5E1; border-radius: 12px; font: inherit; font-size: 17px; line-height: 1.5; resize: none; outline: none; background: #fff; }
+        textarea:focus { border-color: #2F7CF6; }
+        div { display: flex; gap: 8px; flex: none; }
+        button { flex: 1; height: 48px; border-radius: 10px; border: 1px solid #CBD5E1; background: #fff; color: #334155; font: inherit; font-size: 16px; font-weight: 700; }
+        #done { flex: 2; border: 0; color: #fff; background: linear-gradient(90deg, #0B9468, #0B84C4, #2F6FE8); }
+    </style>
+</head>
+<body>
+    <textarea id="box" placeholder="여기에 티타임을 붙여넣거나 쓰세요"></textarea>
+    <div><button type="button" id="clear">비우기</button><button type="button" id="done">완료</button></div>
+    <script src="write.js"></script>
+</body>
+</html>

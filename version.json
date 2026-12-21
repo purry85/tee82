@@ -1,9 +1,9 @@
 {
-    "version":  "5.4.7",
+    "version":  "5.4.8",
     "releaseDate":  "2026-12-21",
-    "title":  "5.4.7",
+    "title":  "5.4.8",
     "releaseNotes":  [
-                         "- icon fix"
+                         "- 모바일 수정"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

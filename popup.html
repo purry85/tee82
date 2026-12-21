@@ -4771,12 +4771,6 @@
             font-family: inherit; font-size: 10.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
         }
         .btn-hero-fold:hover { background: #F1F5F9; }
-        .hero-card.hero-folded .btn-hero-fold { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
-        .hero-card.hero-folded .platform-grid,
-        .hero-card.hero-folded .multi-platform-banner,
-        .hero-card.hero-folded .notice-bar,
-        .hero-card.hero-folded .reset-inputs-row,
-        .hero-card.hero-folded .reset-btns-row { display: none !important; }
 
         /* 상단 헤더 */
         .btn-header-notice-group { border-color: #E2E8F0; border-radius: 6px; }
@@ -5511,15 +5505,29 @@
     
         /* 공지적용 · 특정구장 가격변경: 상단바에서 원클릭 줄 아래로 옮김 */
         .top-nav .nav-actions { margin-left: auto; }
-        /* 요금제 배지 (로고 옆): BASIC / PRO */
-        .plan-badge { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; margin-left: 5px; border-radius: 999px;
-            font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; line-height: 1; white-space: nowrap; user-select: none; flex: 0 0 auto; }
+        /* 접기: 붙여넣기 칸과 변환된 티타임 목록만 크게 (2026-12-21) */
+        .input-tools { display: none; gap: 5px; margin-bottom: 5px; }
+        body.t82-mobile .input-tools, body.t82-focus .input-tools { display: flex; }
+        .input-tools button { flex: 1 1 0; min-width: 0; height: 32px; padding: 0 4px; border: 1px solid #CBD5E1; border-radius: 7px; background: #FFFFFF; color: #334155;
+            font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .input-tools #btnInputPaste { border-color: #2F7CF6; color: #1D4ED8; background: #EFF6FF; }
+        .input-tools #btnFocusUnfold { display: none; }
+        body.t82-focus .input-tools #btnFocusUnfold { display: block; }
+        body.t82-focus :is(.top-nav, #topUpdateBanner, .hero-card, #stripResumeNotice, #partSelectStrip, #boxPartTargetTime, .tab-segmented-control, .sort-control-bar, .action-list-wrapper, .footer-copyright) { display: none !important; }
+        body.t82-focus .hero-card:has(#resetTimerStatusBanner[style*="display: flex"]) { display: block !important; }
+        body.t82-focus .hero-card .hero-head, body.t82-focus .hero-card :is(.platform-grid, .multi-platform-banner, .notice-bar, .reset-inputs-row, .reset-btns-row) { display: none !important; }
+        body.t82-focus .app-wrapper { gap: 6px; }
+        body.t82-focus .input-card { display: flex; flex-direction: column; flex: 0 0 40%; min-height: 176px; padding: 7px; }
+        body.t82-focus:has(#cardList .empty-state) .input-card { flex-basis: 62%; }
+        body.t82-focus .input-card textarea#inputText { flex: 1 1 auto; height: auto !important; min-height: 70px; max-height: none; margin-bottom: 6px; font-size: 14.5px; line-height: 1.5; padding: 8px 10px; resize: none; }
+        body.t82-focus .btn-macro-action { height: 38px; font-size: 13.5px; }
+        body.t82-focus #tabCards { flex: 1 1 0; }
+        body.t82-focus .card-list-wrapper { zoom: 1.18; }
+        /* 요금제 아이콘 (로고 옆). 그림은 popup.js 의 __t82PlanBadgeSvg */
+        .plan-badge { display: inline-flex; align-items: center; margin-left: 6px; user-select: none; flex: 0 0 auto; }
         .plan-badge[hidden] { display: none !important; }
-        .plan-badge.basic { color: #475569; background: #F1F5F9; border: 1px solid #CBD5E1; }
-        .plan-badge.pro { color: #FFFFFF; background: linear-gradient(135deg, #10B981, #3B82F6); border: 1px solid transparent; box-shadow: 0 1px 3px rgba(59,130,246,0.35); }
-        .plan-badge.professional { color: #FFFFFF; background: linear-gradient(135deg, #10B981, #3B82F6); border: 1px solid transparent; box-shadow: 0 1px 3px rgba(59,130,246,0.35); }
-        .plan-badge.kids { gap: 3px; padding: 0 6px 0 2px; color: #FFFFFF; background: #F59E0B; border: 1px solid transparent; box-shadow: 0 1px 3px rgba(245,158,11,0.35); }
-        .plan-badge.kids .kids-chick { flex: 0 0 auto; display: block; }
+        .plan-badge-svg { display: block; height: 18px; width: auto; position: relative; top: -1.2px; } /* 로고 그림은 T 끝이 아래로 내려와 글자가 위쪽에 있음 → 글자 가운데끼리 맞춤 */
+        @media (max-width: 440px) { .plan-badge { margin-left: 5px; } .plan-badge-svg { height: 16px; top: -1px; } }
         .notice-bar { display: flex; gap: 6px; margin: 5px 0 0; width: 100%; box-sizing: border-box; align-self: stretch; }
         .notice-bar .header-notice-wrapper { display: flex; width: 100%; gap: 6px; margin: 0; }
         .notice-bar .btn-header-notice-group { flex: 1 1 0; justify-content: center; min-width: 0; padding: 1px 0; border-radius: 8px; }
@@ -5681,7 +5689,7 @@
                 <div class="hero-status-title" id="heroStatusText">
                     대기 중: <span class="count-num" id="heroSelectedCount">0</span>개
                 </div>
-                <button type="button" class="btn-hero-fold" id="btnToggleHeroMenu" aria-expanded="true" title="자동등록 · 공지 · 리셋 버튼 접기/펴기">▴ 접기</button>
+                <button type="button" class="btn-hero-fold" id="btnToggleHeroMenu" aria-expanded="true" title="접으면 붙여넣기 칸과 티타임 목록만 크게 보입니다">▴ 접기</button>
             </div>
             <div class="hero-sub-text" id="heroTotalCountText" style="display: none;"></div>
             
@@ -5797,6 +5805,12 @@
 
         <!-- 3. 빠른 텍스트 입력 카드 -->
         <section class="input-card">
+            <div class="input-tools">
+                <button type="button" id="btnInputPaste" title="복사한 글을 입력칸에 넣습니다 (있던 글은 바뀝니다)">붙여넣기</button>
+                <button type="button" id="btnInputBig" title="새 탭에서 크게 쓰기">크게 쓰기</button>
+                <button type="button" id="btnInputClear" title="입력칸 비우기 (티타임 목록은 그대로)">비우기</button>
+                <button type="button" id="btnFocusUnfold" title="숨긴 버튼 다시 보기">▾ 펴기</button>
+            </div>
             <div id="stripResumeNotice" class="resume-notice-strip">
                 <span class="resume-notice-text"><b>대기 중인 체크 타임 <span id="spanResumeCheckedCount">0</span>건</b> 유지 중 (새 타임 추가 시 미체크 삭제 &amp; 상단 우선 배치)</span>
                 <button type="button" class="btn-resume-clear-inline" id="btnResumeClearInline" title="기존 대기 타임을 모두 비우고 새로 시작">비우기</button>
@@ -6119,7 +6133,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.4.7</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.4.8</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6591,7 +6605,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.4.7 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.4.8 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>

@@ -33,17 +33,19 @@ h1,h2,h3{letter-spacing:-.03em;text-wrap:balance}
 .nav.scrolled .on-dark{opacity:0}.nav.scrolled .on-light{opacity:1}
 .nav.scrolled .nav-cta{border-color:var(--ink)}
 
-/* 첫 화면: 골프장 풍경 (1부 새벽 / 2부 낮 / 3부 야간) */
+/* 첫 화면: 골프장 풍경 (접속 시각에 따라 1 해 뜰 무렵 / 2 낮 / 4 해 질 무렵 / 3 밤) */
 .hero{position:relative;min-height:max(680px,100svh);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#13283C;
  --far:#8C7F98;--mid:#55637C;--near:#2C4A4F;--tree:#16323A;--fair:#3F7A56;--fair2:#4C8A60;--green-c:#7DB87B;--fg:#0C2622;--sand:#E3C7A0}
 .hero[data-part="2"]{--far:#8FB6CF;--mid:#5F94A8;--near:#3C7D66;--tree:#1F5644;--fair:#58A552;--fair2:#68B45C;--green-c:#93D07C;--fg:#143F2B;--sand:#F3E3BF}
 .hero[data-part="3"]{--far:#1B2F52;--mid:#152642;--near:#10283A;--tree:#081A26;--fair:#1F6B4C;--fair2:#287A57;--green-c:#5CC78A;--fg:#04121A;--sand:#B9B59B}
+.hero[data-part="4"]{--far:#7A5B7E;--mid:#513F66;--near:#2F3550;--tree:#14243A;--fair:#3B6A4C;--fair2:#4A7B55;--green-c:#8DB06E;--fg:#0B1D22;--sand:#DDB38C}
 .scene,.scene .sky,.scene svg.land{position:absolute;inset:0;width:100%;height:100%}
 .scene .sky{opacity:0;transition:opacity 1.1s}
 .sky.s1{background:linear-gradient(180deg,#1C3557 0%,#5E6488 30%,#D98F78 54%,#FFCF9A 68%)}
 .sky.s2{background:linear-gradient(180deg,#2F7FC4 0%,#74B5E3 38%,#D8EEF7 68%)}
 .sky.s3{background:linear-gradient(180deg,#040A1A 0%,#0B1B3A 42%,#1D3D66 70%)}
-.hero[data-part="1"] .s1,.hero[data-part="2"] .s2,.hero[data-part="3"] .s3{opacity:1}
+.sky.s4{background:linear-gradient(180deg,#2A2550 0%,#7A4470 30%,#E0705A 53%,#FFB066 68%)}
+.hero[data-part="4"] .s4,.hero[data-part="1"] .s1,.hero[data-part="2"] .s2,.hero[data-part="3"] .s3{opacity:1}
 .land path,.land ellipse,.land circle,.land rect{transition:fill 1.1s}
 .layer{will-change:transform}
 .f-far{fill:var(--far)}.f-mid{fill:var(--mid)}.f-near{fill:var(--near)}.f-tree{fill:var(--tree)}.f-fair{fill:var(--fair)}.f-fair2{fill:var(--fair2)}.f-green{fill:var(--green-c)}.f-sand{fill:var(--sand)}
@@ -51,6 +53,7 @@ h1,h2,h3{letter-spacing:-.03em;text-wrap:balance}
 .hero[data-part="1"] .orb{transform:translate(1130px,480px)}
 .hero[data-part="2"] .orb{transform:translate(1210px,190px);fill:#fff}
 .hero[data-part="3"] .orb{transform:translate(1190px,190px) scale(.62);fill:#E8EEFB}
+.hero[data-part="4"] .orb{transform:translate(1130px,452px);fill:#FFD08A}
 .only1,.only3{opacity:0;transition:opacity 1.1s}
 .hero[data-part="1"] .only1,.hero[data-part="3"] .only3{opacity:1}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,20,30,.72) 0%,rgba(6,20,30,.42) 38%,rgba(6,20,30,0) 66%),linear-gradient(180deg,rgba(6,20,30,.45) 0%,rgba(6,20,30,0) 20%)}
@@ -68,10 +71,6 @@ h1,h2,h3{letter-spacing:-.03em;text-wrap:balance}
 .link-sub{font-weight:700;font-size:16px;border-bottom:1.5px solid rgba(255,255,255,.6);padding-bottom:2px}
 .link-sub:hover{border-color:#fff}
 .meta{margin-top:20px;font-size:14px;color:rgba(255,255,255,.78)}
-.parts{display:inline-flex;gap:4px;padding:5px;margin-bottom:30px;border-radius:999px;background:rgba(8,24,36,.5);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
-.parts button{font:inherit;font-size:14.5px;font-weight:700;color:#fff;background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
-.parts button span{font-weight:500;opacity:.8;margin-left:5px;font-variant-numeric:tabular-nums}
-.parts button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 
 /* 섹션 공통 */
 section.block{padding:120px 0}
@@ -332,8 +331,6 @@ footer nav a:hover{color:#fff}
  .shade{background:linear-gradient(180deg,rgba(6,20,30,.74) 0%,rgba(6,20,30,.5) 52%,rgba(6,20,30,0) 82%)}
  .ball{height:240px;right:-26px}
  .hero h1{font-size:clamp(29px,8.6vw,52px)}
- .parts{margin-bottom:24px}
- .parts button{padding:8px 13px}
  .sec-desc{font-size:16.5px;margin-bottom:34px}
  .multi .wrap,.sv-extra{grid-template-columns:minmax(0,1fr);gap:44px}
  .app{justify-self:center;max-width:360px}
@@ -509,9 +506,24 @@ footer nav a:hover{color:#fff}
     </header>
 
     <main>
-        <section class="hero" id="top" data-part="1">
+        <section class="hero" id="top" data-part="2">
+            <script>
+                // 접속한 시각의 하늘: 1 해 뜰 무렵, 2 낮, 4 해 질 무렵, 3 밤. 해 뜨고 지는 시각은 계절에 맞춰 계산 (서울 기준 어림)
+                (() => {
+                    const hero = document.getElementById('top');
+                    const paint = () => {
+                        const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+                        const day = (d - new Date(d.getFullYear(), 0, 1)) / 864e5;
+                        const half = 6.08 + 1.3 * Math.cos((day - 172) * 2 * Math.PI / 365), rise = 12.55 - half, set = 12.55 + half;
+                        const p = h < rise - 0.8 || h >= set + 0.6 ? 3 : h < rise + 1.5 ? 1 : h < set - 1 ? 2 : 4;
+                        if (hero.dataset.part !== String(p)) hero.dataset.part = p;
+                    };
+                    paint();
+                    setInterval(paint, 60000);
+                })();
+            </script>
             <div class="scene">
-                <div class="sky s1"></div><div class="sky s2"></div><div class="sky s3"></div>
+                <div class="sky s1"></div><div class="sky s2"></div><div class="sky s3"></div><div class="sky s4"></div>
                 <svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
 <radialGradient id="halo"><stop offset="0" stop-color="#FFF3DC" stop-opacity=".85"/><stop offset=".35" stop-color="#FFE0B0" stop-opacity=".3"/><stop offset="1" stop-color="#FFE0B0" stop-opacity="0"/></radialGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#FFF7DC" stop-opacity=".9"/><stop offset="1" stop-color="#FFF7DC" stop-opacity="0"/></radialGradient>
@@ -534,11 +546,6 @@ footer nav a:hover{color:#fff}
 <path class="fg" d="M-90 512 C60 462 340 462 490 512 V530 H-90Z M55 498Q58 476 61 466Q61 478 62 498ZM34 502Q37 476 26 462Q40 479 41 502ZM35 502Q38 479 44 468Q41 481 42 502ZM-4 510Q-1 489 -6 480Q2 491 3 510ZM163 488Q166 457 158 438Q169 461 170 488ZM108 492Q111 461 97 442Q114 465 115 492ZM73 496Q76 465 84 447Q79 469 80 496ZM-22 514Q-19 483 -33 463Q-16 487 -15 514ZM402 511Q405 479 405 460Q408 483 409 511ZM298 493Q301 466 312 451Q304 469 305 493ZM314 495Q317 460 315 437Q320 464 321 495ZM76 495Q79 456 69 428Q82 461 83 495ZM76 495Q79 457 86 431Q82 462 83 495ZM130 490Q133 454 130 430Q136 458 137 490ZM401 511Q404 481 411 464Q407 485 408 511ZM64 497Q67 467 55 450Q70 471 71 497ZM414 514Q417 484 409 467Q420 488 421 514ZM340 499Q343 464 356 442Q346 469 347 499ZM97 493Q100 452 113 423Q103 458 104 493ZM362 502Q365 463 352 435Q368 468 369 502ZM391 508Q394 480 384 463Q397 483 398 508ZM396 509Q399 481 399 465Q402 485 403 509ZM3 508Q6 486 -6 475Q9 488 10 508ZM157 488Q160 452 159 428Q163 457 164 488ZM264 490Q267 455 266 433Q270 460 271 490ZM228 488Q231 461 241 446Q234 464 235 488ZM111 491Q114 470 116 461Q117 472 118 491ZM-22 514Q-19 490 -22 477Q-16 492 -15 514ZM362 502Q365 481 365 471Q368 483 369 502ZM189 487Q192 456 190 438Q195 460 196 487ZM293 492Q296 458 285 436Q299 463 300 492ZM223 487Q226 451 226 426Q229 456 230 487ZM8 507Q11 482 4 468Q14 484 15 507ZM84 494Q87 470 83 458Q90 473 91 494ZM163 488Q166 464 173 452Q169 466 170 488ZM25 504Q28 466 18 440Q31 471 32 504ZM398 510Q401 474 408 450Q404 479 405 510ZM6 508Q9 481 2 465Q12 484 13 508ZM98 493Q101 460 110 440Q104 464 105 493ZM325 496Q328 459 337 433Q331 464 332 496ZM248 488Q251 464 252 451Q254 466 255 488ZM14 506Q17 467 12 439Q20 472 21 506ZM311 494Q314 466 319 450Q317 469 318 494ZM64 497Q67 463 64 440Q70 467 71 497ZM340 499Q343 464 346 441Q346 468 347 499ZM-12 512Q-9 482 -21 464Q-6 485 -5 512ZM353 501Q356 463 349 438Q359 468 360 501ZM374 505Q377 469 385 446Q380 474 381 505ZM291 492Q294 471 302 461Q297 473 298 492ZM98 493Q101 460 109 440Q104 464 105 493ZM172 487Q175 463 180 450Q178 465 179 487ZM92 493Q95 454 87 427Q98 459 99 493ZM401 511Q404 485 412 471Q407 487 408 511ZM222 487Q225 447 224 418Q228 452 229 487ZM409 512Q412 487 414 473Q415 489 416 512ZM71 496Q74 464 68 445Q77 468 78 496ZM241 488Q244 454 255 433Q247 459 248 488ZM116 491Q119 456 123 433Q122 461 123 491ZM35 502Q38 472 52 455Q41 476 42 502ZM153 488Q156 448 160 420Q159 454 160 488ZM312 495Q315 461 312 439Q318 465 319 495ZM28 503Q31 464 20 437Q34 470 35 503ZM272 490Q275 460 273 441Q278 463 279 490ZM386 507Q389 467 385 439Q392 473 393 507ZM353 501Q356 464 345 439Q359 469 360 501ZM211 487Q214 464 213 452Q217 466 218 487ZM233 488Q236 454 234 432Q239 458 240 488ZM184 487Q187 455 194 434Q190 459 191 487ZM237 488Q240 450 235 425Q243 456 244 488ZM207 487Q210 464 216 454Q213 467 214 487ZM298 493Q301 464 292 448Q304 468 305 493ZM94 493Q97 462 109 444Q100 466 101 493ZM219 487Q222 463 218 450Q225 465 226 487ZM321 496Q324 460 317 436Q327 465 328 496ZM50 499Q53 475 40 463Q56 478 57 499ZM204 487Q207 465 216 455Q210 467 211 487ZM168 487Q171 462 164 449Q174 465 175 487ZM137 489Q140 460 139 444Q143 464 144 489ZM290 492Q293 456 285 433Q296 461 297 492ZM330 497Q333 476 327 466Q336 477 337 497ZM140 489Q143 449 157 420Q146 454 147 489ZM-20 514Q-17 478 -28 453Q-14 482 -13 514ZM51 499Q54 476 47 464Q57 478 58 499ZM102 492Q105 468 115 456Q108 470 109 492ZM406 512Q409 487 405 474Q412 489 413 512ZM201 487Q204 465 211 456Q207 467 208 487ZM406 512Q409 482 412 465Q412 486 413 512ZM206 487Q209 447 203 418Q212 452 213 487ZM180 487Q183 460 182 444Q186 463 187 487ZM34 502Q37 472 40 455Q40 476 41 502ZM253 489Q256 451 243 424Q259 456 260 489ZM86 494Q89 470 93 459Q92 473 93 494ZM415 514Q418 478 410 454Q421 483 422 514ZM134 489Q137 453 150 429Q140 458 141 489ZM129 490Q132 452 134 427Q135 457 136 490ZM195 487Q198 465 209 455Q201 467 202 487ZM208 487Q211 466 205 456Q214 467 215 487ZM42 501Q45 475 41 461Q48 478 49 501ZM343 499Q346 477 340 467Q349 479 350 499ZM80 495Q83 464 88 445Q86 468 87 495ZM239 488Q242 455 247 435Q245 460 246 488ZM354 501Q357 469 370 448Q360 473 361 501ZM342 499Q345 461 349 436Q348 466 349 499ZM82 495Q85 460 75 437Q88 464 89 495ZM395 509Q398 480 405 463Q401 483 402 509ZM236 488Q239 465 234 455Q242 468 243 488ZM178 487Q181 447 168 419Q184 453 185 487ZM58 498Q61 458 58 431Q64 464 65 498ZM161 488Q164 462 156 449Q167 465 168 488ZM124 490Q127 466 128 453Q130 468 131 490ZM98 493Q101 456 113 432Q104 461 105 493ZM-9 511Q-6 472 -10 445Q-3 478 -2 511ZM128 490Q131 450 141 423Q134 456 135 490ZM358 502Q361 477 349 465Q364 480 365 502ZM379 506Q382 473 394 451Q385 477 386 506ZM171 487Q174 462 161 449Q177 465 178 487ZM376 505Q379 467 386 441Q382 472 383 505ZM296 493Q299 467 312 454Q302 470 303 493ZM139 489Q142 450 140 424Q145 456 146 489ZM220 487Q223 463 222 450Q226 465 227 487Z"/></svg>
             </div>
             <div class="wrap">
-                <div class="parts" role="group" aria-label="티타임 시간대별 풍경 보기">
-                    <button type="button" data-p="1" aria-pressed="true">1부<span>06:47</span></button>
-                    <button type="button" data-p="2" aria-pressed="false">2부<span>12:39</span></button>
-                    <button type="button" data-p="3" aria-pressed="false">3부<span>18:04</span></button>
-                </div>
                 <p class="who">골프 부킹매니저를 위한 자동등록 프로그램</p>
                 <h1><span>티타임은 붙여넣기만,</span> <span>등록은 오토매티가.</span></h1>
                 <p class="lead">티타임을 붙여넣으면 주요 부킹 플랫폼에 자동으로 등록하고, 가격이나 시간이 바뀐 타임만 골라 다시 수정합니다.</p>
@@ -549,7 +556,7 @@ footer nav a:hover{color:#fff}
                     </a>
                     <a href="GolfTee82_배포용_암호화.zip" download="GolfTee82_배포용_암호화.zip" class="link-sub">모바일(Lemur)용 받기</a>
                 </div>
-                <div class="meta">Ver 5.4.4 · Windows 10/11 · Chrome, Edge 지원</div>
+                <div class="meta">Ver 5.4.7 · Windows 10/11 · Chrome, Edge 지원</div>
             </div>
         </section>
 
@@ -884,16 +891,8 @@ footer nav a:hover{color:#fff}
             }, { threshold: 0.35 }).observe(document.getElementById('plats'));
         }
 
-        // 첫 화면 풍경: 지금 시각에 맞는 1부/2부/3부로 시작, 버튼으로 전환
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const hero = document.getElementById('top');
-        const setPart = p => {
-            hero.dataset.part = p;
-            hero.querySelectorAll('.parts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === String(p))));
-        };
-        hero.querySelectorAll('.parts button').forEach(b => b.addEventListener('click', () => setPart(b.dataset.p)));
-        const hr = new Date().getHours();
-        setPart(hr >= 5 && hr < 11 ? 1 : hr >= 11 && hr < 17 ? 2 : 3);
 
         // 풍경을 겹겹이 다르게 움직여 깊이감을 줌
         if (!calm) {
