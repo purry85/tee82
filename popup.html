@@ -5523,6 +5523,22 @@
         body.t82-focus .btn-macro-action { height: 38px; font-size: 13.5px; }
         body.t82-focus #tabCards { flex: 1 1 0; }
         body.t82-focus .card-list-wrapper { zoom: 1.18; }
+        /* 휴대폰: 오토매티 창 안에서 올라오는 키패드 (2026-12-21) */
+        #t82Keypad { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; padding: 5px 3px 6px; background: #D7DEE8; box-shadow: 0 -2px 10px rgba(15,23,42,.18);
+            user-select: none; -webkit-user-select: none; touch-action: none; }
+        #t82Keypad > div { display: flex; justify-content: center; gap: 3px; padding: 2px 0; }
+        #t82Keypad button { flex: 1 1 0; min-width: 0; max-width: 60px; height: 36px; padding: 0; border: 0; border-radius: 6px; background: #FFFFFF; color: #0F172A;
+            font: inherit; font-size: 17px; font-weight: 500; line-height: 1; box-shadow: 0 1px 1px rgba(15,23,42,.28); touch-action: none; -webkit-tap-highlight-color: transparent; }
+        #t82Keypad button:active { background: #BFD7FF; }
+        #t82Keypad button.fn { flex-grow: 1.35; max-width: 80px; background: #B4BFCE; font-size: 12px; font-weight: 700; white-space: nowrap; }
+        #t82Keypad button.fn[data-k="shift"], #t82Keypad button.fn[data-k="back"] { font-size: 17px; }
+        #t82Keypad button.wide { flex-grow: 3.2; max-width: 240px; background: #FFFFFF; }
+        #t82Keypad button.on { background: #2F7CF6; color: #FFFFFF; }
+        #t82Keypad button.go { background: #0B84C4; color: #FFFFFF; }
+        body.t82-own-keypad :is(#btnToggleAuthVkb, #authVirtualKeypad) { display: none !important; }
+        .t82-lifted > * { max-height: 100% !important; overflow-y: auto !important; }
+        body.t82-kp .app-wrapper { height: calc(100% - var(--kp-h, 0px)) !important; }
+
         /* 요금제 아이콘 (로고 옆). 그림은 popup.js 의 __t82PlanBadgeSvg */
         .plan-badge { display: inline-flex; align-items: center; margin-left: 6px; user-select: none; flex: 0 0 auto; }
         .plan-badge[hidden] { display: none !important; }
@@ -6133,7 +6149,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.4.8</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.4.9</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6605,7 +6621,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.4.8 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.4.9 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
