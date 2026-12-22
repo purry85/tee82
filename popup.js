@@ -7272,6 +7272,7 @@ __t82KakaoReportBusy=false;
 }
 let __t82KakaoSearchBusy=false;
 let __t82KakaoAutoSig=null;
+const __t82KakaoSessionFailed=new Set();
 async function _0x100d(opts){
 const auto=!!(opts&&opts['\x61\x75\x74\x6f']);
 if(auto&&__t82KakaoSearchBusy)return 0;
@@ -7370,6 +7371,7 @@ const pending=ordered.filter(item=>{
 const rawText=(item.text||'').trim();
 if(!rawText||rawText.length<5)return false;
 if(appliedKeys.has(keyOf(item)))return false;
+if(auto&&__t82KakaoSessionFailed.has(keyOf(item)))return false;
 const t=timeOf(item);
 return!t||t>=cutoff;
 });
@@ -7395,6 +7397,7 @@ __t82NoticeBatch=true;
 try{applyNoticeFromText(rawText,true,item.collected_at,true);parsed=__t82LastNoticeRegistered;}catch(e){parsed=0;}finally{__t82NoticeBatch=false;}
 }
 if(st==='\x6e\x6f\x6e\x65'||st==='\x65\x72\x72\x6f\x72'||(st==='\x6f\x6b'&&!(parsed>0))){
+__t82KakaoSessionFailed.add(keyOf(item));
 if(!failedKeys.has(keyOf(item))){
 failedKeys.add(keyOf(item));
 failedNotices.push({'\x74\x65\x78\x74':rawText,'\x61\x74':item.collected_at||'','\x72\x65\x61\x73\x6f\x6e':st==='\x65\x72\x72\x6f\x72'?'\ubcc0\ud658 \uc911 \uc624\ub958':'\uad6c\uc7a5\u00b7\ub0a0\uc9dc\u00b7\uc2dc\uac04\u00b7\uae08\uc561\uc744 \ucc3e\uc9c0 \ubabb\ud568'});
@@ -11727,6 +11730,18 @@ const cleanGolf=(golfStr||'').replace(/\s+/g,'').replace(/cc|gc|골프장|골프
 const cleanTime=(timeStr||'').replace(/[^\d]/g,'');
 return`${cleanDate}_${cleanGolf}_${cleanTime}`;
 }
+function __t82HistDatePassed(dateStr,now){
+const m=String(dateStr||'').match(/(?:(\d{4})\D+)?(\d{1,2})\D+(\d{1,2})/);
+if(!m)return false;
+const mo=+m[2],da=+m[3];
+if(mo<1||mo>12||da<1||da>31)return false;
+const today=new Date(now);today.setHours(0,0,0,0);
+let y=m[1]?+m[1]:today.getFullYear();
+let d=new Date(y,mo-1,da);
+if(!m[1]&&d-today>120*864e5)d=new Date(y-1,mo-1,da);
+else if(!m[1]&&today-d>240*864e5)d=new Date(y+1,mo-1,da);
+return today-d>864e5;
+}
 function pruneOldRegisteredHistory(){
 try{
 const now=Date.now();
@@ -11734,13 +11749,13 @@ const MAX_AGE_MS=14*24*60*60*1000;
 let pruned=false;
 for(const k in registeredHistory){
 const item=registeredHistory[k];
-const ts=item?.registeredAt?new Date(item.registeredAt).getTime():(item?.timestamp||0);
-if(ts&&(now-ts>MAX_AGE_MS)){
+const ts=item?.updatedAt||(item?.registeredAt?new Date(item.registeredAt).getTime():(item?.timestamp||0));
+if(!item||(ts&&(now-ts>MAX_AGE_MS))||__t82HistDatePassed(item.date,now)){
 delete registeredHistory[k];
 pruned=true;
 }
 }
-if(pruned)saveRegisteredHistory();
+if(pruned)saveRegisteredHistory(true);
 }catch(e){}
 }
 function loadRegisteredHistory(){
@@ -11762,7 +11777,10 @@ pruneOldRegisteredHistory();
 }
 }catch(e){}
 }
-function saveRegisteredHistory(){
+let __t82HistSaveTimer=0;
+function __t82WriteRegisteredHistory(){
+clearTimeout(__t82HistSaveTimer);
+__t82HistSaveTimer=0;
 try{
 localStorage.setItem('\x76\x32\x5f\x72\x65\x67\x69\x73\x74\x65\x72\x65\x64\x48\x69\x73\x74\x6f\x72\x79',JSON.stringify(registeredHistory));
 }catch(e){}
@@ -11772,6 +11790,12 @@ chrome.storage.local.set({v2_registeredHistory:registeredHistory});
 }
 }catch(e){}
 }
+function saveRegisteredHistory(now){
+if(now){__t82WriteRegisteredHistory();return;}
+if(!__t82HistSaveTimer)__t82HistSaveTimer=setTimeout(__t82WriteRegisteredHistory,800);
+}
+window.addEventListener('\x70\x61\x67\x65\x68\x69\x64\x65',()=>{if(__t82HistSaveTimer)__t82WriteRegisteredHistory();});
+document.addEventListener('\x76\x69\x73\x69\x62\x69\x6c\x69\x74\x79\x63\x68\x61\x6e\x67\x65',()=>{if(document.hidden&&__t82HistSaveTimer)__t82WriteRegisteredHistory();});
 function recordRegisteredItem(item){
 if(!item)return;
 const feeNum=parseFloat((item.fee||'').toString().replace(/[^\d.]/g,''))||0;
