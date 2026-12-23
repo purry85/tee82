@@ -10182,6 +10182,14 @@ function __t82IsSeontiRow(tr){
 const rt=String((tr&&tr.dataset.roomType)||'');
 return tr.dataset.manualSeonti==='\x74\x72\x75\x65'||tr.dataset.isSeontiOrDaegi==='\x74\x72\x75\x65'||rt.includes('\uc120\ud2f0');
 }
+function __t82EditCadyOf(tr){
+const c=String((tr&&(tr.cells[5]?.textContent||tr.dataset.cady))||'').replace(/\s+/g,'');
+if(/노캐디|셀프/.test(c))return'\ub178\uce90\ub514';
+if(/운전|드라이빙|특수/.test(c))return'\uc6b4\uc804\uce90\ub514';
+if(/교육생|신입/.test(c))return'\uad50\uc721\uc0dd\uce90\ub514';
+if(/캐디/.test(c)||!c)return'\uce90\ub514';
+return c;
+}
 function openEditItemModal(tr,focusField='\x66\x65\x65'){
 if(!tr)return;
 currentEditingTr=tr;
@@ -10222,6 +10230,10 @@ btn.classList.add('\x61\x63\x74\x69\x76\x65');
 }else{
 btn.classList.remove('\x61\x63\x74\x69\x76\x65');
 }
+});
+const curCady=__t82EditCadyOf(tr);
+document.querySelectorAll('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x43\x61\x64\x64\x79\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x70\x61\x78-\x63\x68\x6f\x69\x63\x65').forEach(btn=>{
+btn.classList.toggle('\x61\x63\x74\x69\x76\x65',btn.dataset.cady===curCady);
 });
 const genderButtons=document.querySelectorAll('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x47\x65\x6e\x64\x65\x72\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x67\x65\x6e\x64\x65\x72-\x63\x68\x6f\x69\x63\x65');
 const waitGenderInput=document.getElementById('\x65\x64\x69\x74\x49\x74\x65\x6d\x57\x61\x69\x74\x47\x65\x6e\x64\x65\x72\x54\x65\x78\x74');
@@ -10323,6 +10335,14 @@ tr.dataset.time=newTime;
 }
 const activePaxBtn=document.querySelector('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x50\x61\x78\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x70\x61\x78-\x63\x68\x6f\x69\x63\x65\x2e\x61\x63\x74\x69\x76\x65');
 const selectedPax=activePaxBtn?activePaxBtn.dataset.pax:(cells[7]?.textContent?.trim()||'\x34\uc778');
+const activeCadyBtn=document.querySelector('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x43\x61\x64\x64\x79\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x70\x61\x78-\x63\x68\x6f\x69\x63\x65\x2e\x61\x63\x74\x69\x76\x65');
+const prevCady=(cells[5]?.textContent||'').trim();
+const selectedCady=activeCadyBtn?activeCadyBtn.dataset.cady:prevCady;
+if(selectedCady&&selectedCady!==__t82EditCadyOf(tr)){
+if(cells[5])cells[5].textContent=selectedCady;
+tr.dataset.cady=selectedCady;
+tr.dataset.manualCady='\x74\x72\x75\x65';
+}
 let selectedGender=waitGenderInput?waitGenderInput.value.trim():'';
 if(!selectedGender){
 const activeGenderBtn=document.querySelector('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x47\x65\x6e\x64\x65\x72\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x67\x65\x6e\x64\x65\x72-\x63\x68\x6f\x69\x63\x65\x2e\x61\x63\x74\x69\x76\x65');
@@ -10424,6 +10444,7 @@ if(newFee>0)it.fee=newFee.toString();
 if(selectedPax)it.sizenum=selectedPax;
 it.condition=newCond||'\ubb34\uad00';
 it.roomType=(selectedRoom==='\uc591\ub3c4')?'\uc591\ub3c4':'\uc870\uc778';
+if(cells[5])it.cady=cells[5].textContent.trim();
 }
 });
 }
@@ -10431,7 +10452,7 @@ renderCardList(false);
 saveCurrentTableState();
 const golfName=cells[2]?.textContent?.trim()||tr.dataset.rawGolf||'';
 const timeVal=cells[3]?.textContent?.trim()||tr.dataset.time||'';
-showToast(`[${golfName} ${timeVal}] \uac00\uaca9(${newFee}\ub9cc) / \uc778\uc6d0(${selectedPax}) \ubcc0\uacbd \uc644\ub8cc`);
+showToast(`[${golfName} ${timeVal}] \uac00\uaca9(${newFee}\ub9cc) / \uc778\uc6d0(${selectedPax}) / ${(cells[5]?.textContent||'').trim()||'\uce90\ub514'} \ubcc0\uacbd \uc644\ub8cc`);
 closeEditItemModal();
 }
 function initEditItemModal(){
@@ -10495,6 +10516,11 @@ b.classList.toggle('\x61\x63\x74\x69\x76\x65',b.dataset.gender==='\uc778\uc6d0\u
 waitText.value='';
 }
 }
+});
+});
+document.querySelectorAll('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x43\x61\x64\x64\x79\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x70\x61\x78-\x63\x68\x6f\x69\x63\x65').forEach(btn=>{
+btn.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
+document.querySelectorAll('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x43\x61\x64\x64\x79\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x70\x61\x78-\x63\x68\x6f\x69\x63\x65').forEach(b=>b.classList.toggle('\x61\x63\x74\x69\x76\x65',b===btn));
 });
 });
 document.querySelectorAll('\x23\x65\x64\x69\x74\x49\x74\x65\x6d\x47\x65\x6e\x64\x65\x72\x47\x72\x6f\x75\x70 \x2e\x62\x74\x6e-\x67\x65\x6e\x64\x65\x72-\x63\x68\x6f\x69\x63\x65').forEach(btn=>{
