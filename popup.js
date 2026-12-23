@@ -7241,6 +7241,7 @@ return true;
 }
 function _0x1006(rawText,receivedAt){
 try{
+if(__t82ParseNoticeEnd(rawText,receivedAt))return{'\x73\x74\x61\x74\x75\x73':'\x6f\x6b','\x72\x75\x6c\x65\x73':[]};
 if(isNonGreenFeeEventNotice(rawText))return{'\x73\x74\x61\x74\x75\x73':'\x65\x76\x65\x6e\x74','\x72\x75\x6c\x65\x73':[]};
 const rules=parseNoticeText(rawText,receivedAt,true)||[];
 if(rules.length===0){
