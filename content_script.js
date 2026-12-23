@@ -5058,19 +5058,33 @@ const m=String((item&&item.sizenum)||'').match(/\d+/);
 if(cond==='\ubd80\ubd80\x2f\ucee4\ud50c'&&m&&m[0]!=='\x32')return'\ubb34\uad00';
 return cond;
 }
+function __t82CadyKind(raw){
+const s=String(raw||'').replace(/\s+/g,'');
+if(/신입|교육생/.test(s))return'\uad50\uc721\uc0dd\uce90\ub514';
+if(/운전|드라이빙|특수/.test(s))return'\uc6b4\uc804\uce90\ub514';
+if(/마샬/.test(s))return'\ub9c8\uc0ec';
+if(/노캐디|셀프/.test(s))return'\ub178\uce90\ub514';
+return'\uce90\ub514';
+}
 function __t82CardOptions(rawTxt){
 const txt=String(rawTxt||'');
 const lines=txt.split(/\n+/).map(l=>l.replace(/\s+/g,''));
 const m=txt.match(/(무관|부부\s*[^\s\d가-힣]?\s*커플|남[자성]|여[자성])\s*\d\s*명/);
-return{noCady:lines.length>1?lines.includes('\ub178\uce90\ub514'):null,condition:m?__t82NormCondition(m[1]):''};
+const kindLine=lines.length>1?lines.find(l=>/^(?:캐디|노캐디|운전캐디|드라이빙캐디|교육생캐디|신입캐디|마샬|마샬캐디)$/.test(l)):null;
+return{noCady:lines.length>1?lines.includes('\ub178\uce90\ub514'):null,cadyKind:kindLine?__t82CadyKind(kindLine):null,condition:m?__t82NormCondition(m[1]):''};
 }
 function __t82OptionsDiff(item,opts){
 const diff=[];
 if(!item||!opts)return diff;
-if(opts.noCady!==null&&opts.noCady!==undefined){
-const rawCady=String(item.cady||'\uce90\ub514');
-const wantNo=rawCady.includes('\ub178\uce90\ub514')&&!/신입|교육생|운전|드라이빙|특수|마샬/.test(rawCady);
+const wantKind=__t82CadyKind(item.cady||'\uce90\ub514');
+if(opts.cadyKind){
+if(wantKind!==opts.cadyKind)diff.push(opts.cadyKind+' \u2794 '+wantKind);
+}else if(opts.noCady!==null&&opts.noCady!==undefined){
+const wantNo=wantKind==='\ub178\uce90\ub514';
 if(wantNo!==opts.noCady)diff.push(opts.noCady?'\ub178\uce90\ub514 \u2794 \uce90\ub514':'\uce90\ub514 \u2794 \ub178\uce90\ub514');
+else if(item.manualCady&&!wantNo&&wantKind!=='\uce90\ub514')diff.push('\uce90\ub514 \u2794 '+wantKind);
+}else if(item.manualCady&&wantKind!=='\uce90\ub514'){
+diff.push('\uce90\ub514 \u2794 '+wantKind);
 }
 if(item.roomType!=='\uc591\ub3c4'&&opts.condition){
 const want=__t82TargetCondition(item);
