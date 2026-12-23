@@ -2751,8 +2751,14 @@
         }
 
         .sub-site-icon {
-            font-size: 11px;
+            flex: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            object-fit: contain;
         }
+        .sub-site-grid { gap: 5px; }
+        .sub-site-btn { gap: 6px; height: 30px; padding: 0 4px; font-size: 11.5px; font-weight: 700; border-radius: 8px; }
 
         /* 6. 문구 설정 드로어 */
         .drawer-box {
@@ -5840,27 +5846,27 @@
                 <div class="site-shortcuts-sublist" id="siteShortcutsSublist" style="display: none;">
                     <div class="sub-site-grid">
                         <button type="button" class="sub-site-btn" id="btnOpenGolfmon" title="골프몬 사이트 새 탭 열기">
-                            
+                            <img class="sub-site-icon" src="site_ico_golfmon.png" alt="">
                             <span>골프몬</span>
                         </button>
                         <button type="button" class="sub-site-btn" id="btnOpenGolfpang" title="골팡 사이트 새 탭 열기">
-                            
+                            <img class="sub-site-icon" src="site_ico_golfpang.png" alt="">
                             <span>골팡</span>
                         </button>
                         <button type="button" class="sub-site-btn" id="btnOpenGolfmarket" title="골마켓 사이트 새 탭 열기">
-                            
+                            <img class="sub-site-icon" src="site_ico_golmarket.png" alt="">
                             <span>골마켓</span>
                         </button>
                         <button type="button" class="sub-site-btn" id="btnOpenGolfrock" title="골프락 사이트 새 탭 열기">
-                            
+                            <img class="sub-site-icon" src="site_ico_golfrock.png" alt="">
                             <span>골프락</span>
                         </button>
                         <button type="button" class="sub-site-btn" id="btnOpenGolfland" title="골프랜드 사이트 새 탭 열기">
-                            
+                            <img class="sub-site-icon" src="site_ico_golfland.png" alt="">
                             <span>골프랜드</span>
                         </button>
                         <button type="button" class="sub-site-btn" id="btnOpenGolftop" title="골프탑 인트라넷 새 탭 열기">
-                            
+                            <img class="sub-site-icon" src="site_ico_golftop.png" alt="">
                             <span>골프탑</span>
                         </button>
                     </div>
@@ -5870,7 +5876,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.5.2</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.5.3</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6286,7 +6292,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.2 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.3 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>

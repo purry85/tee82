@@ -1,9 +1,9 @@
 {
-    "version":  "5.5.2",
-    "releaseDate":  "2026-12-22",
-    "title":  "5.5.2",
+    "version":  "5.5.3",
+    "releaseDate":  "2026-12-23",
+    "title":  "5.5.3",
     "releaseNotes":  [
-                         "- 최적화"
+                         "- 특정날짜 공지종료시 제거."
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

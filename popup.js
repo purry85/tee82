@@ -4794,6 +4794,7 @@ pruneExpiredNoticeRules();
 return activeNoticeRules;
 }
 function saveActiveNoticeRules(){
+try{__t82ApplyNoticeEnds();}catch(e){}
 try{
 localStorage.setItem('\x76\x32\x5f\x61\x63\x74\x69\x76\x65\x4e\x6f\x74\x69\x63\x65\x52\x75\x6c\x65\x73',JSON.stringify(activeNoticeRules));
 }catch(e){}
@@ -4951,6 +4952,8 @@ if(dates.length>0){
 validUntilStr=dates[dates.length-1];
 }
 const validityTag=validUntilStr?`~${validUntilStr}\uae4c\uc9c0`:'';
+const exDates=Array.from(new Set(subItems.flatMap(r=>Array.isArray(r.excludeDates)?r.excludeDates:[])));
+if(exDates.length>0)desc+=` (${exDates.join(',')} \uc885\ub8cc)`;
 const receivedAtStr=formatNoticeReceivedTime(subItems[0]?.receivedAt,subItems[0]?.receivedTimestamp);
 const receivedTag=receivedAtStr?`${receivedAtStr} \ubc1b\uc74c`:'';
 const domainLabel=domain==='\x70\x72\x69\x63\x65'?' [\uac00\uaca9]':(domain==='\x6d\x65\x61\x6c'?' [\uc2dd\uc0ac]':'');
@@ -6289,6 +6292,7 @@ if(!isDateInRange(rowDate,rule.dateRange))return false;
 }else if(rule.date){
 if(!isDateMatch(rule.date,rowDate))return false;
 }
+if(rule.excludeDates&&__t82NoticeRuleExcluded(rule,rowDate))return false;
 if(rule.type==='\x74\x61\x72\x67\x65\x74'){
 if(!__t82NoticeRuleHitsTime(rule,rowTimeMins))return false;
 }else if(rule.type==='\x64\x69\x73\x63\x6f\x75\x6e\x74'){
@@ -6623,8 +6627,147 @@ r.year=d.getFullYear();
 }
 let __t82NoticeBatch=false;
 let __t82LastAutoNoticeText='';
+function __t82ParseNoticeEnd(text,receivedTime){
+const body=String(text||'').replace(/^\s*\[[^\]\r\n]{1,40}\]\s*\[[^\]\r\n]*\]\s*/,'').trim();
+if(!body||body.length>200)return null;
+if(!/(?:특가|이벤트|할인|프로모션|특별\s*요금)[^\n]{0,12}?종료|종료\s*일?\s*(?:안내|공지)/.test(body))return null;
+if(/\d(?:\.\d)?\s*만|\d{1,3},\d{3}\s*원|\d{1,2}:\d{2}/.test(body))return null;
+const base=__t82ToNoticeBaseDate(receivedTime)||new Date();
+base.setHours(0,0,0,0);
+const WD='\uc77c\uc6d4\ud654\uc218\ubaa9\uae08\ud1a0';
+const pick=(m,d,wd)=>{
+const cands=[];
+const months=m?[m]:[base.getMonth()+1,base.getMonth()+2,base.getMonth()];
+months.forEach(mm=>[-1,0,1].forEach(dy=>{
+const dt=new Date(base.getFullYear()+dy,mm-1,d);
+if(dt.getDate()===d)cands.push(dt);
+}));
+let list=cands;
+if(wd){const ok=cands.filter(dt=>WD[dt.getDay()]===wd);if(ok.length)list=ok;}
+list.sort((a,b)=>Math.abs(a-base)-Math.abs(b-base));
+return list[0]||null;
+};
+const found=[];
+const add=(dt)=>{if(dt&&!found.some(f=>+f===+dt))found.push(dt);};
+let t=body;
+t=t.replace(/(?:(\d{1,2})\s*[\/.월]\s*)?(\d{1,2})\s*일?\s*(?:\(\s*[월화수목금토일]\s*\))?\s*[~\-]\s*(\d{1,2})\s*일?\s*(?:\(\s*[월화수목금토일]\s*\))?/g,(all,m,a,b)=>{
+a=+a;b=+b;
+if(a>=1&&b<=31&&a<b&&b-a<=15)for(let d=a;d<=b;d++)add(pick(m?+m:null,d,null));
+return' ';
+});
+t=t.replace(/(\d{1,2})\s*[\/.월]\s*(\d{1,2})\s*일?\s*(?:\(\s*([월화수목금토일])\s*\))?/g,(all,m,d,wd)=>{
+if(+m>=1&&+m<=12&&+d>=1&&+d<=31)add(pick(+m,+d,wd||null));
+return' ';
+});
+t.replace(/(?<![\d.])(\d{1,2})\s*(?:일\s*(?:\(\s*([월화수목금토일])\s*\))?|\(\s*([월화수목금토일])\s*\))/g,(all,d,w1,w2)=>{
+if(+d>=1&&+d<=31)add(pick(null,+d,w1||w2||null));
+return all;
+});
+if(found.length===0)return null;
+let course=null;
+const lines=body.split('\n').map(l=>l.trim()).filter(Boolean);
+for(const l of lines){
+const c0=l.replace(/\d{1,2}\s*[\/.월]\s*\d{1,2}|\d{1,2}\s*일?\s*\(\s*[월화수목금토일]\s*\)|\d{1,2}\s*일/g,' ')
+.replace(/특가|이벤트|할인|프로모션|특별\s*요금|종료일?|안내|공지|입니다|합니다|되었습니다|됩니다|[.,!~:·■□▣◆◇★☆※\[\]【】()]/g,' ')
+.replace(/\s+/g,' ').trim();
+const c=c0?detectCourseInLine(c0):null;
+if(c&&!isNonCourseWord(c)){course=c;break;}
+}
+if(!course)course=findCourseInNoticeBlock(body);
+if(!course||isNonCourseWord(course))return null;
+return{
+'\x63\x6f\x75\x72\x73\x65':normalizeNoticeCourseName(course),
+'\x64\x61\x74\x65\x73':found.sort((a,b)=>a-b).map(dt=>({'\x64\x61\x74\x65':(dt.getMonth()+1)+'\x2e'+dt.getDate(),'\x79\x65\x61\x72':dt.getFullYear(),'\x75\x6e\x74\x69\x6c':dt.getTime()+86400000}))
+};
+}
+function __t82LoadNoticeEnds(){
+try{
+const list=JSON.parse(localStorage.getItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x45\x6e\x64\x73')||'[]');
+return Array.isArray(list)?list.filter(e=>e&&e.course&&e.date&&Number(e.until)>Date.now()):[];
+}catch(e){return[];}
+}
+function __t82SaveNoticeEnds(list){
+try{localStorage.setItem('\x76\x32\x5f\x6e\x6f\x74\x69\x63\x65\x45\x6e\x64\x73',JSON.stringify(list));}catch(e){}
+}
+function __t82NoticeRuleHitsDate(rule,dateStr){
+if(rule.dateRange&&!/주중|주말|평일|휴일|공휴일/.test(rule.date||''))return isDateInRange(dateStr,rule.dateRange);
+if(rule.date)return isDateMatch(rule.date,dateStr);
+return true;
+}
+function __t82NoticeRuleExcluded(rule,dateStr){
+return Array.isArray(rule.excludeDates)&&rule.excludeDates.some(d=>isDateMatch(d,dateStr));
+}
+function __t82ApplyNoticeEnds(ends){
+if(!Array.isArray(activeNoticeRules)||activeNoticeRules.length===0)return 0;
+ends=ends||__t82LoadNoticeEnds();
+if(ends.length===0)return 0;
+const simple=/^\s*(?:\d{4}\s*[.\/\-]\s*)?\d{1,2}\s*[.\/\-월]\s*\d{1,2}\s*일?\s*(?:\(\s*[월화수목금토일]\s*\))?\s*$/;
+let changed=0;
+activeNoticeRules=activeNoticeRules.filter(rule=>{
+if(!rule||!rule.course)return true;
+const mine=ends.filter(e=>(Number(rule.receivedTimestamp)||0)<=(Number(e.ts)||0)&&isCourseMatch(e.course,rule.course)&&isCourseMatch(rule.course,e.course));
+if(mine.length===0)return true;
+const hit=mine.filter(e=>__t82NoticeRuleHitsDate(rule,e.date)&&!__t82NoticeRuleExcluded(rule,e.date));
+if(hit.length===0)return true;
+const ds=String(rule.date||'').trim();
+if(!rule.dateRange&&simple.test(ds)){changed++;return false;}
+if(!rule.dateRange&&ds.includes(',')){
+const parts=ds.split(',').map(s=>s.trim()).filter(Boolean);
+if(parts.every(p=>simple.test(p))){
+const left=parts.filter(p=>!hit.some(e=>isDateMatch(p,e.date)));
+changed++;
+if(left.length===0)return false;
+rule.date=left.join(',');
+return true;
+}
+}
+rule.excludeDates=Array.from(new Set([...(rule.excludeDates||[]),...hit.map(e=>e.date)]));
+changed++;
+return true;
+});
+return changed;
+}
+function __t82RecordNoticeEnd(info,ts){
+const list=__t82LoadNoticeEnds();
+const fresh=info.dates.map(d=>({'\x63\x6f\x75\x72\x73\x65':info.course,'\x64\x61\x74\x65':d.date,'\x79\x65\x61\x72':d.year,'\x75\x6e\x74\x69\x6c':d.until,'\x74\x73':ts}));
+fresh.forEach(f=>{
+const i=list.findIndex(e=>normalizeNoticeCourseName(e.course)===normalizeNoticeCourseName(f.course)&&isDateMatch(e.date,f.date));
+if(i>=0){if((Number(list[i].ts)||0)<f.ts)list[i]=f;}else list.push(f);
+});
+__t82SaveNoticeEnds(list);
+return __t82ApplyNoticeEnds(fresh);
+}
 function applyNoticeFromText(text,silent=false,receivedTime=null,autoCollected=false){
 __t82LastNoticeRegistered=0;
+{
+let endTs=Date.now();
+if(autoCollected&&receivedTime){
+const t=__t82LoadNoticeTimes()[__t82NoticeTextKey(text)]||Date.parse(String(receivedTime).replace(' ','\x54'));
+if(t&&!isNaN(t))endTs=Math.min(t,endTs);
+}
+const parts=__t82SplitKakaoMessages(text);
+const ends=[];
+const rest=[];
+parts.forEach(p=>{const e=__t82ParseNoticeEnd(p,receivedTime);if(e)ends.push(e);else rest.push(p);});
+if(ends.length>0){
+let changed=0,dateCount=0;
+ends.forEach(e=>{changed+=__t82RecordNoticeEnd(e,endTs);dateCount+=e.dates.length;});
+saveActiveNoticeRules();
+const msg=ends.map(e=>`[${e.course}] ${e.dates.map(d=>d.date).join(', ')}`).join(' \x2f ');
+if(rest.length===0||!rest.join('').trim()){
+__t82LastNoticeRegistered=dateCount;
+if(!__t82NoticeBatch){
+applyAllActiveNoticeRules();
+renderActiveNoticeChips();
+}
+if(!silent)showToast(`\ud83d\uded1 \ud2b9\uac00 \uc885\ub8cc \uacf5\uc9c0: ${msg} \uacf5\uc9c0\ub97c \ube90\uc2b5\ub2c8\ub2e4${changed>0?` (${changed}\uac74)`:' (\ud574\ub2f9 \ub0a0\uc9dc \uacf5\uc9c0 \uc5c6\uc74c, \uc774\ud6c4 \ub4e4\uc5b4\uc640\ub3c4 \uc801\uc6a9 \uc548 \ud568)'}`);
+return changed;
+}
+const r=applyNoticeFromText(rest.join('\n'),silent,receivedTime,autoCollected);
+__t82LastNoticeRegistered+=dateCount;
+return r;
+}
+}
 if(isNonGreenFeeEventNotice(text)){
 if(!silent)showToast('\ube0c\ub7f0\uce58\x2f\ubaa8\ub2dd\ubc15\uc2a4 \ub4f1 \uc2dd\uc74c\u00b7\uc774\ubca4\ud2b8 \uacf5\uc9c0\ub294 \uadf8\ub9b0\ud53c \ud560\uc778 \uacf5\uc9c0\uac00 \uc544\ub2c8\ubbc0\ub85c \uc790\ub3d9 \uc81c\uc678\ub418\uc5c8\uc2b5\ub2c8\ub2e4\x2e');
 return 0;
