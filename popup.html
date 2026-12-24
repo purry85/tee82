@@ -5270,6 +5270,17 @@
         #btnToggleCourseDropdown { position: absolute; right: 2px; top: 2px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; background: none; color: #475569; cursor: pointer; }
         #btnToggleCourseDropdown svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
         .nt-add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; margin-top: 6px; }
+        .nt-opts { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 8px; margin-top: 8px; }
+        .nt-opts > span { font-size: 11px; font-weight: 700; color: #475569; }
+        .nt-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 2px; border: 1px solid #D5DEE9; border-radius: 9px; background: #F1F5F9; }
+        .nt-seg button { height: 26px; border: 0; border-radius: 7px; background: transparent; color: #475569; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .nt-seg button[aria-checked="true"] { background: #FFFFFF; color: #1D4ED8; box-shadow: 0 1px 3px rgba(15,23,42,.18); }
+        .nt-seg button[aria-pressed="true"] { background: #FFFFFF; color: #1D4ED8; box-shadow: 0 1px 3px rgba(15,23,42,.18); }
+        .nt-seg[hidden], .nt-opts > span[hidden] { display: none; }
+        .nt-end-btn { display: block; width: 100%; height: 30px; margin-top: 8px; border: 1px dashed #F5A3A3; border-radius: 9px; background: #FFF7F7; color: #B91C1C; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+        .nt-end-btn:hover { background: #FEECEC; }
+        .nt-end-btn:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 1px; }
+        .nt-seg button:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 1px; }
         .nt-add .opt-btn { height: 34px; padding: 0 14px; border-radius: 9px; font-size: 12px; }
         .parsed-notice-rules-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
         .parsed-rule-item { display: flex; align-items: center; gap: 4px; padding: 5px 4px 5px 7px; border-radius: 9px; background: #FFFFFF; }
@@ -5883,7 +5894,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.5.8</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.5.9</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6219,6 +6230,40 @@
                             <input type="text" id="manualNoticePrice" aria-label="금액" placeholder="금액 (7만, -2만)">
                             <button type="button" id="btnAddManualNoticeRule" class="opt-btn main">추가</button>
                         </div>
+                        <div class="nt-opts">
+                            <span id="lblManualNoticeCaddy">캐디</span>
+                            <div class="nt-seg" id="manualNoticeCaddySeg" role="radiogroup" aria-labelledby="lblManualNoticeCaddy">
+                                <button type="button" role="radio" aria-checked="true" data-val="">전체</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="caddy">캐디</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="nocaddy">노캐디</button>
+                            </div>
+                            <span id="lblManualNoticeWeek">요일</span>
+                            <div class="nt-seg" id="manualNoticeWeekSeg" role="radiogroup" aria-labelledby="lblManualNoticeWeek">
+                                <button type="button" role="radio" aria-checked="true" data-val="">전체</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="주중">주중</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="주말">주말</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="토요일">토</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="일요일">일</button>
+                            </div>
+                            <span id="lblManualNoticeParts">부제</span>
+                            <div class="nt-seg" id="manualNoticePartSeg" role="group" aria-labelledby="lblManualNoticeParts">
+                                <button type="button" aria-pressed="true" data-part="1">1부</button>
+                                <button type="button" aria-pressed="true" data-part="2">2부</button>
+                                <button type="button" aria-pressed="true" data-part="3">3부</button>
+                            </div>
+                            <span id="lblManualNoticeMeal">식사</span>
+                            <div class="nt-seg" id="manualNoticeMealSeg" role="radiogroup" aria-labelledby="lblManualNoticeMeal">
+                                <button type="button" role="radio" aria-checked="true" data-val="">별도</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="meal">식사포함</button>
+                            </div>
+                            <span id="lblManualNoticeSub" hidden>코스</span>
+                            <div class="nt-seg" id="manualNoticeSubSeg" role="radiogroup" aria-labelledby="lblManualNoticeSub" hidden>
+                                <button type="button" role="radio" aria-checked="true" data-val="">전체</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="LAKE">레이크</button>
+                                <button type="button" role="radio" aria-checked="false" data-val="CLASSIC">클래식</button>
+                            </div>
+                        </div>
+                        <button type="button" id="btnManualNoticeEnd" class="nt-end-btn" title="구장과 날짜를 고른 뒤 누르면 그 날짜 공지를 뺍니다">이 날짜 특가 종료 (공지 빼기)</button>
                     </div>
                 </div>
 
@@ -6299,7 +6344,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.8 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.9 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
