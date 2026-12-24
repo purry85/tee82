@@ -5113,6 +5113,13 @@
         .opt-memo > div { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; font-size: 12px; font-weight: 700; }
         .opt-memo > div button { height: 24px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: #B91C1C; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
         .opt-memo > div button:hover { background: #FEF2F2; }
+        #optAlldayNoCaddyCard .opt-head { margin: 0; cursor: pointer; }
+        .opt-admin-tag { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 4px; background: #4338CA; color: #FFFFFF; font-size: 9px; font-weight: 700; vertical-align: 1px; }
+        .opt-switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 38px; height: 22px; margin: 0; border-radius: 999px; background: #CBD5E1; cursor: pointer; transition: background .15s; }
+        .opt-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15,23,42,.3); transition: transform .15s; }
+        .opt-switch:checked { background: #0E9F6E; }
+        .opt-switch:checked::after { transform: translateX(16px); }
+        .opt-switch:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 2px; }
         .opt-speed { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 7px; }
         .opt-speed button { display: grid; justify-items: center; gap: 1px; padding: 9px 4px 10px; border: 1.5px solid #DFE7F0; border-radius: 11px; background: #FFFFFF; color: #475569; font: inherit; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
         .opt-speed button[hidden] { display: none; }
@@ -5777,6 +5784,15 @@
                 </div>
             </section>
 
+            <!-- 관리자 전용: 모든 구장 노캐디 우선 자동 선택 (2026-12-24) -->
+            <section class="opt-card" id="optAlldayNoCaddyCard" hidden>
+                <label class="opt-head" for="chkAlldayNoCaddyOnly">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span>
+                    <div><b>노캐디 우선 선택<span class="opt-admin-tag">관리자</span></b><small>구장마다 노캐디를 먼저 체크합니다. 노캐디가 1개면 캐디 1개를 더하고, 없으면 캐디로 고릅니다.</small></div>
+                    <input type="checkbox" class="opt-switch" id="chkAlldayNoCaddyOnly">
+                </label>
+            </section>
+
             <section class="opt-card">
                 <div class="opt-head">
                     <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></span>
@@ -5876,7 +5892,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.5.7</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.5.8</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6292,7 +6308,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.7 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.5.8 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
