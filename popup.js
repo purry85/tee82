@@ -6247,6 +6247,7 @@ roomType.includes('\ub300\uae30')||
 /선티|확정|대기/.test(tr.dataset.fullRawText||'')||
 /^[123]인$/.test(cells[7]?.textContent.trim()||'')
 );
+let isWaitingNoticeOnly=false;
 if(isSeontiOrConfirmed){
 delete tr.dataset.coursePriceAdj;
 delete tr.dataset.noticeAdjusted;
@@ -6268,7 +6269,8 @@ cells[4].textContent=`${origField} / ${origPre} (\ud569 ${origTotal})`;
 }else if(origTotal){
 cells[4].textContent=origTotal;
 }
-return;
+if(!__t82IsWaitingOnlyTr(tr))return;
+isWaitingNoticeOnly=true;
 }
 let rowPrepaidAmount=parseFloat(tr.dataset.prepaidAmount)||0;
 let hasSlashFee=tr.dataset.hasSlashFee==='\x74\x72\x75\x65';
@@ -6325,7 +6327,7 @@ club72Cache.set(c72Key,isClub72);
 }
 let matchedRule=null;
 if(isNoticeRulesActive&&isNoticeFeatureAvailable()){
-const candidates=activeNoticeRules.filter(rule=>{
+let candidates=activeNoticeRules.filter(rule=>{
 if(rule.course&&!isCourseMatch(rule.course,rowGolf,rowRawGolf,rowGolfmonGolf)){
 return false;
 }
@@ -6353,6 +6355,9 @@ if(rowSub&&rowSub.key!==rule.subCourse)return false;
 }
 return true;
 });
+if(isWaitingNoticeOnly){
+candidates=candidates.filter(r=>r.type==='\x74\x61\x72\x67\x65\x74'&&r.price!==null&&r.price!==undefined&&r.price!==''&&!isNaN(Number(r.price)));
+}
 const matchedMealRule=candidates.find(r=>r.isMeal===true||r.type==='\x6d\x65\x61\x6c');
 if(matchedMealRule){
 tr.dataset.isMeal='\x74\x72\x75\x65';
@@ -6387,6 +6392,17 @@ matchedRule=matchedMealRule;
 }
 const hasPriceNotice=matchedRule&&(matchedRule.type==='\x74\x61\x72\x67\x65\x74'||matchedRule.type==='\x64\x69\x73\x63\x6f\x75\x6e\x74');
 let effectiveCourseAdj=rawCourseAdj;
+if(isWaitingNoticeOnly){
+const waitOrig=parseFloat(tr.dataset.origTotalFee||tr.dataset.origBaseFee||'')||0;
+const waitPre=parseFloat(tr.dataset.origPrepaidFee||'')||0;
+const waitField=parseFloat(tr.dataset.origFieldFee||'')||Math.max(0,waitOrig-waitPre);
+if(!matchedRule||matchedRule.type!=='\x74\x61\x72\x67\x65\x74'||Math.abs(Number(matchedRule.price)-waitField)<0.001){
+tr.dataset.isMeal=tr.dataset.origIsMeal||tr.dataset.isMeal;
+delete tr.dataset.noticeHasMeal;
+return;
+}
+effectiveCourseAdj=0;
+}
 if(hasPriceNotice&&isClub72){
 effectiveCourseAdj=0;
 }
@@ -8611,6 +8627,27 @@ coursePriceAdj:'',
 source:rowSource,
 tr:tr
 });
+}
+}
+{
+const waitKeyOf=(r)=>{
+const g=(r.isMapped&&r.golf&&r.golf!=='(\uad6c\uc7a5\uba85 \uc5c6\uc74c)')?String(r.golf):String(r.rawGolf||r.golf||'');
+const d=(typeof extractDayNumber==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?extractDayNumber(r.date):'')||String(r.date||'').trim();
+return`${String(r.date||'').trim()}|${d}|${g.replace(/\s+/g,'').toLowerCase()}|${String(r.time||'').replace(/[^\d]/g,'')}`;
+};
+const isWaitOnlyItem=(r)=>r&&r.isDaegi&&!r.isConfirmed&&r.roomType!=='\uc591\ub3c4'&&!/선티/.test(r.fullRawText||'');
+const liveKeys=new Set(rowDataList.filter(r=>r&&!r.isDaegi&&!r.isConfirmed).map(waitKeyOf));
+const droppedWait=[];
+for(let i=rowDataList.length-1;i>=0;i--){
+const r=rowDataList[i];
+if(isWaitOnlyItem(r)&&!liveKeys.has(waitKeyOf(r))){
+droppedWait.push(r);
+rowDataList.splice(i,1);
+}
+}
+if(droppedWait.length>0){
+console.log('[\ub300\uae30 \ud0c0\uc784 \uc81c\uc678] \uac19\uc740 \uc2dc\uac04 \uc2e4\uc2dc\uac04 \ud0c0\uc784 \uc5c6\uc74c\x3a',droppedWait.map(r=>`${r.golf} ${r.date} ${r.time}`).join(', '));
+try{showToast(`\u23f3 \uc2e4\uc2dc\uac04 \ud0c0\uc784\uc774 \uc5c6\ub294 \ub300\uae30 \ud0c0\uc784 ${droppedWait.length}\uac1c\ub294 \ub9c8\uac10 \uac00\ub2a5\uc131\uc774 \uc788\uc5b4 \ubcc0\ud658\uc5d0\uc11c \ube90\uc2b5\ub2c8\ub2e4.`);}catch(e){}
 }
 }
 rowDataList.sort((a,b)=>{
@@ -11365,6 +11402,16 @@ tr.dataset.memo||''
 if(/\[\s*대기\s*\]|\(\s*대기\s*\)/.test(text)||/대기(?:중)?\s*[:\s]?\s*\d+/.test(text))return true;
 if(text.includes('\ub300\uae30')&&!text.includes('\ub300\uae30\uc5c6\uc74c')&&!text.includes('\ub300\uae30\x58'))return true;
 return false;
+}
+function __t82IsWaitingOnlyTr(tr){
+if(!tr)return false;
+const roomType=(tr.dataset.roomType||'').trim();
+if(roomType==='\uc591\ub3c4'||tr.dataset.origRoomType==='\uc591\ub3c4')return false;
+if(tr.dataset.isConfirmed==='\x74\x72\x75\x65'||isConfirmedTr(tr))return false;
+if(!isDaegiTr(tr))return false;
+const raw=tr.dataset.fullRawText||'';
+if(/선티/.test(raw))return false;
+return true;
 }
 function isPriorityTagTr(tr){
 if(!tr)return false;
