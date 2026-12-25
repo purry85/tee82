@@ -1894,36 +1894,41 @@ if(!/(^|\.)intra\.golftop\.kr$/i.test(location.hostname))return{success:false,me
 if(/login|signin/i.test(location.pathname))return{success:false,message:'\uc778\ud2b8\ub77c\ub137\uc5d0 \ub85c\uadf8\uc778\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4\x2e \ub85c\uadf8\uc778 \ud6c4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
 const map=await _0x102d();
 if(!Object.keys(map).length)return{success:false,message:'\uc778\ud2b8\ub77c\ub137 \uad6c\uc7a5 \ubaa9\ub85d\uc744 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \uc608\uc57d \ud654\uba74(\uc608\uc57d\x2f\ub300\uae30\x2f\ud64d\ubcf4 \uc2e0\uccad)\uc744 \uc5f0 \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
-const groups=new Map(),missing=[],empty=[],placeKey={};
+const groups=new Map(),missing=[],empty=[],placeKey={},byKey={};
 for(const it of(items||[])){
 const base=String(it.name||'').replace(/\s*\[[^\]]*\]\s*$/,'');
 const place=map[base.replace(/\s+/g,'').toLowerCase()];
-if(!place){if(!missing.includes(base))missing.push(base);continue;}
+if(!place){if(!missing.includes(base))missing.push(base);if(it.key)byKey[it.key]={ok:false};continue;}
 try{
 const body=new URLSearchParams({day:it.day,day_to:'',gf_place_seq:place.seq,place_nm:place.nm,cate:'',cate_nm:''});
 const res=await fetch('\x2f\x4d\x61\x6e\x61\x67\x65\x2f\x4d\x61\x69\x6e\x2f\x61\x6a\x61\x78\x5f\x70\x6c\x61\x63\x65\x32',{method:'\x50\x4f\x53\x54',body,credentials:'\x69\x6e\x63\x6c\x75\x64\x65',headers:{'\x58-\x52\x65\x71\x75\x65\x73\x74\x65\x64-\x57\x69\x74\x68':'\x58\x4d\x4c\x48\x74\x74\x70\x52\x65\x71\x75\x65\x73\x74'}});
 if(!res.ok)throw new Error('\x48\x54\x54\x50 '+res.status);
 const doc=new DOMParser().parseFromString('<\x74\x61\x62\x6c\x65>'+await res.text()+'<\x2f\x74\x61\x62\x6c\x65>','\x74\x65\x78\x74\x2f\x68\x74\x6d\x6c');
 let n=0;
+const times=[];
 const firstKey=(doc.querySelector('\x74\x72[\x64\x61\x74\x61-\x63\x6f\x70\x79-\x6b\x65\x79]')||{getAttribute:()=>''}).getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79-\x6b\x65\x79');
 if(firstKey&&!placeKey[place.seq])placeKey[place.seq]=firstKey;
 doc.querySelectorAll('\x74\x72').forEach(tr=>{
 let key=tr.getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79-\x6b\x65\x79')||'',line=tr.getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79')||'';
 if(!line)line=_0x102e(tr,it.day);
 if(!line)return;
+const tmm=line.replace(/^\s*\d{1,2}\/\d{1,2}(?:\([^)]*\))?\s*/,'').match(/(\d{1,2}):(\d{2})/);
+if(tmm){const hm=tmm[1].padStart(2,'\x30')+'\x3a'+tmm[2];if(!times.includes(hm))times.push(hm);}
 if(!key||placeKey[place.seq])key=placeKey[place.seq]||key||place.nm;
 if(!groups.has(key))groups.set(key,[]);
 const arr=groups.get(key);
 if(!arr.includes(line)){arr.push(line);n++;}
 });
 if(!n)empty.push(`${base} ${it.day.slice(5).replace('-','\x2f')}`);
+if(it.key)byKey[it.key]={ok:true,times};
 }catch(e){
 missing.push(`${base}(${e.message||e})`);
+if(it.key)byKey[it.key]={ok:false};
 }
 }
 let text='';
 groups.forEach((lines,k)=>{text+=k+'\n'+lines.join('\n')+'\n\n';});
-return{success:!!text,text:text.trim()?text:'',missing,empty};
+return{success:!!text,text:text.trim()?text:'',missing,empty,byKey};
 }
 if(window.__golftop_onMessage_fn){
 try{

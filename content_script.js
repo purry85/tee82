@@ -8148,6 +8148,59 @@ message:err.message||'\uc0ad\uc81c \ucc98\ub9ac \uc911 \uc624\ub958\uac00 \ubc1c
 isRegistrationRunning=false;
 }
 }
+async function _0x1079(path,body){
+const token=(()=>{try{return sessionStorage.getItem('\x61\x63\x63\x65\x73\x73\x54\x6f\x6b\x65\x6e');}catch(e){return null;}})();
+if(!token)throw new Error('\uace8\ud504\ubaac\uc5d0 \ub85c\uadf8\uc778\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4\x2e');
+const res=await fetch('\x2f\x61\x70\x69'+path,{
+method:'\x50\x4f\x53\x54',
+headers:{'\x43\x6f\x6e\x74\x65\x6e\x74-\x54\x79\x70\x65':'\x61\x70\x70\x6c\x69\x63\x61\x74\x69\x6f\x6e\x2f\x6a\x73\x6f\x6e','\x41\x75\x74\x68\x6f\x72\x69\x7a\x61\x74\x69\x6f\x6e':'\x42\x65\x61\x72\x65\x72 '+token,'\x61\x70\x70\x54\x79\x70\x65':'\x57'},
+body:JSON.stringify(body)
+});
+let data=null;
+try{data=await res.json();}catch(e){}
+if(!res.ok)throw new Error((data&&(data.message||data.reason))||('\x48\x54\x54\x50 '+res.status));
+return data;
+}
+async function _0x107a(opt){
+const maxPages=Math.min(40,(opt&&opt.maxPages)||30);
+const out=[],seen=new Set();
+for(const type of[1,2]){
+for(let page=1;page<=maxPages;page++){
+let d;
+try{
+d=await _0x1079('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65',{type,teeOff:0,sort:0,area:0,latitude:'\x33\x37\x2e\x35\x36\x36\x35',longitude:'\x31\x32\x36\x2e\x39\x37\x38\x30',page});
+}catch(e){
+if(type===1&&page===1)throw e;
+break;
+}
+const box=(d&&d.data)||d||{};
+const list=Array.isArray(box.content)?box.content:[];
+list.forEach(p=>{
+if(!p||p.id==null||seen.has(String(p.id)))return;
+seen.add(String(p.id));
+out.push({id:p.id,ccName:p.ccName||'',dates:p.dates||'',date:p.date||'',done:p.done===true||p.done==='\x74\x72\x75\x65',type:p.type,greenFee:p.greenFee,target:p.target||''});
+});
+const pg=box.pagination||{};
+if(!list.length||pg.last===true||pg.last==='\x74\x72\x75\x65')break;
+}
+}
+return{success:true,posts:out};
+}
+async function _0x107b(ids){
+if(!Array.isArray(ids)||!ids.length)return{success:false,message:'\ub9c8\uac10\ud560 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
+const d=await _0x1079('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x65\x6e\x64',{ids});
+return{success:true,data:d};
+}
+if(!window.__t82GmWatchBound){
+window.__t82GmWatchBound=true;
+chrome.runtime.onMessage.addListener((request,sender,sendResponse)=>{
+if(!request||(request.action!=='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'&&request.action!=='\x54\x38\x32\x5f\x47\x4d\x5f\x45\x4e\x44\x5f\x50\x4f\x53\x54\x53'))return;
+if(window!==window.top)return;
+const job=request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'?_0x107a(request):_0x107b(request.ids);
+job.then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
+return true;
+});
+}
 if(!window._qRuntimeHandlerBound){
 window._qRuntimeHandlerBound=true;
 chrome.runtime.onMessage.addListener((request,sender,sendResponse)=>{
