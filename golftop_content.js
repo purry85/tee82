@@ -1853,7 +1853,7 @@ async function _0x102d(){
 const map={};
 const add=(nm,seq)=>{const k=String(nm||'').replace(/\s+/g,'').toLowerCase();if(k&&seq&&!map[k])map[k]={seq:String(seq),nm:String(nm)};};
 document.querySelectorAll('\x74\x64[\x64\x61\x74\x61-\x67\x66\x5f\x70\x6c\x61\x63\x65\x5f\x73\x65\x71]').forEach(td=>add(td.dataset.place_nm,td.dataset.gf_place_seq));
-if(!Object.keys(map).length){
+{
 try{
 const saved=JSON.parse(localStorage.getItem('\x67\x74\x70\x5f\x63\x68\x65\x61\x70\x5f\x73\x65\x71\x5f\x6d\x61\x70')||'\x6e\x75\x6c\x6c');
 if(saved&&saved.map)Object.values(saved.map).forEach(v=>v&&add(v.nm,v.seq));
@@ -1881,7 +1881,15 @@ const kind=tr.classList.contains('\x73\x75\x6e\x74')?'[\uc120\ud2f0]':(tr.classL
 const note=(tds[4].textContent||'').replace(/\s+/g,' ').trim();
 return`${md} ${tm[1].padStart(2,'\x30')}:${tm[2]} ${price}${kind}${note?' '+note:''}`;
 }
-async function _0x102f(items){
+async function _0x102f(){
+if(!/(^|\.)intra\.golftop\.kr$/i.test(location.hostname))return{success:false,message:'\uc778\ud2b8\ub77c\ub137(\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72) \ud654\uba74\uc774 \uc544\ub2d9\ub2c8\ub2e4\x2e'};
+if(/login|signin/i.test(location.pathname))return{success:false,message:'\uc778\ud2b8\ub77c\ub137\uc5d0 \ub85c\uadf8\uc778\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4\x2e \ub85c\uadf8\uc778 \ud6c4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
+const map=await _0x102d();
+const names=Object.values(map).map(v=>v.nm).filter(Boolean);
+if(!names.length)return{success:false,message:'\uc778\ud2b8\ub77c\ub137 \uad6c\uc7a5 \ubaa9\ub85d\uc744 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \uc608\uc57d \ud654\uba74(\uc608\uc57d\x2f\ub300\uae30\x2f\ud64d\ubcf4 \uc2e0\uccad)\uc744 \uc5f0 \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
+return{success:true,names};
+}
+async function _0x1030(items){
 if(!/(^|\.)intra\.golftop\.kr$/i.test(location.hostname))return{success:false,message:'\uc778\ud2b8\ub77c\ub137(\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72) \ud654\uba74\uc774 \uc544\ub2d9\ub2c8\ub2e4\x2e'};
 if(/login|signin/i.test(location.pathname))return{success:false,message:'\uc778\ud2b8\ub77c\ub137\uc5d0 \ub85c\uadf8\uc778\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4\x2e \ub85c\uadf8\uc778 \ud6c4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
 const map=await _0x102d();
@@ -1937,9 +1945,13 @@ sendResponse(result);
 sendResponse({success:false,message:err.message||'\uace8\ud504\ud0d1 \uae00 \ucc98\ub9ac \uc911 \uc624\ub958\uac00 \ubc1c\uc0dd\ud588\uc2b5\ub2c8\ub2e4\x2e'});
 });
 return true;
+}else if(msg.action==='\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x4c\x49\x53\x54\x5f\x50\x4c\x41\x43\x45\x53'){
+if(window!==window.top)return;
+_0x102f().then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
+return true;
 }else if(msg.action==='\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53'){
 if(window!==window.top)return;
-_0x102f(msg.items).then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
+_0x1030(msg.items).then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
 return true;
 }else if(msg.action==='\x53\x54\x4f\x50\x5f\x47\x4f\x4c\x46\x54\x4f\x50\x5f\x52\x45\x47\x49\x53\x54\x52\x41\x54\x49\x4f\x4e'||msg.action==='\x53\x54\x4f\x50\x5f\x52\x45\x47\x49\x53\x54\x52\x41\x54\x49\x4f\x4e'){
 console.log("[\uace8\ud504\ud0d1] \uc790\ub3d9\ub4f1\ub85d \uc911\ub2e8 \uc694\uccad \uc218\uc2e0");
