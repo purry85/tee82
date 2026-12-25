@@ -5237,7 +5237,11 @@
         .win-card button:focus-visible, .win-card label:has(input:focus-visible) { outline: 2px solid #2F7CF6; outline-offset: 2px; }
         .row-x { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: none; color: #708096; font: inherit; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; }
         .row-x:hover { background: #FEE2E2; color: #B91C1C; }
-        /* 공지란 목록 (2026-12-25) */
+        /* 공지 목록 (공지적용 창 안, 2026-12-25) */
+        #activeNoticeChipList[hidden] { display: none !important; }
+        .nl-edit:disabled { background: #CBD5E1; cursor: default; filter: none; }
+        .nl-acts { flex: none; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+        .nl-acts .row-x { width: 24px; height: 24px; }
         .nl-list { display: flex; flex-direction: column; gap: 6px; }
         .nl-item { display: flex; gap: 8px; align-items: flex-start; padding: 9px 10px; border: 1px solid #DFE7F0; border-radius: 11px; background: #FFFFFF; cursor: pointer; }
         .nl-item:hover { border-color: #93C5FD; }
@@ -5258,7 +5262,7 @@
         .t82-ro-hint { display: none !important; padding: 9px 10px; border-radius: 10px; background: #FFF7E6; color: #92400E; font-size: 11.5px; line-height: 1.5; }
         body.t82-ro .t82-ro-hint { display: block !important; }
         body.t82-ro #noticeModal .win-body > div:not(#activeNoticeSection):not(.t82-ro-hint),
-        body.t82-ro #noticeModal .chip-del-btn,
+        body.t82-ro #noticeModal :is(.chip-del-btn, .nl-del),
         body.t82-ro #btnApplyNotice, body.t82-ro #btnPasteNoticeToInput, body.t82-ro #btnApplyFromNoticeView,
         body.t82-ro #coursePriceModal .win-body > div:first-child,
         body.t82-ro #coursePriceChipContainer :is(.row-x, button.cp-del, .cp-edit),
@@ -5622,12 +5626,6 @@
                         <span id="headerNoticeCountWrapper" style="display:none; color:#059669; font-weight:700; margin-left:2px;">(<span id="headerNoticeBadge">0</span>)</span>
                     </button>
                 </div>
-                <div class="btn-header-notice-group" id="noticeListHeaderBtnGroup" title="받은 공지 목록 / 고르면 인트라넷 타임으로 골프몬 수정">
-                    <button type="button" class="btn-header-notice-content" id="btnOpenNoticeListModal" title="받은 공지 목록을 보고, 고른 공지의 구장·날짜 타임을 인트라넷에서 가져와 골프몬을 수정합니다">
-                        <span>공지란</span>
-                        <span id="noticeListCountWrapper" style="display:none; color:#0E9F6E; font-weight:700; margin-left:2px;">(<span id="noticeListBadge">0</span>)</span>
-                    </button>
-                </div>
                 <div class="btn-header-notice-group" id="coursePriceHeaderBtnGroup" title="체크 시 특정구장 가격변경 적용 / 클릭 시 설정 열기">
                     <label class="notice-check-label" title="체크 시 특정구장 가격변경 적용 (체크 해제 시 원래 금액으로 복원)">
                         <input type="checkbox" id="chkEnableCoursePriceRules" checked>
@@ -5927,7 +5925,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.6.2</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.6.3</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6302,12 +6300,14 @@
                     </div>
                 </div>
 
-                <div class="t82-ro-hint">공지 등록·삭제는 공지 관리 회원만 할 수 있습니다. 적용 중인 공지는 아래에서 볼 수 있고, <b>공지란</b>에서 고르면 인트라넷 타임으로 바로 수정합니다.</div>
+                <div class="t82-ro-hint">공지 등록·삭제는 공지 관리 회원만 할 수 있습니다. 받은 공지를 아래에서 골라 <b>[선택한 공지 수정]</b>을 누르면 인트라넷 타임으로 바로 수정합니다.</div>
 
                 <!-- 3. 적용 중인 공지 -->
                 <div id="activeNoticeSection" style="display: none;">
-                    <div class="win-line"><span>적용 중인 공지 <em id="activeNoticeCount">0</em></span><small>누르면 전문이 보입니다</small></div>
-                    <div class="nt-active" id="activeNoticeChipList"></div>
+                    <div class="win-line"><span>받은 공지 <em id="activeNoticeCount">0</em></span><span><button type="button" id="btnNoticeListSelAll" class="opt-btn">전체 선택</button></span></div>
+                    <div class="nt-active" id="activeNoticeChipList" hidden></div>
+                    <div id="noticeListBody" class="nl-list"></div>
+                    <button type="button" id="btnNoticeListEdit" class="win-add nl-edit" disabled title="고른 공지의 구장·날짜 타임을 인트라넷에서 가져와 골프몬을 수정합니다">공지를 골라 주세요</button>
                 </div>
             </div>
 
@@ -6315,29 +6315,6 @@
                 <button type="button" id="btnSyncNoticeCloud" title="다른 사용자와 공지를 주고받아 맞춥니다">공지 동기화</button>
                 <button type="button" id="btnCancelNoticeModal">닫기</button>
                 <button type="button" id="btnApplyNotice" class="main">공지 일괄 적용</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 공지란: 받은 공지 목록 → 고르면 인트라넷 타임 가져와 골프몬 수정 (2026-12-25) -->
-    <div class="dict-modal-overlay" id="noticeListModal" style="display: none; z-index: 1075;">
-        <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="noticeListTitle">
-            <div class="win-top">
-                <div class="opt-head">
-                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span>
-                    <div><b id="noticeListTitle">공지란</b><small>공지를 고르면 그 구장·날짜 타임을 인트라넷에서 가져와 골프몬을 수정합니다.</small></div>
-                </div>
-                <button type="button" class="win-x" id="btnCloseNoticeListModalX" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-            </div>
-            <div class="win-body">
-                <div>
-                    <div class="win-line"><span>받은 공지 <em id="noticeListCount">0</em></span><span><button type="button" id="btnNoticeListSelAll" class="opt-btn">전체 선택</button></span></div>
-                    <div id="noticeListBody" class="nl-list"></div>
-                </div>
-            </div>
-            <div class="win-foot">
-                <button type="button" id="btnNoticeListSync" title="다른 사용자와 공지를 맞춰 새 공지를 받아 옵니다">새로고침</button>
-                <button type="button" id="btnNoticeListEdit" class="main" disabled>선택한 공지 수정</button>
             </div>
         </div>
     </div>
@@ -6404,7 +6381,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.6.2 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.6.3 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
