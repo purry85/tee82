@@ -1,7 +1,7 @@
 {
-    "version":  "5.6.6",
+    "version":  "5.6.7",
     "releaseDate":  "2026-12-25",
-    "title":  "5.6.6",
+    "title":  "5.6.7",
     "releaseNotes":  [
                          "- 공지가격 업데이트시 기존글 자동수정 기능 추가."
                      ],
