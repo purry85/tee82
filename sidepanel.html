@@ -5473,6 +5473,17 @@
             .notice-bar .notice-check-label input[type="checkbox"]::before { width: 9px; height: 9px; }
             .notice-bar .notice-check-label input[type="checkbox"]:checked::before { transform: translateX(9px); }
         }
+        /* 골프몬 버튼 안 수정 아이콘 2개 (전체수정=빨강, 스마트수정=파랑): 오른쪽에 나란히, 같은 크기 (2026-12-25) */
+        #groupGolfmonBtns .btn-refresh-inline { width: 20px; height: 20px; right: 4px; border: 1px solid #BFDBFE; border-radius: 6px; background: #EFF6FF; color: #2563EB; box-shadow: none; }
+        #groupGolfmonBtns .btn-refresh-inline.btn-refresh-red { right: 27px; border: 1px solid #FECACA; background: #FEF2F2; color: #DC2626; }
+        #groupGolfmonBtns .btn-refresh-inline svg { width: 11px; height: 11px; }
+        #groupGolfmonBtns .btn-refresh-inline:hover { border-color: #2563EB; background: #2563EB; color: #FFFFFF; transform: translateY(-50%); box-shadow: 0 3px 8px -3px rgba(37,99,235,.7); }
+        #groupGolfmonBtns .btn-refresh-inline.btn-refresh-red:hover { border-color: #DC2626 !important; background: #DC2626 !important; color: #FFFFFF !important; box-shadow: 0 3px 8px -3px rgba(220,38,38,.7) !important; }
+        #groupGolfmonBtns .btn-refresh-inline:hover svg { transform: rotate(-35deg); transition: transform .2s; }
+        #groupGolfmonBtns .btn-refresh-inline:active { transform: translateY(-50%) scale(.92); }
+        /* 아이콘이 보일 때: 글자는 아이콘을 뺀 남은 칸의 가운데 */
+        #groupGolfmonBtns:has(#btnReplaceGolfmonPosts:not([style*="display: none"])) #btnRegisterToGolfmon { padding: 0 50px 0 6px !important; }
+
     
         /* 플랫폼 동시 등록 설정 창 (오토매티 디자인) */
         #multiPlatformModal .mp-card { width: 90%; max-width: 330px; background: #fff; border-radius: 14px; overflow: hidden;
@@ -5677,11 +5688,7 @@
             <!-- 플랫폼 원클릭 동시 등록 배너 (부여기능 '동시등록' 회원에게만 노출) -->
             <div class="multi-platform-banner" style="margin-top: 5px; display: none; width: 100%; box-sizing: border-box;">
                 <button class="btn-hero-submit" id="btnRegisterMultiPlatform" style="width: 100%; height: 27px; background: linear-gradient(135deg, #F97316, #EA580C); color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer; box-shadow: 0 2px 5px rgba(234, 88, 12, 0.35); display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease;" title="골프몬, 골팡, 골프탑, 골마켓, 골프랜드, 골프락 등 원하는 플랫폼을 선택하여 원클릭 동시 등록합니다">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                    </svg>
+                    
                     <span>플랫폼 동시 등록</span>
                 </button>
             </div>
@@ -6002,7 +6009,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.6.8</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.6.9</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6458,7 +6465,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.6.8 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.6.9 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
