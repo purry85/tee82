@@ -1895,7 +1895,10 @@ if(/login|signin/i.test(location.pathname))return{success:false,message:'\uc778\
 const map=await _0x102d();
 if(!Object.keys(map).length)return{success:false,message:'\uc778\ud2b8\ub77c\ub137 \uad6c\uc7a5 \ubaa9\ub85d\uc744 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \uc608\uc57d \ud654\uba74(\uc608\uc57d\x2f\ub300\uae30\x2f\ud64d\ubcf4 \uc2e0\uccad)\uc744 \uc5f0 \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
 const groups=new Map(),missing=[],empty=[],placeKey={},byKey={};
+const total=(items||[]).length;
+let nDone=0;
 for(const it of(items||[])){
+if(total>=10&&(nDone++%5===0)){try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x43\x57\x5f\x50\x52\x4f\x47\x52\x45\x53\x53',src:'\x69\x6e\x74\x72\x61',text:`${nDone}/${total}\uacf3`},()=>void chrome.runtime.lastError);}catch(e){}}
 const base=String(it.name||'').replace(/\s*\[[^\]]*\]\s*$/,'');
 const place=map[base.replace(/\s+/g,'').toLowerCase()];
 if(!place){if(!missing.includes(base))missing.push(base);if(it.key)byKey[it.key]={ok:false};continue;}

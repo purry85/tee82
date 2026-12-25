@@ -8171,18 +8171,25 @@ if(data&&typeof data.code==='\x73\x74\x72\x69\x6e\x67'&&/^E/.test(data.code))thr
 return data;
 }
 async function _0x107a(opt){
-const maxPages=Math.min(40,(opt&&opt.maxPages)||30);
+const maxPages=Math.min(60,(opt&&opt.maxPages)||50);
 const out=[],seen=new Set();
+let partial=false,note='',reqs=0;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const tell=text=>{try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x43\x57\x5f\x50\x52\x4f\x47\x52\x45\x53\x53',src:'\x67\x6d',text},()=>void chrome.runtime.lastError);}catch(e){}};
 for(const type of[1,2]){
 for(let page=1;page<=maxPages;page++){
-let d;
-if(out.length||page>1||type>1)await new Promise(r=>setTimeout(r,800));
+let d=null;
+for(let tryNo=0;tryNo<3&&!d;tryNo++){
+if(tryNo)tell(`${type===1?'\uc870\uc778':'\uc591\ub3c4'} ${page}\ucabd \u00b7 \uace8\ud504\ubaac\uc774 \uc7a0\uc2dc \ub9c9\uc544 ${15*tryNo}\ucd08 \uc26c\ub294 \uc911 \u00b7 \uae00 ${out.length}\uac1c`);
+if(reqs++)await pause(tryNo?15000*tryNo:1200);
 try{
 d=await _0x1079('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65',{type,teeOff:0,sort:0,area:0,latitude:'\x33\x37\x2e\x35\x36\x36\x35',longitude:'\x31\x32\x36\x2e\x39\x37\x38\x30',page});
 }catch(e){
-if(type===1&&page===1)throw e;
-break;
+if(/로그인/.test(e.message||'')||(type===1&&page===1&&tryNo===2))throw e;
+if(tryNo===2){partial=true;note=`${type===1?'\uc870\uc778':'\uc591\ub3c4'} ${page}\ucabd\uc5d0\uc11c \uba48\ucda4: ${e.message||e}`;}
 }
+}
+if(!d)break;
 const box=(d&&d.data)||d||{};
 const list=Array.isArray(box.content)?box.content:[];
 list.forEach(p=>{
@@ -8191,12 +8198,57 @@ seen.add(String(p.id));
 out.push({id:p.id,ccName:p.ccName||'',dates:p.dates||'',date:p.date||'',done:p.done===true||p.done==='\x74\x72\x75\x65',type:p.type,greenFee:p.greenFee,target:p.target||''});
 });
 const pg=box.pagination||{};
+tell(`${type===1?'\uc870\uc778':'\uc591\ub3c4'} ${page}${pg.totalPages?'\x2f'+pg.totalPages:''}\ucabd \u00b7 \uae00 ${out.length}\uac1c`);
 if(!list.length||pg.last===true||pg.last==='\x74\x72\x75\x65')break;
+if(page===maxPages){partial=true;note=`${maxPages}\ucabd\uae4c\uc9c0\ub9cc \uc77d\uc74c`;}
 }
 }
-return{success:true,posts:out};
+return{success:true,posts:out,partial,note};
 }
-async function _0x107b(ids){
+async function _0x107b(dates){
+const out=[],seen=new Set();
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const tell=text=>{try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x43\x57\x5f\x50\x52\x4f\x47\x52\x45\x53\x53',src:'\x67\x6d',text},()=>void chrome.runtime.lastError);}catch(e){}};
+let reqs=0,partial=false,note='';
+for(let di=0;di<dates.length;di++){
+const ymd=dates[di];
+for(let page=1;page<=20;page++){
+let d=null;
+for(let tryNo=0;tryNo<3&&!d;tryNo++){
+if(tryNo)tell(`${ymd.slice(5).replace('-','\x2f')} \u00b7 \uace8\ud504\ubaac\uc774 \uc7a0\uc2dc \ub9c9\uc544 ${15*tryNo}\ucd08 \uc26c\ub294 \uc911`);
+if(reqs++)await pause(tryNo?15000*tryNo:700);
+try{
+d=await _0x1079('\x2f\x70\x72\x6f\x64\x75\x63\x74\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6c\x69\x73\x74',{filter:0,golfFk:[],teeOff:0,isRequest:false,area:0,date:ymd,page});
+}catch(e){
+if(/로그인/.test(e.message||'')||(di===0&&page===1&&tryNo===2))throw e;
+if(tryNo===2){partial=true;note=`${ymd.slice(5).replace('-','\x2f')} \uc77d\uae30 \uba48\ucda4: ${e.message||e}`;}
+}
+}
+if(!d)break;
+const box=(d&&d.data)||d||{};
+const list=Array.isArray(box.content)?box.content:[];
+list.forEach(p=>{
+if(!p||p.id==null||seen.has(String(p.id)))return;
+const m=String(p.date||'').match(/(\d{1,2}):(\d{2})/);
+if(!m)return;
+seen.add(String(p.id));
+const st=String(p.status||'');
+out.push({id:p.id,ccName:p.ccName||'',dates:`${ymd} ${m[1].padStart(2,'\x30')}:${m[2]}:00`,date:p.date||'',status:st,
+past:/지난/.test(st),done:!!st&&!/진행/.test(st)&&!/지난/.test(st),type:p.transferJoinTypeID,greenFee:p.greenFee,target:p.target||''});
+});
+const pg=box.pagination||{};
+if(!list.length||pg.last===true||pg.last==='\x74\x72\x75\x65'||!pg.totalPages||page>=pg.totalPages)break;
+}
+tell(`${di+1}/${dates.length}\uc77c \u00b7 \uae00 ${out.length}\uac1c`);
+}
+return{success:true,posts:out,partial,note,byDate:true};
+}
+async function _0x107c(ids){
+if(!Array.isArray(ids)||!ids.length)return{success:false,message:'\uc0ad\uc81c\ud560 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
+const d=await _0x1079('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x64\x65\x6c\x65\x74\x65',{ids});
+return{success:true,data:d};
+}
+async function _0x107d(ids){
 if(!Array.isArray(ids)||!ids.length)return{success:false,message:'\ub9c8\uac10\ud560 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
 const d=await _0x1079('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x65\x6e\x64',{ids});
 return{success:true,data:d};
@@ -8204,9 +8256,9 @@ return{success:true,data:d};
 if(!window.__t82GmWatchBound){
 window.__t82GmWatchBound=true;
 chrome.runtime.onMessage.addListener((request,sender,sendResponse)=>{
-if(!request||(request.action!=='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'&&request.action!=='\x54\x38\x32\x5f\x47\x4d\x5f\x45\x4e\x44\x5f\x50\x4f\x53\x54\x53'))return;
+if(!request||!['\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53','\x54\x38\x32\x5f\x47\x4d\x5f\x45\x4e\x44\x5f\x50\x4f\x53\x54\x53','\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53'].includes(request.action))return;
 if(window!==window.top)return;
-const job=request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'?_0x107a(request):_0x107b(request.ids);
+const job=request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'?(Array.isArray(request.dates)&&request.dates.length?_0x107b(request.dates.slice(0,62)):_0x107a(request)):request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53'?_0x107c(request.ids):_0x107d(request.ids);
 job.then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
 return true;
 });
