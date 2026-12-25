@@ -8151,11 +8151,19 @@ isRegistrationRunning=false;
 async function _0x1079(path,body){
 const token=(()=>{try{return localStorage.getItem('\x61\x63\x63\x65\x73\x73\x54\x6f\x6b\x65\x6e')||sessionStorage.getItem('\x61\x63\x63\x65\x73\x73\x54\x6f\x6b\x65\x6e');}catch(e){return null;}})();
 if(!token)throw new Error('\uace8\ud504\ubaac\uc5d0 \ub85c\uadf8\uc778\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4\x2e');
-const res=await fetch('\x2f\x61\x70\x69'+path,{
+let res=null;
+for(let tryNo=0;;tryNo++){
+res=await fetch('\x2f\x61\x70\x69'+path,{
 method:'\x50\x4f\x53\x54',
 headers:{'\x41\x63\x63\x65\x70\x74':'\x61\x70\x70\x6c\x69\x63\x61\x74\x69\x6f\x6e\x2f\x6a\x73\x6f\x6e, \x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e, *\x2f*','\x43\x6f\x6e\x74\x65\x6e\x74-\x54\x79\x70\x65':'\x61\x70\x70\x6c\x69\x63\x61\x74\x69\x6f\x6e\x2f\x6a\x73\x6f\x6e','\x41\x75\x74\x68\x6f\x72\x69\x7a\x61\x74\x69\x6f\x6e':'\x42\x65\x61\x72\x65\x72 '+token,'\x61\x70\x70\x54\x79\x70\x65':'\x57'},
 body:JSON.stringify(body)
 });
+if(res.status!==429||tryNo>=3)break;
+const ra=parseInt(res.headers.get('\x52\x65\x74\x72\x79-\x41\x66\x74\x65\x72')||'',10);
+const waitMs=Math.min(20000,ra>0?ra*1000:3000*Math.pow(2,tryNo));
+await new Promise(r=>setTimeout(r,waitMs));
+}
+if(res.status===429)throw new Error('\uace8\ud504\ubaac\uc774 \uc694\uccad\uc774 \ub108\ubb34 \uc7a6\ub2e4\uace0 \uc7a0\uc2dc \ub9c9\uc558\uc2b5\ub2c8\ub2e4 (\x48\x54\x54\x50 \x34\x32\x39)\x2e \uba87 \ubd84 \ub4a4 \ub2e4\uc2dc \ud655\uc778\ud569\ub2c8\ub2e4\x2e');
 let data=null;
 try{data=await res.json();}catch(e){}
 if(!res.ok)throw new Error((data&&(data.message||data.reason))||('\x48\x54\x54\x50 '+res.status));
@@ -8168,6 +8176,7 @@ const out=[],seen=new Set();
 for(const type of[1,2]){
 for(let page=1;page<=maxPages;page++){
 let d;
+if(out.length||page>1||type>1)await new Promise(r=>setTimeout(r,800));
 try{
 d=await _0x1079('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65',{type,teeOff:0,sort:0,area:0,latitude:'\x33\x37\x2e\x35\x36\x36\x35',longitude:'\x31\x32\x36\x2e\x39\x37\x38\x30',page});
 }catch(e){

@@ -6608,7 +6608,7 @@ _0x1008();
 try{_0x1008();}catch(e){}
 }
 const __t82CW={on:false,busy:false,miss:new Map(),acted:new Map(),lastMsg:''};
-const __T82_CW_EVERY=5*60*1000,__T82_CW_DAYS=14;
+const __T82_CW_EVERY=5*60*1000;
 function _0x100b(){
 try{return typeof _0x10c7==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&_0x10c7();}catch(e){return false;}
 }
@@ -6679,10 +6679,10 @@ const gTab=await _0x1010(['*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65
 const iTab=await _0x1010(['*\x3a\x2f\x2f\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72\x2f*'],/\/Manage\/Main/i);
 if(!gTab)return _0x100d(`${hhmm()} \uace8\ud504\ubaac \ud0ed\uc774 \uc5c6\uc5b4 \uac74\ub108\ub700`);
 if(!iTab)return _0x100d(`${hhmm()} \uc778\ud2b8\ub77c\ub137 \ud0ed\uc774 \uc5c6\uc5b4 \uac74\ub108\ub700`);
-const gp=await _0x100f(gTab.id,{action:'\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'},90000);
+const gp=await _0x100f(gTab.id,{action:'\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'},180000);
 if(!gp.success)return _0x100d(`${hhmm()} \uace8\ud504\ubaac \ub0b4 \uae00 \uc77d\uae30 \uc2e4\ud328: ${gp.message||''}`);
 const now=Date.now(),base=new Date();base.setHours(0,0,0,0);
-const end=base.getTime()+__T82_CW_DAYS*86400000;
+const end=Infinity;
 const posts=[];
 (gp.posts||[]).forEach(p=>{if(p&&!p.done){const t=_0x1011(p,now,end);if(t)posts.push(Object.assign({},p,{_t:t}));}});
 if(!posts.length)return _0x100d(`${hhmm()} \ud655\uc778\ud560 \uc9c4\ud589\uc911 \uae00 \uc5c6\uc74c`);
@@ -6698,15 +6698,17 @@ if(!byPair.has(key)){byPair.set(key,{key,nm,md:p._t.md,posts:[]});items.push({na
 byPair.get(key).posts.push(p);
 });
 if(!items.length)return _0x100d(`${hhmm()} \uc778\ud2b8\ub77c\ub137 \uad6c\uc7a5\uacfc \ub9de\ub294 \uae00 \uc5c6\uc74c`);
-const ft=await _0x100f(iTab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53',items},180000);
+const ft=await _0x100f(iTab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53',items},300000);
 if(!ft||!ft.byKey)return _0x100d(`${hhmm()} \uc778\ud2b8\ub77c\ub137 \ud0c0\uc784 \uc77d\uae30 \uc2e4\ud328: ${(ft&&ft.message)||''}`);
 const oks=Object.values(ft.byKey).filter(r=>r&&r.ok);
 if(oks.length>=3&&oks.every(r=>!(r.times||[]).length))return _0x100d(`${hhmm()} \uc778\ud2b8\ub77c\ub137 \ud0c0\uc784\uc774 \ubaa8\ub450 \ube44\uc5b4 \uc788\uc5b4 \uc774\ubc88\uc5d4 \uac74\ub108\ub700`);
 const toEdit=[],toEnd=[],desc=[],live=new Set();
+let emptySkip=0;
 byPair.forEach(pr=>{
 const r=ft.byKey[pr.key];
 if(!r||!r.ok)return;
 const times=new Set(r.times||[]);
+if(!times.size){emptySkip++;pr.posts.forEach(p=>{live.add(String(p.id));__t82CW.miss.delete(String(p.id));});return;}
 const closed=[];
 pr.posts.forEach(p=>{
 const id=String(p.id);
@@ -6725,8 +6727,9 @@ else toEnd.push(...closed);
 });
 Array.from(__t82CW.miss.keys()).forEach(id=>{if(!live.has(id))__t82CW.miss.delete(id);});
 const waiting=Array.from(__t82CW.miss.values()).filter(m=>m.n<2).length;
+const dayCnt=new Set(posts.map(p=>p._t.ymd)).size;
 if(!toEdit.length&&!toEnd.length){
-return _0x100d(`${hhmm()} \ud655\uc778 \u00b7 \ub0b4 \uae00 ${posts.length}\uac1c \u00b7 \ub9c8\uac10 \uc5c6\uc74c${waiting?` (\ub2e4\uc74c \ud655\uc778 \ub300\uae30 ${waiting}\uac1c)`:''}${skipped.size?` \u00b7 \uc778\ud2b8\ub77c\ub137\uc5d0 \uc5c6\ub294 \uad6c\uc7a5 ${skipped.size}\uacf3 \uc81c\uc678`:''}`);
+return _0x100d(`${hhmm()} \ud655\uc778 \u00b7 \ub0b4 \uae00 ${posts.length}\uac1c (${dayCnt}\uc77c) \u00b7 \ub9c8\uac10 \uc5c6\uc74c${emptySkip?` \u00b7 \uc778\ud2b8\ub77c\ub137 \ud0c0\uc784 \uc5c6\ub294 ${emptySkip}\uac74 \uac74\ub108\ub700`:''}${waiting?` (\ub2e4\uc74c \ud655\uc778 \ub300\uae30 ${waiting}\uac1c)`:''}${skipped.size?` \u00b7 \uc778\ud2b8\ub77c\ub137\uc5d0 \uc5c6\ub294 \uad6c\uc7a5 ${skipped.size}\uacf3 \uc81c\uc678`:''}`);
 }
 const done=[];
 if(toEnd.length){
