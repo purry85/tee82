@@ -5270,13 +5270,14 @@
         .nl-empty { padding: 18px 8px; text-align: center; color: #64748B; font-size: 12px; }
         /* 공지 관리 회원이 아니면 보기만 (등록·삭제 칸 숨김) */
         .t82-ro-hint { display: none !important; padding: 9px 10px; border-radius: 10px; background: #FFF7E6; color: #92400E; font-size: 11.5px; line-height: 1.5; }
-        body.t82-ro .t82-ro-hint { display: block !important; }
+        /* 2026-12-26: 일반 회원에게 "관리자만 할 수 있습니다" 안내는 보이지 않음 */
         body.t82-ro #noticeModal .win-body > div:not(#activeNoticeSection):not(.t82-ro-hint),
         body.t82-ro #noticeModal :is(.chip-del-btn, .nl-del),
         body.t82-ro #btnApplyNotice, body.t82-ro #btnPasteNoticeToInput, body.t82-ro #btnApplyFromNoticeView,
         body.t82-ro #coursePriceModal .win-body > div:first-child,
         body.t82-ro #coursePriceChipContainer :is(.row-x, button.cp-del, .cp-edit),
         body.t82-ro #btnSaveCoursePriceModal,
+        body.t82-ro #btnCopyAllCoursePriceRules, body.t82-ro #btnClearCoursePriceAll,
         body.t82-ro #coursePriceHeaderBtnGroup .notice-check-label { display: none !important; }
         /* 특정구장 가격변경: 입력칸, 금액 바로 고르기, 시간대, 목록 */
         #batchCoursePriceWrap { margin-bottom: 10px; }
@@ -6018,7 +6019,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.7.4</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.7.5</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6475,7 +6476,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.7.4 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.7.5 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
