@@ -1,9 +1,9 @@
 {
-    "version":  "5.7.3",
+    "version":  "5.7.4",
     "releaseDate":  "2026-12-26",
-    "title":  "5.7.3",
+    "title":  "5.7.4",
     "releaseNotes":  [
-                         "- 공지가격 업데이트시 기존글 자동수정 기능 추가."
+                         "- 휴장공지시 등록글 삭제"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

@@ -1579,12 +1579,20 @@ hasPart3,
 date:dateStr
 };
 }
+function __t82ToastLong(msg,ms=7000){
+const t=document.getElementById('\x74\x6f\x61\x73\x74');
+if(!t)return;
+t.innerText=msg;
+t.classList.add('\x73\x68\x6f\x77');
+clearTimeout(__t82ToastLong.tm);
+__t82ToastLong.tm=setTimeout(()=>{if(t.innerText===msg)t.classList.remove('\x73\x68\x6f\x77');},ms);
+}
 function showToast(msg){
 const toast=document.getElementById('\x74\x6f\x61\x73\x74');
 if(!toast)return;
 toast.innerText=msg;
 toast.classList.add('\x73\x68\x6f\x77');
-setTimeout(()=>toast.classList.remove('\x73\x68\x6f\x77'),2000);
+setTimeout(()=>{if(toast.innerText===msg)toast.classList.remove('\x73\x68\x6f\x77');},2000);
 }
 let customCourseMemos={};
 function resolveItemRegistrationMemo(golfName){
@@ -7163,7 +7171,16 @@ const label=cls.map(c=>`${c.cands[0]} ${c.dates.map(d=>`${+d.slice(5,7)}/${+d.sl
 const quiet=cls.every(c=>c.fromSync);
 const markDone=()=>{const d=_0x1025('\x76\x32\x5f\x63\x6c\x6f\x73\x75\x72\x65\x73\x44\x6f\x6e\x65');cls.forEach(c=>{if(c.fromSync&&c.id)d[c.id]=Date.now();});_0x1026('\x76\x32\x5f\x63\x6c\x6f\x73\x75\x72\x65\x73\x44\x6f\x6e\x65',d);};
 const gTab=await _0x1018(['*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*','*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*']);
-if(!gTab){if(!quiet)showToast(`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0(${label}): \uace8\ud504\ubaac \ud0ed\uc774 \uc5c6\uc5b4 \ub0b4 \uae00\uc744 \ud655\uc778\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.`);return;}
+if(!gTab){
+if(!quiet){showToast(`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0(${label}): \uace8\ud504\ubaac \ud0ed\uc774 \uc5c6\uc5b4 \ub0b4 \uae00\uc744 \ud655\uc778\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.`);return;}
+const nt=_0x1025('\x76\x32\x5f\x63\x6c\x6f\x73\x75\x72\x65\x73\x4e\x6f\x74\x69\x66\x69\x65\x64');
+if(cls.some(c=>c.id&&!nt[c.id])){
+cls.forEach(c=>{if(c.id)nt[c.id]=Date.now();});
+_0x1026('\x76\x32\x5f\x63\x6c\x6f\x73\x75\x72\x65\x73\x4e\x6f\x74\x69\x66\x69\x65\x64',nt);
+__t82ToastLong(`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0: ${label} \ud734\uc7a5\uc785\ub2c8\ub2e4. \uace8\ud504\ubaac \ud0ed\uc744 \uc5f4\uba74 \uadf8 \ub0a0\uc9dc\uc5d0 \uc62c\ub9b0 \ub0b4 \uae00\uc744 \ucc3e\uc544 \uc9c0\uc6b8\uc9c0 \ubb3b\uc2b5\ub2c8\ub2e4.`);
+}
+return;
+}
 if(!quiet)showToast(`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0(${label}): \uace8\ud504\ubaac \ub0b4 \uae00\uc744 \ucc3e\ub294 \uc911...`);
 __t82CW.busy=true;
 let gp;
@@ -7180,7 +7197,7 @@ const key=`${t.md}|${__t82PlaceKeyName(p.ccName)}`;
 if(!groups.has(key))groups.set(key,{key,nm:p.ccName,md:t.md,why:'\ud734\uc7a5 \uacf5\uc9c0',posts:[]});
 groups.get(key).posts.push({id:p.id,hm:t.hm,kind:String(p.type)==='\x31'?'\uc591\ub3c4':'\uc870\uc778'});
 });
-if(!groups.size){if(!quiet)showToast(`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0(${label}): \uace8\ud504\ubaac\uc5d0 \uc62c\ub9b0 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.`);return;}
+if(!groups.size){(quiet?__t82ToastLong:showToast)(quiet?`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0: ${label} \ud734\uc7a5\uc785\ub2c8\ub2e4. \uace8\ud504\ubaac\uc5d0 \uc62c\ub9b0 \ub0b4 \uae00\uc740 \uc5c6\uc2b5\ub2c8\ub2e4.`:`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0(${label}): \uace8\ud504\ubaac\uc5d0 \uc62c\ub9b0 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.`);return;}
 _0x1022(Array.from(groups.values()),gTab.id);
 }catch(e){
 console.warn('[\x54\x65\x65\x38\x32] \ud734\uc7a5 \uacf5\uc9c0 \ucc98\ub9ac \uc624\ub958',e);
