@@ -1,7 +1,7 @@
 {
-    "version":  "5.7.5",
+    "version":  "5.7.6",
     "releaseDate":  "2026-12-26",
-    "title":  "5.7.5",
+    "title":  "5.7.6",
     "releaseNotes":  [
                          "- 휴장공지시 등록글 삭제"
                      ],
