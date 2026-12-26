@@ -1,9 +1,9 @@
 {
-    "version":  "5.8.1",
+    "version":  "5.8.2",
     "releaseDate":  "2026-12-26",
-    "title":  "5.8.1",
+    "title":  "5.8.2",
     "releaseNotes":  [
-                         "- 모든 오류 fix."
+                         "- 필수 - 오류fix"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

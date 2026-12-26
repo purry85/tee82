@@ -21269,7 +21269,8 @@ id:id,
 password:pw,
 deviceId:deviceId,
 newLogin:isExplicitLogin?'\x74\x72\x75\x65':'',
-deviceLabel:_0x1120()
+deviceLabel:_0x1120(),
+appVersion:getCurrentAuthAppVersion()
 };
 if(!isExplicitLogin&&currentToken)postPayload.sessionToken=currentToken;
 let text=await _0x111f(cleanUrl,postPayload);
