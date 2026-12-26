@@ -5320,6 +5320,9 @@
         .nt-seg[hidden], .nt-opts > span[hidden] { display: none; }
         .nt-end-btn { display: block; width: 100%; height: 30px; margin-top: 8px; border: 1px dashed #F5A3A3; border-radius: 9px; background: #FFF7F7; color: #B91C1C; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
         .nt-end-btn:hover { background: #FEECEC; }
+        .nt-closure-btn { margin-top: 6px; border-color: #C4B5FD; background: #F7F5FF; color: #5B21B6; }
+        .nt-closure-btn:hover { background: #EDE9FE; }
+        .nt-closure-btn.hl { border-style: solid; border-color: #7C3AED; background: #EDE9FE; box-shadow: 0 0 0 3px rgba(124,58,237,.18); }
         .nt-end-btn:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 1px; }
         .nt-seg button:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 1px; }
         .nt-add .opt-btn { height: 34px; padding: 0 14px; border-radius: 9px; font-size: 12px; }
@@ -6015,7 +6018,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.7.2</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.7.3</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6387,6 +6390,7 @@
                             </div>
                         </div>
                         <button type="button" id="btnManualNoticeEnd" class="nt-end-btn" title="구장과 날짜를 고른 뒤 누르면 그 날짜 공지를 뺍니다">이 날짜 특가 종료 (공지 빼기)</button>
+                        <button type="button" id="btnManualClosure" class="nt-end-btn nt-closure-btn" title="구장과 날짜를 고른 뒤 누르면 휴장으로 등록합니다. 모든 회원에게 그 날짜에 올린 골프몬 글을 지울지 묻습니다">이 날짜 휴장 (모든 회원에게 글 삭제 묻기)</button>
                     </div>
                 </div>
 
@@ -6471,7 +6475,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.7.2 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.7.3 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
