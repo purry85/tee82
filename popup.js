@@ -20385,6 +20385,20 @@ scheduleNextNoticeSync();
 }
 scheduleNextNoticeSync();
 try{
+let updTimer=null;
+chrome.storage.onChanged.addListener((changes,area)=>{
+if(area!=='\x6c\x6f\x63\x61\x6c'||!changes.t82_upd_stamp)return;
+const nv=changes.t82_upd_stamp.newValue,ov=changes.t82_upd_stamp.oldValue;
+if(!nv||nv===ov||!ov)return;
+if(updTimer)clearTimeout(updTimer);
+updTimer=setTimeout(()=>{
+updTimer=null;
+try{if(typeof syncNoticesWithCloud==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')syncNoticesWithCloud(false,true);}catch(e){}
+try{if(currentAuthUser&&currentAuthUser.isLoggedIn)fetchServerPriceRules(currentAuthUser.id,currentAuthUser.pw);}catch(e){}
+},300+Math.round(Math.random()*4000));
+});
+}catch(e){}
+try{
 chrome.storage.local.get(['\x67\x6f\x6c\x6d\x61\x72\x6b\x65\x74\x5f\x74\x61\x73\x6b','\x67\x6f\x6c\x66\x72\x6f\x63\x6b\x5f\x74\x61\x73\x6b','\x67\x6f\x6c\x66\x6c\x61\x6e\x64\x5f\x74\x61\x73\x6b','\x67\x6f\x6c\x66\x74\x6f\x70\x5f\x74\x61\x73\x6b','\x69\x73\x52\x65\x67\x69\x73\x74\x72\x61\x74\x69\x6f\x6e\x52\x75\x6e\x6e\x69\x6e\x67'],(res)=>{
 const task=res?.golmarket_task||res?.golfrock_task||res?.golfland_task||res?.golftop_task;
 if(task&&task.isRunning&&task.items&&task.items.length>0){

@@ -537,7 +537,7 @@ __t82SessBusy=true;
 try{
 const s=await chrome.storage.local.get(['\x76\x32\x5f\x61\x75\x74\x68\x5f\x75\x73\x65\x72','\x74\x38\x32\x5f\x61\x75\x74\x68\x5f\x61\x70\x69']);
 const u=s.v2_auth_user,api=s.t82_auth_api;
-if(!u||!u.id||!u.deviceId||!api||u.isAdmin===true)return;
+if(!u||!u.id||!u.deviceId||!api)return;
 const ctl=new AbortController();
 const tm=setTimeout(()=>ctl.abort(),10000);
 let r=null;
@@ -548,6 +548,13 @@ body:JSON.stringify({'\x61\x63\x74\x69\x6f\x6e':'\x73\x65\x73\x73\x69\x6f\x6e\x5
 });
 r=JSON.parse(await res.text());
 }catch(e){return;}finally{clearTimeout(tm);}
+try{
+if(r&&typeof r.stamp==='\x73\x74\x72\x69\x6e\x67'&&r.stamp){
+const old=(await chrome.storage.local.get(['\x74\x38\x32\x5f\x75\x70\x64\x5f\x73\x74\x61\x6d\x70'])).t82_upd_stamp||'';
+if(old!==r.stamp)await chrome.storage.local.set({'\x74\x38\x32\x5f\x75\x70\x64\x5f\x73\x74\x61\x6d\x70':r.stamp});
+}
+}catch(e){}
+if(u.isAdmin===true)return;
 if(!r||r.code!=='\x43\x4f\x4e\x43\x55\x52\x52\x45\x4e\x54\x5f\x4c\x4f\x47\x49\x4e')return;
 if(u.pw){
 const ctl2=new AbortController();
