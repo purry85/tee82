@@ -93,6 +93,10 @@ section.block{padding:120px 0}
 .wait-note::before{content:"";position:absolute;left:20px;top:21px;width:20px;height:20px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
 .wait-note b{display:block;font-size:17px;margin-bottom:4px}
 .wait-note p{font-size:15.5px;color:var(--muted)}
+.load-note{border-color:#C7D2FE;background:linear-gradient(90deg,#EEF2FF,#F0F9FF)}
+.load-note+.wait-note{margin-top:14px}
+.load-note::before{background:#4F46E5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10.5l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/12px no-repeat}
+.load-note .nt{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#4F46E5;color:#fff;font-size:11px;font-weight:800;vertical-align:2px}
 
 /* 동시 등록 */
 .multi{background:var(--deep);color:#fff}
@@ -598,7 +602,7 @@ footer nav a:hover{color:#fff}
                     </a>
                     <a href="GolfTee82_배포용_암호화.zip" download="automatee.zip" class="link-sub">모바일(Lemur)용 받기</a>
                 </div>
-                <div class="meta">Ver 5.7.4 · Windows 10/11 · Chrome, Edge 지원</div>
+                <div class="meta">Ver 5.8.4 · Windows 10/11 · Chrome, Edge 지원</div>
             </div>
         </section>
 
@@ -617,6 +621,7 @@ footer nav a:hover{color:#fff}
                     <input type="range" min="0" max="100" value="50" aria-label="인트라넷 타임리스트와 오토매티 비교">
                 </div>
                 <p class="cmp-note">손잡이를 좌우로 밀어 보세요. 이해를 돕기 위한 예시 화면입니다.</p>
+                <div class="wait-note load-note"><b>복사도 건너뛰기: [인트에서 불러오기] <span class="nt">NEW</span></b><p>인트라넷 탭을 열어 두고 입력칸 위 [인트에서 불러오기]를 누르세요. 구장과 날짜(오늘부터 30일까지)를 고르면 남은 타임을 인트라넷에서 바로 읽어 입력칸에 넣어 줍니다. 고른 구장은 기억해 두므로 다음부터는 버튼 두 번이면 됩니다. 넣은 뒤에는 평소처럼 원클릭만 누르면 됩니다.</p></div>
                 <div class="wait-note"><b>마감된 대기 타임은 변환하지 않습니다</b><p>대기 중인 타임은 같은 구장·날짜·시간의 실시간 타임이 함께 있을 때만 목록에 넣습니다. 실시간 타임이 없으면 이미 마감된 것으로 보고 뺍니다. 붙여넣은 타임이 모두 대기 타임이면 그대로 전부 변환합니다.</p></div>
             </div>
         </section>
@@ -708,13 +713,14 @@ footer nav a:hover{color:#fff}
                             <li style="--n:0">주력 부킹 플랫폼 <b>1곳</b> 원클릭 자동등록</li>
                             <li style="--n:1"><b>공지가 자동 적용</b> (날짜·시간대별 할인가)</li>
                             <li style="--n:2">날짜별 전체리셋 · 선택리셋</li>
-                            <li class="hl-edit" style="--n:3"><b>휴장 공지 → 그 날짜 글 삭제</b> <span class="free-tag">NEW</span><small>구장 휴장 공지가 오면 그 날짜에 올려 둔 골프몬 글을 찾아, 지울지 바로 물어봄</small></li>
-                            <li style="--n:4">구장 이름 자동 변환 (매핑사전)</li>
-                            <li style="--n:5">다른 탭을 보고 있어도 멈추지 않는 작업</li>
-                            <li class="dim" style="--n:6">스마트수정 · 전체수정</li>
-                            <li class="dim" style="--n:7">공지가 자동수정</li>
-                            <li class="dim" style="--n:8">마감 자동수정</li>
-                            <li class="dim" style="--n:9">플랫폼 동시 등록 · 스마트뷰</li>
+                            <li class="hl-edit" style="--n:3"><b>인트에서 불러오기</b> <span class="free-tag">NEW</span><small>복사·붙여넣기 없이, 고른 구장·날짜의 남은 타임을 인트라넷에서 바로 가져옴</small></li>
+                            <li class="hl-edit" style="--n:4"><b>휴장 공지 → 그 날짜 글 삭제</b> <span class="free-tag">NEW</span><small>구장 휴장 공지가 오면 그 날짜에 올려 둔 골프몬 글을 찾아, 지울지 바로 물어봄</small></li>
+                            <li style="--n:5">구장 이름 자동 변환 (매핑사전)</li>
+                            <li style="--n:6">다른 탭을 보고 있어도 멈추지 않는 작업</li>
+                            <li class="dim" style="--n:7">스마트수정 · 전체수정</li>
+                            <li class="dim" style="--n:8">공지가 자동수정</li>
+                            <li class="dim" style="--n:9">마감 자동수정</li>
+                            <li class="dim" style="--n:10">플랫폼 동시 등록 · 스마트뷰</li>
                         </ul>
                         <a href="http://pf.kakao.com/_RxbSNX/chat" target="_blank" class="plan-btn">베이직 상담하기</a>
                     </div>
@@ -748,13 +754,14 @@ footer nav a:hover{color:#fff}
                             <tr style="--n:2"><td><b>공지가 자동 적용</b><small>날짜·시간대별 할인가를 알아서 입힘</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
                             <tr style="--n:3"><td><b>전체리셋 · 선택리셋</b><small>등록 글 정리 후 새로 올리기</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
                             <tr style="--n:4"><td><b>구장 이름 자동 변환</b><small>사이트마다 다른 구장 이름 맞춤</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
-                            <tr style="--n:5"><td><b>휴장 공지 → 글 삭제</b><small>휴장 공지가 오면 그 날짜에 올린 글을 지울지 물어봄</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
-                            <tr style="--n:6"><td><b>스마트수정</b><small>가격·시간·인원이 바뀐 타임만 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
-                            <tr style="--n:7"><td><b>전체수정</b><small>같은 타임도 모두 다시 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
-                            <tr style="--n:8"><td><b>공지가 자동수정</b><small>새 공지 → 인트라넷 타임 가져와 골프몬 글 자동 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
-                            <tr style="--n:9"><td><b>마감 자동수정</b><small>마감된 타임 글 → 인근 남은 타임으로 자동 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
-                            <tr style="--n:10"><td><b>플랫폼 동시 등록</b><small>여러 사이트에 한 번에 등록</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
-                            <tr style="--n:11"><td><span class="svl svl-inline" role="img" aria-label="SMART VIEW"><svg class="svl-ic" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="svlg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#2F7CF6"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="url(#svlg4)"/><rect x="26" y="32" width="76" height="62" rx="10" fill="none" stroke="#fff" stroke-width="8"/><path d="M26 50 H102" stroke="#fff" stroke-width="7"/><path d="M54 50 V94" stroke="#fff" stroke-width="7"/><rect x="62" y="60" width="30" height="6" rx="3" fill="#fff"/><rect x="62" y="72" width="22" height="6" rx="3" fill="#fff" opacity=".85"/><path d="M100 14 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#fff"/></svg><b>SMART<i>VIEW</i></b></span><small>가까운 구장 · 날씨 · 미연동 구장 실시간 시간 · 더 싼 인근타임 알림</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr style="--n:5"><td><b>인트에서 불러오기</b><small>고른 구장·날짜 남은 타임을 인트라넷에서 바로 가져옴</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr style="--n:6"><td><b>휴장 공지 → 글 삭제</b><small>휴장 공지가 오면 그 날짜에 올린 글을 지울지 물어봄</small></td><td><span class="y">✓</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr style="--n:7"><td><b>스마트수정</b><small>가격·시간·인원이 바뀐 타임만 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr style="--n:8"><td><b>전체수정</b><small>같은 타임도 모두 다시 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr style="--n:9"><td><b>공지가 자동수정</b><small>새 공지 → 인트라넷 타임 가져와 골프몬 글 자동 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr style="--n:10"><td><b>마감 자동수정</b><small>마감된 타임 글 → 인근 남은 타임으로 자동 수정</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr style="--n:11"><td><b>플랫폼 동시 등록</b><small>여러 사이트에 한 번에 등록</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
+                            <tr style="--n:12"><td><span class="svl svl-inline" role="img" aria-label="SMART VIEW"><svg class="svl-ic" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="svlg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#2F7CF6"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="url(#svlg4)"/><rect x="26" y="32" width="76" height="62" rx="10" fill="none" stroke="#fff" stroke-width="8"/><path d="M26 50 H102" stroke="#fff" stroke-width="7"/><path d="M54 50 V94" stroke="#fff" stroke-width="7"/><rect x="62" y="60" width="30" height="6" rx="3" fill="#fff"/><rect x="62" y="72" width="22" height="6" rx="3" fill="#fff" opacity=".85"/><path d="M100 14 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#fff"/></svg><b>SMART<i>VIEW</i></b></span><small>가까운 구장 · 날씨 · 미연동 구장 실시간 시간 · 더 싼 인근타임 알림</small></td><td><span class="n">—</span></td><td class="col-pro"><span class="y">✓</span></td></tr>
                         </tbody>
                     </table>
                 </div>

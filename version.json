@@ -1,9 +1,9 @@
 {
-    "version":  "5.8.4",
+    "version":  "5.8.5",
     "releaseDate":  "2026-12-27",
-    "title":  "5.8.4",
+    "title":  "5.8.5",
     "releaseNotes":  [
-                         "- 필수 - 오류fix"
+                         "- 인트에서 티타임 바로 불러오기 추가"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
