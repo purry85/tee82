@@ -1688,6 +1688,10 @@ const yearParts=targetDate.match(/20\d{2}/);
 if(yearParts){
 y=parseInt(yearParts[0],10);
 }
+else if(dateParts){
+const __yy=new Date();const __fl=new Date(__yy.getFullYear(),__yy.getMonth(),__yy.getDate()-60).getTime();
+for(const cand of[__yy.getFullYear()-1,__yy.getFullYear(),__yy.getFullYear()+1]){if(new Date(cand,m-1,d).getTime()>=__fl){y=cand;break;}}
+}
 const yyyy=String(y);
 const mm=String(m).padStart(2,'\x30');
 const dd=String(d).padStart(2,'\x30');

@@ -5323,6 +5323,14 @@
         .nt-end-btn:hover { background: #FEECEC; }
         .nt-closure-btn { margin-top: 6px; border-color: #C4B5FD; background: #F7F5FF; color: #5B21B6; }
         .nt-closure-btn:hover { background: #EDE9FE; }
+        .nt-closure-box .nt-closure-row { display: flex; gap: 6px; }
+        .nt-closure-box .nt-closure-row input { flex: 1 1 0; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid #DDD6FE; border-radius: 9px; background: #fff; font: inherit; font-size: 12.5px; color: #1E293B; }
+        .nt-closure-box .nt-closure-row input:focus { outline: none; border-color: #7C3AED; box-shadow: 0 0 0 3px rgba(124,58,237,.15); }
+        .nt-closure-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+        .nt-closure-list:empty { display: none; }
+        .nt-closure-item { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 8px; background: #F7F5FF; color: #4C1D95; font-size: 11.5px; }
+        .nt-closure-item b { font-weight: 800; }
+        .nt-closure-item small { margin-left: auto; color: #7C6FA8; font-size: 10.5px; }
         .nt-closure-btn.hl { border-style: solid; border-color: #7C3AED; background: #EDE9FE; box-shadow: 0 0 0 3px rgba(124,58,237,.18); }
         .nt-end-btn:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 1px; }
         .nt-seg button:focus-visible { outline: 2px solid #2F7CF6; outline-offset: 1px; }
@@ -5911,6 +5919,15 @@
                 </div>
             </section>
 
+            <!-- 대기중 타임도 변환 (기본 꺼짐: 실시간 타임이 같이 있는 대기만 변환) -->
+            <section class="opt-card" id="optConvertWaitingCard">
+                <label class="opt-head" for="chkConvertWaitingAll">
+                    <span class="opt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span>
+                    <div><b>대기중 타임도 변환</b><small>끄면 같은 시간의 실시간 타임이 없는 대기중 타임은 뺍니다. 켜면 대기중 타임도 모두 변환합니다.</small></div>
+                    <input type="checkbox" class="opt-switch" id="chkConvertWaitingAll">
+                </label>
+            </section>
+
             <!-- 관리자 전용: 모든 구장 노캐디 우선 자동 선택 (2026-12-24) -->
             <section class="opt-card" id="optAlldayNoCaddyCard" hidden>
                 <label class="opt-head" for="chkAlldayNoCaddyOnly">
@@ -6019,7 +6036,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.8.2</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.8.3</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6391,7 +6408,20 @@
                             </div>
                         </div>
                         <button type="button" id="btnManualNoticeEnd" class="nt-end-btn" title="구장과 날짜를 고른 뒤 누르면 그 날짜 공지를 뺍니다">이 날짜 특가 종료 (공지 빼기)</button>
-                        <button type="button" id="btnManualClosure" class="nt-end-btn nt-closure-btn" title="구장과 날짜를 고른 뒤 누르면 휴장으로 등록합니다. 모든 회원에게 그 날짜에 올린 골프몬 글을 지울지 묻습니다">이 날짜 휴장 (모든 회원에게 글 삭제 묻기)</button>
+                    </div>
+                </div>
+
+                <!-- 2-1. 휴장 (공지 적용 창 안의 따로 된 칸, 2026-12-26) -->
+                <div id="closureSection">
+                    <div class="win-line"><label for="closureCourse">휴장</label><small id="closureHint">휴장 공지를 붙여넣으면 구장·날짜가 자동으로 들어갑니다</small></div>
+                    <div class="win-box nt-closure-box">
+                        <div class="nt-closure-row">
+                            <input type="text" id="closureCourse" list="closureCourseList" placeholder="구장명 (떼제베 = 서남·동북 둘 다)" autocomplete="off">
+                            <input type="text" id="closureDate" placeholder="날짜 (12.27, 12.27~12.29)" autocomplete="off">
+                        </div>
+                        <datalist id="closureCourseList"></datalist>
+                        <button type="button" id="btnManualClosure" class="nt-end-btn nt-closure-btn" title="구장과 날짜를 적고 누르면 휴장으로 등록합니다. 모든 회원에게 그 날짜에 올린 골프몬 글을 지울지 묻습니다">휴장 등록 (모든 회원에게 글 삭제 묻기)</button>
+                        <div id="closureList" class="nt-closure-list"></div>
                     </div>
                 </div>
 
@@ -6476,7 +6506,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.8.2 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.8.3 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>
