@@ -6993,6 +6993,7 @@ pairRows().forEach(tr=>tr.remove());
 const prevType=lastUsedMacroType;
 input.value=resp.text;
 input.dispatchEvent(new Event('\x69\x6e\x70\x75\x74',{bubbles:true}));
+window.__t82NoStaleUntil=Date.now()+20000;
 try{runMacro('\x62\x6f\x74\x68');}catch(e){console.warn(e);}
 try{lastUsedMacroType=prevType;localStorage.setItem('\x76\x32\x5f\x6c\x61\x73\x74\x55\x73\x65\x64\x4d\x61\x63\x72\x6f\x54\x79\x70\x65',prevType);}catch(e){}
 let rows=[];
@@ -7501,6 +7502,7 @@ try{saveCurrentTableState();}catch(e){}
 input.value=resp.text;
 input.dispatchEvent(new Event('\x69\x6e\x70\x75\x74',{bubbles:true}));
 const type=(lastUsedMacroType==='\x74\x72\x61\x6e\x73\x66\x65\x72'||lastUsedMacroType==='\x62\x6f\x74\x68')?lastUsedMacroType:'\x6a\x6f\x69\x6e';
+window.__t82NoStaleUntil=Date.now()+20000;
 try{runMacro(type);}catch(e){console.warn(e);}
 const keys=new Set(pairs.map(p=>p.key));
 const started=Date.now();
@@ -10138,6 +10140,7 @@ showToast(currentSortDir==='\x61\x73\x63'?'\u23f0 \uc774\ub978 \uc2dc\uac04\uc21
 }
 }
 function __t82ShowStaleChecked(list){
+if((window.__t82NoStaleUntil||0)>Date.now())return;
 try{
 const old=document.getElementById('\x74\x38\x32\x53\x74\x61\x6c\x65\x44\x69\x61\x6c\x6f\x67');
 if(old)old.remove();

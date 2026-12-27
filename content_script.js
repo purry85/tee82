@@ -1309,8 +1309,8 @@ const cSig=c.includes('\uc2dc\uadf8\ub2c8\ucc98');
 if(tSig!==cSig)return true;
 }
 if(t.includes('\uc54c\ud39c\uc2dc\uc544')||c.includes('\uc54c\ud39c\uc2dc\uc544')||t.includes('\uc54c\ud39c')||c.includes('\uc54c\ud39c')){
-const normT=(typeof _0x105e==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x105e(target):t;
-const normC=(typeof _0x105e==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x105e(candidate):c;
+const normT=(typeof _0x105f==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x105f(target):t;
+const normC=(typeof _0x105f==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x105f(candidate):c;
 const t700=normT.includes('\uc54c\ud39c\uc2dc\uc544\x37\x30\x30')||/(?:알펜시아|알펜)\s*700(?!\d)/i.test(target);
 const c700=normC.includes('\uc54c\ud39c\uc2dc\uc544\x37\x30\x30')||/(?:알펜시아|알펜)\s*700(?!\d)/i.test(candidate);
 if(t700!==c700)return true;
@@ -1395,12 +1395,12 @@ const itemText=(item.innerText||item.textContent||'').trim();
 const cleanItem=itemText.replace(/\s+/g,'').toLowerCase();
 if(!_0x1026(cleanTarget,cleanItem)&&(cleanItem.includes(cleanTarget)||cleanTarget.includes(cleanItem)))return item;
 }
-const normTarget=_0x105e(targetText);
+const normTarget=_0x105f(targetText);
 if(normTarget&&normTarget.length>=2){
 for(const item of items){
 const itemText=(item.innerText||item.textContent||'').trim();
 if(_0x1026(targetText,itemText))continue;
-const normItem=_0x105e(itemText);
+const normItem=_0x105f(itemText);
 if(normItem&&(normItem===normTarget||normItem.includes(normTarget)||normTarget.includes(normItem))){
 return item;
 }
@@ -1554,7 +1554,7 @@ if(!partialFound&&!_0x1026(cleanTarget,cleanNode)&&(cleanNode.includes(cleanTarg
 partialFound=parent;
 }
 if(normTarget&&normTarget.length>=2&&!partialFound&&!_0x1026(targetText,text)){
-const normNode=_0x105e(text);
+const normNode=_0x105f(text);
 if(normNode&&(normNode===normTarget||normNode.includes(normTarget)||normTarget.includes(normNode))){
 partialFound=parent;
 }
@@ -2618,7 +2618,7 @@ await _0x100c(_0x1010('\x74\x79\x70\x69\x6e\x67',stepPreset));
 if(shouldStopRegistration)break;
 await _0x100c(_0x1010('\x62\x65\x66\x6f\x72\x65\x5f\x73\x75\x62\x6d\x69\x74',stepPreset));
 if(shouldStopRegistration)break;
-const __regWatch=_0x1068();
+const __regWatch=_0x1069();
 await _0x1038();
 if(shouldStopRegistration)break;
 await _0x100c(_0x1010('\x6e\x6f\x72\x6d\x61\x6c',stepPreset));
@@ -2672,7 +2672,7 @@ if(shouldStopRegistration)break;
 try{
 await _0x103b(3);
 if(/\/(?:join|transfer)?write/i.test(window.location.href)){
-await _0x106c();
+await _0x106d();
 await _0x100c(700);
 }
 }catch(e){}
@@ -2838,7 +2838,7 @@ console.log(`[\ubcf5\uadc0] '\ub0b4\uac00 \ub4f1\ub85d\ud55c \uc0c1\ud488 \ub0b4
 if(_0x1042()){
 console.log("[\ubcf5\uadc0] \uc774\ubbf8 '\ub0b4\uac00 \ub4f1\ub85d\ud55c \uc0c1\ud488 \ub0b4\uc5ed' \ubaa9\ub85d \ud654\uba74\uc5d0 \uc704\uce58\ud574 \uc788\uc2b5\ub2c8\ub2e4\x2e (\uc989\uc2dc \uc9c4\ud589)");
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
@@ -2861,7 +2861,7 @@ if(_0x1042()){
 console.log("\u2705 [\ubcf5\uadc0] '\ub0b4\uac00 \ub4f1\ub85d\ud55c \uc0c1\ud488 \ub0b4\uc5ed' \ubaa9\ub85d \uc9c4\uc785 \uc131\uacf5 (\ud50c\ub85c\ud305 '\ub0b4\uae00 \ubcf4\uae30' \uacbd\uc720)!");
 await _0x100c(350);
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
@@ -2872,11 +2872,11 @@ await _0x100c(300);
 }
 for(let backStep=0;backStep<3&&(isEditPage()||isDetailPage()||window.location.href.includes('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x76\x69\x65\x77'));backStep++){
 console.log(`[\ubcf5\uadc0] \uc218\uc815/\uc0c1\uc138 \ud654\uba74 \uac10\uc9c0 -> \ub4a4\ub85c\uac00\uae30 \uc2e4\ud589 (${backStep+1}/3)`);
-await _0x106c();
+await _0x106d();
 await _0x100c(350);
 if(_0x1042()){
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
@@ -2895,7 +2895,7 @@ if(_0x1042()){
 console.log("[\ubcf5\uadc0] '\ub0b4\uac00 \ub4f1\ub85d\ud55c \uc0c1\ud488 \ub0b4\uc5ed' \ubaa9\ub85d \uc9c4\uc785 \uc131\uacf5 (\ub9c8\uc774\ud398\uc774\uc9c0 \uacbd\uc720)!");
 await _0x100c(350);
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
@@ -2921,7 +2921,7 @@ if(_0x1042()){
 console.log("[\ubcf5\uadc0] '\ub0b4\uac00 \ub4f1\ub85d\ud55c \uc0c1\ud488 \ub0b4\uc5ed' \ubaa9\ub85d \uc9c4\uc785 \uc131\uacf5 (\ud558\ub2e8 \ub9c8\uc774\ud398\uc774\uc9c0 \ud0ed \uacbd\uc720)!");
 await _0x100c(350);
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
@@ -2943,7 +2943,7 @@ for(let w=0;w<30;w++){
 await _0x100c(150);
 if(_0x1042()){
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
@@ -3544,7 +3544,7 @@ await _0x100c(150);
 }
 if(!_0x104e()){
 console.warn('[\ub0a0\uc9dc\ud655\uc778] \uc544\uc9c1 \ubaa9\ub85d \ud654\uba74\uc774 \uc544\ub2d8 -> \ubaa9\ub85d\uc73c\ub85c \ubcf5\uadc0 \ud6c4 \ub0a0\uc9dc \uc120\ud0dd');
-try{await _0x106d();}catch(e){}
+try{await _0x106e();}catch(e){}
 for(let w=0;w<30&&!_0x104e();w++){
 if(shouldStopRegistration)return false;
 await _0x100c(150);
@@ -3728,7 +3728,18 @@ await _0x100c(500);
 return true;
 }catch(e){console.warn('[\ud544\ud130] \uace8\ud504\uc7a5 \ud544\ud130 \ucd08\uae30\ud654 \uc2e4\ud328',e);return false;}
 }
-async function _0x105d(targetType){
+function _0x105d(){
+try{
+const b=_0x105a();
+if(!b)return'';
+const s=(b.innerText||b.textContent||'').trim().replace(/\s+/g,'');
+if(s.startsWith('\uc804\uccb4'))return'\uc804\uccb4';
+if(s.includes('\uc870\uc778'))return'\uc870\uc778';
+if(s.includes('\uc591\ub3c4'))return'\uc591\ub3c4';
+}catch(e){}
+return'';
+}
+async function _0x105e(targetType){
 if(!targetType||(targetType!=='\uc591\ub3c4'&&targetType!=='\uc870\uc778'&&targetType!=='\uc804\uccb4'))return false;
 await _0x105c();
 console.log(`[\ud544\ud130] \uad6c\ubd84(\uc591\ub3c4/\uc870\uc778/\uc804\uccb4) \ud544\ud130 \ud655\uc778 -> \ubaa9\ud45c: [${targetType}]`);
@@ -3799,7 +3810,7 @@ return true;
 console.warn(`[\ud544\ud130] \uad6c\ubd84 \ud544\ud130 \ubaa8\ub2ec \ub0b4\uc5d0\uc11c [${targetType}] \uc635\uc158\uc744 \ucc3e\uc9c0 \ubabb\ud568`);
 return false;
 }
-function _0x105e(str){
+function _0x105f(str){
 let s=(str||'').toLowerCase();
 s=s.replace(/골프클럽\s*q|골프클럽\s*큐|안성\s*q|안성\s*큐/gi,'\uace8\ud504\ud074\ub7fd\x71');
 s=s.replace(/(?:비에이비스타|비에이|ba\s*vista)\s*[\(\[]?\s*(?:p(?:9|\d+)?|퍼블릭|대중제)\s*[\)\]]?|(?:비에이비스타|비에이)p(?:9|\d+)?/gi,'\x23\x23\x23\x42\x41\x50\x55\x42\x54\x4f\x4b\x45\x4e\x23\x23\x23')
@@ -3859,7 +3870,7 @@ s=s.replace(/club\s*d/gi,'\ud074\ub7fd\ub514')
 s=s.replace(/[^a-z0-9가-힣]/g,'');
 return s;
 }
-async function _0x105f(el,customX=null,customY=null){
+async function _0x1060(el,customX=null,customY=null){
 if(!el)return;
 const rect=el.getBoundingClientRect();
 const x=customX!==null?customX:(rect.left+rect.width/2);
@@ -3889,7 +3900,7 @@ el.dispatchEvent(new MouseEvent('\x6d\x6f\x75\x73\x65\x75\x70',opts));
 el.dispatchEvent(new MouseEvent('\x63\x6c\x69\x63\x6b',opts));
 try{el.click();}catch(e){}
 }
-function _0x1060(cardEl,rawTxt=''){
+function _0x1061(cardEl,rawTxt=''){
 const text=(rawTxt||cardEl.innerText||cardEl.textContent||'').toLowerCase();
 const badgeElements=Array.from(cardEl.querySelectorAll('\x2e\x71-\x62\x61\x64\x67\x65, [\x63\x6c\x61\x73\x73*="\x62\x61\x64\x67\x65"], \x2e\x71-\x63\x68\x69\x70, \x73\x70\x61\x6e, \x64\x69\x76'))
 .filter(el=>el.offsetHeight>0&&el.children.length<=1);
@@ -3924,7 +3935,7 @@ if(hasTransferBadge&&!hasJoinBadge)return'\uc591\ub3c4';
 if(hasJoinBadge&&!hasTransferBadge)return'\uc870\uc778';
 return isTransfer?'\uc591\ub3c4':(isJoin?'\uc870\uc778':'\x75\x6e\x6b\x6e\x6f\x77\x6e');
 }
-function _0x1061(normCard,normG1,normG2){
+function _0x1062(normCard,normG1,normG2){
 if(!normCard)return 0;
 if(normG1&&_0x1026(normG1,normCard))return 0;
 if(normG2&&_0x1026(normG2,normCard))return 0;
@@ -3995,7 +4006,7 @@ return 80;
 }
 return 0;
 }
-function _0x1062(){
+function _0x1063(){
 const allNodes=Array.from(document.querySelectorAll('\x2e\x71-\x63\x61\x72\x64, [\x63\x6c\x61\x73\x73*="\x71-\x63\x61\x72\x64"], \x2e\x71-\x69\x74\x65\x6d, \x64\x69\x76[\x63\x6c\x61\x73\x73*="\x63\x61\x72\x64"], \x64\x69\x76[\x63\x6c\x61\x73\x73*="\x62\x6f\x72\x64\x65\x72"], \x64\x69\x76'))
 .filter(el=>{
 if(el.offsetHeight<55||el.offsetHeight>550)return false;
@@ -4048,31 +4059,31 @@ return rA.left-rB.left;
 });
 return uniqueCardEls;
 }
-function _0x1063(golfName,rawGolfName,timeStr,targetRoomType='',prevFee='',targetFee=''){
+function _0x1064(golfName,rawGolfName,timeStr,targetRoomType='',prevFee='',targetFee=''){
 const digitsOnlyTime=(timeStr||'').replace(/[^\d]/g,'');
 const hh=digitsOnlyTime.length===4?digitsOnlyTime.substring(0,2):(digitsOnlyTime.length===3?'\x30'+digitsOnlyTime[0]:'');
 const mm=digitsOnlyTime.length>=3?digitsOnlyTime.slice(-2):'';
 const colonTime=(hh&&mm)?`${hh}:${mm}`:'';
 const shortColonTime=(hh&&mm)?`${parseInt(hh,10)}:${mm}`:'';
-const normG1=_0x105e(golfName);
-const normG2=_0x105e(rawGolfName);
+const normG1=_0x105f(golfName);
+const normG2=_0x105f(rawGolfName);
 const cleanPrevNum=(prevFee||'').toString().replace(/[^\d.]/g,'');
 const cleanTargetNum=(targetFee||'').toString().replace(/[^\d.]/g,'');
-const allDivs=_0x1062();
+const allDivs=_0x1063();
 const matched=[];
 for(const el of allDivs){
 const rawTxt=(el.innerText||el.textContent||'').toLowerCase();
-const normCard=_0x105e(rawTxt);
+const normCard=_0x105f(rawTxt);
 const digitsInCard=rawTxt.replace(/[^\d]/g,'');
 const timeMatches=(colonTime&&rawTxt.includes(colonTime))||
 (shortColonTime&&rawTxt.includes(shortColonTime))||
 (digitsOnlyTime&&digitsInCard.includes(digitsOnlyTime));
 if(!timeMatches)continue;
-const cardCourseName=_0x1064(el);
-const normCardCourse=cardCourseName?_0x105e(cardCourseName):'';
-let golfScore=_0x1061(normCard,normG1,normG2);
+const cardCourseName=_0x1065(el);
+const normCardCourse=cardCourseName?_0x105f(cardCourseName):'';
+let golfScore=_0x1062(normCard,normG1,normG2);
 if(normCardCourse&&golfScore<90){
-const courseScore=_0x1061(normCardCourse,normG1,normG2);
+const courseScore=_0x1062(normCardCourse,normG1,normG2);
 if(courseScore>golfScore)golfScore=courseScore;
 }
 if(golfScore<90)continue;
@@ -4080,7 +4091,7 @@ const isTargetTransfer=(targetRoomType||'').includes('\uc591\ub3c4');
 const isTargetJoin=(targetRoomType||'').includes('\uc870\uc778')||
 (targetRoomType||'').includes('\uc120\ud2f0')||
 (targetRoomType||'').includes('\ub300\uae30');
-const cardType=_0x1060(el,rawTxt);
+const cardType=_0x1061(el,rawTxt);
 if(isTargetTransfer){
 if(cardType==='\uc870\uc778')continue;
 }else if(isTargetJoin){
@@ -4109,7 +4120,7 @@ const candidates=leafCards.length>0?leafCards:matched;
 candidates.sort((a,b)=>b.totalScore-a.totalScore);
 return candidates[0].el;
 }
-function _0x1064(cardEl){
+function _0x1065(cardEl){
 if(!cardEl)return'';
 const rawTxt=(cardEl.innerText||cardEl.textContent||'').trim();
 const lines=rawTxt.split('\n').map(l=>l.trim()).filter(Boolean);
@@ -4140,16 +4151,16 @@ return cleaned;
 }
 return'';
 }
-function _0x1065(targetRoomType=''){
-const leafCandidates=_0x1062();
+function _0x1066(targetRoomType=''){
+const leafCandidates=_0x1063();
 const list=[];
 for(const el of leafCandidates){
 const rawTxt=(el.innerText||el.textContent||'').trim();
-const postType=_0x1060(el,rawTxt);
+const postType=_0x1061(el,rawTxt);
 if(targetRoomType==='\uc591\ub3c4'&&postType==='\uc870\uc778')continue;
 if(targetRoomType==='\uc870\uc778'&&postType==='\uc591\ub3c4')continue;
-const courseName=_0x1064(el);
-const teeTime=typeof _0x1074==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?_0x1074(rawTxt):'';
+const courseName=_0x1065(el);
+const teeTime=typeof _0x1075==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?_0x1075(rawTxt):'';
 const timeMatch=rawTxt.match(/(\d{1,2}:\d{2})/);
 const timeStr=teeTime||(timeMatch?timeMatch[1]:'');
 const feeMatch=rawTxt.match(/([0-9.,]+)\s*(?:만|만원|원)/);
@@ -4165,7 +4176,7 @@ rawTxt:rawTxt
 }
 return list;
 }
-async function _0x1066(rawGolf,golfmonName){
+async function _0x1067(rawGolf,golfmonName){
 if(!rawGolf||!golfmonName)return;
 try{
 const res=await new Promise(r=>chrome.storage.local.get(['\x76\x32\x5f\x67\x6f\x6c\x66\x44\x69\x63\x74'],r));
@@ -4188,7 +4199,7 @@ console.log(`[\ub9e4\uce6d\uc0ac\uc804] \uc800\uc7a5 \uc644\ub8cc: '${cleanRaw}'
 console.error("[\ub9e4\uce6d\uc0ac\uc804] \uc800\uc7a5 \uc911 \uc624\ub958\x3a",e);
 }
 }
-function _0x1067({mode,rawGolf,targetGolf,date,time,fee,sizenum,roomType,cardsOnScreen}){
+function _0x1068({mode,rawGolf,targetGolf,date,time,fee,sizenum,roomType,cardsOnScreen}){
 return new Promise((resolve)=>{
 const existingModal=document.getElementById('\x71-\x64\x69\x61\x6c\x6f\x67-\x63\x6f\x75\x72\x73\x65-\x76\x65\x72\x69\x66\x79');
 if(existingModal)existingModal.remove();
@@ -4366,9 +4377,9 @@ const bodyText=(document.body.innerText||'').toLowerCase();
 const timeDigits=(item.time||'').replace(/[^\d]/g,'');
 const timeInputs=Array.from(document.querySelectorAll('\x69\x6e\x70\x75\x74')).map(inp=>(inp.value||'').replace(/[^\d]/g,''));
 const timeInputMatched=Boolean(timeDigits&&timeInputs.some(v=>v===timeDigits||v.includes(timeDigits)));
-const normGolf=_0x105e(item.golf);
-const rawGolf=_0x105e(item.rawGolf);
-const normBody=_0x105e(bodyText);
+const normGolf=_0x105f(item.golf);
+const rawGolf=_0x105f(item.rawGolf);
+const normBody=_0x105f(bodyText);
 const golfMatched=Boolean((normGolf&&normBody.includes(normGolf))||(rawGolf&&normBody.includes(rawGolf)));
 const timeMatched=Boolean(timeInputMatched||(timeDigits&&bodyText.replace(/[^\d]/g,'').includes(timeDigits)));
 return Boolean(golfMatched&&timeMatched);
@@ -4627,11 +4638,11 @@ const hh=timeDigits.length===4?timeDigits.substring(0,2):(timeDigits.length===3?
 const mm=timeDigits.length>=3?timeDigits.slice(-2):'';
 const colonTime=(hh&&mm)?`${hh}:${mm}`:'';
 const shortColonTime=(hh&&mm)?`${parseInt(hh,10)}:${mm}`:'';
-const normGolf=_0x105e(item.golf);
-const rawGolf=_0x105e(item.rawGolf);
+const normGolf=_0x105f(item.golf);
+const rawGolf=_0x105f(item.rawGolf);
 const chainPrefixRegex=/^(골프존|클럽디|한림)/;
 const strippedGolf=(normGolf&&chainPrefixRegex.test(normGolf))?normGolf.replace(chainPrefixRegex,''):'';
-const normBody=_0x105e(bodyText);
+const normBody=_0x105f(bodyText);
 const timeMatch=!timeDigits||
 (colonTime&&bodyText.includes(colonTime))||
 (shortColonTime&&bodyText.includes(shortColonTime))||
@@ -4656,7 +4667,7 @@ return true;
 }
 async function findAndClickPostCardByNameOnly(golfName,roomType='',maxScrolls=8){
 console.log(`[\uac00\uaca9\uc218\uc815] \ud83d\udd0d \uad6c\uc7a5\uba85 \ub2e8\ub3c5 \uce74\ub4dc \ud0d0\uc0c9 (\uc2dc\uac04 \ubb34\uc2dc): ${golfName} [\ud0c0\uc785: ${roomType||'\ubbf8\uc9c0\uc815'}]...`);
-const normTarget=_0x105e(golfName);
+const normTarget=_0x105f(golfName);
 if(!normTarget)return false;
 window.scrollTo(0,0);
 document.querySelectorAll('\x2e\x71-\x73\x63\x72\x6f\x6c\x6c\x61\x72\x65\x61\x5f\x5f\x63\x6f\x6e\x74\x61\x69\x6e\x65\x72, \x2e\x73\x63\x72\x6f\x6c\x6c, \x2e\x71-\x70\x61\x67\x65, \x62\x6f\x64\x79').forEach(el=>{
@@ -4665,16 +4676,16 @@ el.scrollTop=0;
 await _0x100c(250);
 for(let scroll=0;scroll<maxScrolls;scroll++){
 if(shouldStopRegistration)return false;
-const allDivs=_0x1062();
+const allDivs=_0x1063();
 const matched=[];
 for(const el of allDivs){
 const rawTxt=(el.innerText||el.textContent||'').toLowerCase();
-const normCard=_0x105e(rawTxt);
-const golfScore=_0x1061(normCard,normTarget,'');
+const normCard=_0x105f(rawTxt);
+const golfScore=_0x1062(normCard,normTarget,'');
 if(golfScore<90)continue;
 const isTargetTransfer=(roomType||'').includes('\uc591\ub3c4');
 const isTargetJoin=(roomType||'').includes('\uc870\uc778')||(roomType||'').includes('\uc120\ud2f0')||(roomType||'').includes('\ub300\uae30');
-const cardType=_0x1060(el,rawTxt);
+const cardType=_0x1061(el,rawTxt);
 if(isTargetTransfer&&cardType==='\uc870\uc778')continue;
 if(isTargetJoin&&cardType==='\uc591\ub3c4')continue;
 let roomScore=0;
@@ -4724,7 +4735,7 @@ el.scrollTop=0;
 await _0x100c(250);
 for(let scroll=0;scroll<maxScrolls;scroll++){
 if(shouldStopRegistration)return false;
-const foundCard=_0x1063(golfName,rawGolfName,timeStr,roomType,prevFee,targetFee);
+const foundCard=_0x1064(golfName,rawGolfName,timeStr,roomType,prevFee,targetFee);
 if(foundCard){
 console.log(`[\uac00\uaca9\uc218\uc815] \uc77c\uce58\ud558\ub294 \ub4f1\ub85d \ud0c0\uc784 \uce74\ub4dc \ubc1c\uacac! [${golfName} ${timeStr}]`);
 const ok=await clickPostCardReliably(foundCard);
@@ -4787,7 +4798,7 @@ return true;
 const centerPointEl=document.elementFromPoint(cx,cy);
 if(centerPointEl){
 console.log(`[\uce74\ub4dc\ud074\ub9ad] 2\ucc28 \uc911\uc559 \uc88c\ud45c(${Math.round(cx)}, ${Math.round(cy)}) \ud074\ub9ad: <${centerPointEl.tagName}>`);
-await _0x105f(centerPointEl,cx,cy);
+await _0x1060(centerPointEl,cx,cy);
 try{centerPointEl.click();}catch(e){}
 }
 for(let w=0;w<18;w++){
@@ -4802,7 +4813,7 @@ const topCy=rect.top+Math.min(35,rect.height*0.3);
 const topPointEl=document.elementFromPoint(cx,topCy);
 if(topPointEl){
 console.log(`[\uce74\ub4dc\ud074\ub9ad] 3\ucc28 \uc0c1\ub2e8 \ud14d\uc2a4\ud2b8 \uc88c\ud45c(${Math.round(cx)}, ${Math.round(topCy)}) \ud074\ub9ad: <${topPointEl.tagName}>`);
-await _0x105f(topPointEl,cx,topCy);
+await _0x1060(topPointEl,cx,topCy);
 try{topPointEl.click();}catch(e){}
 }
 for(let w=0;w<20;w++){
@@ -4814,7 +4825,7 @@ return true;
 }
 }
 console.log(`[\uce74\ub4dc\ud074\ub9ad] 4\ucc28 \uce74\ub4dc \uc804\uccb4 \uc2dc\ubbac\ub808\uc774\uc158`);
-await _0x105f(actualCard,cx,cy);
+await _0x1060(actualCard,cx,cy);
 try{actualCard.click();}catch(e){}
 for(let w=0;w<20;w++){
 await _0x100c(100);
@@ -4855,7 +4866,7 @@ targetBtn.style.setProperty('\x62\x6f\x78-\x73\x68\x61\x64\x6f\x77','\x30 \x30 \
 const rect=targetBtn.getBoundingClientRect();
 const cx=rect.left+rect.width/2;
 const cy=rect.top+rect.height/2;
-await _0x105f(targetBtn,cx,cy);
+await _0x1060(targetBtn,cx,cy);
 try{targetBtn.click();}catch(e){}
 const innerIcon=targetBtn.querySelector('\x69, \x2e\x71-\x69\x63\x6f\x6e');
 if(innerIcon){
@@ -4884,7 +4895,7 @@ if(editTarget){
 console.log("[\uac00\uaca9\uc218\uc815] \ud31d\uc5c5 \uba54\ub274 \ub0b4 '\uc218\uc815' \ud56d\ubaa9 \ubc1c\uacac! \ud074\ub9ad\ud569\ub2c8\ub2e4\x2e");
 editTarget.style.setProperty('\x6f\x75\x74\x6c\x69\x6e\x65','\x34\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x30\x30\x65\x36\x37\x36','\x69\x6d\x70\x6f\x72\x74\x61\x6e\x74');
 await _0x100c(100);
-await _0x105f(editTarget);
+await _0x1060(editTarget);
 try{editTarget.click();}catch(e){}
 for(let w=0;w<25;w++){
 await _0x100c(160);
@@ -5468,7 +5479,7 @@ chrome.runtime.__t82ReportWrapped=true;
 }
 }catch(e){}
 window.__t82LastSubmitFail='';
-function _0x1068(){
+function _0x1069(){
 const t0=performance.now();
 const texts=[];
 const pushText=(el)=>{
@@ -5539,7 +5550,7 @@ return{failed,reason,verified,texts,statuses,navigated:location.href!==startHref
 }
 };
 }
-async function _0x1069(submitBtn,item=null){
+async function _0x106a(submitBtn,item=null){
 if(!submitBtn)return false;
 const currentUrlKey=window.location.href;
 const itemKey=item?`${item.golf}_${item.date}_${item.time}_${item.fee}`:'';
@@ -5585,7 +5596,7 @@ el.style.setProperty('\x63\x75\x72\x73\x6f\x72','\x6e\x6f\x74-\x61\x6c\x6c\x6f\x
 console.log("[\uac00\uaca9\uc218\uc815] '\uc218\uc815\ud558\uae30' \ubc84\ud2bc \ub2e8 \x31\ud68c \ud074\ub9ad \uc644\ub8cc (\ucd94\uac00 \uc911\ubcf5 \ud074\ub9ad \x31\x30\x30% \uc6d0\ucc9c \ucc28\ub2e8)");
 return true;
 }
-async function _0x106a(item,maxAttempts=15){
+async function _0x106b(item,maxAttempts=15){
 console.log(`[\uac00\uaca9\uc218\uc815] \uc218\uc815 \ud3fc \ucc98\ub9ac \uc2dc\uc791: \ubaa9\ud45c \uadf8\ub9b0\ud53c [${item.fee}\ub9cc], \ubaa9\ud45c \uc778\uc6d0 [${item.sizenum||'\ubbf8\uc9c0\uc815'}]...`);
 resetEditSubmitLock();
 let feeInput=null;
@@ -5667,21 +5678,21 @@ console.error("[\uac00\uaca9\uc218\uc815] '\uc218\uc815\ud558\uae30' \ubc84\ud2b
 return false;
 }
 console.log(`[\uac00\uaca9\uc218\uc815] live '\uc218\uc815\ud558\uae30' \ubc84\ud2bc \ubc1c\uacac (${liveSubmitBtn.tagName}, ${liveSubmitBtn.textContent.trim()}) -> \ub2e8 1\ud68c \ud074\ub9ad \uc2e4\ud589`);
-await _0x1069(liveSubmitBtn,item);
+await _0x106a(liveSubmitBtn,item);
 await _0x100c(500);
 await _0x103b(25);
 await _0x100c(400);
 await _0x100c(350);
-await _0x106b();
+await _0x106c();
 if(isEditPage()||isDetailPage()){
 console.log("[\uac00\uaca9\uc218\uc815] \ud655\uc778 \uc644\ub8cc \ud6c4 \uc544\uc9c1 \uc218\uc815\x2f\uc0c1\uc138 \ud654\uba74 \uac10\uc9c0 -> \ub4a4\ub85c\uac00\uae30 \x31\ud68c \uc2e4\ud589");
-await _0x106c();
+await _0x106d();
 await _0x100c(500);
 }
 console.log("[\uac00\uaca9\uc218\uc815] '\uc218\uc815\ud558\uae30' \uc81c\ucd9c \ubc0f \ud31d\uc5c5 [\ud655\uc778] \ucc98\ub9ac \uc644\ub8cc!");
 return true;
 }
-async function _0x106b(maxMs=1200){
+async function _0x106c(maxMs=1200){
 const startUrl=window.location.href;
 for(let t=0;t<maxMs;t+=150){
 if(window.location.href!==startUrl||_0x1042()){
@@ -5692,7 +5703,7 @@ await _0x100c(150);
 }
 return false;
 }
-async function _0x106c(){
+async function _0x106d(){
 console.log("[\uac00\uaca9\uc218\uc815] \uc0c1\ub2e8 \ub4a4\ub85c\uac00\uae30(\u2190) \ub2e8 \x31\ud68c \uc2e4\ud589\x2e\x2e\x2e");
 resetEditSubmitLock();
 const prevUrl=window.location.href;
@@ -5787,13 +5798,13 @@ await _0x100c(550);
 }
 return true;
 }
-async function _0x106d(filterType=''){
+async function _0x106e(filterType=''){
 console.log("[\uac00\uaca9\uc218\uc815] '\ub4f1\ub85d \uc0c1\ud488 \ub0b4\uc5ed' \ubaa9\ub85d \ud654\uba74\uc73c\ub85c \uc548\uc804 \ubcf5\uadc0 \ud655\uc778\x2e\x2e\x2e");
 resetEditSubmitLock();
 if(_0x1042()){
 console.log("[\uac00\uaca9\uc218\uc815] \uc774\ubbf8 '\ub4f1\ub85d \uc0c1\ud488 \ub0b4\uc5ed' \ubaa9\ub85d \ud654\uba74\uc785\ub2c8\ub2e4\x2e (\uc989\uc2dc \uc9c4\ud589)");
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
@@ -5811,7 +5822,7 @@ if(_0x1042()){
 console.log("[\uac00\uaca9\uc218\uc815] '\ub4f1\ub85d \uc0c1\ud488 \ub0b4\uc5ed' \ubaa9\ub85d \uc9c4\uc785 \uc131\uacf5 (\ub9c8\uc774\ud398\uc774\uc9c0 \uacbd\uc720)!");
 await _0x100c(350);
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
@@ -5819,23 +5830,23 @@ return true;
 }
 for(let backStep=0;backStep<3&&(isEditPage()||isDetailPage()||window.location.href.includes('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x76\x69\x65\x77'));backStep++){
 console.log(`[\uac00\uaca9\uc218\uc815] \uc218\uc815/\uc0c1\uc138 \ud654\uba74 \uac10\uc9c0 -> \ub4a4\ub85c\uac00\uae30 \uc2e4\ud589 (${backStep+1}/3)`);
-await _0x106c();
+await _0x106d();
 await _0x100c(350);
 if(_0x1042()){
 if(filterType&&(filterType==='\uc591\ub3c4'||filterType==='\uc870\uc778'||filterType==='\uc804\uccb4')){
-await _0x105d(filterType);
+await _0x105e(filterType);
 }
 return true;
 }
 }
 return await _0x1044(filterType);
 }
-async function _0x106e(items,delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',filterType='',confirmMismatch=true,customMemo=''){
+async function _0x106f(items,delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',filterType='',confirmMismatch=true,customMemo=''){
 if(!items||items.length===0)return;
-return await _0x1073(items,delayPreset,stepPreset,filterType,customMemo,confirmMismatch,true);
+return await _0x1074(items,delayPreset,stepPreset,filterType,customMemo,confirmMismatch,true);
 }
 var isPostReplacementRunning=false;
-async function _0x106f(targetTime){
+async function _0x1070(targetTime){
 if(!targetTime)return false;
 const digits=targetTime.replace(/[^\d]/g,'');
 const cleanTime=(digits.length===4)?digits:targetTime.trim();
@@ -5888,19 +5899,19 @@ return true;
 console.warn("[\uad50\uccb4\uc218\uc815] \uc2dc\uac04 \uc785\ub825\uce78\uc744 \ucc3e\uc9c0 \ubabb\ud568");
 return false;
 }
-async function _0x1070(item,maxAttempts=15){
+async function _0x1071(item,maxAttempts=15){
 console.log(`[\uad50\uccb4\uc218\uc815] \uc218\uc815 \ud3fc \ucc98\ub9ac \uc2dc\uc791: \uc0c8 \uc2dc\uac04 [${item.time}], \uc0c8 \uadf8\ub9b0\ud53c [${item.fee}\ub9cc], \uc0c8 \uc778\uc6d0 [${item.sizenum||'\ubbf8\uc9c0\uc815'}]...`);
 const currentUrlKey=window.location.href;
 const hasUniquePostIdInUrl=/\/(?:detail|edit|view|item)\/\d+|[?&]id=\d+/.test(currentUrlKey);
 if(hasUniquePostIdInUrl&&_submittedUrls&&_submittedUrls.has(currentUrlKey)){
 console.warn(`[\uad50\uccb4\uc218\uc815] \ud604\uc7ac \ud398\uc774\uc9c0(${currentUrlKey})\ub294 \uc774\ubbf8 \uc81c\ucd9c \uc644\ub8cc\ub41c \uae00\uc785\ub2c8\ub2e4. (\ub3d9\uc77c \uae00 \uc911\ubcf5 \uc218\uc815 \ubc29\uc9c0) -> \ubcf5\uadc0`);
-await _0x106c();
+await _0x106d();
 await _0x100c(400);
 return false;
 }
 resetEditSubmitLock();
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
-await _0x106f(item.time);
+await _0x1070(item.time);
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
 await _0x100c(200);
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
@@ -5989,8 +6000,8 @@ return false;
 }
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
 window.__t82LastSubmitFail='';
-const submitWatch=_0x1068();
-await _0x1069(liveSubmitBtn,item);
+const submitWatch=_0x1069();
+await _0x106a(liveSubmitBtn,item);
 await _0x100c(500);
 if(shouldStopRegistration||window.shouldStopRegistration)return false;
 await _0x103b(25);
@@ -6025,9 +6036,9 @@ console.log('[\uacb0\uacfc\ud655\uc778] \uc0c1\uc138 \ud654\uba74 \uc218\uc815 \
 if(submitResult.failed){
 try{await _0x103b(4);}catch(e){}
 }
-await _0x106b();
-if(isEditPage()||isDetailPage()){
 await _0x106c();
+if(isEditPage()||isDetailPage()){
+await _0x106d();
 await _0x100c(500);
 }
 if(submitResult.failed){
@@ -6043,16 +6054,16 @@ return false;
 console.log("[\uad50\uccb4\uc218\uc815] '\uc218\uc815\ud558\uae30' \ubc0f \ud31d\uc5c5 [\ud655\uc778] \uc644\ub8cc!");
 return true;
 }
-function _0x1071(golfName,rawGolfName,targetRoomType='',targetDate=''){
-const normG1=_0x105e(golfName);
-const normG2=_0x105e(rawGolfName);
-const cardCandidates=_0x1062();
+function _0x1072(golfName,rawGolfName,targetRoomType='',targetDate=''){
+const normG1=_0x105f(golfName);
+const normG2=_0x105f(rawGolfName);
+const cardCandidates=_0x1063();
 if(normG1||normG2){
 const textNodes=Array.from(document.querySelectorAll('\x64\x69\x76, \x73\x70\x61\x6e, \x70, \x61, \x73\x74\x72\x6f\x6e\x67, \x62'));
 for(const tn of textNodes){
 if(tn.children.length>6)continue;
 const tTxt=(tn.innerText||tn.textContent||'').trim().toLowerCase();
-const norm=_0x105e(tTxt);
+const norm=_0x105f(tTxt);
 if(!norm)continue;
 if(normG1&&_0x1026(normG1,norm))continue;
 if(normG2&&_0x1026(normG2,norm))continue;
@@ -6101,14 +6112,14 @@ for(const el of cardCandidates){
 const rawTxt=(el.innerText||el.textContent||'').toLowerCase();
 if((rawTxt.match(/(?:\d{1,3}(?:,\d{3})+|\d+\s*만)\s*원/g)||[]).length>1)continue;
 if((rawTxt.match(/(?:^|[\s\n])(?:진행중|마감)(?=[\s\n]|$)/g)||[]).length>1)continue;
-const normCard=_0x105e(rawTxt);
-let golfScore=_0x1061(normCard,normG1,normG2);
+const normCard=_0x105f(rawTxt);
+let golfScore=_0x1062(normCard,normG1,normG2);
 if(golfScore===0){
-const cardCourseName=_0x1064(el);
+const cardCourseName=_0x1065(el);
 if(cardCourseName){
-const normCardCourse=_0x105e(cardCourseName);
+const normCardCourse=_0x105f(cardCourseName);
 if(normCardCourse){
-golfScore=_0x1061(normCardCourse,normG1,normG2);
+golfScore=_0x1062(normCardCourse,normG1,normG2);
 }
 }
 }
@@ -6206,7 +6217,7 @@ const clickableEl=(parentCard&&((parentCard.innerText||'').match(/\d[\d,]*\s*원
 const rect=clickableEl.getBoundingClientRect();
 const topY=rect.top;
 const leftX=rect.left;
-const postType=(typeof _0x1060==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x1060(clickableEl,rawTxt):'\x75\x6e\x6b\x6e\x6f\x77\x6e';
+const postType=(typeof _0x1061==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x1061(clickableEl,rawTxt):'\x75\x6e\x6b\x6e\x6f\x77\x6e';
 matched.push({el:clickableEl,golfScore,timeMinutes,timeStr,timeDigits,feeManVal,feeStr,regStamp,peopleStr,topY,leftX,rawTxt,postId:cardPostId,postType,options:__t82CardOptions(rawTxt)});
 }
 if(matched.length===0){
@@ -6240,7 +6251,7 @@ byScreenOrder.forEach((c,idx)=>{c.domOrderIdx=idx;});
 uniqueCards.sort((a,b)=>(a.timeMinutes-b.timeMinutes)||compareScreenAsc(a,b));
 return uniqueCards;
 }
-async function _0x1072(item,customMemo='',stepPreset='\x68\x75\x6d\x61\x6e',modeOverride=''){
+async function _0x1073(item,customMemo='',stepPreset='\x68\x75\x6d\x61\x6e',modeOverride=''){
 const isTransfer=(modeOverride==='\x74\x72\x61\x6e\x73\x66\x65\x72'||modeOverride==='\uc591\ub3c4'||item.roomType==='\uc591\ub3c4');
 const modeLabel=isTransfer?'\uc591\ub3c4':'\uc870\uc778';
 console.log(`[\uc2e0\uaddc\ub4f1\ub85d] ${item.golf} (${item.date} ${item.time}) [${modeLabel}] '\ub4f1\ub85d \uc0c1\ud488 \ub0b4\uc5ed'\uc5d0\uc11c \ubc14\ub85c \uc2e0\uaddc \ub4f1\ub85d \uc2dc\uc791...`);
@@ -6330,7 +6341,7 @@ if(shouldStopRegistration)return false;
 await _0x100c(_0x1010('\x62\x65\x66\x6f\x72\x65\x5f\x73\x75\x62\x6d\x69\x74',stepPreset));
 if(shouldStopRegistration)return false;
 window.__t82LastSubmitFail='';
-const regWatch=_0x1068();
+const regWatch=_0x1069();
 await _0x1038();
 if(shouldStopRegistration)return false;
 await _0x100c(_0x1010('\x6e\x6f\x72\x6d\x61\x6c',stepPreset));
@@ -6345,19 +6356,19 @@ window.__t82LastSubmitFail=regResult.reason||'\ub4f1\ub85d \ud654\uba74\uc774 \u
 console.warn(`[\uc2e0\uaddc\ub4f1\ub85d] \u274c \ub4f1\ub85d \uc2e4\ud328: ${window.__t82LastSubmitFail}`);
 await _0x103b(5);
 await _0x100c(300);
-await _0x106c();
+await _0x106d();
 await _0x100c(500);
 return false;
 }
 if(!_0x1042()&&(isDetailPage()||isEditPage()||/\/(?:join|transfer)?write/i.test(window.location.href))){
 console.log("[\uc2e0\uaddc\ub4f1\ub85d] \ub4f1\ub85d \uc644\ub8cc \ud6c4 \uc0c1\uc138\x2f\uc791\uc131 \ud654\uba74 \uac10\uc9c0 -> \ubaa9\ub85d \ubcf5\uadc0\ub97c \uc704\ud574 \ub4a4\ub85c\uac00\uae30 \uc2e4\ud589");
-await _0x106c();
+await _0x106d();
 await _0x100c(450);
 }
 console.log(`\u2705 [\uc2e0\uaddc\ub4f1\ub85d \uc644\ub8cc] ${item.golf} (${item.date} ${item.time}) \ub4f1\ub85d \uc131\uacf5!`);
 return true;
 }
-async function _0x1073(items,delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',filterType='',customMemo='',confirmMismatch=true,isPriceUpdateMode=false,forceAllEdit=false){
+async function _0x1074(items,delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',filterType='',customMemo='',confirmMismatch=true,isPriceUpdateMode=false,forceAllEdit=false){
 if(!items||items.length===0)return;
 if(isRegistrationRunning&&!isPriceUpdateMode)return;
 isRegistrationRunning=true;
@@ -6407,7 +6418,7 @@ total:items.length
 const courseGroups={};
 for(const it of items){
 const itemCat=(it.roomType==='\uc591\ub3c4')?'\uc591\ub3c4':'\uc870\uc778';
-const key=`${it.date}_${_0x105e(it.golf)||it.golf}_${itemCat}`;
+const key=`${it.date}_${_0x105f(it.golf)||it.golf}_${itemCat}`;
 if(!courseGroups[key]){
 courseGroups[key]={
 date:it.date,
@@ -6446,12 +6457,12 @@ const groupUpdatedNewTimes=updatedNewTimesByCourse.get(courseTrackKey);
 const groupProcessedOldTimes=processedOldTimesByCourse.get(courseTrackKey);
 const groupModifiedRecords=modifiedRecordsByCourse.get(courseTrackKey);
 if(isEditPage()||isDetailPage()){
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 await _0x100c(350);
 }
 await _0x1044(groupCategory);
 if(shouldStopRegistration)break;
-await _0x105d(groupCategory);
+await _0x105e(groupCategory);
 if(shouldStopRegistration)break;
 if(group.region&&group.region!=='\uc804\uccb4'){
 await _0x1059(group.region);
@@ -6529,7 +6540,7 @@ const dateTabExists=()=>_0x104e()&&Boolean(_0x1051(targetDayNum,targetMonth));
 const notOnList=!_0x104e();
 if(notOnList||dateTabExists()){
 console.warn(`[${logTag}] \u26a0\ufe0f \ub0a0\uc9dc \uc804\ud658 \uc2e4\ud328 \uac10\uc9c0 (\ubaa9\ub85d\ud654\uba74:${!notOnList}, \ub0a0\uc9dc\ud0ed \uc874\uc7ac:${!notOnList&&dateTabExists()}) -> \ubaa9\ub85d \ubcf5\uadc0 \ud6c4 \ub0a0\uc9dc \uc7ac\uc120\ud0dd`);
-try{await _0x106d(groupCategory);}catch(e){}
+try{await _0x106e(groupCategory);}catch(e){}
 await _0x100c(350);
 if(group.region&&group.region!=='\uc804\uccb4'){await _0x1059(group.region);await _0x100c(250);}
 await _0x1058(group.date,3);
@@ -6627,8 +6638,48 @@ initialCards.push(c);
 }
 }
 };
+if(isTabMissingForDate&&!shouldStopRegistration){
+let __curCat=_0x105d();
+for(let __k=0;__k<3&&__curCat&&__curCat!==groupCategory&&__curCat!=='\uc804\uccb4';__k++){
+console.warn(`[${logTag}] \u26a0\ufe0f \uad6c\ubd84 \ud544\ud130\uac00 [${__curCat}]\ub85c \ub0a8\uc544 \uc788\uc74c -> [${groupCategory}] \uc7ac\uc801\uc6a9 (${__k+1}/3)`);
+await _0x105e(groupCategory);
+await _0x100c(500);
+if(group.region&&group.region!=='\uc804\uccb4'){await _0x1059(group.region);await _0x100c(250);}
+await _0x1058(group.date,3);
+await _0x100c(400);
+__curCat=_0x105d();
+}
+if(__curCat&&__curCat!==groupCategory&&__curCat!=='\uc804\uccb4'){
+console.error(`[${logTag}] \u274c ${group.golf} (${group.date}) \uad6c\ubd84 \ud544\ud130\ub97c [${groupCategory}]\ub85c \ubc14\uafb8\uc9c0 \ubabb\ud568(\ud604\uc7ac ${__curCat}) -> \uc798\ubabb\ub41c \ucd94\uac00 \ub4f1\ub85d\uc744 \ub9c9\uae30 \uc704\ud574 \uac74\ub108\ub701\ub2c8\ub2e4.`);
+for(const it of group.items){
+globalIndex++;
+chrome.runtime.sendMessage({
+type:'\x50\x4f\x53\x54\x5f\x52\x45\x50\x4c\x41\x43\x45\x5f\x53\x4b\x49\x50\x50\x45\x44',
+golf:group.golf,
+date:group.date,
+time:it.time||'',
+reason:`\uace8\ud504\ubaac \uad6c\ubd84 \ud544\ud130\ub97c [${groupCategory}]\ub85c \ubc14\uafb8\uc9c0 \ubabb\ud568 (\ub4f1\ub85d\ud558\uc9c0 \uc54a\uace0 \uac74\ub108\ub700)`
+});
+}
+_0x100e({
+title:modeTitle,
+desc:`[${globalIndex}/${items.length}] ${group.golf} (${group.date}) \uad6c\ubd84 \ud544\ud130 \uc804\ud658 \uc2e4\ud328 -> \uac74\ub108\ub700`,
+current:globalIndex,
+total:items.length
+});
+continue;
+}
+const __sDay=_0x1053(),__sMon=_0x1048();
+const __uD=_0x1054();
+const __okNow=(!_0x1055()&&__sDay&&__sDay===targetDayNum&&(!targetMonth||!__sMon||__sMon===targetMonth))||
+(__uD&&_0x1045(__uD)===targetDayNum&&(!targetMonth||_0x1046(__uD)===targetMonth));
+if(__okNow){
+console.log(`[${logTag}] \u2705 \uad6c\ubd84 \ud544\ud130 \uc7ac\uc801\uc6a9 \ud6c4 \ub0a0\uc9dc \ud0ed \ud65c\uc131 \ud655\uc778 -> \uae30\uc874 \uae00 \ud0d0\uc0c9\uc73c\ub85c \uc9c4\ud589`);
+isTabMissingForDate=false;
+}
+}
 if(isTabMissingForDate){
-registerDiscoveredCards(_0x1071(group.golf,group.rawGolf,groupCategory,group.date));
+registerDiscoveredCards(_0x1072(group.golf,group.rawGolf,groupCategory,group.date));
 if(initialCards.length>0){
 console.log(`[${logTag}] \u2705 \uc0c1\ub2e8 \ud0ed \ud65c\uc131 \ubbf8\uac10\uc9c0 \uc0c1\ud0dc\uc600\uc73c\ub098 \ud654\uba74 \ubcf8\ubb38\uc5d0\uc11c [${group.golf} ${group.date}] \uc77c\uce58 \uce74\ub4dc ${initialCards.length}\uac74\uc744 \uc9c1\uc811 \ubc1c\uacac\ud558\uc5ec \uae30\uc874 \uae00 \uc218\uc815 \ubaa8\ub4dc\ub85c \uc804\ud658\ud569\ub2c8\ub2e4!`);
 isTabMissingForDate=false;
@@ -6639,7 +6690,7 @@ console.log(`[${logTag}] \u2139\ufe0f ${group.golf} (${group.date}): \uc0c1\ub2e
 }else{
 for(let r=0;r<12;r++){
 if(shouldStopRegistration)break;
-registerDiscoveredCards(_0x1071(group.golf,group.rawGolf,groupCategory,group.date));
+registerDiscoveredCards(_0x1072(group.golf,group.rawGolf,groupCategory,group.date));
 if(initialCards.length>=2)break;
 await _0x100c(200);
 }
@@ -6653,7 +6704,7 @@ document.querySelectorAll('\x2e\x71-\x73\x63\x72\x6f\x6c\x6c\x61\x72\x65\x61\x5f
 if(el.scrollHeight>el.clientHeight)el.scrollTop+=450;
 });
 await _0x100c(220);
-registerDiscoveredCards(_0x1071(group.golf,group.rawGolf,groupCategory,group.date));
+registerDiscoveredCards(_0x1072(group.golf,group.rawGolf,groupCategory,group.date));
 if(initialCards.length>=2){
 console.log(`[${logTag}] ${group.golf}: \ud558\ub2e8 \uc2a4\ud06c\ub864 \uc911 \uae30\uc874 \uae00 2\uac74 \ubaa8\ub450 \ubc1c\uacac \uc644\ub8cc!`);
 break;
@@ -6666,21 +6717,21 @@ el.scrollTop=0;
 await _0x100c(200);
 }
 if(initialCards.length<2&&!shouldStopRegistration){
-registerDiscoveredCards(_0x1071(group.golf,group.rawGolf,groupCategory,group.date));
+registerDiscoveredCards(_0x1072(group.golf,group.rawGolf,groupCategory,group.date));
 if(initialCards.length===0){
 console.log(`[${logTag}] ${group.golf} (${group.date}): '${groupCategory}' \ud544\ud130\uc5d0\uc11c \uae30\uc874 \uae00 0\uac74 -> '\uc804\uccb4' \ud544\ud130\ub85c \uc804\ud658\ud558\uc5ec \uc7ac\ud655\uc778...`);
-await _0x105d('\uc804\uccb4');
+await _0x105e('\uc804\uccb4');
 await _0x100c(350);
-registerDiscoveredCards(_0x1071(group.golf,group.rawGolf,groupCategory,group.date));
+registerDiscoveredCards(_0x1072(group.golf,group.rawGolf,groupCategory,group.date));
 }
 }
 }
 const hasExactMatch=initialCards.length>0&&initialCards[0].golfScore>=95;
 if(initialCards.length>0&&!hasExactMatch&&confirmMismatch){
-const allCardsOnScreen=_0x1065(groupCategory);
+const allCardsOnScreen=_0x1066(groupCategory);
 if(allCardsOnScreen.length>0){
 console.log(`[${logTag}] \u26a0\ufe0f ${group.golf} (\uc6d0\ubcf8: ${group.rawGolf}): \uc720\uc0ac \uad6c\uc7a5 \uce74\ub4dc \ubc1c\uacac (\uc810\uc218: ${initialCards[0].golfScore}) -> \uad6c\uc7a5\uba85 \ud655\uc778 \ubaa8\ub2ec \uc624\ud508`);
-const verifyResult=await _0x1067({
+const verifyResult=await _0x1068({
 mode:'\x72\x65\x70\x6c\x61\x63\x65',
 rawGolf:group.rawGolf,
 targetGolf:group.golf,
@@ -6695,7 +6746,7 @@ if(verifyResult.action==='\x70\x72\x6f\x63\x65\x65\x64'){
 const confirmedName=verifyResult.confirmedGolfName;
 console.log(`[${logTag}] \u2705 \uc0ac\uc6a9\uc790\uac00 \uad6c\uc7a5\uba85\uc744 [${confirmedName}]\uc73c\ub85c \ud655\uc778/\uc9c0\uc815\ud568`);
 if(verifyResult.saveToDict){
-await _0x1066(group.rawGolf,confirmedName);
+await _0x1067(group.rawGolf,confirmedName);
 chrome.runtime.sendMessage({
 type:'\x43\x4f\x55\x52\x53\x45\x5f\x4d\x41\x50\x50\x49\x4e\x47\x5f\x55\x50\x44\x41\x54\x45\x44',
 rawGolf:group.rawGolf,
@@ -6704,7 +6755,7 @@ golfmonName:confirmedName
 }
 group.golf=confirmedName;
 group.items.forEach(it=>{it.golf=confirmedName;});
-initialCards=_0x1071(group.golf,group.rawGolf,groupCategory,group.date);
+initialCards=_0x1072(group.golf,group.rawGolf,groupCategory,group.date);
 }else if(verifyResult.action==='\x72\x65\x67\x69\x73\x74\x65\x72\x5f\x6e\x65\x77'){
 console.log(`[${logTag}] \uc0ac\uc6a9\uc790\uac00 [\uae30\uc874 \uae00 \uc5c6\uc74c, \uc2e0\uaddc \ub4f1\ub85d] \uc120\ud0dd\ud568`);
 initialCards=[];
@@ -6713,7 +6764,7 @@ shouldStopRegistration=true;
 break;
 }else{
 if(verifyResult.saveToDict&&verifyResult.confirmedGolfName){
-await _0x1066(group.rawGolf,verifyResult.confirmedGolfName);
+await _0x1067(group.rawGolf,verifyResult.confirmedGolfName);
 chrome.runtime.sendMessage({
 type:'\x43\x4f\x55\x52\x53\x45\x5f\x4d\x41\x50\x50\x49\x4e\x47\x5f\x55\x50\x44\x41\x54\x45\x44',
 rawGolf:group.rawGolf,
@@ -6870,11 +6921,11 @@ const itemTargetDate=item.date||group.date;
 const itemTargetCategory=(item.roomType==='\uc591\ub3c4')?'\uc591\ub3c4':((item.roomType==='\uc870\uc778')?'\uc870\uc778':groupCategory);
 const itemTargetRegion=item.region||group.region;
 if(isEditPage()||isDetailPage()||!_0x1042()||_0x1041()||_0x1040()){
-await _0x106d(itemTargetCategory);
+await _0x106e(itemTargetCategory);
 await _0x100c(250);
 }
 if(shouldStopRegistration)break;
-await _0x105d(itemTargetCategory);
+await _0x105e(itemTargetCategory);
 if(shouldStopRegistration)break;
 if(itemTargetDate&&!isTabMissingForDate){
 await _0x1058(itemTargetDate);
@@ -6887,7 +6938,7 @@ await _0x1059('\uc804\uccb4');
 }
 if(shouldStopRegistration)break;
 console.log(`[${logTag}] [${pIdx+1}/${plan.length}] ${item.golf} (${item.time}): [${itemTargetCategory}] \ucd94\uac00 \ub4f1\ub85d \uc2e4\ud589...`);
-const regSuccess=await _0x1072(item,item.memo||customMemo,stepPreset,itemTargetCategory);
+const regSuccess=await _0x1073(item,item.memo||customMemo,stepPreset,itemTargetCategory);
 if(regSuccess){
 successCount++;
 const newDigits=normalizeTimeDigits(item.time);
@@ -6932,7 +6983,7 @@ if(globalIndex<items.length){
 console.log(`[${logTag}] \ucd94\uac00 \ub4f1\ub85d \ud6c4 \ub2e4\uc74c \ucc98\ub9ac\ub97c \uc704\ud574 '\ub0b4\uac00 \ub4f1\ub85d\ud55c \uc0c1\ud488 \ub0b4\uc5ed' \ud654\uba74\uc73c\ub85c \ubcf5\uadc0...`);
 await _0x1044(itemTargetCategory);
 if(pIdx<plan.length-1){
-await _0x105d(itemTargetCategory);
+await _0x105e(itemTargetCategory);
 if(itemTargetDate)await _0x1058(itemTargetDate);
 if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4')await _0x1059(itemTargetRegion);
 }
@@ -6945,11 +6996,11 @@ const itemTargetCategory=(group.roomType==='\uc591\ub3c4')?'\uc591\ub3c4':'\uc87
 const itemTargetRegion=item.region||group.region;
 console.log(`[${logTag}] [${pIdx+1}/${plan.length}] ${item.golf}: \uae30\uc874 \uae00(${targetCard?.timeStr||''}) \u2794 \uc0c8 \ud0c0\uc784(${item.time}, ${item.fee}\ub9cc, ${item.sizenum||''}) \uc218\uc815 \uc900\ube44 (\ubaa9\ud45c \ub0a0\uc9dc: ${itemTargetDate}, \uce74\ud14c\uace0\ub9ac: [${itemTargetCategory}])...`);
 if(isEditPage()||isDetailPage()||!_0x1042()||_0x1041()||_0x1040()){
-await _0x106d(itemTargetCategory);
+await _0x106e(itemTargetCategory);
 await _0x100c(250);
 }
 if(shouldStopRegistration||window.shouldStopRegistration)break;
-await _0x105d(itemTargetCategory);
+await _0x105e(itemTargetCategory);
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 if(itemTargetDate){
 await _0x1058(itemTargetDate);
@@ -6974,7 +7025,7 @@ if(Math.abs(b.topY-a.topY)>25)return b.topY-a.topY;
 return(b.leftX||0)-(a.leftX||0);
 };
 for(let retry=0;retry<12;retry++){
-let liveCards=_0x1071(group.golf,group.rawGolf,itemTargetCategory,itemTargetDate);
+let liveCards=_0x1072(group.golf,group.rawGolf,itemTargetCategory,itemTargetDate);
 const eligibleCards=liveCards.filter(c=>{
 if(c.postId&&processedPostIds.has(c.postId))return false;
 if(c.el&&_replacedCardsSet.has(c.el))return false;
@@ -7066,7 +7117,7 @@ document.querySelectorAll('\x2e\x71-\x73\x63\x72\x6f\x6c\x6c\x61\x72\x65\x61\x5f
 el.scrollTop=0;
 });
 await _0x100c(250);
-const lastTryCards=_0x1071(group.golf,group.rawGolf,groupCategory,group.date);
+const lastTryCards=_0x1072(group.golf,group.rawGolf,groupCategory,group.date);
 const unhandled=lastTryCards.filter(c=>(!c.postId||!processedPostIds.has(c.postId))&&(!c.el||!_replacedCardsSet.has(c.el)));
 if(unhandled.length>0){
 liveCardObj=unhandled[0];
@@ -7105,18 +7156,18 @@ let inDetail=await clickPostCardReliably(targetCardEl);
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 if(!inDetail){
 console.warn(`[${logTag}] ${item.golf} (${originalPostTime}) \uce74\ub4dc \ud074\ub9ad \ud6c4 \uc0c1\uc138 \uc9c4\uc785 \uc2e4\ud328 -> \ubaa9\ub85d \ubcf5\uadc0`);
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 continue;
 }
 const detailBodyTxt=(document.body.innerText||'').toLowerCase();
-const normDetail=_0x105e(detailBodyTxt);
-const normTarget1=_0x105e(group.golf);
-const normTarget2=_0x105e(group.rawGolf);
-if(_0x1061(normDetail,normTarget1,normTarget2)===0){
+const normDetail=_0x105f(detailBodyTxt);
+const normTarget1=_0x105f(group.golf);
+const normTarget2=_0x105f(group.rawGolf);
+if(_0x1062(normDetail,normTarget1,normTarget2)===0){
 console.error(`[${logTag}] \u274c \uc0c1\uc138 \ud398\uc774\uc9c0 \uad6c\uc7a5 \ubd88\uc77c\uce58 \uac10\uc9c0! \ubaa9\ud45c \uad6c\uc7a5(${group.golf})\uc774 \uc544\ub2cc \ud0c0 \uad6c\uc7a5 \uc0c1\uc138 \ud398\uc774\uc9c0\uc774\ubbc0\ub85c \uc218\uc815\uc744 \uc989\uc2dc \ucde8\uc18c\ud558\uace0 \ubcf5\uadc0\ud569\ub2c8\ub2e4.`);
 _replacedCardsSet.add(targetCardEl);
-await _0x106d(itemTargetCategory);
-await _0x105d(itemTargetCategory);
+await _0x106e(itemTargetCategory);
+await _0x105e(itemTargetCategory);
 if(itemTargetDate)await _0x1058(itemTargetDate);
 if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4')await _0x1059(itemTargetRegion);
 await _0x100c(300);
@@ -7129,8 +7180,8 @@ if((detectedPostId&&processedPostIds.has(detectedPostId))||
 ((/\/(?:detail|item)\/\d+|[?&]id=\d+/.test(curUrl))&&processedDetailUrls.has(curUrl))){
 console.warn(`[${logTag}] \u26a0\ufe0f \uc0c1\uc138 \ud398\uc774\uc9c0 \uc9c4\uc785 \uacb0\uacfc \uc774\ubbf8 \uc218\uc815 \uc644\ub8cc\ud55c \uae00(ID: ${detectedPostId||curUrl})\uc774 \uac10\uc9c0\ub418\uc5c8\uc2b5\ub2c8\ub2e4! \ubc14\uafbc \uae00\uc744 \ub610 \ubc14\uafb8\uc9c0 \uc54a\ub3c4\ub85d \uc989\uc2dc \ubaa9\ub85d\uc73c\ub85c \ub3cc\uc544\uac00 \uc544\ub798\ucabd \ubbf8\uc218\uc815 \uae00\uc744 \uc120\ud0dd\ud569\ub2c8\ub2e4.`);
 _replacedCardsSet.add(targetCardEl);
-await _0x106d(itemTargetCategory);
-await _0x105d(itemTargetCategory);
+await _0x106e(itemTargetCategory);
+await _0x105e(itemTargetCategory);
 if(itemTargetDate)await _0x1058(itemTargetDate);
 if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4'){
 await _0x1059(itemTargetRegion);
@@ -7138,7 +7189,7 @@ await _0x1059(itemTargetRegion);
 await _0x1059('\uc804\uccb4');
 }
 await _0x100c(350);
-const retryCards=_0x1071(group.golf,group.rawGolf,itemTargetCategory,itemTargetDate);
+const retryCards=_0x1072(group.golf,group.rawGolf,itemTargetCategory,itemTargetDate);
 const sortedBottomCards=[...retryCards]
 .filter(c=>c.el!==targetCardEl&&!_replacedCardsSet.has(c.el)&&(!c.postId||!processedPostIds.has(c.postId)))
 .sort(compareReverseScreenOrder);
@@ -7152,7 +7203,7 @@ originalPostTime=liveCardObj.timeStr;
 console.log(`[${logTag}] \ud83d\udd04 \ud654\uba74 \ud558\ub2e8\uc758 \ubbf8\uc218\uc815 \uce74\ub4dc(${originalPostTime})\ub85c \uc7ac\uc120\ud0dd\ud558\uc5ec \uc0c1\uc138 \ud398\uc774\uc9c0 \uc9c4\uc785...`);
 inDetail=await clickPostCardReliably(targetCardEl);
 if(!inDetail){
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 continue;
 }
 curUrl=window.location.href;
@@ -7161,7 +7212,7 @@ detectedPostId=curUrlMatch?curUrlMatch[1]:(liveCardObj.postId||'');
 if((detectedPostId&&processedPostIds.has(detectedPostId))||
 ((/\/(?:detail|item)\/\d+|[?&]id=\d+/.test(curUrl))&&processedDetailUrls.has(curUrl))){
 console.warn(`[${logTag}] \u26a0\ufe0f \uc7ac\uc120\ud0dd\ud55c \uce74\ub4dc \uc5ed\uc2dc \uc774\ubbf8 \uc218\uc815\ub41c \uae00(ID: ${detectedPostId})\uc774\ubbc0\ub85c \uc911\ubcf5 \uc218\uc815 \ubc29\uc9c0\ub97c \uc704\ud574 \uac74\ub108\ub701\ub2c8\ub2e4.`);
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 continue;
 }
 }
@@ -7181,7 +7232,7 @@ current:globalIndex,
 total:items.length
 });
 window.__t82LastSubmitFail='';
-const delOk=await _0x1079(logTag);
+const delOk=await _0x107a(logTag);
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 if(!delOk){
 const why=window.__t82LastSubmitFail||'\uc0ad\uc81c \uc2e4\ud328';
@@ -7189,7 +7240,7 @@ console.warn(`[${logTag}] \u274c \uae30\uc874 \uae00 \uc0ad\uc81c \uc2e4\ud328 (
 if(detectedPostId)processedPostIds.add(detectedPostId);
 chrome.runtime.sendMessage({type:'\x50\x4f\x53\x54\x5f\x52\x45\x50\x4c\x41\x43\x45\x5f\x53\x4b\x49\x50\x50\x45\x44',golf:item.golf,date:item.date,time:item.time,failed:true,
 reason:`\uc2e0\uccad ${applicantCount}\uac74 \uc788\ub294 \uae00 \uc0ad\uc81c \uc2e4\ud328: ${why} (\uc0c8\ub85c \ub4f1\ub85d\ud558\uc9c0 \uc54a\uc74c)`});
-await _0x106d(itemTargetCategory);
+await _0x106e(itemTargetCategory);
 await _0x100c(350);
 continue;
 }
@@ -7200,13 +7251,13 @@ groupProcessedOldTimes.add(normalizeTimeDigits(originalPostTime));
 groupProcessedOldTimes.add(formatColonTime(originalPostTime));
 groupProcessedOldTimes.add(originalPostTime);
 }
-await _0x106d(itemTargetCategory);
-await _0x105d(itemTargetCategory);
+await _0x106e(itemTargetCategory);
+await _0x105e(itemTargetCategory);
 if(itemTargetDate)await _0x1058(itemTargetDate);
 if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4')await _0x1059(itemTargetRegion);
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 window.__t82LastSubmitFail='';
-const regOk=await _0x1072(item,item.memo||customMemo,stepPreset,itemTargetCategory);
+const regOk=await _0x1073(item,item.memo||customMemo,stepPreset,itemTargetCategory);
 if(regOk){
 successCount++;
 groupUpdatedNewTimes.add(normalizeTimeDigits(item.time));
@@ -7232,12 +7283,12 @@ const openedEdit=await openMenuAndClickEdit();
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 if(!openedEdit){
 console.warn(`[${logTag}] \uc218\uc815 \uba54\ub274 \uc9c4\uc785 \uc2e4\ud328 -> \ubaa9\ub85d \ubcf5\uadc0`);
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 continue;
 }
 await _0x100c(_0x1010('\x6e\x6f\x72\x6d\x61\x6c',stepPreset));
 if(shouldStopRegistration||window.shouldStopRegistration)break;
-const editSuccess=await _0x1070(item);
+const editSuccess=await _0x1071(item);
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 if(editSuccess){
 successCount++;
@@ -7310,7 +7361,7 @@ reason:`\uc218\uc815 \uc2e4\ud328: ${failReason}`
 });
 }
 if(!_0x1042()||_0x1041()||_0x1040()){
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 await _0x100c(350);
 }
 }
@@ -7334,7 +7385,7 @@ chrome.runtime.sendMessage({type:completedMsgType,total:items.length,successCoun
 }
 var isDateResetRunning=false;
 var isSelectedResetRunning=false;
-function _0x1074(rawTxt){
+function _0x1075(rawTxt){
 if(!rawTxt)return'';
 const cleanTxt=rawTxt.replace(/(?:등록|수정|작성)[.,\s]*\s*\d{1,2}[./\-]\d{1,2}(?:\([월화수목금토일]\))?(?:\s*\d{1,2}:\d{2})?/gi,'');
 const dateAttachedTime=cleanTxt.match(/(?:\d{1,2}[./\-]\d{1,2}|\([월화수목금토일]\))\s*(\d{1,2}:\d{2})/);
@@ -7357,18 +7408,18 @@ return`${last[1].padStart(2,'\x30')}:${last[2]}`;
 }
 return'';
 }
-function _0x1075(filterType='\uc804\uccb4'){
-const leafCandidates=_0x1062();
+function _0x1076(filterType='\uc804\uccb4'){
+const leafCandidates=_0x1063();
 const list=[];
 for(const el of leafCandidates){
 const rawTxt=(el.innerText||el.textContent||'').trim();
 if(!/\d{1,2}:\d{2}/.test(rawTxt)||!/원/.test(rawTxt))continue;
-const postType=_0x1060(el,rawTxt);
+const postType=_0x1061(el,rawTxt);
 if(filterType==='\uc591\ub3c4'&&postType==='\uc870\uc778')continue;
 if(filterType==='\uc870\uc778'&&postType==='\uc591\ub3c4')continue;
-const courseName=_0x1064(el)||'\uad6c\uc7a5';
-const normCourse=_0x105e(courseName)||courseName;
-const teeTime=_0x1074(rawTxt);
+const courseName=_0x1065(el)||'\uad6c\uc7a5';
+const normCourse=_0x105f(courseName)||courseName;
+const teeTime=_0x1075(rawTxt);
 const feeMatch=rawTxt.match(/([0-9.,]+)\s*(?:만|만원|원)/);
 const feeStr=feeMatch?feeMatch[0].replace(/\s+/g,''):'';
 let cardPostId='';
@@ -7396,12 +7447,12 @@ sig:sig
 }
 return list;
 }
-async function _0x1076(stepPreset='\x68\x75\x6d\x61\x6e',cardInfo=null){
+async function _0x1077(stepPreset='\x68\x75\x6d\x61\x6e',cardInfo=null){
 console.log(`[\uc804\uccb4\ub9ac\uc14b] \uc218\uc815 \ud3fc \uc9c4\uc785 \uc644\ub8cc -> \ub0b4\uc6a9 \ubcc0\uacbd \uc5c6\uc774 \uae30\uc874 \ub370\uc774\ud130 \ub85c\ub4dc \ud655\uc778 \ud6c4 '\uc218\uc815\ud558\uae30' \uc81c\ucd9c \uc9c4\ud589...`);
 const currentUrlKey=window.location.href;
 if(_submittedUrls&&_submittedUrls.has(currentUrlKey)){
 console.warn(`[\uc804\uccb4\ub9ac\uc14b] \ud604\uc7ac \ud398\uc774\uc9c0(${currentUrlKey})\ub294 \uc774\ubbf8 \uc81c\ucd9c \uc644\ub8cc\ub41c \uae00\uc785\ub2c8\ub2e4. (\uc911\ubcf5 \uc218\uc815 \ubc29\uc9c0) -> \ubcf5\uadc0`);
-await _0x106c();
+await _0x106d();
 await _0x100c(400);
 return false;
 }
@@ -7423,7 +7474,7 @@ if(!liveSubmitBtn){
 console.error("[\uc804\uccb4\ub9ac\uc14b] \ud558\ub2e8 '\uc218\uc815\ud558\uae30' \ubc84\ud2bc\uc744 \ucc3e\uc9c0 \ubabb\ud568");
 return false;
 }
-await _0x1069(liveSubmitBtn,{
+await _0x106a(liveSubmitBtn,{
 golf:cardInfo?.courseName||'',
 date:cardInfo?.date||'',
 time:cardInfo?.teeTime||'',
@@ -7433,13 +7484,13 @@ await _0x100c(500);
 await _0x103b(25);
 await _0x100c(400);
 if(isEditPage()||isDetailPage()){
-await _0x106c();
+await _0x106d();
 await _0x100c(500);
 }
 console.log(`[\uc804\uccb4\ub9ac\uc14b] '${cardInfo?.courseName||''} (${cardInfo?.teeTime||''})' \ub0b4\uc6a9 \ubcc0\uacbd \uc5c6\uc774 \uc218\uc815(\ub9ac\uc14b) \uc644\ub8cc!`);
 return true;
 }
-async function _0x1077(targetDateInput,filterType='\uc804\uccb4',delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',targetDatesArray=null){
+async function _0x1078(targetDateInput,filterType='\uc804\uccb4',delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',targetDatesArray=null){
 if(isRegistrationRunning)return;
 isRegistrationRunning=true;
 isDateResetRunning=true;
@@ -7472,7 +7523,7 @@ const allCardsOrdered=[];
 const seenEls=new Set();
 for(let scroll=0;scroll<20;scroll++){
 if(shouldStopRegistration)break;
-const visibleCards=_0x1075(effectiveFilter);
+const visibleCards=_0x1076(effectiveFilter);
 visibleCards.sort((a,b)=>{
 const rA=a.el.getBoundingClientRect();
 const rB=b.el.getBoundingClientRect();
@@ -7509,7 +7560,7 @@ isDateResetRunning=false;
 chrome.runtime.sendMessage({type:'\x44\x41\x54\x45\x5f\x52\x45\x53\x45\x54\x5f\x53\x54\x4f\x50\x50\x45\x44',targetDate:rangeLabel,successCount:totalSuccessCount});
 return;
 }
-await _0x105d(effectiveFilter);
+await _0x105e(effectiveFilter);
 if(shouldStopRegistration){
 isRegistrationRunning=false;
 isDateResetRunning=false;
@@ -7523,11 +7574,11 @@ const targetMonth=_0x1046(targetDate);
 const targetDay=_0x1045(targetDate);
 console.log(`\n\ud83d\udcc5 [\uc804\uccb4\ub9ac\uc14b \ub0a0\uc9dc ${dIdx+1}/${datesList.length}] [${targetDate}] (${targetMonth?targetMonth+'\uc6d4 ':''}${targetDay}\uc77c) \ub9ac\uc14b \uc2dc\uc791...`);
 if(!_0x1042()||_0x1041()||_0x1040()||isEditPage()||isDetailPage()){
-await _0x106d(effectiveFilter);
+await _0x106e(effectiveFilter);
 await _0x100c(350);
 }
 if(shouldStopRegistration)break;
-await _0x105d(effectiveFilter);
+await _0x105e(effectiveFilter);
 const dateClicked=await _0x1057(targetDate);
 await _0x100c(350);
 const activeDayNow=_0x1053();
@@ -7553,11 +7604,11 @@ let dateDiscovered=0;
 for(let stepIdx=0;stepIdx<200;stepIdx++){
 if(shouldStopRegistration)break;
 if(!_0x1042()||_0x1041()||_0x1040()||isEditPage()||isDetailPage()){
-await _0x106d(effectiveFilter);
+await _0x106e(effectiveFilter);
 await _0x100c(350);
 }
 if(shouldStopRegistration)break;
-await _0x105d(effectiveFilter);
+await _0x105e(effectiveFilter);
 const curDay=_0x1053();
 const curMonth=_0x1048();
 if((targetDay&&curDay!==targetDay)||(targetMonth&&curMonth&&curMonth!==targetMonth)){
@@ -7609,14 +7660,14 @@ time:nextCard.teeTime
 const inDetail=await clickPostCardReliably(nextCard.el);
 if(!inDetail){
 console.warn(`[\uc804\uccb4\ub9ac\uc14b] ${nextCard.courseName} (${nextCard.teeTime}) \uc0c1\uc138 \ud398\uc774\uc9c0 \uc9c4\uc785 \uc2e4\ud328 -> \ubaa9\ub85d \ubcf5\uadc0 \ud6c4 \uc7ac\uc2dc\ub3c4`);
-await _0x106d(effectiveFilter);
+await _0x106e(effectiveFilter);
 continue;
 }
 const curUrlMatch=window.location.href.match(/\/(?:join|transfer)\/(?:detail|edit)\/(\d+)/);
 const detectedPostId=curUrlMatch?curUrlMatch[1]:nextCard.postId;
 if(detectedPostId&&(detectedPostId===firstResetPostId||processedPostIds.has(detectedPostId))){
 console.log(`\ud83c\udf89 [\uc804\uccb4\ub9ac\uc14b] [${targetDate}] \uc774\ubbf8 \ub9ac\uc14b \uc644\ub8cc\ub41c \uae00(ID: ${detectedPostId})\uc758 \ucc28\ub840\uac00 \ub3cc\uc544\uc654\uc2b5\ub2c8\ub2e4 -> [${targetDate}] \ub9ac\uc14b \uc644\ub8cc \ucc98\ub9ac \ud6c4 \ubcf5\uadc0!`);
-await _0x106d(effectiveFilter);
+await _0x106e(effectiveFilter);
 break;
 }
 if(!firstResetPostId&&detectedPostId){
@@ -7629,11 +7680,11 @@ const openedEdit=await openMenuAndClickEdit();
 if(!openedEdit){
 console.warn(`[\uc804\uccb4\ub9ac\uc14b] ${nextCard.courseName} (${nextCard.teeTime}) \uc218\uc815 \ud3fc \uc9c4\uc785 \uc2e4\ud328 -> \ubaa9\ub85d \ubcf5\uadc0`);
 if(detectedPostId)processedPostIds.add(detectedPostId);
-await _0x106d(effectiveFilter);
+await _0x106e(effectiveFilter);
 continue;
 }
 if(shouldStopRegistration)break;
-const editSuccess=await _0x1076(stepPreset,{
+const editSuccess=await _0x1077(stepPreset,{
 courseName:nextCard.courseName,
 date:targetDate,
 teeTime:nextCard.teeTime,
@@ -7653,7 +7704,7 @@ console.log(`\u2705 [\uc804\uccb4\ub9ac\uc14b \uc644\ub8cc -> \ub9e8 \uc704\ub85
 console.warn(`[\uc804\uccb4\ub9ac\uc14b] ${nextCard.courseName} (${nextCard.teeTime}) \uc81c\ucd9c \ubbf8\ud655\uc778 -> \ubaa9\ub85d \ubcf5\uadc0`);
 }
 if(!_0x1042()||_0x1041()||_0x1040()){
-await _0x106d(effectiveFilter);
+await _0x106e(effectiveFilter);
 await _0x100c(350);
 }
 if(shouldStopRegistration)break;
@@ -7689,7 +7740,7 @@ reason:totalSuccessCount===0?`\uc9c0\uc815\ud55c \uae30\uac04(${rangeLabel})\uc5
 });
 }
 }
-async function _0x1078(items,delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e'){
+async function _0x1079(items,delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e'){
 if(!items||items.length===0)return;
 if(isRegistrationRunning)return;
 isRegistrationRunning=true;
@@ -7713,7 +7764,7 @@ total:items.length
 const courseGroups={};
 for(const it of items){
 const itemCat=(it.roomType==='\uc591\ub3c4')?'\uc591\ub3c4':'\uc870\uc778';
-const key=`${it.date}_${_0x105e(it.golf)||it.golf}_${itemCat}`;
+const key=`${it.date}_${_0x105f(it.golf)||it.golf}_${itemCat}`;
 if(!courseGroups[key]){
 courseGroups[key]={
 date:it.date,
@@ -7745,7 +7796,7 @@ const allCardsOrdered=[];
 const seenEls=new Set();
 for(let scroll=0;scroll<20;scroll++){
 if(shouldStopRegistration)break;
-const visibleCards=_0x1075(catFilter);
+const visibleCards=_0x1076(catFilter);
 visibleCards.sort((a,b)=>{
 const rA=a.el.getBoundingClientRect();
 const rB=b.el.getBoundingClientRect();
@@ -7780,12 +7831,12 @@ try{
 const firstGroup=courseGroups[sortedGroupKeys[0]];
 const firstCat=(firstGroup.roomType==='\uc591\ub3c4')?'\uc591\ub3c4':'\uc870\uc778';
 if(isEditPage()||isDetailPage()){
-await _0x106d(firstCat);
+await _0x106e(firstCat);
 await _0x100c(350);
 }
 if(_0x1042()){
 console.log("[\uc120\ud0dd\ub9ac\uc14b] \uc0c8\ub85c \uc2dc\uc791\x3a \ubaa9\ub85d \ud654\uba74\uc5d0\uc11c \ub4a4\ub85c \x31\ud68c \uc774\ub3d9 \ud6c4 '\ub0b4\uac00 \ub4f1\ub85d\ud55c \uc0c1\ud488 \ub0b4\uc5ed' \ub2e4\uc2dc \uc9c4\uc785");
-await _0x106c();
+await _0x106d();
 for(let w=0;w<20&&_0x1042();w++)await _0x100c(150);
 await _0x100c(300);
 }
@@ -7800,12 +7851,20 @@ const group=courseGroups[groupKey];
 const groupCategory=(group.roomType==='\uc591\ub3c4')?'\uc591\ub3c4':'\uc870\uc778';
 console.log(`\n================== [\uc120\ud0dd\ub9ac\uc14b] ${group.golf} (${group.date}) [${groupCategory}] \ub300\uc0c1 ${group.items.length}\uac74 \ucc98\ub9ac \uc2dc\uc791 ==================`);
 if(isEditPage()||isDetailPage()){
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 await _0x100c(350);
 }
 await _0x1044(groupCategory);
 if(shouldStopRegistration)break;
-await _0x105d(groupCategory);
+await _0x105e(groupCategory);
+for(let __k=0;__k<2&&!shouldStopRegistration;__k++){
+const __cc=_0x105d();
+if(!__cc||__cc===groupCategory||__cc==='\uc804\uccb4')break;
+console.warn(`[${modeTitle}] \u26a0\ufe0f \uad6c\ubd84 \ud544\ud130\uac00 [${__cc}]\ub85c \ub0a8\uc544 \uc788\uc74c -> [${groupCategory}] \uc7ac\uc801\uc6a9`);
+await _0x100c(400);
+await _0x105e(groupCategory);
+await _0x100c(400);
+}
 if(shouldStopRegistration)break;
 if(group.region&&group.region!=='\uc804\uccb4'){
 await _0x1059(group.region);
@@ -7829,9 +7888,9 @@ await _0x100c(300);
 if(shouldStopRegistration)break;
 const allCards=await scrollToBottomAndCollectAllCards(groupCategory);
 if(shouldStopRegistration)break;
-const normGroupGolf=_0x105e(group.golf)||_0x105e(group.rawGolf)||group.golf;
+const normGroupGolf=_0x105f(group.golf)||_0x105f(group.rawGolf)||group.golf;
 const matchingCourseCards=allCards.filter(c=>{
-const normC=_0x105e(c.courseName)||c.courseName;
+const normC=_0x105f(c.courseName)||c.courseName;
 return(normC===normGroupGolf||c.courseName.includes(normGroupGolf)||normGroupGolf.includes(c.courseName));
 });
 const availableCards=matchingCourseCards.filter(c=>!c.postId||!processedPostIds.has(c.postId));
@@ -7911,14 +7970,14 @@ time:item.time
 const inDetail=await clickPostCardReliably(card.el);
 if(!inDetail){
 console.warn(`[\uc120\ud0dd\ub9ac\uc14b] ${card.courseName} \uc0c1\uc138 \ud398\uc774\uc9c0 \uc9c4\uc785 \uc2e4\ud328 -> \ubaa9\ub85d \ubcf5\uadc0`);
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 continue;
 }
 const curUrlMatch=window.location.href.match(/\/(?:join|transfer)\/(?:detail|edit)\/(\d+)/);
 const detectedPostId=curUrlMatch?curUrlMatch[1]:card.postId;
 if(detectedPostId&&processedPostIds.has(detectedPostId)){
 console.warn(`[\uc120\ud0dd\ub9ac\uc14b] \uc774\ubbf8 \ub9ac\uc14b \ucc98\ub9ac\ub41c \uae00(ID: ${detectedPostId}) -> \uac74\ub108\ub700`);
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 continue;
 }
 if(shouldStopRegistration)break;
@@ -7927,13 +7986,13 @@ const openedEdit=await openMenuAndClickEdit();
 if(!openedEdit){
 console.warn(`[\uc120\ud0dd\ub9ac\uc14b] ${card.courseName} \uc218\uc815 \ud3fc \uc9c4\uc785 \uc2e4\ud328 -> \ubaa9\ub85d \ubcf5\uadc0`);
 if(detectedPostId)processedPostIds.add(detectedPostId);
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 continue;
 }
 if(shouldStopRegistration)break;
 let editSuccess=false;
 if(action==='\x6b\x65\x65\x70'){
-editSuccess=await _0x1076(stepPreset,{
+editSuccess=await _0x1077(stepPreset,{
 courseName:card.courseName,
 date:item.date,
 teeTime:card.teeTime,
@@ -7941,10 +8000,10 @@ feeStr:card.feeStr
 });
 }else if(action==='\x63\x68\x61\x6e\x67\x65\x5f\x66\x65\x65'){
 console.log(`[\uc120\ud0dd\ub9ac\uc14b] ${item.golf} (${item.time}): \ubc14\ub010 \uac00\uaca9(${card.feeStr} \u2794 ${item.fee}\ub9cc)\uc73c\ub85c \uc218\uc815\ud558\uc5ec \ub9ac\uc14b \uc9c4\ud589!`);
-editSuccess=await _0x1070(item);
+editSuccess=await _0x1071(item);
 }else{
 console.log(`[\uc120\ud0dd\ub9ac\uc14b] ${item.golf}: \uae30\uc874 \uae00(${card.teeTime})\uc744 \uc0c8 \ud0c0\uc784(${item.time} / ${item.fee}\ub9cc)\uc73c\ub85c \ubcc0\uacbd \uc218\uc815 \uc9c4\ud589!`);
-editSuccess=await _0x1070(item);
+editSuccess=await _0x1071(item);
 }
 if(detectedPostId){
 processedPostIds.add(detectedPostId);
@@ -7965,7 +8024,7 @@ regId:item.regId
 console.warn(`[\uc120\ud0dd\ub9ac\uc14b] ${item.golf} (${item.date} ${item.time}) \uc81c\ucd9c \ubbf8\ud655\uc778 -> \ubaa9\ub85d \ubcf5\uadc0`);
 }
 if(!_0x1042()||_0x1041()||_0x1040()){
-await _0x106d(groupCategory);
+await _0x106e(groupCategory);
 await _0x100c(350);
 }
 if(shouldStopRegistration)break;
@@ -7997,18 +8056,18 @@ reason:successCount===0?'\uc120\ud0dd\ud55c \ud2f0\ud0c0\uc784\uc758 \uae00\uc74
 });
 }
 }
-async function _0x1079(logTag='\uc804\uccb4\uc218\uc815'){
+async function _0x107a(logTag='\uc804\uccb4\uc218\uc815'){
 try{
 const menuBtn=findDetailMoreButton();
 if(!menuBtn){window.__t82LastSubmitFail='\uc0c1\uc138 \ud654\uba74\uc5d0\uc11c \ub354\ubcf4\uae30(\u22ee) \uba54\ub274\ub97c \ucc3e\uc9c0 \ubabb\ud568';return false;}
 menuBtn.scrollIntoView({block:'\x63\x65\x6e\x74\x65\x72',behavior:'\x69\x6e\x73\x74\x61\x6e\x74'});
 const r=menuBtn.getBoundingClientRect();
-await _0x105f(menuBtn,r.left+r.width/2,r.top+r.height/2);
+await _0x1060(menuBtn,r.left+r.width/2,r.top+r.height/2);
 try{menuBtn.click();}catch(e){}
 let item=null;
 for(let m=0;m<20&&!item;m++){await _0x100c(100);item=findMenuDeleteItem();}
 if(!item){window.__t82LastSubmitFail="\ub354\ubcf4\uae30 \uba54\ub274\uc5d0\uc11c '\uc0ad\uc81c'\ub97c \ucc3e\uc9c0 \ubabb\ud568";return false;}
-await _0x105f(item);
+await _0x1060(item);
 try{item.click();}catch(e){}
 let confirmed=false;
 for(let d=0;d<25;d++){
@@ -8035,7 +8094,7 @@ window.__t82LastSubmitFail='\uc0ad\uc81c \uc911 \uc624\ub958\x3a '+(e&&e.message
 return false;
 }
 }
-async function _0x107a(targetPost){
+async function _0x107b(targetPost){
 if(!targetPost){
 return{success:false,message:'\uc0ad\uc81c\ud560 \ud2f0\ud0c0\uc784 \uc815\ubcf4\uac00 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
 }
@@ -8068,22 +8127,22 @@ console.log(`[\uc6d0\ud074\ub9ad\ub9c8\uac10/\uc0ad\uc81c] \ub0a0\uc9dc(${target
 await _0x1057(targetDate);
 await _0x100c(500);
 }
-let cards=_0x1071(golfName,rawGolfName,targetRoomType,targetDate);
+let cards=_0x1072(golfName,rawGolfName,targetRoomType,targetDate);
 if(!cards||cards.length===0){
 console.log("[\uc6d0\ud074\ub9ad\ub9c8\uac10\x2f\uc0ad\uc81c] \x31\ucc28 \uce74\ub4dc \ubbf8\ubc1c\uacac -> \uc2a4\ud06c\ub864 \ud6c4 \uc7ac\ud0d0\uc0c9\x2e\x2e\x2e");
 window.scrollBy(0,300);
 await _0x100c(400);
-cards=_0x1071(golfName,rawGolfName,targetRoomType,targetDate);
+cards=_0x1072(golfName,rawGolfName,targetRoomType,targetDate);
 }
 if((!cards||cards.length===0)&&targetRoomType&&targetRoomType!=='\uc804\uccb4'){
 console.log(`[\uc6d0\ud074\ub9ad\ub9c8\uac10/\uc0ad\uc81c] '${targetRoomType}' \ud544\ud130\uc5d0\uc11c \uce74\ub4dc\ub97c \ucc3e\uc9c0 \ubabb\ud568 -> '\uc804\uccb4' \ud544\ud130\ub85c \uc804\ud658\ud558\uc5ec \uc7ac\ud0d0\uc0c9...`);
-await _0x105d('\uc804\uccb4');
+await _0x105e('\uc804\uccb4');
 await _0x100c(500);
-cards=_0x1071(golfName,rawGolfName,'\uc804\uccb4',targetDate);
+cards=_0x1072(golfName,rawGolfName,'\uc804\uccb4',targetDate);
 if(!cards||cards.length===0){
 window.scrollBy(0,300);
 await _0x100c(400);
-cards=_0x1071(golfName,rawGolfName,'\uc804\uccb4',targetDate);
+cards=_0x1072(golfName,rawGolfName,'\uc804\uccb4',targetDate);
 }
 }
 if(!cards||cards.length===0){
@@ -8163,7 +8222,7 @@ await _0x100c(120);
 const mRect=menuBtn.getBoundingClientRect();
 const cx=mRect.left+mRect.width/2;
 const cy=mRect.top+mRect.height/2;
-await _0x105f(menuBtn,cx,cy);
+await _0x1060(menuBtn,cx,cy);
 try{menuBtn.click();}catch(e){}
 let menuItem=null;
 for(let m=0;m<20;m++){
@@ -8180,7 +8239,7 @@ throw new Error(`\ub354\ubcf4\uae30 \uba54\ub274\uc5d0\uc11c '${isSoldOut?'\ub9c
 }
 menuItem.style.setProperty('\x6f\x75\x74\x6c\x69\x6e\x65','\x34\x70\x78 \x73\x6f\x6c\x69\x64 \x23\x65\x66\x34\x34\x34\x34','\x69\x6d\x70\x6f\x72\x74\x61\x6e\x74');
 await _0x100c(150);
-await _0x105f(menuItem);
+await _0x1060(menuItem);
 try{menuItem.click();}catch(e){}
 let confirmed=false;
 for(let d=0;d<25;d++){
@@ -8238,7 +8297,7 @@ message:err.message||'\uc0ad\uc81c \ucc98\ub9ac \uc911 \uc624\ub958\uac00 \ubc1c
 isRegistrationRunning=false;
 }
 }
-async function _0x107b(path,body){
+async function _0x107c(path,body){
 const token=(()=>{try{return localStorage.getItem('\x61\x63\x63\x65\x73\x73\x54\x6f\x6b\x65\x6e')||sessionStorage.getItem('\x61\x63\x63\x65\x73\x73\x54\x6f\x6b\x65\x6e');}catch(e){return null;}})();
 if(!token)throw new Error('\uace8\ud504\ubaac\uc5d0 \ub85c\uadf8\uc778\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4\x2e');
 let res=null;
@@ -8260,7 +8319,7 @@ if(!res.ok)throw new Error((data&&(data.message||data.reason))||('\x48\x54\x54\x
 if(data&&typeof data.code==='\x73\x74\x72\x69\x6e\x67'&&/^E/.test(data.code))throw new Error(data.message||data.reason||data.code);
 return data;
 }
-async function _0x107c(opt){
+async function _0x107d(opt){
 const maxPages=Math.min(60,(opt&&opt.maxPages)||50);
 const out=[],seen=new Set();
 let partial=false,note='',reqs=0;
@@ -8273,7 +8332,7 @@ for(let tryNo=0;tryNo<3&&!d;tryNo++){
 if(tryNo)tell(`${type===1?'\uc870\uc778':'\uc591\ub3c4'} ${page}\ucabd \u00b7 \uace8\ud504\ubaac\uc774 \uc7a0\uc2dc \ub9c9\uc544 ${15*tryNo}\ucd08 \uc26c\ub294 \uc911 \u00b7 \uae00 ${out.length}\uac1c`);
 if(reqs++)await pause(tryNo?15000*tryNo:1200);
 try{
-d=await _0x107b('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65',{type,teeOff:0,sort:0,area:0,latitude:'\x33\x37\x2e\x35\x36\x36\x35',longitude:'\x31\x32\x36\x2e\x39\x37\x38\x30',page});
+d=await _0x107c('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65',{type,teeOff:0,sort:0,area:0,latitude:'\x33\x37\x2e\x35\x36\x36\x35',longitude:'\x31\x32\x36\x2e\x39\x37\x38\x30',page});
 }catch(e){
 if(/로그인/.test(e.message||'')||(type===1&&page===1&&tryNo===2))throw e;
 if(tryNo===2){partial=true;note=`${type===1?'\uc870\uc778':'\uc591\ub3c4'} ${page}\ucabd\uc5d0\uc11c \uba48\ucda4: ${e.message||e}`;}
@@ -8298,7 +8357,7 @@ const t0=new Date();const today=`${t0.getFullYear()}-${String(t0.getMonth()+1).p
 const days=Array.from(new Set(out.map(p=>(String(p.dates||'').match(/^(\d{4}-\d{2}-\d{2})/)||[])[1]).filter(d=>d&&d>=today))).sort().slice(0,45);
 if(days.length){
 tell(`\ub9c8\uac10\ub41c \uae00 \ucc3e\ub294 \uc911 (${days.length}\uc77c)`);
-const bd=await _0x107d(days);
+const bd=await _0x107e(days);
 let added=0;
 (bd.posts||[]).forEach(p=>{if(p.done&&!seen.has(String(p.id))){seen.add(String(p.id));out.push(p);added++;}});
 if(bd.partial){partial=true;note=note||bd.note||'';}
@@ -8307,7 +8366,7 @@ tell(`\uae00 ${out.length}\uac1c (\ub9c8\uac10\ub41c \uae00 ${added}\uac1c \ud3e
 }catch(e){if(/로그인/.test(e.message||''))throw e;}
 return{success:true,posts:out,partial,note};
 }
-async function _0x107d(dates){
+async function _0x107e(dates){
 const out=[],seen=new Set();
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const tell=text=>{try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x43\x57\x5f\x50\x52\x4f\x47\x52\x45\x53\x53',src:'\x67\x6d',text},()=>void chrome.runtime.lastError);}catch(e){}};
@@ -8320,7 +8379,7 @@ for(let tryNo=0;tryNo<3&&!d;tryNo++){
 if(tryNo)tell(`${ymd.slice(5).replace('-','\x2f')} \u00b7 \uace8\ud504\ubaac\uc774 \uc7a0\uc2dc \ub9c9\uc544 ${15*tryNo}\ucd08 \uc26c\ub294 \uc911`);
 if(reqs++)await pause(tryNo?15000*tryNo:700);
 try{
-d=await _0x107b('\x2f\x70\x72\x6f\x64\x75\x63\x74\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6c\x69\x73\x74',{filter:0,golfFk:[],teeOff:0,isRequest:false,area:0,date:ymd,page});
+d=await _0x107c('\x2f\x70\x72\x6f\x64\x75\x63\x74\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6c\x69\x73\x74',{filter:0,golfFk:[],teeOff:0,isRequest:false,area:0,date:ymd,page});
 }catch(e){
 if(/로그인/.test(e.message||'')||(di===0&&page===1&&tryNo===2))throw e;
 if(tryNo===2){partial=true;note=`${ymd.slice(5).replace('-','\x2f')} \uc77d\uae30 \uba48\ucda4: ${e.message||e}`;}
@@ -8345,14 +8404,14 @@ tell(`${di+1}/${dates.length}\uc77c \u00b7 \uae00 ${out.length}\uac1c`);
 }
 return{success:true,posts:out,partial,note,byDate:true};
 }
-async function _0x107e(ids){
+async function _0x107f(ids){
 if(!Array.isArray(ids)||!ids.length)return{success:false,message:'\uc0ad\uc81c\ud560 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
-const d=await _0x107b('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x64\x65\x6c\x65\x74\x65',{ids});
+const d=await _0x107c('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x64\x65\x6c\x65\x74\x65',{ids});
 return{success:true,data:d};
 }
-async function _0x107f(ids){
+async function _0x1080(ids){
 if(!Array.isArray(ids)||!ids.length)return{success:false,message:'\ub9c8\uac10\ud560 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
-const d=await _0x107b('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x65\x6e\x64',{ids});
+const d=await _0x107c('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x65\x6e\x64',{ids});
 return{success:true,data:d};
 }
 if(!window.__t82GmWatchBound){
@@ -8360,7 +8419,7 @@ window.__t82GmWatchBound=true;
 chrome.runtime.onMessage.addListener((request,sender,sendResponse)=>{
 if(!request||!['\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53','\x54\x38\x32\x5f\x47\x4d\x5f\x45\x4e\x44\x5f\x50\x4f\x53\x54\x53','\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53'].includes(request.action))return;
 if(window!==window.top)return;
-const job=request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'?(Array.isArray(request.dates)&&request.dates.length?_0x107d(request.dates.slice(0,62)):_0x107c(request)):request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53'?_0x107e(request.ids):_0x107f(request.ids);
+const job=request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'?(Array.isArray(request.dates)&&request.dates.length?_0x107e(request.dates.slice(0,62)):_0x107d(request)):request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53'?_0x107f(request.ids):_0x1080(request.ids);
 job.then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
 return true;
 });
@@ -8403,17 +8462,17 @@ console.log(`\ud83d\udd04 [\uc790\ub3d9\ubcf5\uad6c] \ud398\uc774\uc9c0 \ub9ac\u
 setTimeout(async()=>{
 try{
 if(rs.needsHistoryBack&&(isDetailPage()||isEditPage()||/\/(?:join|transfer)?write/i.test(window.location.href))){
-await _0x106c();
+await _0x106d();
 await _0x100c(500);
 }
 }catch(e){}
 window.__t82ResumeFlag=(rs.macroType!=='\x52\x45\x47\x49\x53\x54\x45\x52');
 if(rs.macroType==='\x50\x52\x49\x43\x45\x5f\x55\x50\x44\x41\x54\x45'){
-_0x106e(rs.remainingItems,rs.delayPreset||'\x73\x61\x66\x65',rs.stepPreset||'\x68\x75\x6d\x61\x6e',rs.filterType||'',rs.confirmMismatch!==false,rs.customMemo||'');
+_0x106f(rs.remainingItems,rs.delayPreset||'\x73\x61\x66\x65',rs.stepPreset||'\x68\x75\x6d\x61\x6e',rs.filterType||'',rs.confirmMismatch!==false,rs.customMemo||'');
 }else if(rs.macroType==='\x52\x45\x47\x49\x53\x54\x45\x52'){
 _0x103d(rs.remainingItems,rs.customMemo||'',rs.mode||'\x6a\x6f\x69\x6e',rs.delayPreset||'\x73\x61\x66\x65',rs.stepPreset||'\x68\x75\x6d\x61\x6e');
 }else{
-_0x1073(rs.remainingItems,rs.delayPreset||'\x73\x61\x66\x65',rs.stepPreset||'\x68\x75\x6d\x61\x6e',rs.filterType||'',rs.customMemo||'',rs.confirmMismatch!==false,false,Boolean(rs.forceAllEdit));
+_0x1074(rs.remainingItems,rs.delayPreset||'\x73\x61\x66\x65',rs.stepPreset||'\x68\x75\x6d\x61\x6e',rs.filterType||'',rs.customMemo||'',rs.confirmMismatch!==false,false,Boolean(rs.forceAllEdit));
 }
 },250);
 sendResponse({status:'\x72\x65\x73\x75\x6d\x65\x64'});
@@ -8428,7 +8487,7 @@ isPostReplacementRunning=false;
 }
 _priceUpdateRunning=true;
 setTimeout(()=>{
-_0x106e(request.items,request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.filterType||'',request.confirmMismatch!==false,request.memo||'');
+_0x106f(request.items,request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.filterType||'',request.confirmMismatch!==false,request.memo||'');
 },100);
 sendResponse({status:'\x73\x74\x61\x72\x74\x65\x64'});
 }else if(request.action==='\x53\x54\x41\x52\x54\x5f\x47\x4f\x4c\x46\x4d\x4f\x4e\x5f\x50\x4f\x53\x54\x5f\x52\x45\x50\x4c\x41\x43\x45\x4d\x45\x4e\x54'){
@@ -8448,7 +8507,7 @@ current:0,
 total:request.items?request.items.length:0
 });
 setTimeout(()=>{
-_0x1073(request.items,request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.filterType||'',request.memo||'',request.confirmMismatch!==false,false,isFull);
+_0x1074(request.items,request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.filterType||'',request.memo||'',request.confirmMismatch!==false,false,isFull);
 },100);
 sendResponse({status:'\x73\x74\x61\x72\x74\x65\x64'});
 }else if(request.action==='\x53\x54\x41\x52\x54\x5f\x47\x4f\x4c\x46\x4d\x4f\x4e\x5f\x44\x41\x54\x45\x5f\x52\x45\x53\x45\x54'){
@@ -8460,7 +8519,7 @@ isDateResetRunning=false;
 isSelectedResetRunning=false;
 }
 setTimeout(()=>{
-_0x1077(request.targetDate,request.filterType||'\uc804\uccb4',request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.targetDates||null);
+_0x1078(request.targetDate,request.filterType||'\uc804\uccb4',request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.targetDates||null);
 },100);
 sendResponse({status:'\x73\x74\x61\x72\x74\x65\x64'});
 }else if(request.action==='\x53\x54\x41\x52\x54\x5f\x47\x4f\x4c\x46\x4d\x4f\x4e\x5f\x53\x45\x4c\x45\x43\x54\x45\x44\x5f\x52\x45\x53\x45\x54'){
@@ -8472,11 +8531,11 @@ isDateResetRunning=false;
 isSelectedResetRunning=false;
 }
 setTimeout(()=>{
-_0x1078(request.items,request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e');
+_0x1079(request.items,request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e');
 },100);
 sendResponse({status:'\x73\x74\x61\x72\x74\x65\x64'});
 }else if(request.action==='\x53\x54\x41\x52\x54\x5f\x47\x4f\x4c\x46\x4d\x4f\x4e\x5f\x50\x4f\x53\x54\x5f\x44\x45\x4c\x45\x54\x45'){
-_0x107a(request.targetPost).then(result=>{
+_0x107b(request.targetPost).then(result=>{
 sendResponse(result);
 }).catch(err=>{
 sendResponse({success:false,message:err.message||'\uc0ad\uc81c \ucc98\ub9ac \uc911 \uc624\ub958\uac00 \ubc1c\uc0dd\ud588\uc2b5\ub2c8\ub2e4\x2e'});
@@ -8512,9 +8571,9 @@ throw e;
 }
 };
 try{_0x103d=wrapJob(_0x103d);}catch(e){}
-try{_0x1073=wrapJob(_0x1073);}catch(e){}
-try{_0x1077=wrapJob(_0x1077);}catch(e){}
+try{_0x1074=wrapJob(_0x1074);}catch(e){}
 try{_0x1078=wrapJob(_0x1078);}catch(e){}
+try{_0x1079=wrapJob(_0x1079);}catch(e){}
 })();
 (function(){
 try{
