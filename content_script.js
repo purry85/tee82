@@ -3744,10 +3744,10 @@ if(!targetType||(targetType!=='\uc591\ub3c4'&&targetType!=='\uc870\uc778'&&targe
 await _0x105c();
 console.log(`[\ud544\ud130] \uad6c\ubd84(\uc591\ub3c4/\uc870\uc778/\uc804\uccb4) \ud544\ud130 \ud655\uc778 -> \ubaa9\ud45c: [${targetType}]`);
 let categoryBtn=null;
-for(let attempt=0;attempt<5;attempt++){
+for(let attempt=0;attempt<15;attempt++){
 categoryBtn=_0x105a();
 if(categoryBtn)break;
-await _0x100c(150);
+await _0x100c(200);
 }
 if(!categoryBtn){
 console.warn("[\ud544\ud130] \uad6c\ubd84 \ud544\ud130 \ubc84\ud2bc\uc744 \ucc3e\uc9c0 \ubabb\ud568 (\ud1b5\uacfc)");
@@ -6640,8 +6640,9 @@ initialCards.push(c);
 };
 if(isTabMissingForDate&&!shouldStopRegistration){
 let __curCat=_0x105d();
-for(let __k=0;__k<3&&__curCat&&__curCat!==groupCategory&&__curCat!=='\uc804\uccb4';__k++){
-console.warn(`[${logTag}] \u26a0\ufe0f \uad6c\ubd84 \ud544\ud130\uac00 [${__curCat}]\ub85c \ub0a8\uc544 \uc788\uc74c -> [${groupCategory}] \uc7ac\uc801\uc6a9 (${__k+1}/3)`);
+for(let __k=0;__k<3&&__curCat!==groupCategory&&__curCat!=='\uc804\uccb4';__k++){
+console.warn(`[${logTag}] \u26a0\ufe0f \uad6c\ubd84 \ud544\ud130\uac00 [${__curCat||'\uc77d\uc9c0 \ubabb\ud568'}] -> [${groupCategory}] \uc7ac\uc801\uc6a9 (${__k+1}/3)`);
+if(!__curCat){await _0x1044(groupCategory);await _0x100c(700);}
 await _0x105e(groupCategory);
 await _0x100c(500);
 if(group.region&&group.region!=='\uc804\uccb4'){await _0x1059(group.region);await _0x100c(250);}
@@ -6649,8 +6650,8 @@ await _0x1058(group.date,3);
 await _0x100c(400);
 __curCat=_0x105d();
 }
-if(__curCat&&__curCat!==groupCategory&&__curCat!=='\uc804\uccb4'){
-console.error(`[${logTag}] \u274c ${group.golf} (${group.date}) \uad6c\ubd84 \ud544\ud130\ub97c [${groupCategory}]\ub85c \ubc14\uafb8\uc9c0 \ubabb\ud568(\ud604\uc7ac ${__curCat}) -> \uc798\ubabb\ub41c \ucd94\uac00 \ub4f1\ub85d\uc744 \ub9c9\uae30 \uc704\ud574 \uac74\ub108\ub701\ub2c8\ub2e4.`);
+if(__curCat!==groupCategory&&__curCat!=='\uc804\uccb4'){
+console.error(`[${logTag}] \u274c ${group.golf} (${group.date}) \uad6c\ubd84 \ud544\ud130\ub97c [${groupCategory}]\ub85c \ubc14\uafb8\uc9c0 \ubabb\ud568(\ud604\uc7ac ${__curCat||'\uc77d\uc9c0 \ubabb\ud568'}) -> \uc798\ubabb\ub41c \ucd94\uac00 \ub4f1\ub85d\uc744 \ub9c9\uae30 \uc704\ud574 \uac74\ub108\ub701\ub2c8\ub2e4.`);
 for(const it of group.items){
 globalIndex++;
 chrome.runtime.sendMessage({
@@ -7490,7 +7491,8 @@ await _0x100c(500);
 console.log(`[\uc804\uccb4\ub9ac\uc14b] '${cardInfo?.courseName||''} (${cardInfo?.teeTime||''})' \ub0b4\uc6a9 \ubcc0\uacbd \uc5c6\uc774 \uc218\uc815(\ub9ac\uc14b) \uc644\ub8cc!`);
 return true;
 }
-async function _0x1078(targetDateInput,filterType='\uc804\uccb4',delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',targetDatesArray=null){
+async function _0x1078(targetDateInput,filterType='\uc804\uccb4',delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',targetDatesArray=null,limitOpts=null){
+const __lim={maxTotal:+(limitOpts&&limitOpts.maxTotal)||0,maxPerDate:+(limitOpts&&limitOpts.maxPerDate)||0};
 if(isRegistrationRunning)return;
 isRegistrationRunning=true;
 isDateResetRunning=true;
@@ -7569,6 +7571,7 @@ return;
 }
 for(let dIdx=0;dIdx<datesList.length;dIdx++){
 if(shouldStopRegistration)break;
+if(__lim.maxTotal>0&&totalSuccessCount>=__lim.maxTotal){console.log(`[\uc804\uccb4\ub9ac\uc14b] \uc774\ubc88 \ub9ac\uc14b \uac1c\uc218(${__lim.maxTotal}\uac1c)\ub97c \ub2e4 \ucc44\uc6cc \uba48\ucda4`);break;}
 const targetDate=datesList[dIdx];
 const targetMonth=_0x1046(targetDate);
 const targetDay=_0x1045(targetDate);
@@ -7603,6 +7606,8 @@ let dateSuccessCount=0;
 let dateDiscovered=0;
 for(let stepIdx=0;stepIdx<200;stepIdx++){
 if(shouldStopRegistration)break;
+if(__lim.maxPerDate>0&&dateSuccessCount>=__lim.maxPerDate)break;
+if(__lim.maxTotal>0&&totalSuccessCount>=__lim.maxTotal)break;
 if(!_0x1042()||_0x1041()||_0x1040()||isEditPage()||isDetailPage()){
 await _0x106e(effectiveFilter);
 await _0x100c(350);
@@ -8388,14 +8393,15 @@ if(tryNo===2){partial=true;note=`${ymd.slice(5).replace('-','\x2f')} \uc77d\uae3
 if(!d)break;
 const box=(d&&d.data)||d||{};
 const list=Array.isArray(box.content)?box.content:[];
-list.forEach(p=>{
+list.forEach((p,idx)=>{
 if(!p||p.id==null||seen.has(String(p.id)))return;
 const m=String(p.date||'').match(/(\d{1,2}):(\d{2})/);
 if(!m)return;
 seen.add(String(p.id));
 const st=String(p.status||'');
 out.push({id:p.id,ccName:p.ccName||'',dates:`${ymd} ${m[1].padStart(2,'\x30')}:${m[2]}:00`,date:p.date||'',status:st,
-past:/지난/.test(st),done:!!st&&!/진행/.test(st)&&!/지난/.test(st),type:p.transferJoinTypeID,greenFee:p.greenFee,target:p.target||''});
+past:/지난/.test(st),done:!!st&&!/진행/.test(st)&&!/지난/.test(st),type:p.transferJoinTypeID,greenFee:p.greenFee,target:p.target||'',
+ord:(page-1)*1000+idx,ts:String(p.updDate||p.updateDate||p.modDate||p.updatedAt||p.updatedDate||p.regDate||p.registerDate||p.createdAt||p.createDate||p.writeDate||'')});
 });
 const pg=box.pagination||{};
 if(!list.length||pg.last===true||pg.last==='\x74\x72\x75\x65'||!pg.totalPages||page>=pg.totalPages)break;
@@ -8519,7 +8525,7 @@ isDateResetRunning=false;
 isSelectedResetRunning=false;
 }
 setTimeout(()=>{
-_0x1078(request.targetDate,request.filterType||'\uc804\uccb4',request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.targetDates||null);
+_0x1078(request.targetDate,request.filterType||'\uc804\uccb4',request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.targetDates||null,{maxTotal:+request.maxTotal||0,maxPerDate:+request.maxPerDate||0});
 },100);
 sendResponse({status:'\x73\x74\x61\x72\x74\x65\x64'});
 }else if(request.action==='\x53\x54\x41\x52\x54\x5f\x47\x4f\x4c\x46\x4d\x4f\x4e\x5f\x53\x45\x4c\x45\x43\x54\x45\x44\x5f\x52\x45\x53\x45\x54'){
@@ -8612,5 +8618,46 @@ if(r&&res&&res.busy)stopHere(res.message);
 });
 }catch(e){}
 },20000);
+}catch(e){}
+})();
+(function _0x1081(){
+try{
+if(window.top!==window)return;
+if(!/(^|\.)golfmon\.net$/i.test(location.hostname))return;
+if(window.__t82GmQuotaWatchOn)return;
+window.__t82GmQuotaWatchOn=true;
+const re=/등록\s*가능\s*횟수\s*\(\s*(\d+)\s*\)[\s\S]{0,40}?수정\s*가능\s*횟수\s*\(\s*(\d+)\s*\)/;
+let lastSig='',lastAt=0;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'\x30')}-${String(d.getDate()).padStart(2,'\x30')}`;
+const check=(txt)=>{
+const m=re.exec(txt||'');
+if(!m)return;
+const sig=m[1]+'\x2f'+m[2],now=Date.now();
+if(sig===lastSig&&now-lastAt<5000)return;
+lastSig=sig;lastAt=now;
+const q={'\x72\x65\x67':+m[1],'\x65\x64\x69\x74':+m[2],'\x61\x74':now,'\x64':ymd(new Date())};
+try{chrome.storage.local.set({'\x74\x38\x32\x47\x6d\x51\x75\x6f\x74\x61':q});}catch(e){}
+try{chrome.runtime.sendMessage({'\x74\x79\x70\x65':'\x54\x38\x32\x5f\x47\x4d\x5f\x51\x55\x4f\x54\x41','\x72\x65\x67':q.reg,'\x65\x64\x69\x74':q.edit,'\x61\x74':q.at},()=>void chrome.runtime.lastError);}catch(e){}
+};
+new MutationObserver(muts=>{
+for(const mu of muts){
+if(mu.type==='\x63\x68\x61\x72\x61\x63\x74\x65\x72\x44\x61\x74\x61'){
+const t=mu.target&&mu.target.nodeValue;
+if(t&&t.indexOf('\uac00\ub2a5\ud69f\uc218')>=0)check((mu.target.parentNode&&mu.target.parentNode.textContent)||t);
+continue;
+}
+for(const n of mu.addedNodes){
+const t=n.nodeType===3?n.nodeValue:(n.textContent||'');
+if(t&&t.indexOf('\uac00\ub2a5\ud69f\uc218')>=0)check(n.nodeType===3&&n.parentNode?n.parentNode.textContent:t);
+}
+}
+}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+chrome.runtime.onMessage.addListener((req,sender,send)=>{
+if(!req||req.action!=='\x54\x38\x32\x5f\x47\x4d\x5f\x51\x55\x4f\x54\x41\x5f\x52\x45\x41\x44')return;
+let m=null;
+try{m=re.exec((document.body&&document.body.innerText)||'');}catch(e){}
+if(m)check(m[0]);
+send({'\x73\x75\x63\x63\x65\x73\x73':true,'\x71\x76':1,'\x66\x6f\x75\x6e\x64':!!m,'\x72\x65\x67':m?+m[1]:null,'\x65\x64\x69\x74':m?+m[2]:null});
+});
 }catch(e){}
 })();

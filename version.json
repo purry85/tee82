@@ -1,9 +1,9 @@
 {
-    "version":  "5.8.6",
-    "releaseDate":  "2026-12-27",
-    "title":  "5.8.6",
+    "version":  "5.8.7",
+    "releaseDate":  "2026-12-28",
+    "title":  "5.8.7",
     "releaseNotes":  [
-                         "- 인트에서 티타임 바로 불러오기 추가"
+                         "- error fix"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"
