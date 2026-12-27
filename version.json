@@ -1,7 +1,7 @@
 {
-    "version":  "5.8.5",
+    "version":  "5.8.6",
     "releaseDate":  "2026-12-27",
-    "title":  "5.8.5",
+    "title":  "5.8.6",
     "releaseNotes":  [
                          "- 인트에서 티타임 바로 불러오기 추가"
                      ],

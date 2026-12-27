@@ -5457,6 +5457,28 @@
         .notice-bar .notice-check-label input[type="checkbox"]:checked { background: var(--c); }
         #closeWatchHeaderBtnGroup .notice-check-label input[type="checkbox"]:checked { background: #E11D48; }
         #coursePriceHeaderBtnGroup .notice-check-label input[type="checkbox"]:checked { background: #2563EB; }
+        /* 반자동 등록 (2026-12-27) */
+        .notice-bar #semiAutoHeaderBtnGroup { --c: #7C3AED; --t: #F5F3FF; --b: #DDD6FE; }
+        .notice-bar #semiAutoHeaderBtnGroup.disabled-course-price { --c: #94A3B8; --t: #F8FAFC; --b: #E2E8F0; }
+        .notice-bar #semiAutoHeaderBtnGroup.disabled-course-price .btn-header-notice-content > span:first-child { color: #94A3B8; }
+        #semiAutoHeaderBtnGroup .notice-check-label input[type="checkbox"]:checked { background: #7C3AED; }
+        .notice-bar #btnSemiAutoOpen::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--c) center / 13px no-repeat; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.7 21a2 2 0 0 1-3.4 0'/%3E%3C/svg%3E"); }
+        .notice-bar #semiAutoCountWrapper { margin: 0 !important; font-size: 0 !important; line-height: 0 !important; }
+        .notice-bar #semiAutoBadge { display: inline-block; min-width: 18px; padding: 2px 5px; box-sizing: border-box; border-radius: 99px; background: #7C3AED; color: #FFFFFF; font-size: 10.5px !important; font-weight: 800 !important; line-height: 1.25 !important; text-align: center; }
+        @media (max-width: 440px) { .notice-bar #btnSemiAutoOpen::before { width: 19px; height: 19px; background-size: 11px; } }
+        /* 버튼이 4개면 두 줄로 2개씩 (글자 잘림 방지) */
+        .notice-bar .header-notice-wrapper:has(#semiAutoHeaderBtnGroup[style*="inline-flex"]) { flex-wrap: wrap !important; }
+        .notice-bar .header-notice-wrapper:has(#semiAutoHeaderBtnGroup[style*="inline-flex"]) .btn-header-notice-group { flex: 1 1 calc(50% - 3px); min-width: 0; }
+        /* 반자동 등록 알림 줄 */
+        #semiAutoBanner { display: none; margin: 6px 0 0; padding: 8px 10px; border: 1px solid #C4B5FD; border-radius: 10px; background: linear-gradient(90deg, #F5F3FF, #EEF2FF); color: #3B0764; font-size: 11.5px; line-height: 1.4; box-sizing: border-box; width: 100%; }
+        #semiAutoBanner.on { display: block; }
+        #semiAutoBanner .sa-top { display: flex; align-items: center; gap: 6px; }
+        #semiAutoBanner .sa-top b { flex: 1 1 auto; font-size: 12.5px; color: #5B21B6; }
+        #semiAutoBanner .sa-list { margin-top: 3px; color: #4C1D95; font-size: 11px; word-break: keep-all; }
+        #semiAutoBanner button { height: 26px; padding: 0 10px; border-radius: 7px; font-size: 11.5px; font-weight: 800; font-family: inherit; cursor: pointer; }
+        #semiAutoBanner .sa-go { border: none; background: #7C3AED; color: #FFFFFF; }
+        #semiAutoBanner .sa-go:hover { background: #6D28D9; }
+        #semiAutoBanner .sa-later { border: 1px solid #C4B5FD; background: #FFFFFF; color: #5B21B6; }
         .notice-bar .notice-check-label input[type="checkbox"]:checked::before { transform: translateX(12px); }
         .notice-bar .notice-check-label input[type="checkbox"]:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
         @media (max-width: 440px) {
@@ -5737,8 +5759,18 @@
                         <span>마감 자동수정</span>
                     </button>
                 </div>
+                <div class="btn-header-notice-group disabled-course-price" id="semiAutoHeaderBtnGroup" style="display:none;" title="반자동 등록 (테스트)">
+                    <label class="notice-check-label" title="켜 두면 정해진 간격마다 인트라넷 남은 타임과 골프몬 내 글을 비교해, 새로 올릴 자리가 있으면 알려 줍니다 (자동으로 올리지는 않음)">
+                        <input type="checkbox" id="chkSemiAuto">
+                    </label>
+                    <button type="button" class="btn-header-notice-content" id="btnSemiAutoOpen" title="반자동 등록 설정 · 지금 확인">
+                        <span>반자동 등록</span>
+                        <span id="semiAutoCountWrapper" style="display:none; margin-left:2px;">(<span id="semiAutoBadge">0</span>)</span>
+                    </button>
+                </div>
             </div>
             </div>
+            <div id="semiAutoBanner" role="status" aria-live="polite"></div>
             <!-- 골프몬 전체리셋 바 -->
             <div class="reset-actions-bar" id="resetActionsBar">
                 <div class="reset-inputs-row">
@@ -6037,7 +6069,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.8.5</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.8.6</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6507,7 +6539,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.8.5 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.8.6 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>

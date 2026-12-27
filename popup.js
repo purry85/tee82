@@ -6983,8 +6983,7 @@ await job;
 }
 function _0x1012(){
 try{
-if(typeof _0x1062==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&_0x1062())return true;
-return typeof _0x104c==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&_0x104c()==='\x70\x72\x6f\x66\x65\x73\x73\x69\x6f\x6e\x61\x6c';
+return typeof _0x1062==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&_0x1062();
 }catch(e){return false;}
 }
 function _0x1013(){
@@ -7647,6 +7646,286 @@ __t82CW.busy=false;
 _0x1013();
 _0x101d(__t82CW.lastMsg);
 }
+}
+const __t82SA={on:false,busy:false,found:[],msg:'',hideSig:'',noticedSig:'',nocand:{}};
+function __t82SACfg(){
+let c={};
+try{c=JSON.parse(localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x66\x67')||'{}')||{};}catch(e){}
+const lt=(typeof lastUsedMacroType!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&lastUsedMacroType)||'\x62\x6f\x74\x68';
+return{
+every:[10,20,30,60].includes(+c.every)?+c.every:20,
+days:[1,2,3,7].includes(+c.days)?+c.days:3,
+kinds:['\x6a\x6f\x69\x6e','\x74\x72\x61\x6e\x73\x66\x65\x72','\x62\x6f\x74\x68'].includes(c.kinds)?c.kinds:(['\x6a\x6f\x69\x6e','\x74\x72\x61\x6e\x73\x66\x65\x72','\x62\x6f\x74\x68'].includes(lt)?lt:'\x62\x6f\x74\x68'),
+};
+}
+function __t82SACfgSet(c){try{localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x66\x67',JSON.stringify(c));}catch(e){}}
+function __t82SAKinds(k){return k==='\x6a\x6f\x69\x6e'?['\uc870\uc778']:k==='\x74\x72\x61\x6e\x73\x66\x65\x72'?['\uc591\ub3c4']:['\uc870\uc778','\uc591\ub3c4'];}
+function __t82SAAllowed(){return _0x1012();}
+function __t82SAHHMM(){return new Date().toTimeString().slice(0,5);}
+function __t82SAStatus(m){__t82SA.msg=m;__t82SARender();return m;}
+function __t82SARender(){
+const g=document.getElementById('\x73\x65\x6d\x69\x41\x75\x74\x6f\x48\x65\x61\x64\x65\x72\x42\x74\x6e\x47\x72\x6f\x75\x70');
+const allowed=__t82SAAllowed();
+if(g){
+g.style.display=allowed?'\x69\x6e\x6c\x69\x6e\x65-\x66\x6c\x65\x78':'\x6e\x6f\x6e\x65';
+g.classList.toggle('\x64\x69\x73\x61\x62\x6c\x65\x64-\x63\x6f\x75\x72\x73\x65-\x70\x72\x69\x63\x65',!__t82SA.on);
+const c=__t82SACfg();
+g.title=`\ubc18\uc790\ub3d9 \ub4f1\ub85d (\ud14c\uc2a4\ud2b8)\n\ucf1c \ub450\uba74 ${c.every}\ubd84\ub9c8\ub2e4 \uc778\ud2b8\ub77c\ub137 \ub0a8\uc740 \ud0c0\uc784\uacfc \uace8\ud504\ubaac \ub0b4 \uae00\uc744 \ube44\uad50\ud574 \uc0c8\ub85c \uc62c\ub9b4 \uc790\ub9ac\ub97c \uc54c\ub824 \uc90d\ub2c8\ub2e4.\n\uc790\ub3d9\uc73c\ub85c \uc62c\ub9ac\uc9c0\ub294 \uc54a\uc2b5\ub2c8\ub2e4. [\ub4f1\ub85d]\uc744 \ub20c\ub7ec\uc57c \uc62c\ub77c\uac11\ub2c8\ub2e4.`+(__t82SA.msg?`\n\n\ucd5c\uadfc: ${__t82SA.msg}`:'');
+}
+const chk=document.getElementById('\x63\x68\x6b\x53\x65\x6d\x69\x41\x75\x74\x6f');
+if(chk)chk.checked=__t82SA.on;
+const n=__t82SA.found.reduce((s,p)=>s+p.need.reduce((a,x)=>a+x.n,0),0);
+const w=document.getElementById('\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x6f\x75\x6e\x74\x57\x72\x61\x70\x70\x65\x72'),bd=document.getElementById('\x73\x65\x6d\x69\x41\x75\x74\x6f\x42\x61\x64\x67\x65');
+if(w&&bd){w.style.display=n?'':'\x6e\x6f\x6e\x65';bd.textContent=String(n);}
+__t82SABanner();
+const st=document.querySelector('\x23\x74\x38\x32\x53\x61\x42\x6f\x78 \x2e\x73\x61-\x73\x74');
+if(st)st.textContent=__t82SA.msg||'\uc544\uc9c1 \ud655\uc778\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e';
+}
+function __t82SASig(found){return found.map(p=>p.key+'\x3a'+p.need.map(x=>x.kind+x.n).join('')).sort().join('\x2f');}
+function __t82SADesc(p){return`${p.nm} ${p.md} ${p.need.map(x=>`${x.kind} ${x.n}\uac1c`).join('\u00b7')}`;}
+function __t82SABanner(){
+const el=document.getElementById('\x73\x65\x6d\x69\x41\x75\x74\x6f\x42\x61\x6e\x6e\x65\x72');
+if(!el)return;
+const found=__t82SAAllowed()?__t82SA.found:[];
+const sig=__t82SASig(found);
+if(!found.length||sig===__t82SA.hideSig){el.classList.remove('\x6f\x6e');el.innerHTML='';return;}
+const n=found.reduce((s,p)=>s+p.need.reduce((a,x)=>a+x.n,0),0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&\x61\x6d\x70;','<':'&\x6c\x74;','>':'&\x67\x74;','"':'&\x71\x75\x6f\x74;'})[c]);
+const list=found.slice(0,8).map(p=>esc(__t82SADesc(p))).join(' \x2f ')+(found.length>8?` \uc678 ${found.length-8}\uacf3`:'');
+el.innerHTML=`<div class="sa-top"><b>\uc0c8\ub85c \uc62c\ub9b4 \uc790\ub9ac ${n}\uac1c (${found.length}\uacf3)</b><button type="button" class="sa-later">\ub098\uc911\uc5d0</button><button type="button" class="sa-go">\ub4f1\ub85d</button></div><div class="sa-list">${list}</div>`;
+el.classList.add('\x6f\x6e');
+el.querySelector('\x2e\x73\x61-\x6c\x61\x74\x65\x72').onclick=()=>{__t82SA.hideSig=sig;__t82SABanner();};
+el.querySelector('\x2e\x73\x61-\x67\x6f').onclick=()=>__t82SARegister();
+}
+function __t82SAParseIntra(text){
+const out=new Map();
+let nm='';
+String(text||'').split('\n').forEach(raw=>{
+const line=raw.trim();
+if(!line)return;
+const m=line.match(/^(\d{1,2})\/(\d{1,2})(?:\([^)]*\))?\s+(\d{1,2}):(\d{2})/);
+if(!m){nm=line.replace(/\s*\[[^\]]*\]\s*$/,'').trim();return;}
+if(!nm)return;
+const md=`${+m[1]}.${+m[2]}`;
+const key=`${md}|${__t82PlaceKeyName(nm)}`;
+if(!out.has(key))out.set(key,{key,nm,md,ymd:__t82PairDayYmd(md),times:new Set()});
+out.get(key).times.add(`${m[3].padStart(2,'\x30')}:${m[4]}`);
+});
+return out;
+}
+async function __t82SACheck(manual){
+if(!__t82SAAllowed())return'';
+if(!manual&&!__t82SA.on)return'';
+if(__t82SA.busy)return manual?__t82SAStatus('\uc774\ubbf8 \ud655\uc778 \uc911\uc785\ub2c8\ub2e4'):'';
+if((typeof isGolfmonPostReplacing!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isGolfmonPostReplacing)||(__t82CW&&__t82CW.busy))return __t82SAStatus(`${__t82SAHHMM()} \ub2e4\ub978 \uc791\uc5c5 \uc911\uc774\ub77c \ub2e4\uc74c\uc5d0 \ud655\uc778`);
+const cfg=__t82SACfg();
+try{
+const last=+(localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4c\x61\x73\x74')||0);
+if(!manual&&Date.now()-last<cfg.every*60000-20000)return'';
+localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4c\x61\x73\x74',String(Date.now()));
+}catch(e){}
+const names=(__t82ILSelGet()||[]).filter(Boolean);
+if(!names.length)return __t82SAStatus(`${__t82SAHHMM()} \uace0\ub978 \uad6c\uc7a5\uc774 \uc5c6\uc2b5\ub2c8\ub2e4. [\uc778\ud2b8\uc5d0\uc11c \ubd88\ub7ec\uc624\uae30]\uc5d0\uc11c \uad6c\uc7a5\uc744 \uba3c\uc800 \uccb4\ud06c\ud574 \uc8fc\uc138\uc694.`);
+__t82SA.busy=true;
+__t82SAStatus(`${__t82SAHHMM()} \ud655\uc778 \uc911... (\uc778\ud2b8\ub77c\ub137 ${names.length}\uacf3)`);
+try{
+const gTab=await _0x1019(['*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*','*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*']);
+const iTab=await _0x1019(['*\x3a\x2f\x2f\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72\x2f*'],/\/Manage\/Main/i);
+if(!gTab)return __t82SAStatus(`${__t82SAHHMM()} \uace8\ud504\ubaac \ud0ed\uc774 \uc5c6\uc5b4 \uac74\ub108\ub700`);
+if(!iTab)return __t82SAStatus(`${__t82SAHHMM()} \uc778\ud2b8\ub77c\ub137 \ud0ed\uc774 \uc5c6\uc5b4 \uac74\ub108\ub700`);
+const[a,b]=__t82ILBounds({days:cfg.days});
+const ft=await _0x1018(iTab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53',items:names.map(n=>({name:n,day:a,dayTo:b}))},180000);
+if(!ft||(!ft.text&&ft.message))return __t82SAStatus(`${__t82SAHHMM()} \uc778\ud2b8\ub77c\ub137 \uc77d\uae30 \uc2e4\ud328: ${(ft&&ft.message)||''}`);
+const intra=__t82SAParseIntra(ft.text);
+const now=new Date(),todayMd=`${now.getMonth()+1}.${now.getDate()}`,nowHm=now.toTimeString().slice(0,5);
+intra.forEach(v=>{if(v.md===todayMd)Array.from(v.times).forEach(t=>{if(t<=nowHm)v.times.delete(t);});});
+const days=Array.from(new Set(Array.from(intra.values()).filter(v=>v.times.size&&v.ymd).map(v=>v.ymd))).sort();
+if(!days.length){__t82SA.found=[];return __t82SAStatus(`${__t82SAHHMM()} \uc778\ud2b8\ub77c\ub137 \ub0a8\uc740 \ud0c0\uc784 \uc5c6\uc74c`);}
+__t82SAStatus(`${__t82SAHHMM()} \ud655\uc778 \uc911... (\uace8\ud504\ubaac ${days.length}\uc77c)`);
+const gp=await _0x1018(gTab.id,{action:'\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53',dates:days},300000);
+if(!gp||!gp.success)return __t82SAStatus(`${__t82SAHHMM()} \uace8\ud504\ubaac \ub0b4 \uae00 \uc77d\uae30 \uc2e4\ud328: ${(gp&&gp.message)||''}`);
+if(gp.partial)return __t82SAStatus(`${__t82SAHHMM()} \uace8\ud504\ubaac \uae00\uc744 \uc77c\ubd80\ub9cc \uc77d\uc5b4 \uc774\ubc88\uc5d4 \uc54c\ub9ac\uc9c0 \uc54a\uc74c (${gp.note||''})`);
+const end=new Date(b.replace(/-/g,'\x2f')).getTime()+86400000;
+const nmCache=new Map(),have=new Map();
+(gp.posts||[]).forEach(p=>{
+if(!p||p.done||p.past)return;
+const t=_0x101a(p,Date.now(),end);
+if(!t)return;
+if(!nmCache.has(p.ccName))nmCache.set(p.ccName,__t82ResolveIntraPlace(p.ccName,names).nm||'');
+const nm=nmCache.get(p.ccName);
+if(!nm)return;
+const key=`${t.md}|${__t82PlaceKeyName(nm)}`;
+if(!have.has(key))have.set(key,[]);
+have.get(key).push({id:p.id,hm:t.hm,kind:String(p.type)==='\x31'?'\uc591\ub3c4':'\uc870\uc778'});
+});
+const kinds=__t82SAKinds(cfg.kinds),ymdToday=_0x100c(now);
+Object.keys(__t82SA.nocand).forEach(k=>{if(__t82SA.nocand[k]!==ymdToday)delete __t82SA.nocand[k];});
+const found=[];
+intra.forEach(v=>{
+if(!v.times.size)return;
+const posts=have.get(v.key)||[];
+const need=[];
+kinds.forEach(kind=>{
+if(__t82SA.nocand[`${v.key}|${kind}`])return;
+const n=posts.filter(p=>p.kind===kind).length;
+if(n<2)need.push({kind,n:2-n});
+});
+if(need.length)found.push(Object.assign({},v,{times:Array.from(v.times),posts,need}));
+});
+found.sort((x,y)=>(x.ymd||'').localeCompare(y.ymd||'')||x.nm.localeCompare(y.nm));
+__t82SA.found=found;
+const sig=__t82SASig(found);
+const total=found.reduce((s,p)=>s+p.need.reduce((q,x)=>q+x.n,0),0);
+if(found.length&&sig!==__t82SA.noticedSig){
+__t82SA.noticedSig=sig;
+showToast(`\ud83d\udd14 \ubc18\uc790\ub3d9 \ub4f1\ub85d: \uc0c8\ub85c \uc62c\ub9b4 \uc790\ub9ac ${total}\uac1c (${found.length}\uacf3). [\ub4f1\ub85d]\uc744 \ub204\ub974\uba74 \uc62c\ub9bd\ub2c8\ub2e4.`);
+try{chrome.notifications.create('\x74\x38\x32\x53\x65\x6d\x69\x41\x75\x74\x6f',{type:'\x62\x61\x73\x69\x63',iconUrl:'\x69\x63\x6f\x6e\x31\x32\x38\x2e\x70\x6e\x67',title:'\uc624\ud1a0\ub9e4\ud2f0 \ubc18\uc790\ub3d9 \ub4f1\ub85d',message:`\uc0c8\ub85c \uc62c\ub9b4 \uc790\ub9ac ${total}\uac1c (${found.length}\uacf3) \u00b7 \uc624\ud1a0\ub9e4\ud2f0 \ucc3d\uc5d0\uc11c [\ub4f1\ub85d]\uc744 \ub20c\ub7ec \uc8fc\uc138\uc694.`,priority:1},()=>void chrome.runtime.lastError);}catch(e){}
+}
+if(!found.length)__t82SA.noticedSig='';
+return __t82SAStatus(`${__t82SAHHMM()} \ud655\uc778 \u00b7 \uc778\ud2b8\ub77c\ub137 ${intra.size}\uacf3 \u00b7 \uace8\ud504\ubaac \uae00 ${Array.from(have.values()).reduce((s,l)=>s+l.length,0)}\uac1c \u00b7 `+(found.length?`\uc0c8\ub85c \uc62c\ub9b4 \uc790\ub9ac ${total}\uac1c (${found.length}\uacf3)`:'\ubaa8\ub450 \x32\uac1c\uc529 \uc62c\ub77c\uac00 \uc788\uc74c'));
+}catch(e){
+return __t82SAStatus(`${__t82SAHHMM()} \uc624\ub958: ${e.message||e}`);
+}finally{
+__t82SA.busy=false;
+__t82SARender();
+}
+}
+async function __t82SARegister(){
+const pairs=__t82SA.found.slice();
+if(!pairs.length)return;
+if(__t82SA.busy||(typeof isGolfmonPostReplacing!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isGolfmonPostReplacing)){showToast('\ub2e4\ub978 \uc791\uc5c5 \uc911\uc785\ub2c8\ub2e4\x2e \uc7a0\uc2dc \ub4a4 \ub2e4\uc2dc \ub20c\ub7ec \uc8fc\uc138\uc694\x2e');return;}
+const iTab=await _0x1019(['*\x3a\x2f\x2f\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72\x2f*'],/\/Manage\/Main/i);
+if(!iTab){showToast('\uc778\ud2b8\ub77c\ub137 \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137\uc744 \uc5f4\uace0 \ub2e4\uc2dc \ub20c\ub7ec \uc8fc\uc138\uc694\x2e');return;}
+__t82SA.busy=true;
+const el=document.getElementById('\x73\x65\x6d\x69\x41\x75\x74\x6f\x42\x61\x6e\x6e\x65\x72');
+const go=el&&el.querySelector('\x2e\x73\x61-\x67\x6f');
+if(go){go.disabled=true;go.textContent='\uc900\ube44 \uc911\x2e\x2e\x2e';}
+try{
+const resp=await _0x1018(iTab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53',items:pairs.map(p=>({name:p.nm,day:p.ymd,key:p.key}))},120000);
+if(!resp||!resp.text){showToast('\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \ud0c0\uc784\uc744 \uac00\uc838\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'+((resp&&resp.message)?` (${resp.message})`:''));return;}
+const input=document.getElementById('\x69\x6e\x70\x75\x74\x54\x65\x78\x74');
+if(!input)return;
+const keys=new Set(pairs.map(p=>p.key));
+const pairRows=()=>Array.from(document.querySelectorAll('\x23\x64\x61\x74\x61\x54\x61\x62\x6c\x65 \x74\x62\x6f\x64\x79 \x74\x72')).filter(tr=>keys.has(__t82TrPairKey(tr).key));
+pairRows().forEach(tr=>tr.remove());
+const prevType=lastUsedMacroType;
+const cfg=__t82SACfg();
+input.value=resp.text;
+input.dispatchEvent(new Event('\x69\x6e\x70\x75\x74',{bubbles:true}));
+window.__t82NoStaleUntil=Date.now()+20000;
+try{runMacro(cfg.kinds);}catch(e){console.warn(e);}
+try{lastUsedMacroType=prevType;localStorage.setItem('\x76\x32\x5f\x6c\x61\x73\x74\x55\x73\x65\x64\x4d\x61\x63\x72\x6f\x54\x79\x70\x65',prevType);}catch(e){}
+let rows=[];
+for(let i=0;i<20;i++){rows=pairRows();if(rows.length)break;await new Promise(r=>setTimeout(r,300));}
+if(!rows.length){showToast('\u26a0\ufe0f \ubaa9\ub85d\uc5d0 \ud0c0\uc784\uc774 \ub4e4\uc5b4\uc624\uc9c0 \uc54a\uc544 \ub4f1\ub85d\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e');return;}
+const hm=tr=>{const d=(tr.cells[3]?tr.cells[3].textContent:'').replace(/\D/g,'').padStart(4,'\x30');return d.slice(0,2)+'\x3a'+d.slice(2,4);};
+const kindOf=tr=>tr.dataset.roomType==='\uc591\ub3c4'?'\uc591\ub3c4':'\uc870\uc778';
+try{if(typeof applyAutoSelectTwoToTrs==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')applyAutoSelectTwoToTrs(rows);}catch(e){}
+const autoSel=new Set(rows.filter(tr=>tr.classList.contains('\x73\x65\x6c\x65\x63\x74\x65\x64')));
+const chosen=[],notes=[],ymdToday=_0x100c(new Date());
+pairs.forEach(p=>{
+const mine=rows.filter(tr=>__t82TrPairKey(tr).key===p.key&&!(typeof __t82IsPastTeeTr==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&__t82IsPastTeeTr(tr)));
+p.need.forEach(nd=>{
+const cand=mine.filter(tr=>kindOf(tr)===nd.kind);
+if(!cand.length){notes.push(`${p.nm} ${p.md} ${nd.kind}: \uace0\ub97c \ud0c0\uc784 \uc5c6\uc74c`);__t82SA.nocand[`${p.key}|${nd.kind}`]=ymdToday;return;}
+const used=new Set();
+p.posts.filter(x=>x.kind===nd.kind).forEach(x=>{const tr=cand.find(t=>!used.has(t)&&hm(t)===x.hm);if(tr)used.add(tr);});
+const want=Math.min(2,used.size+nd.n);
+const order=cand.filter(t=>autoSel.has(t)).concat(cand.filter(t=>!autoSel.has(t)));
+for(const t of order){if(used.size>=want)break;used.add(t);}
+used.forEach(t=>chosen.push(t));
+});
+});
+rows.forEach(tr=>tr.classList.remove('\x73\x65\x6c\x65\x63\x74\x65\x64'));
+if(!chosen.length){showToast('\u26a0\ufe0f \uc62c\ub9b4 \ud0c0\uc784\uc744 \uace0\ub974\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'+(notes.length?` (${notes.join(', ')})`:''));__t82SA.found=[];__t82SARender();return;}
+chosen.forEach(tr=>tr.classList.add('\x73\x65\x6c\x65\x63\x74\x65\x64'));
+try{renderCardList(false);}catch(e){}
+try{updateSelectedBadge();}catch(e){}
+try{saveCurrentTableState();}catch(e){}
+__t82SA.found=[];
+__t82SA.noticedSig='';
+showToast(`\ud83d\udce4 \ubc18\uc790\ub3d9 \ub4f1\ub85d: ${pairs.length}\uacf3 ${chosen.length}\uac1c \ud0c0\uc784\uc744 \uace8\ud504\ubaac \uc2a4\ub9c8\ud2b8\uc218\uc815\uc73c\ub85c \uc62c\ub9bd\ub2c8\ub2e4.`+(notes.length?` (${notes.join(', ')})`:''));
+startGolfmonPostReplacement(false,chosen);
+}catch(e){
+showToast('\u26a0\ufe0f \ubc18\uc790\ub3d9 \ub4f1\ub85d \uc624\ub958\x3a '+(e.message||e));
+}finally{
+__t82SA.busy=false;
+__t82SARender();
+}
+}
+function __t82SASet(on){
+__t82SA.on=!!on&&__t82SAAllowed();
+try{localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4f\x6e',__t82SA.on?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65');}catch(e){}
+__t82SARender();
+if(__t82SA.on){
+const c=__t82SACfg();
+showToast(`\ud83d\udd14 \ubc18\uc790\ub3d9 \ub4f1\ub85d\uc744 \ucf30\uc2b5\ub2c8\ub2e4. ${c.every}\ubd84\ub9c8\ub2e4 \ud655\uc778\ud574 \uc0c8\ub85c \uc62c\ub9b4 \uc790\ub9ac\uac00 \uc788\uc73c\uba74 \uc54c\ub824 \ub4dc\ub9bd\ub2c8\ub2e4. (\uace8\ud504\ubaac\u00b7\uc778\ud2b8\ub77c\ub137 \ud0ed\uacfc \uc774 \ucc3d\uc744 \uc5f4\uc5b4 \ub450\uc138\uc694)`);
+__t82SACheck(true);
+}else{
+__t82SA.found=[];
+__t82SARender();
+showToast('\ubc18\uc790\ub3d9 \ub4f1\ub85d\uc744 \uaed0\uc2b5\ub2c8\ub2e4\x2e');
+}
+}
+function __t82SAOpen(){
+if(!__t82SAAllowed())return;
+document.getElementById('\x74\x38\x32\x53\x61\x42\x6f\x78')?.remove();
+const c=__t82SACfg();
+const sel=(__t82ILSelGet()||[]).filter(Boolean);
+const esc=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&\x61\x6d\x70;','<':'&\x6c\x74;','>':'&\x67\x74;','"':'&\x71\x75\x6f\x74;'})[x]);
+const chips=(k,arr)=>arr.map(([v,t])=>`<button type="button" class="sa-chip${String(c[k])===String(v)?' \x6f\x6e':''}" data-k="${k}" data-v="${v}">${t}</button>`).join('');
+const ov=document.createElement('\x64\x69\x76');
+ov.id='\x74\x38\x32\x53\x61\x42\x6f\x78';
+ov.style.cssText='\x70\x6f\x73\x69\x74\x69\x6f\x6e\x3a\x66\x69\x78\x65\x64;\x69\x6e\x73\x65\x74\x3a\x30;\x7a-\x69\x6e\x64\x65\x78\x3a\x31\x30\x30\x30\x30\x30;\x64\x69\x73\x70\x6c\x61\x79\x3a\x66\x6c\x65\x78;\x61\x6c\x69\x67\x6e-\x69\x74\x65\x6d\x73\x3a\x63\x65\x6e\x74\x65\x72;\x6a\x75\x73\x74\x69\x66\x79-\x63\x6f\x6e\x74\x65\x6e\x74\x3a\x63\x65\x6e\x74\x65\x72;\x70\x61\x64\x64\x69\x6e\x67\x3a\x31\x32\x70\x78;\x62\x61\x63\x6b\x67\x72\x6f\x75\x6e\x64\x3a\x72\x67\x62\x61(\x31\x35,\x32\x33,\x34\x32,\x2e\x34\x35);';
+ov.innerHTML=`
+<style>
+#t82SaBox .sa-card{width:100%;max-width:360px;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:16px;border-radius:16px;background:#fff;box-shadow:0 20px 40px -12px rgba(15,23,42,.45);font-family:inherit;color:#0F172A}
+#t82SaBox h3{margin:0 0 3px;font-size:15px}
+#t82SaBox .sa-sub{font-size:11px;color:#64748B;line-height:1.45;margin-bottom:10px}
+#t82SaBox .sa-lb{font-size:11.5px;font-weight:800;color:#334155;margin:8px 0 5px}
+#t82SaBox .sa-row{display:flex;flex-wrap:wrap;gap:5px}
+#t82SaBox .sa-chip{height:26px;padding:0 10px;border:1px solid #CBD5E1;border-radius:13px;background:#fff;color:#334155;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+#t82SaBox .sa-chip.on{background:#7C3AED;border-color:#7C3AED;color:#fff}
+#t82SaBox .sa-courses{font-size:11.5px;color:#334155;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:7px 9px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
+#t82SaBox .sa-courses span{flex:1;word-break:keep-all}
+#t82SaBox .sa-pick{flex:none;height:24px;padding:0 9px;border:1px solid #93C5FD;border-radius:7px;background:#EFF6FF;color:#1D4ED8;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+#t82SaBox .sa-st{margin:10px 0 4px;font-size:11px;color:#5B21B6;background:#F5F3FF;border-radius:8px;padding:6px 8px;line-height:1.4}
+#t82SaBox .sa-btns{display:flex;gap:6px;margin-top:8px}
+#t82SaBox .sa-btns button{flex:1;height:36px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+#t82SaBox .sa-now{border:none;background:#7C3AED;color:#fff}
+#t82SaBox .sa-x{border:1px solid #CBD5E1;background:#fff;color:#334155}
+</style>
+<div class="sa-card" role="dialog" aria-label="\ubc18\uc790\ub3d9 \ub4f1\ub85d">
+  <h3>\ubc18\uc790\ub3d9 \ub4f1\ub85d <small style="font-size:10.5px;color:#7C3AED">\ud14c\uc2a4\ud2b8</small></h3>
+  <div class="sa-sub">\ucf1c \ub450\uba74 \uc815\ud574\uc9c4 \uac04\uaca9\ub9c8\ub2e4 \uc778\ud2b8\ub77c\ub137 \ub0a8\uc740 \ud0c0\uc784\uacfc \uace8\ud504\ubaac \ub0b4 \uae00\uc744 \ube44\uad50\ud574, <b>\uad6c\uc7a5\u00b7\ub0a0\uc9dc\u00b7\uad6c\ubd84\ub9c8\ub2e4 \uae00\uc774 2\uac1c\uac00 \uc548 \ub418\ub294 \uacf3</b>\uc744 \uc54c\ub824 \ub4dc\ub9bd\ub2c8\ub2e4. \uc790\ub3d9\uc73c\ub85c \uc62c\ub9ac\uc9c0\ub294 \uc54a\uace0, \uc54c\ub9bc\uc758 [\ub4f1\ub85d]\uc744 \ub20c\ub7ec\uc57c \uc62c\ub77c\uac11\ub2c8\ub2e4.</div>
+  <div class="sa-lb">\ud655\uc778 \uac04\uaca9</div><div class="sa-row">${chips('\x65\x76\x65\x72\x79',[[10,'\x31\x30\ubd84'],[20,'\x32\x30\ubd84'],[30,'\x33\x30\ubd84'],[60,'\x31\uc2dc\uac04']])}</div>
+  <div class="sa-lb">\ub0a0\uc9dc</div><div class="sa-row">${chips('\x64\x61\x79\x73',[[1,'\uc624\ub298'],[2,'\ub0b4\uc77c\uae4c\uc9c0'],[3,'\x33\uc77c'],[7,'\x37\uc77c']])}</div>
+  <div class="sa-lb">\uad6c\ubd84</div><div class="sa-row">${chips('\x6b\x69\x6e\x64\x73',[['\x6a\x6f\x69\x6e','\uc870\uc778'],['\x74\x72\x61\x6e\x73\x66\x65\x72','\uc591\ub3c4'],['\x62\x6f\x74\x68','\uc870\uc778+\uc591\ub3c4']])}</div>
+  <div class="sa-lb">\uad6c\uc7a5</div>
+  <div class="sa-courses"><span>${sel.length?`${sel.length}\uacf3: ${esc(sel.slice(0,12).join(', '))}${sel.length>12?' \u2026':''}`:'\uace0\ub978 \uad6c\uc7a5\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'}</span><button type="button" class="sa-pick">\uad6c\uc7a5 \uace0\ub974\uae30</button></div>
+  <div class="sa-st">${esc(__t82SA.msg||'\uc544\uc9c1 \ud655\uc778\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e')}</div>
+  <div class="sa-btns"><button type="button" class="sa-x">\ub2eb\uae30</button><button type="button" class="sa-now">\uc9c0\uae08 \ud655\uc778</button></div>
+</div>`;
+document.body.appendChild(ov);
+ov.querySelectorAll('\x2e\x73\x61-\x63\x68\x69\x70').forEach(b=>b.addEventListener('\x63\x6c\x69\x63\x6b',()=>{
+const cur=__t82SACfg();
+cur[b.dataset.k]=b.dataset.k==='\x6b\x69\x6e\x64\x73'?b.dataset.v:+b.dataset.v;
+__t82SACfgSet(cur);
+ov.querySelectorAll(`.sa-chip[data-k="${b.dataset.k}"]`).forEach(x=>x.classList.toggle('\x6f\x6e',x===b));
+__t82SA.found=[];__t82SARender();
+}));
+ov.querySelector('\x2e\x73\x61-\x70\x69\x63\x6b').addEventListener('\x63\x6c\x69\x63\x6b',()=>{ov.remove();__t82ILOpen();});
+ov.querySelector('\x2e\x73\x61-\x78').addEventListener('\x63\x6c\x69\x63\x6b',()=>ov.remove());
+ov.addEventListener('\x63\x6c\x69\x63\x6b',e=>{if(e.target===ov)ov.remove();});
+ov.querySelector('\x2e\x73\x61-\x6e\x6f\x77').addEventListener('\x63\x6c\x69\x63\x6b',()=>{__t82SACheck(true);});
+}
+function __t82SAInit(){
+try{__t82SA.on=localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4f\x6e')==='\x74\x72\x75\x65';}catch(e){}
+document.getElementById('\x63\x68\x6b\x53\x65\x6d\x69\x41\x75\x74\x6f')?.addEventListener('\x63\x68\x61\x6e\x67\x65',e=>__t82SASet(e.target.checked));
+document.getElementById('\x62\x74\x6e\x53\x65\x6d\x69\x41\x75\x74\x6f\x4f\x70\x65\x6e')?.addEventListener('\x63\x6c\x69\x63\x6b',()=>__t82SAOpen());
+__t82SARender();
+setInterval(()=>{__t82SARender();__t82SACheck(false);},60000);
+if(__t82SA.on)setTimeout(()=>__t82SACheck(false),15000);
 }
 function __t82CWInit(){
 try{__t82CW.on=localStorage.getItem('\x76\x32\x5f\x63\x6c\x6f\x73\x65\x57\x61\x74\x63\x68\x4f\x6e')==='\x74\x72\x75\x65';}catch(e){}
@@ -15740,6 +16019,7 @@ const canManage=!!(currentAuthUser&&(_0x1062()||currentAuthUser.noticeManager===
 bar.style.display='';
 if(document.body)document.body.classList.toggle('\x74\x38\x32-\x72\x6f',!canManage);
 try{_0x1013();}catch(e){}
+try{__t82SARender();}catch(e){}
 if(currentAuthUser&&!canManage&&typeof isCoursePriceRulesActive!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&!isCoursePriceRulesActive&&typeof setCoursePriceRulesActive==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'){
 setCoursePriceRulesActive(true,false);
 }
@@ -17931,6 +18211,7 @@ document.getElementById('\x62\x74\x6e\x4d\x61\x6e\x75\x61\x6c\x4e\x6f\x74\x69\x6
 document.getElementById('\x62\x74\x6e\x4d\x61\x6e\x75\x61\x6c\x43\x6c\x6f\x73\x75\x72\x65')?.addEventListener('\x63\x6c\x69\x63\x6b',__t82ManualClosure);
 try{_0x1009();}catch(e){console.warn('[\x54\x65\x65\x38\x32] \uacf5\uc9c0\ub780 \ucd08\uae30\ud654 \uc624\ub958',e);}
 try{__t82CWInit();}catch(e){console.warn('[\x54\x65\x65\x38\x32] \ub9c8\uac10 \uc790\ub3d9\uc218\uc815 \ucd08\uae30\ud654 \uc624\ub958',e);}
+try{__t82SAInit();}catch(e){console.warn('[\x54\x65\x65\x38\x32] \ubc18\uc790\ub3d9 \ub4f1\ub85d \ucd08\uae30\ud654 \uc624\ub958',e);}
 const btnAddManualNoticeRule=document.getElementById('\x62\x74\x6e\x41\x64\x64\x4d\x61\x6e\x75\x61\x6c\x4e\x6f\x74\x69\x63\x65\x52\x75\x6c\x65');
 if(btnAddManualNoticeRule){
 btnAddManualNoticeRule.addEventListener('\x63\x6c\x69\x63\x6b',addManualNoticeRule);
