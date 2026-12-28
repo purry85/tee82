@@ -1,9 +1,9 @@
 {
-    "version":  "5.8.7",
-    "releaseDate":  "2026-12-28",
-    "title":  "5.8.7",
+    "version":  "5.8.8",
+    "releaseDate":  "2026-12-29",
+    "title":  "5.8.8",
     "releaseNotes":  [
-                         "- error fix"
+                         "- 골프몬 글 노출 on/off 버튼 추가"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

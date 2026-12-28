@@ -5515,8 +5515,30 @@
         #groupGolfmonBtns .btn-refresh-inline.btn-refresh-red:hover { border-color: #DC2626 !important; background: #DC2626 !important; color: #FFFFFF !important; box-shadow: 0 3px 8px -3px rgba(220,38,38,.7) !important; }
         #groupGolfmonBtns .btn-refresh-inline:hover svg { transform: rotate(-35deg); transition: transform .2s; }
         #groupGolfmonBtns .btn-refresh-inline:active { transform: translateY(-50%) scale(.92); }
+        /* 골프몬 글 노출 눈 아이콘 (골프몬 자동등록 버튼 왼쪽 안, 2026-12-29) */
+        #groupGolfmonBtns .gx-eye { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); z-index: 2; width: 20px; height: 20px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 6px; cursor: pointer; border: 1px solid #E2E8F0; background: #F8FAFC; color: #94A3B8; transition: all .15s ease; }
+        #groupGolfmonBtns .gx-eye svg { width: 12px; height: 12px; }
+        #groupGolfmonBtns .gx-eye .gx-slash { display: none; }
+        #groupGolfmonBtns .gx-eye.gx-on { border-color: #A7F3D0; background: #ECFDF5; color: #059669; }
+        #groupGolfmonBtns .gx-eye.gx-off { border-color: #FECACA; background: #FEF2F2; color: #DC2626; }
+        #groupGolfmonBtns .gx-eye.gx-off .gx-slash { display: inline; }
+        #groupGolfmonBtns .gx-eye.gx-busy { opacity: .55; cursor: wait; }
+        #groupGolfmonBtns .gx-eye:hover { filter: brightness(.95); box-shadow: 0 2px 6px -2px rgba(15,23,42,.35); }
+        #groupGolfmonBtns .gx-eye:active { transform: translateY(-50%) scale(.92); }
+        #groupGolfmonBtns:has(#btnGmExposeToggle:not([style*="display: none"])) #btnRegisterToGolfmon { padding-left: 28px !important; }
+        @media (pointer: coarse) {
+            #groupGolfmonBtns .gx-eye { width: 30px; height: 25px; left: 2px; }
+            #groupGolfmonBtns:has(#btnGmExposeToggle:not([style*="display: none"])) #btnRegisterToGolfmon { padding-left: 34px !important; }
+        }
         /* 아이콘이 보일 때: 글자는 아이콘을 뺀 남은 칸의 가운데 */
         #groupGolfmonBtns:has(#btnReplaceGolfmonPosts:not([style*="display: none"])) #btnRegisterToGolfmon { padding: 0 50px 0 6px !important; }
+        /* 눈 아이콘이 있을 때 글자를 버튼 한가운데로 (양쪽 여백을 같게, 2026-12-29) */
+        #groupGolfmonBtns:has(#btnGmExposeToggle:not([style*="display: none"])) #btnRegisterToGolfmon#btnRegisterToGolfmon { padding: 0 28px !important; }
+        #groupGolfmonBtns:has(#btnGmExposeToggle:not([style*="display: none"])):has(#btnReplaceGolfmonPosts:not([style*="display: none"])) #btnRegisterToGolfmon#btnRegisterToGolfmon { padding: 0 50px !important; }
+        @media (pointer: coarse) {
+            #groupGolfmonBtns:has(#btnGmExposeToggle:not([style*="display: none"])) #btnRegisterToGolfmon#btnRegisterToGolfmon { padding: 0 34px !important; }
+            #groupGolfmonBtns:has(#btnGmExposeToggle:not([style*="display: none"])):has(#btnFullEditGolfmonPosts:not([style*="display: none"])) #btnRegisterToGolfmon#btnRegisterToGolfmon { padding: 0 64px 0 34px !important; font-size: 10.5px; letter-spacing: -0.5px; }
+        }
 
         /* 빈 티타임 목록 안내 (2026-12-25) */
         #cardList .empty-state { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 14px 10px 13px; border: 1.5px dashed #C7D7EA; border-radius: 12px; background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FD 100%); }
@@ -5687,6 +5709,10 @@
                 <div class="platform-btn-group" id="groupGolfmonBtns" style="position: relative; width: 100%; height: 25px;">
                     <button class="btn-hero-submit" id="btnRegisterToGolfmon" style="width: 100%; height: 100%; margin: 0; padding: 0 6px; text-align: center; justify-content: center;" title="골프몬 신규 자동등록">
                         <span>골프몬 자동등록</span>
+                    </button>
+                    <!-- 골프몬 글 노출 켜기/끄기 (눈 아이콘, 2026-12-29) -->
+                    <button type="button" class="gx-eye" id="btnGmExposeToggle" style="display: none;" title="골프몬 글 노출">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><line class="gx-slash" x1="3" y1="3" x2="21" y2="21"></line></svg>
                     </button>
                     <!-- 골프몬 전체수정 (동일 타임·가격이라도 무조건 전체 강제 수정) -->
                     <button type="button" class="btn-refresh-inline btn-refresh-red" id="btnFullEditGolfmonPosts" style="display: none;" title="골프몬 전체수정 (동일 타임·가격이라도 무조건 100% 강제 수정)">
@@ -6069,7 +6095,7 @@
 
         <!-- 6. 푸터 카피라이트 -->
         <footer class="footer-copyright">
-            <span><span id="footerAppVersion">Ver 5.8.7</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
+            <span><span id="footerAppVersion">Ver 5.8.8</span> · <a href="#" id="btnFooterUpdate" style="color: #059669; text-decoration: underline; font-weight: 700; cursor: pointer;">최신 업데이트</a> · <a href="#" id="btnFooterKakao" style="color: #F59E0B; text-decoration: underline; font-weight: 700; cursor: pointer;" title="카카오톡 1:1 상담 문의">카톡문의</a> · <a href="https://automatees.netlify.app/manual" target="_blank" rel="noopener" id="btnFooterManual" title="온라인 사용설명서 열기">사용설명서</a></span>
             <div class="user-membership-pill" id="userMembershipPill" style="display: none;" title="회원 정보">
                 <span class="user-name" id="pillUserName">회원</span>
                 <span class="expire-badge" id="pillExpireDays">D-0</span>
@@ -6539,7 +6565,7 @@
                     <div class="update-status-row">
                         <span class="update-label">현재 프로그램 버전</span>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.8.7 (최신)</span>
+                            <span class="badge-ver" id="badgeCurrentVer">Ver 5.8.8 (최신)</span>
                             <a href="#" id="linkViewReleaseNotes" style="font-size: 10.5px; color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer;" title="현재 버전의 상세 업데이트 내용을 확인합니다">[업데이트 내용 보기]</a>
                         </div>
                     </div>

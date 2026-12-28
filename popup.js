@@ -6480,6 +6480,16 @@ __t82AskConfirm('\u2b50 \uacf5\uc9c0\uac00 \uc790\ub3d9\uc218\uc815\uc740 \x50\x
 }
 function __t82NoticeAskIntraEdit(rules){
 if(!__t82CanNoticeAutoEdit())return;
+try{
+if(__t82SA.on&&__t82SAAllowed()&&__t82SACfg().mode==='\x61\x75\x74\x6f'){
+if(!__t82SA.noticeQ)__t82SA.noticeQ=new Map();
+if(__t82NoticeTargetsFromRules(rules,__t82SA.noticeQ)>0){
+__t82SALog('\uacf5\uc9c0',`\uc0c8 \uacf5\uc9c0 \uac00\uaca9 \uc801\uc6a9 \u2192 \uace8\ud504\ubaac \uc218\uc815 \ub300\uae30: ${Array.from(__t82SA.noticeQ.values()).map(t=>`${t.course} ${__t82DaysLabel(t.days)}`).join(', ')}`);
+__t82SANextSoon();
+}
+return;
+}
+}catch(e){}
 const added=__t82NoticeTargetsFromRules(rules,__t82NoticeAskPending);
 if(added===0||__t82NoticeAskOpen)return;
 const sig=Array.from(__t82NoticeAskPending.values()).map(t=>t.course+'\x3a'+Array.from(t.days).join('\x2f')).sort().join(',');
@@ -7209,7 +7219,7 @@ chosen.forEach(tr=>tr.classList.add('\x73\x65\x6c\x65\x63\x74\x65\x64'));
 try{renderCardList(false);}catch(e){}
 try{updateSelectedBadge();}catch(e){}
 try{saveCurrentTableState();}catch(e){}
-__t82CW.jobAt=Date.now();__t82CW.jobN=chosen.length;
+__t82CW.jobAt=Date.now();__t82CW.jobN=chosen.length;__t82GmBusyMark();
 startGolfmonPostReplacement(false,chosen);
 return{ok:true,n:chosen.length,msg:`\uc2a4\ub9c8\ud2b8\uc218\uc815 \uc2dc\uc791: ${chosen.map(tr=>`${__t82TrPairKey(tr).raw} ${__t82TrPairKey(tr).date} ${hm(tr)} ${tr.dataset.roomType==='\uc591\ub3c4'?'\uc591\ub3c4':'\uc870\uc778'}`).join(', ')}`+(notes.length?` \u00b7 ${notes.join(', ')}`:'')};
 }
@@ -7425,7 +7435,8 @@ if(!__t82ClosureQueue.length)return;
 if(__t82ClosureHandle.running)return;
 __t82ClosureHandle.running=true;
 try{
-for(let i=0;i<150&&__t82CW.busy;i++)await new Promise(r=>setTimeout(r,2000));
+const autoDel=(()=>{try{return __t82SA.on&&__t82SAAllowed()&&__t82SACfg().mode==='\x61\x75\x74\x6f';}catch(e){return false;}})();
+for(let i=0;i<150&&(__t82CW.busy||(autoDel&&(__t82SA.busy||__t82SAPageBusy())));i++)await new Promise(r=>setTimeout(r,2000));
 const cls=__t82ClosureQueue.splice(0);
 const label=cls.map(c=>`${__t82ClosureLabel(c.cands)} ${c.dates.map(d=>`${+d.slice(5,7)}/${+d.slice(8)}`).join(',')}`).join(', ');
 const quiet=cls.every(c=>c.fromSync);
@@ -7458,6 +7469,14 @@ if(!groups.has(key))groups.set(key,{key,nm:p.ccName,md:t.md,why:'\ud734\uc7a5 \u
 groups.get(key).posts.push({id:p.id,hm:t.hm,kind:String(p.type)==='\x31'?'\uc591\ub3c4':'\uc870\uc778'});
 });
 if(!groups.size){(quiet?__t82ToastLong:showToast)(quiet?`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0: ${label} \ud734\uc7a5\uc785\ub2c8\ub2e4. \uace8\ud504\ubaac\uc5d0 \uc62c\ub9b0 \ub0b4 \uae00\uc740 \uc5c6\uc2b5\ub2c8\ub2e4.`:`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0(${label}): \uace8\ud504\ubaac\uc5d0 \uc62c\ub9b0 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.`);return;}
+if(autoDel){
+const gs=Array.from(groups.values()),ids=[].concat(...gs.map(g=>g.posts.map(p=>p.id)));
+const dd=gs.map(g=>`${g.nm} ${g.md}`).join(', ');
+const dr=await _0x1018(gTab.id,{action:'\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53',ids},30000);
+if(dr&&dr.success){__t82SALog('\uc0ad\uc81c',`\ud734\uc7a5 \uacf5\uc9c0(${label}) \u2192 \uae00 ${ids.length}\uac1c \uc9c0\uc6c0: ${dd}`);showToast(`\ud83c\udfcc\ufe0f \ud734\uc7a5 \uacf5\uc9c0: ${dd} \uae00 ${ids.length}\uac1c\ub97c \uc9c0\uc6e0\uc2b5\ub2c8\ub2e4.`);}
+else{__t82SALog('\uc2e4\ud328',`\ud734\uc7a5 \uacf5\uc9c0(${label}) \uae00\uc744 \ubabb \uc9c0\uc6c0 (${(dr&&dr.message)||''}) \u2192 \ucc3d\uc73c\ub85c \ubb3c\uc5b4\ubd04`);_0x1023(gs,gTab.id);}
+return;
+}
 _0x1023(Array.from(groups.values()),gTab.id);
 }catch(e){
 console.warn('[\x54\x65\x65\x38\x32] \ud734\uc7a5 \uacf5\uc9c0 \ucc98\ub9ac \uc624\ub958',e);
@@ -7472,7 +7491,7 @@ if(!manual&&!fromAuto&&!__t82CW.on)return'';
 if(!manual&&!fromAuto){try{if(__t82SA.on&&__t82SAAllowed()&&__t82SACfg().closefix)return _0x1014('\uc790\ub3d9 \ub4f1\ub85d\uc774 \ub9c8\uac10 \uc218\uc815\uc744 \ud568\uaed8 \ud558\ub294 \uc911 (\uc5ec\uae30\ub294 \uc27c)');}catch(e){}}
 if(__t82CW.busy)return manual?_0x1014('\uc774\ubbf8 \ud655\uc778 \uc911\uc785\ub2c8\ub2e4'):'';
 if(typeof isGolfmonPostReplacing!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isGolfmonPostReplacing)return _0x1014('\uace8\ud504\ubaac \uc218\uc815 \uc911\uc774\ub77c \ub2e4\uc74c\uc5d0 \ud655\uc778');
-try{if(__t82SA.running&&__t82SAPageBusy())return _0x1014('\uc790\ub3d9 \ub4f1\ub85d\u00b7\ub9ac\uc14b \uc911\uc774\ub77c \ub2e4\uc74c\uc5d0 \ud655\uc778');}catch(e){}
+try{if(__t82SAPageBusy())return _0x1014('\uace8\ud504\ubaac \uc791\uc5c5 \uc911\uc774\ub77c \ub2e4\uc74c\uc5d0 \ud655\uc778');}catch(e){}
 try{
 const last=+(localStorage.getItem('\x76\x32\x5f\x63\x6c\x6f\x73\x65\x57\x61\x74\x63\x68\x4c\x61\x73\x74')||0);
 if(!force&&Date.now()-last<__T82_CW_EVERY-20000)return'';
@@ -7627,7 +7646,13 @@ byPair.forEach(pr=>{if(delDesc.some(d=>d.startsWith(`${pr.nm} ${pr.md} `))&&!kee
 if(delGroups.length){
 _0x101c(5,'\x72\x75\x6e',`\uc804\ubd80 \ub9c8\uac10 ${delGroups.length}\uacf3: \uc0ad\uc81c\ud560\uc9c0 \uc720\uc9c0\ud560\uc9c0 \uace0\ub974\ub294 \ucc3d\uc744 \uc5fd\ub2c8\ub2e4`);
 done.push(`\uc804\ubd80 \ub9c8\uac10 ${delGroups.length}\uacf3 (${delGroups.map(g=>`${g.nm} ${g.md}`).join(', ')}) \u2192 \uc0ad\uc81c/\uc720\uc9c0 \uc120\ud0dd`);
-setTimeout(()=>_0x1023(delGroups,gTab.id),300);
+if(fromAuto){
+const ids=[].concat(...delGroups.map(g=>g.posts.map(p=>p.id)));
+const dr=await _0x1018(gTab.id,{action:'\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53',ids},30000);
+const dd=delGroups.map(g=>`${g.nm} ${g.md}`).join(', ');
+if(dr&&dr.success){done[done.length-1]=`\uc804\ubd80 \ub9c8\uac10 ${delGroups.length}\uacf3 \uae00 ${ids.length}\uac1c \uc0ad\uc81c (${dd})`;__t82SALog('\uc0ad\uc81c',`\uc804\ubd80 \ub9c8\uac10\ub41c \uacf3 \uae00 ${ids.length}\uac1c \uc9c0\uc6c0: ${dd}`);}
+else{done[done.length-1]=`\uc804\ubd80 \ub9c8\uac10 ${delGroups.length}\uacf3 \uc0ad\uc81c \uc2e4\ud328`;__t82SALog('\uc2e4\ud328',`\uc804\ubd80 \ub9c8\uac10\ub41c \uacf3 \uae00\uc744 \ubabb \uc9c0\uc6c0 (${(dr&&dr.message)||''}): ${dd}`);}
+}else setTimeout(()=>_0x1023(delGroups,gTab.id),300);
 }
 if(!toEdit.length&&!delGroups.length){
 if(held.length)return _0x1014(`${hhmm()} [${rg.label}] \uc218\uc815 \ubcf4\ub0b8 \ub4a4 \uc544\uc9c1 \uadf8\ub300\ub85c: ${held.join(', ')} \u00b7 \uace8\ud504\ubaac \ubc18\uc601\uc744 \uae30\ub2e4\ub9ac\ub294 \uc911 (30\ubd84 \uc9c0\ub098\uba74 \ub2e4\uc2dc \uc218\uc815)${notYetMsg}${pastMsg}${gmNote}`);
@@ -7655,12 +7680,22 @@ const __t82SA={on:false,busy:false,found:[],msg:'',hideSig:'',noticedSig:'',noca
 const __t82GQ={v:null};
 function __t82GQGet(){
 const q=__t82GQ.v,d=_0x100c(new Date());
-if(q&&q.d===d)return{reg:+q.reg||0,edit:+q.edit||0,known:true,at:+q.at||0};
+if(q&&q.d===d)return{reg:+q.reg||0,edit:+q.edit||0,known:true,at:+q.at||0,est:!!q.est};
 return{reg:Math.max(0,1000-__t82SADayCount()),edit:2000,known:false,at:0};
+}
+function __t82GQEstimate(dReg,dEdit,since){
+try{
+const q=__t82GQ.v,d=_0x100c(new Date());
+if(!q||q.d!==d||(+q.at||0)>=since)return;
+if(!(dReg>0)&&!(dEdit>0))return;
+const nv={reg:Math.max(0,(+q.reg||0)-(dReg||0)),edit:Math.max(0,(+q.edit||0)-(dEdit||0)),at:Date.now(),d,est:true};
+__t82GQ.v=nv;
+chrome.storage.local.set({t82GmQuota:nv});
+}catch(e){}
 }
 function __t82GQText(){
 const q=__t82GQGet();
-return q.known?`\uace8\ud504\ubaac \ub0a8\uc740 \ud69f\uc218: \ub4f1\ub85d ${q.reg} \u00b7 \uc218\uc815 ${q.edit} (${new Date(q.at).toTimeString().slice(0,5)} \uae30\uc900)`:'\uace8\ud504\ubaac \ub0a8\uc740 \ud69f\uc218\x3a \uc624\ub298\uc740 \uc544\uc9c1 \ubaa8\ub984 (\ub4f1\ub85d\u00b7\uc218\uc815\uc744 \ud55c \ubc88 \ud558\uba74 \uace8\ud504\ubaac \uc54c\ub9bc\uc5d0\uc11c \uc77d\uc74c)';
+return q.known?`\uace8\ud504\ubaac \ub0a8\uc740 \ud69f\uc218: \ub4f1\ub85d ${q.reg} \u00b7 \uc218\uc815 ${q.edit} (${new Date(q.at).toTimeString().slice(0,5)} ${__t82GQ.v&&__t82GQ.v.est?'\uc5b4\ub9bc':'\uae30\uc900'})`:'\uace8\ud504\ubaac \ub0a8\uc740 \ud69f\uc218\x3a \uc624\ub298\uc740 \uc544\uc9c1 \ubaa8\ub984 (\ub4f1\ub85d\u00b7\uc218\uc815\uc744 \ud55c \ubc88 \ud558\uba74 \uace8\ud504\ubaac \uc54c\ub9bc\uc5d0\uc11c \uc77d\uc74c)';
 }
 async function __t82GQRead(tabId,fix){
 let r=await _0x1016(tabId,{action:'\x54\x38\x32\x5f\x47\x4d\x5f\x51\x55\x4f\x54\x41\x5f\x52\x45\x41\x44'},5000);
@@ -7678,42 +7713,66 @@ const box=(lb,n,max)=>{
 const pct=Math.max(0,Math.min(100,Math.round(n/max*100)));
 return`<div class="sa-q-box${pct<=10?' \x6c\x6f\x77':''}"><div class="sa-q-lb">${lb}</div><div class="sa-q-n">${q.known?n.toLocaleString():'?'}<small>/ ${max.toLocaleString()}</small></div><div class="sa-q-bar"><i style="width:${q.known?pct:100}%"></i></div></div>`;
 };
-return`<div class="sa-q"><div class="sa-q-hd"><span>\uace8\ud504\ubaac \ub0a8\uc740 \ud69f\uc218</span><small>${q.known?`${new Date(q.at).toTimeString().slice(0,5)} \uae30\uc900 \u00b7 0\uc2dc \ucd08\uae30\ud654`:'\uc544\uc9c1 \ubaa8\ub984 \u00b7 \ub4f1\ub85d\u00b7\uc218\uc815\uc744 \ud55c \ubc88 \ud558\uba74 \uc77d\uc74c'}</small></div>`
+return`<div class="sa-q"><div class="sa-q-hd"><span>\uace8\ud504\ubaac \ub0a8\uc740 \ud69f\uc218</span><small>${q.known?`${new Date(q.at).toTimeString().slice(0,5)} ${q.est?'\uc5b4\ub9bc (\uc4f4 \ub9cc\ud07c \ube8c)':'\uae30\uc900'} \u00b7 0\uc2dc \ucd08\uae30\ud654`:'\uc544\uc9c1 \ubaa8\ub984 \u00b7 \ub4f1\ub85d\u00b7\uc218\uc815\uc744 \ud55c \ubc88 \ud558\uba74 \uc77d\uc74c'}</small></div>`
 +`<div class="sa-q-row">${box('\ub4f1\ub85d',q.reg,1000)}${box('\uc218\uc815',q.edit,2000)}</div>`
 +`<div class="sa-q-ft">\ub4f1\ub85d\uc740 \ub0a8\uc740 \ub4f1\ub85d \ud69f\uc218\uae4c\uc9c0 \uac00\uae4c\uc6b4 \ub0a0\uc9dc\ubd80\ud130 50\uac1c\uc529 \uc62c\ub9ac\uace0, \ub2e4 \uc4f0\uba74 0\uc2dc \uc9c0\ub098 \uc774\uc5b4\uc11c \uc62c\ub9bd\ub2c8\ub2e4.</div></div>`;
 }
 function __t82GQInit(){
 try{chrome.storage.local.get('\x74\x38\x32\x47\x6d\x51\x75\x6f\x74\x61',o=>{__t82GQ.v=(o&&o.t82GmQuota)||null;__t82SARender();});}catch(e){}
+try{chrome.storage.local.get('\x74\x38\x32\x5f\x67\x6d\x5f\x62\x75\x73\x79\x5f\x61\x74',o=>{__t82GQ.busyAt=+(o&&o.t82_gm_busy_at)||0;});}catch(e){}
+try{chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.t82_gm_busy_at)__t82GQ.busyAt=+ch.t82_gm_busy_at.newValue||0;});}catch(e){}
 try{chrome.storage.onChanged.addListener((ch,area)=>{if(area==='\x6c\x6f\x63\x61\x6c'&&ch.t82GmQuota){__t82GQ.v=ch.t82GmQuota.newValue||null;__t82SARender();const el=document.querySelector('\x23\x74\x38\x32\x53\x61\x42\x6f\x78 \x2e\x73\x61-\x71');if(el)el.outerHTML=__t82GQCard();}});}catch(e){}
 }
 const __T82_SA_EDIT_RESERVE=200;
 function __t82SAResetEnd(cfg){const e=new Date();e.setHours(cfg.quiet?23:24,0,0,0);return e.getTime();}
 const __T82_SA_JOB_MAX=50;
+function __t82SAWeight(t){
+const d=new Date(t),m=d.getHours()*60+d.getMinutes();
+const H=h=>h*60;
+if((m>=H(8)&&m<H(10))||(m>=H(11)&&m<H(13))||(m>=H(17)&&m<H(20)))return 3;
+if((m>=H(6)&&m<H(8))||(m>=H(10.5)&&m<H(11))||(m>=H(16.5)&&m<H(17)))return 3;
+if(m>=H(6)&&m<H(22))return 1;
+return 0.3;
+}
+function __t82SAPeakLabel(){const w=__t82SAWeight(Date.now());return w>=3?'\uc190\ub2d8 \ub9ce\uc740 \uc2dc\uac04 (\ub9ce\uc774 \uc500)':w>=1?'\ubcf4\ud1b5 \uc2dc\uac04':'\ubc24 (\uc870\uae08\ub9cc \uc500)';}
+function __t82SAShare(cfg,last){
+const now=Date.now(),end=__t82SAResetEnd(cfg);
+if(end<=now)return 0;
+const day0=new Date();day0.setHours(0,0,0,0);
+const from=Math.max(+last||0,day0.getTime());
+const w=t=>{const h=new Date(t).getHours();return(cfg.quiet&&(h>=23||h<6))?0:__t82SAWeight(t);};
+const W=(a,b)=>{let x=0;for(let t=a;t<b;t+=5*60000)x+=w(t)*Math.min(5*60000,b-t);return x;};
+const den=W(from,end);
+if(den<=0)return 0;
+return Math.min(1,W(from,now)/den);
+}
+function __t82SAMorningFirst(last){const n=new Date(),h=n.getHours();if(h<6||h>=8)return false;const s6=new Date();s6.setHours(6,0,0,0);return(+last||0)<s6.getTime();}
 function __t82SAResetRaw(cfg){
 const usable=__t82GQGet().edit-__T82_SA_EDIT_RESERVE;
-const minLeft=(__t82SAResetEnd(cfg)-Date.now())/60000;
-if(usable<=0||minLeft<=0)return 0;
-return Math.floor(usable/Math.max(1,Math.floor(minLeft/cfg.every)));
+if(usable<=0)return 0;
+const last=+(localStorage.getItem('\x76\x32\x5f\x61\x75\x74\x6f\x52\x65\x73\x65\x74\x4c\x61\x73\x74')||0);
+const raw=Math.floor(usable*__t82SAShare(cfg,last));
+return __t82SAMorningFirst(last)?Math.max(raw,Math.min(usable,__T82_SA_JOB_MAX)):raw;
 }
-function __t82SAResetBudget(cfg){return Math.min(__T82_SA_JOB_MAX,__t82SAResetRaw(cfg));}
+const __T82_SA_RESET_MAX=100;
+function __t82SAResetBudget(cfg){return Math.min(__T82_SA_RESET_MAX,__t82SAResetRaw(cfg));}
 function __t82SAResetDue(cfg){
 if(!cfg.reset)return false;
 if(typeof isResetRepeatingActive!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isResetRepeatingActive)return false;
-const last=+(localStorage.getItem('\x76\x32\x5f\x61\x75\x74\x6f\x52\x65\x73\x65\x74\x4c\x61\x73\x74')||0);
-return Date.now()-last>=cfg.every*60000-20000||__t82SAResetRaw(cfg)>__T82_SA_JOB_MAX;
+return __t82SAResetBudget(cfg)>=5;
 }
 const __T82_SA_REG_RESERVE=50;
 function __t82SARepostRaw(cfg){
 const usable=__t82GQGet().reg-__T82_SA_REG_RESERVE;
-const minLeft=(__t82SAResetEnd(cfg)-Date.now())/60000;
-if(usable<=0||minLeft<=0)return 0;
-return Math.floor(usable/Math.max(1,Math.floor(minLeft/cfg.every)));
+if(usable<=0)return 0;
+const last=+(localStorage.getItem('\x76\x32\x5f\x61\x75\x74\x6f\x52\x65\x70\x6f\x73\x74\x4c\x61\x73\x74')||0);
+const raw=Math.floor(usable*__t82SAShare(cfg,last));
+return __t82SAMorningFirst(last)?Math.max(raw,Math.min(usable,__T82_SA_JOB_MAX)):raw;
 }
 function __t82SARepostBudget(cfg){return Math.min(__T82_SA_JOB_MAX,__t82SARepostRaw(cfg));}
 function __t82SARepostDue(cfg){
 if(!cfg.repost)return false;
-const last=+(localStorage.getItem('\x76\x32\x5f\x61\x75\x74\x6f\x52\x65\x70\x6f\x73\x74\x4c\x61\x73\x74')||0);
-return(Date.now()-last>=cfg.every*60000-20000||__t82SARepostRaw(cfg)>__T82_SA_JOB_MAX)&&__t82SARepostBudget(cfg)>=3;
+return __t82SARepostBudget(cfg)>=3;
 }
 function __t82SAPickRepost(cfg,posts,intra,names){
 const budget=__t82SARepostBudget(cfg);
@@ -7770,13 +7829,15 @@ setTimeout(()=>__t82SARegister(true,true),400);
 return __t82SAStatus(`${__t82SAHHMM()} \ub2e4\uc2dc \uc62c\ub9ac\uae30: ${ids.length}\uac1c \uc9c0\uc6b0\uace0 \ub2e4\uc2dc \ub4f1\ub85d \uc2dc\uc791 \u00b7 ${__t82GQText()}`);
 }
 async function __t82SARunReset(cfg){
-try{localStorage.setItem('\x76\x32\x5f\x61\x75\x74\x6f\x52\x65\x73\x65\x74\x4c\x61\x73\x74',String(Date.now()));}catch(e){}
-const budget=__t82SAResetBudget(cfg);
+let budget=__t82SAResetBudget(cfg);
+const markLast=()=>{try{localStorage.setItem('\x76\x32\x5f\x61\x75\x74\x6f\x52\x65\x73\x65\x74\x4c\x61\x73\x74',String(Date.now()));}catch(e){}};
 if(budget<5)return __t82SAStatus(`${__t82SAHHMM()} \ub9ac\uc14b \uac74\ub108\ub700: \uc774\ubc88\uc5d0 \uc4f8 \uc218\uc815 \ud69f\uc218\uac00 \uc801\uc74c \u00b7 ${__t82GQText()}`);
 const gTab=await _0x1019(['*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*','*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*']);
 if(!gTab)return __t82SAStatus(`${__t82SAHHMM()} \uace8\ud504\ubaac \ud0ed\uc774 \uc5c6\uc5b4 \ub9ac\uc14b \uac74\ub108\ub700`);
 if(await __t82GQRead(gTab.id,true)!=='\x6f\x6b'){__t82SAPause(__T82_GQ_OLD_MSG);return __t82SAStatus(`${__t82SAHHMM()} \uace8\ud504\ubaac \ud0ed\uc774 \uc61b \ubc84\uc804\uc774\ub77c \ub9ac\uc14b\ud558\uc9c0 \uc54a\uc74c`);}
-if(__t82SAResetBudget(cfg)<budget)return __t82SAStatus(`${__t82SAHHMM()} \ub0a8\uc740 \uc218\uc815 \ud69f\uc218\ub97c \ub2e4\uc2dc \uc77d\uc5b4 \uc774\ubc88 \ub9ac\uc14b\uc740 \ub2e4\uc74c\uc5d0 \u00b7 ${__t82GQText()}`);
+if(__t82SAResetBudget(cfg)<Math.min(budget,5))return __t82SAStatus(`${__t82SAHHMM()} \ub0a8\uc740 \uc218\uc815 \ud69f\uc218\ub97c \ub2e4\uc2dc \uc77d\uc5b4 \uc774\ubc88 \ub9ac\uc14b\uc740 \ub2e4\uc74c\uc5d0 \u00b7 ${__t82GQText()}`);
+budget=Math.min(budget,__t82SAResetBudget(cfg));
+markLast();
 const[a,b]=__t82ILBounds({days:cfg.days});
 const dates=[];
 for(let d=new Date(a.replace(/-/g,'\x2f')),e=new Date(b.replace(/-/g,'\x2f'));d<=e&&dates.length<31;d.setDate(d.getDate()+1))dates.push(`${d.getMonth()+1}.${d.getDate()}`);
@@ -7785,6 +7846,7 @@ const per=Math.max(1,Math.ceil(budget/dates.length));
 const label=dates.length>1?`${dates[0]}~${dates[dates.length-1]}`:dates[0];
 const now=Date.now();
 __t82SA.running={at:now,n:budget,kind:'\x72\x65\x73\x65\x74',until:now+budget*30000+5*60000};
+__t82GmBusyMark();
 __t82SA.lastJob='\x72\x65\x73\x65\x74';
 __t82SALog('\ub9ac\uc14b',`${label} \ucd5c\ub300 ${budget}\uac1c (\ub0a0\uc9dc\ub9c8\ub2e4 ${per}\uac1c\uae4c\uc9c0, \uc624\ub798\ub41c \uae00\ubd80\ud130) \u00b7 ${__t82GQText()}`);
 __t82SAStatus(`${__t82SAHHMM()} \uc790\ub3d9 \ub9ac\uc14b ${budget}\uac1c \uc2dc\uc791 (${label}) \u00b7 ${__t82GQText()}`);
@@ -7829,9 +7891,11 @@ __t82SALog('\uba48\ucda4',reason);
 __t82SAAlert('\uc624\ud1a0\ub9e4\ud2f0 \uc790\ub3d9 \ub4f1\ub85d \uba48\ucda4',`\uc790\ub3d9 \ub4f1\ub85d\uc744 \uba48\ucdc4\uc2b5\ub2c8\ub2e4: ${reason}`);
 __t82SARender();
 }
-function __t82SAResume(){__t82SA.paused='';__t82SA.failStreak=0;__t82SA.fail={};__t82SALog('\ub2e4\uc2dc \uc2dc\uc791','\uc0ac\uc6a9\uc790\uac00 \uc790\ub3d9 \ub4f1\ub85d\uc744 \ub2e4\uc2dc \uc2dc\uc791\ud568');__t82SARender();__t82SACheck(true);}
+function __t82SAResume(){__t82SA.onAt=Date.now();__t82SA.paused='';__t82SA.failStreak=0;__t82SA.fail={};__t82SALog('\ub2e4\uc2dc \uc2dc\uc791','\uc0ac\uc6a9\uc790\uac00 \uc790\ub3d9 \ub4f1\ub85d\uc744 \ub2e4\uc2dc \uc2dc\uc791\ud568');__t82SARender();__t82SACheck(true);}
+function __t82GmBusyMark(){try{if(__t82SA.on)__t82AutoQuietFor(60000);}catch(e){}try{__t82GQ.busyAt=Date.now();chrome.storage.local.set({'\x74\x38\x32\x5f\x67\x6d\x5f\x62\x75\x73\x79\x5f\x61\x74':Date.now()});}catch(e){}}
 function __t82SAPageBusy(){
 try{const o=document.getElementById('\x70\x72\x6f\x67\x72\x65\x73\x73\x4f\x76\x65\x72\x6c\x61\x79');if(o&&getComputedStyle(o).display!=='\x6e\x6f\x6e\x65')return true;}catch(e){}
+try{if(Date.now()-(__t82GQ.busyAt||0)<60000)return true;}catch(e){}
 return!!(__t82SA.running&&Date.now()<(__t82SA.running.until||(__t82SA.running.at+15*60000)));
 }
 function __t82SACfg(){
@@ -7839,14 +7903,14 @@ let c={};
 try{c=JSON.parse(localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x66\x67')||'{}')||{};}catch(e){}
 const lt=(typeof lastUsedMacroType!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&lastUsedMacroType)||'\x62\x6f\x74\x68';
 return{
-every:[10,20,30,60].includes(+c.every)?+c.every:20,
+every:10,
 days:[1,2,3,7,14,30].includes(+c.days)?+c.days:3,
 kinds:['\x6a\x6f\x69\x6e','\x74\x72\x61\x6e\x73\x66\x65\x72','\x62\x6f\x74\x68'].includes(c.kinds)?c.kinds:(['\x6a\x6f\x69\x6e','\x74\x72\x61\x6e\x73\x66\x65\x72','\x62\x6f\x74\x68'].includes(lt)?lt:'\x62\x6f\x74\x68'),
 mode:'\x61\x75\x74\x6f',
 batch:50,
 reset:c.reset!==false,
 closefix:c.closefix!==false,
-repost:[0,1,2,3,7].includes(+c.repost)?+c.repost:0,
+repost:[0,1,2,3,7].includes(+c.repost)?+c.repost:2,
 quiet:c.quiet!==false,
 };
 }
@@ -7854,7 +7918,17 @@ function __t82SACfgSet(c){try{localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69
 function __t82SAKinds(k){return k==='\x6a\x6f\x69\x6e'?['\uc870\uc778']:k==='\x74\x72\x61\x6e\x73\x66\x65\x72'?['\uc591\ub3c4']:['\uc870\uc778','\uc591\ub3c4'];}
 function __t82SAAllowed(){return _0x1012();}
 function __t82SAHHMM(){return new Date().toTimeString().slice(0,5);}
-function __t82SAStatus(m){__t82SA.msg=m;__t82SARender();return m;}
+function __t82SAStatus(m){__t82SA.msg=m;try{localStorage.setItem('\x76\x32\x5f\x73\x61\x4d\x73\x67',String(m||''));}catch(e){}__t82SARender();return m;}
+function __t82SANextText(){
+if(!__t82SA.on)return'\uc790\ub3d9 \ub4f1\ub85d\uc774 \uaebc\uc838 \uc788\uc2b5\ub2c8\ub2e4\x2e';
+if(__t82SA.paused)return'\uba48\ucda4\x3a '+__t82SA.paused;
+if(__t82SAPageBusy())return'\uace8\ud504\ubaac \uc791\uc5c5 \uc911 \u00b7 \ub05d\ub098\uba74 \x31\ubd84 \uc548\uc5d0 \ub2e4\uc74c \ud655\uc778';
+const c=__t82SACfg();if(__t82SAQuiet(c))return'\uc26c\ub294 \uc2dc\uac04 \u00b7 \uc544\uce68 \x36\uc2dc\uc5d0 \ub2e4\uc2dc \uc2dc\uc791';
+let last=0;try{last=+(localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4c\x61\x73\x74')||0);}catch(e){}
+const nx=Math.max(Date.now(),last+Math.min(c.every,10)*60000-20000);
+const m=Math.ceil((nx-Date.now())/60000);
+return m<=1?'\uace7 \ub2e4\uc74c \ud655\uc778 (\x31\ubd84 \uc548)':`\ub2e4\uc74c \ud655\uc778 ${new Date(nx).toTimeString().slice(0,5)} (${m}\ubd84 \ub4a4) \u00b7 \ubc14\ub85c \ud558\ub824\uba74 [\uc9c0\uae08 \ud655\uc778]`;
+}
 function __t82SARender(){
 const g=document.getElementById('\x73\x65\x6d\x69\x41\x75\x74\x6f\x48\x65\x61\x64\x65\x72\x42\x74\x6e\x47\x72\x6f\x75\x70');
 const allowed=__t82SAAllowed();
@@ -7873,7 +7947,7 @@ const w=document.getElementById('\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x6f\x75\x6
 if(w&&bd){w.style.display=n?'':'\x6e\x6f\x6e\x65';bd.textContent=String(n);}
 __t82SABanner();
 const st=document.querySelector('\x23\x74\x38\x32\x53\x61\x42\x6f\x78 \x2e\x73\x61-\x73\x74');
-if(st)st.textContent=__t82SA.msg||'\uc544\uc9c1 \ud655\uc778\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e';
+if(st)st.textContent=(__t82SA.msg?__t82SA.msg+'\n':'')+'\u23f1 '+__t82SANextText();
 }
 function __t82SASig(found){return found.map(p=>p.key+'\x3a'+p.need.map(x=>x.kind+x.n).join('')).sort().join('\x2f');}
 function __t82SADesc(p){return`${p.nm} ${p.md} ${p.need.map(x=>`${x.kind} ${x.n}\uac1c`).join('\u00b7')}`;}
@@ -7926,17 +8000,18 @@ if(auto&&__t82SA.paused&&!manual)return'';
 if(auto&&!manual&&__t82SAQuiet(cfg))return __t82SAStatus(`${__t82SAHHMM()} \uc26c\ub294 \uc2dc\uac04(\ubc24 11\uc2dc~\uc544\uce68 6\uc2dc)\uc774\ub77c \ud655\uc778\ud558\uc9c0 \uc54a\uc74c`);
 try{
 const last=+(localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4c\x61\x73\x74')||0);
-if(!manual&&Date.now()-last<cfg.every*60000-20000)return'';
+if(!manual&&Date.now()-last<Math.min(cfg.every,10)*60000-20000)return'';
 localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4c\x61\x73\x74',String(Date.now()));
 }catch(e){}
 if(auto&&cfg.closefix&&!(__t82CW&&__t82CW.busy)){
 const lastCw=+(localStorage.getItem('\x76\x32\x5f\x63\x6c\x6f\x73\x65\x57\x61\x74\x63\x68\x4c\x61\x73\x74')||0);
-if(Date.now()-lastCw>=cfg.every*60000-20000){
+if(Date.now()-lastCw>=Math.min(cfg.every,10)*60000-20000){
 __t82SA.busy=true;
 const t0=Date.now();
 let cwMsg='';
 __t82SAStatus(`${__t82SAHHMM()} \ub9c8\uac10 \ud655\uc778 \uc911...`);
 __t82CW.rangeOv={days:cfg.days};
+__t82AutoQuietFor(5*60000);
 try{cwMsg=await __t82CWRun(true,false,true);}catch(e){cwMsg='';}finally{__t82CW.rangeOv=null;__t82SA.busy=false;}
 if((__t82CW.jobAt||0)>=t0){
 const n=__t82CW.jobN||1;
@@ -7946,7 +8021,16 @@ return __t82SAStatus(`${__t82SAHHMM()} \ub9c8\uac10 \uc218\uc815 \uba3c\uc800 \u
 }
 }
 }
-if(auto&&__t82SA.lastJob==='\x72\x65\x67'&&__t82SAResetDue(cfg))return __t82SARunReset(cfg);
+if(auto&&__t82SA.noticeQ&&__t82SA.noticeQ.size&&!__t82SA.paused){
+const list=Array.from(__t82SA.noticeQ.values());__t82SA.noticeQ.clear();
+const d=list.map(t=>`${t.course} ${__t82DaysLabel(t.days)}`).join(', ');
+__t82SALog('\uacf5\uc9c0 \uc218\uc815',`\uc0c8 \uacf5\uc9c0 \uac00\uaca9\uc73c\ub85c \uace8\ud504\ubaac \uc218\uc815: ${d}`);
+__t82SA.running={at:Date.now(),n:list.reduce((a,t)=>a+t.days.size*4,0),kind:'\x6e\x6f\x74\x69\x63\x65',until:Date.now()+8*60000};
+__t82AutoQuietFor(5*60000);__t82GmBusyMark();
+try{__t82RunIntraNoticeEditForTargets(list);}catch(e){__t82SA.running=null;}
+return __t82SAStatus(`${__t82SAHHMM()} \uc0c8 \uacf5\uc9c0 \uac00\uaca9\uc73c\ub85c \uace8\ud504\ubaac \uc218\uc815 \u00b7 ${d}`);
+}
+if(auto&&__t82SA.lastJob==='\x72\x65\x67'&&__t82SAResetDue(cfg)&&!(cfg.repost&&__t82SARepostDue(cfg)))return __t82SARunReset(cfg);
 const names=(__t82ILSelGet()||[]).filter(Boolean);
 if(!names.length)return __t82SAStatus(`${__t82SAHHMM()} \uace0\ub978 \uad6c\uc7a5\uc774 \uc5c6\uc2b5\ub2c8\ub2e4. [\uc778\ud2b8\uc5d0\uc11c \ubd88\ub7ec\uc624\uae30]\uc5d0\uc11c \uad6c\uc7a5\uc744 \uba3c\uc800 \uccb4\ud06c\ud574 \uc8fc\uc138\uc694.`);
 __t82SA.busy=true;
@@ -7973,18 +8057,23 @@ return __t82SAStatus(`${__t82SAHHMM()} \uace8\ud504\ubaac \ub0b4 \uae00 \uc77d\u
 }
 if(gp.partial)return __t82SAStatus(`${__t82SAHHMM()} \uace8\ud504\ubaac \uae00\uc744 \uc77c\ubd80\ub9cc \uc77d\uc5b4 \uc774\ubc88\uc5d4 \uc54c\ub9ac\uc9c0 \uc54a\uc74c (${gp.note||''})`);
 const end=new Date(b.replace(/-/g,'\x2f')).getTime()+86400000;
-const nmCache=new Map(),have=new Map();
+const nmCache=new Map(),have=new Map(),nameMiss=new Map();
 (gp.posts||[]).forEach(p=>{
-if(!p||p.done||p.past)return;
+if(!p||p.past)return;
 const t=_0x101a(p,Date.now(),end);
 if(!t)return;
-if(!nmCache.has(p.ccName))nmCache.set(p.ccName,__t82ResolveIntraPlace(p.ccName,names).nm||'');
+if(!nmCache.has(p.ccName)){
+const rs=__t82ResolveIntraPlace(p.ccName,names);
+nmCache.set(p.ccName,rs.nm||'');
+if(!rs.nm&&p.ccName)nameMiss.set(p.ccName,rs.many?`\uc5ec\ub7ec \uad6c\uc7a5\uacfc \ube44\uc2b7\ud568: ${rs.many.join(' \x2f ')}`:'\uace0\ub978 \uad6c\uc7a5 \uc911 \ub9de\ub294 \uc774\ub984 \uc5c6\uc74c');
+}
 const nm=nmCache.get(p.ccName);
 if(!nm)return;
 const key=`${t.md}|${__t82PlaceKeyName(nm)}`;
 if(!have.has(key))have.set(key,[]);
-have.get(key).push({id:p.id,hm:t.hm,kind:String(p.type)==='\x31'?'\uc591\ub3c4':'\uc870\uc778'});
+have.get(key).push({id:p.id,hm:t.hm,kind:String(p.type)==='\x31'?'\uc591\ub3c4':'\uc870\uc778',done:!!p.done});
 });
+__t82SANameIssues(nameMiss,names);
 const kinds=__t82SAKinds(cfg.kinds),ymdToday=_0x100c(now);
 Object.keys(__t82SA.nocand).forEach(k=>{if(__t82SA.nocand[k]!==ymdToday)delete __t82SA.nocand[k];});
 const found=[];
@@ -8001,7 +8090,7 @@ if(need.length)found.push(Object.assign({},v,{times:Array.from(v.times),posts,ne
 });
 if(__t82SA.pending&&Date.now()-__t82SA.pending.at>60000){
 const still=[];
-found.forEach(p=>p.need.forEach(nd=>{if(__t82SA.pending.keys[`${p.key}|${nd.kind}`])still.push({p,nd});}));
+found.forEach(p=>p.need.forEach(nd=>{const want=+__t82SA.pending.keys[`${p.key}|${nd.kind}`]||0;if(want&&2-nd.n<want)still.push({p,nd});}));
 if(still.length){
 __t82SA.failStreak++;
 still.forEach(({p,nd})=>{
@@ -8022,6 +8111,13 @@ const sig=__t82SASig(found);
 const total=found.reduce((s,p)=>s+p.need.reduce((q,x)=>q+x.n,0),0);
 if(auto&&found.length&&!__t82SA.paused){
 const q=__t82GQGet();
+if(__t82SA.lastJob==='\x72\x65\x67'){
+const rsDue=__t82SAResetDue(cfg);
+const picks=__t82SARepostDue(cfg)?__t82SAPickRepost(cfg,gp.posts,intra,names):[];
+const lastRp=+(localStorage.getItem('\x76\x32\x5f\x61\x75\x74\x6f\x52\x65\x70\x6f\x73\x74\x4c\x61\x73\x74')||0),lastRs=+(localStorage.getItem('\x76\x32\x5f\x61\x75\x74\x6f\x52\x65\x73\x65\x74\x4c\x61\x73\x74')||0);
+if(picks.length&&(!rsDue||lastRp<=lastRs))return __t82SARunRepost(cfg,picks,have);
+if(rsDue)return __t82SARunReset(cfg);
+}
 if(q.reg>0){
 __t82SAStatus(`${__t82SAHHMM()} \uc0c8\ub85c \uc62c\ub9b4 \uc790\ub9ac ${total}\uac1c (${found.length}\uacf3) \u2192 \uac00\uae4c\uc6b4 \ub0a0\uc9dc\ubd80\ud130 \ucd5c\ub300 ${Math.min(q.reg,cfg.batch)}\uac1c \uc790\ub3d9 \ub4f1\ub85d \u00b7 ${__t82GQText()}`);
 setTimeout(()=>__t82SARegister(true),500);
@@ -8051,6 +8147,7 @@ __t82SARender();
 }
 }
 async function __t82SARegister(auto,repost){
+if(auto)__t82AutoQuietFor(3*60000);
 let pairs=__t82SA.found.slice();
 if(!pairs.length)return;
 if(__t82SA.busy||(typeof isGolfmonPostReplacing!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isGolfmonPostReplacing)||__t82SAPageBusy()){if(!auto)showToast('\ub2e4\ub978 \uc791\uc5c5 \uc911\uc785\ub2c8\ub2e4\x2e \uc7a0\uc2dc \ub4a4 \ub2e4\uc2dc \ub20c\ub7ec \uc8fc\uc138\uc694\x2e');return;}
@@ -8071,7 +8168,16 @@ const go=el&&el.querySelector('\x2e\x73\x61-\x67\x6f');
 if(go){go.disabled=true;go.textContent='\uc900\ube44 \uc911\x2e\x2e\x2e';}
 try{
 const resp=await _0x1018(iTab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53',items:pairs.map(p=>({name:p.nm,day:p.ymd,key:p.key}))},120000);
-if(!resp||!resp.text){showToast('\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \ud0c0\uc784\uc744 \uac00\uc838\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'+((resp&&resp.message)?` (${resp.message})`:''));return;}
+if(!resp||!resp.text){
+showToast('\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \ud0c0\uc784\uc744 \uac00\uc838\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'+((resp&&resp.message)?` (${resp.message})`:''));
+if(auto){
+const ymdT=_0x100c(new Date());
+pairs.forEach(p=>p.need.forEach(nd=>{__t82SA.nocand[`${p.key}|${nd.kind}`]=ymdT;}));
+__t82SALog('\uac74\ub108\ub700',`\uc778\ud2b8\ub77c\ub137 \ud0c0\uc784\uc744 \ubabb \uac00\uc838\uc640 \uc624\ub298\uc740 \ube8c: ${pairs.map(p=>`${p.nm} ${p.md}`).join(', ')}${(resp&&resp.message)?' ('+resp.message+')':''}`);
+__t82SANextSoon();
+}
+return;
+}
 const input=document.getElementById('\x69\x6e\x70\x75\x74\x54\x65\x78\x74');
 if(!input)return;
 const keys=new Set(pairs.map(p=>p.key));
@@ -8121,14 +8227,20 @@ const pref=(p.prefer&&p.prefer[nd.kind])||[];
 const order=cand.filter(t=>pref.includes(hm(t))).concat(cand.filter(t=>!pref.includes(hm(t))&&autoSel.has(t)),cand.filter(t=>!pref.includes(hm(t))&&!autoSel.has(t)));
 for(const t of order){if(used.size>=want)break;used.add(t);}
 const added=used.size-keptN;
-if(added<=0)return;
+if(added<=0){notes.push(`${p.nm} ${p.md} ${nd.kind}: \ub354 \uc62c\ub9b4 \ud0c0\uc784 \uc5c6\uc74c (\ub0a8\uc740 \ud0c0\uc784\uc774 \uc774\ubbf8 \uc62c\ub9b0 \uc2dc\uac04\ubfd0)`);__t82SA.nocand[`${p.key}|${nd.kind}`]=ymdToday;return;}
 newCount+=added;budget-=added;
-sentKeys[`${p.key}|${nd.kind}`]=1;
+sentKeys[`${p.key}|${nd.kind}`]=used.size;
+if(used.size<want){__t82SA.nocand[`${p.key}|${nd.kind}`]=ymdToday;notes.push(`${p.nm} ${p.md} ${nd.kind}: \uc62c\ub9b4 \ud0c0\uc784\uc774 ${used.size}\uac1c\ubfd0`);}
 used.forEach(t=>chosen.push(t));
 });
 });
 rows.forEach(tr=>tr.classList.remove('\x73\x65\x6c\x65\x63\x74\x65\x64'));
-if(!chosen.length){showToast('\u26a0\ufe0f \uc62c\ub9b4 \ud0c0\uc784\uc744 \uace0\ub974\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'+(notes.length?` (${notes.join(', ')})`:''));__t82SA.found=[];__t82SARender();return;}
+if(!chosen.length){
+showToast('\u26a0\ufe0f \uc62c\ub9b4 \ud0c0\uc784\uc744 \uace0\ub974\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'+(notes.length?` (${notes.join(', ')})`:''));
+__t82SA.found=[];__t82SARender();
+if(auto){__t82SALog('\uac74\ub108\ub700',`\uc62c\ub9b4 \ud0c0\uc784\uc774 \uc5c6\uc5b4 \uc624\ub298\uc740 \ube8c: ${notes.join(', ')||'\uace0\ub97c \ud0c0\uc784 \uc5c6\uc74c'}`);__t82SANextSoon();}
+return;
+}
 chosen.forEach(tr=>tr.classList.add('\x73\x65\x6c\x65\x63\x74\x65\x64'));
 try{renderCardList(false);}catch(e){}
 try{updateSelectedBadge();}catch(e){}
@@ -8140,8 +8252,9 @@ showToast(`\ud83d\udce4 ${auto?'\uc790\ub3d9':''} \ub4f1\ub85d: ${pairs.length}\
 __t82SALog(repost?'\ub2e4\uc2dc \ub4f1\ub85d':auto?'\uc790\ub3d9 \ub4f1\ub85d':'\ub4f1\ub85d',`\uc0c8 \uae00 ${newCount}\uac1c \u00b7 ${desc}`+(notes.length?` \u00b7 ${notes.join(', ')}`:''));
 __t82SADayAdd(newCount);
 __t82SA.pending={at:Date.now(),keys:sentKeys};
-__t82SA.running={at:Date.now(),n:chosen.length,kind:'\x72\x65\x67',until:Date.now()+chosen.length*40000+5*60000};
-__t82SA.lastJob='\x72\x65\x67';
+__t82SA.running={at:Date.now(),n:chosen.length,kind:'\x72\x65\x67',rp:!!repost,until:Date.now()+chosen.length*40000+5*60000};
+__t82SA.lastJob=repost?'\x72\x65\x70\x6f\x73\x74':'\x72\x65\x67';
+__t82GmBusyMark();
 startGolfmonPostReplacement(false,chosen);
 }catch(e){
 showToast('\u26a0\ufe0f \uc790\ub3d9 \ub4f1\ub85d \uc624\ub958\x3a '+(e.message||e));
@@ -8158,6 +8271,7 @@ __t82AskConfirm(`\uc790\ub3d9 \ub4f1\ub85d\uc744 \ucf2d\ub2c8\ub2e4.\n\n${c0.eve
 return;
 }
 __t82SA.on=!!on&&__t82SAAllowed();
+if(__t82SA.on)__t82SA.onAt=Date.now();
 try{localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4f\x6e',__t82SA.on?'\x74\x72\x75\x65':'\x66\x61\x6c\x73\x65');}catch(e){}
 __t82SARender();
 if(__t82SA.on){
@@ -8193,7 +8307,7 @@ ov.innerHTML=`
 #t82SaBox .sa-courses{font-size:11.5px;color:#334155;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:7px 9px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
 #t82SaBox .sa-courses span{flex:1;word-break:keep-all}
 #t82SaBox .sa-pick{flex:none;height:24px;padding:0 9px;border:1px solid #93C5FD;border-radius:7px;background:#EFF6FF;color:#1D4ED8;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
-#t82SaBox .sa-st{margin:10px 0 4px;font-size:11px;color:#5B21B6;background:#F5F3FF;border-radius:8px;padding:6px 8px;line-height:1.4}
+#t82SaBox .sa-st{white-space:pre-line;margin:10px 0 4px;font-size:11px;color:#5B21B6;background:#F5F3FF;border-radius:8px;padding:6px 8px;line-height:1.4}
 #t82SaBox .sa-btns{display:flex;gap:6px;margin-top:8px}
 #t82SaBox .sa-btns button{flex:1;height:36px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
 #t82SaBox .sa-now{border:none;background:#7C3AED;color:#fff}
@@ -8201,7 +8315,7 @@ ov.innerHTML=`
 #t82SaBox .sa-log{margin-top:8px;font-size:11px;color:#334155}
 #t82SaBox .sa-log summary{cursor:pointer;font-weight:800;color:#5B21B6}
 #t82SaBox .sa-log-list{max-height:160px;overflow:auto;margin-top:5px;border:1px solid #E2E8F0;border-radius:8px;padding:6px 8px;background:#F8FAFC;line-height:1.45}
-#t82SaBox .sa-q{margin-top:10px;padding:10px 11px 9px;border-radius:12px;background:linear-gradient(135deg,#4C1D95,#7C3AED);color:#fff;box-shadow:0 6px 14px -8px rgba(76,29,149,.7)}
+#t82SaBox .sa-sum{margin-top:8px;padding:9px 10px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0}#t82SaBox .sa-sum-hd{font-size:12px;font-weight:800;color:#334155;margin-bottom:6px}#t82SaBox .sa-sum-row{display:flex;gap:4px}#t82SaBox .sa-sum-c{flex:1;text-align:center;background:#fff;border-radius:8px;padding:5px 2px;border:1px solid #EEF2F7}#t82SaBox .sa-sum-c b{display:block;font-size:16px;line-height:1.2}#t82SaBox .sa-sum-c span{font-size:10.5px;color:#64748B}#t82SaBox .sa-sum-l,#t82SaBox .sa-sum-u{font-size:11px;color:#475569;margin-top:6px}#t82SaBox .sa-sum-w{font-size:11px;color:#B45309;background:#FFFBEB;border-radius:6px;padding:4px 6px;margin-top:6px}#t82SaBox .sa-q{margin-top:10px;padding:10px 11px 9px;border-radius:12px;background:linear-gradient(135deg,#4C1D95,#7C3AED);color:#fff;box-shadow:0 6px 14px -8px rgba(76,29,149,.7)}
 #t82SaBox .sa-q-hd{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;opacity:.95;margin-bottom:7px}
 #t82SaBox .sa-q-hd small{font-size:10.5px;font-weight:700;opacity:.8}
 #t82SaBox .sa-q-row{display:flex;gap:7px}
@@ -8218,17 +8332,19 @@ ov.innerHTML=`
 <div class="sa-card" role="dialog" aria-label="\uc790\ub3d9 \ub4f1\ub85d">
   <h3>\uc790\ub3d9 \ub4f1\ub85d <small style="font-size:10.5px;color:#7C3AED">\ud14c\uc2a4\ud2b8</small></h3>
   <div class="sa-sub">\ucf1c \ub450\uba74 \uc815\ud574\uc9c4 \uac04\uaca9\ub9c8\ub2e4 \uc778\ud2b8\ub77c\ub137 \ub0a8\uc740 \ud0c0\uc784\uacfc \uace8\ud504\ubaac \ub0b4 \uae00\uc744 \ube44\uad50\ud574, <b>\uad6c\uc7a5\u00b7\ub0a0\uc9dc\u00b7\uad6c\ubd84\ub9c8\ub2e4 \uae00\uc774 2\uac1c\uac00 \uc548 \ub418\ub294 \uacf3</b>\uc744 \ucc3e\uc2b5\ub2c8\ub2e4. ${c.mode==='\x61\x75\x74\x6f'?'\ucc3e\uc73c\uba74 <\x62>\ud655\uc778 \uc5c6\uc774 \uace8\ud504\ubaac\uc5d0 \ubc14\ub85c \uc62c\ub9bd\ub2c8\ub2e4<\x2f\x62> (\uc2a4\ub9c8\ud2b8\uc218\uc815\x3a \x31\uac1c\uba74 \x31\uc218\uc815+\x31\ub4f1\ub85d, \x30\uac1c\uba74 \x32\ub4f1\ub85d)\x2e \uc544\ub798 \uc548\uc804\uc7a5\uce58\uc5d0 \uac78\ub9ac\uba74 \uba48\ucd94\uace0 \uc54c\ub9bd\ub2c8\ub2e4\x2e':'\ucc3e\uc73c\uba74 \uc54c\ub824 \ub4dc\ub9ac\uace0, \uc54c\ub9bc\uc758 [\ub4f1\ub85d]\uc744 \ub20c\ub7ec\uc57c \uc62c\ub77c\uac11\ub2c8\ub2e4\x2e'}</div>
-  <div class="sa-lb">\ud655\uc778 \uac04\uaca9</div><div class="sa-row">${chips('\x65\x76\x65\x72\x79',[[10,'\x31\x30\ubd84'],[20,'\x32\x30\ubd84'],[30,'\x33\x30\ubd84'],[60,'\x31\uc2dc\uac04']])}</div>
+
   <div class="sa-lb">\ub0a0\uc9dc</div><div class="sa-row">${chips('\x64\x61\x79\x73',[[1,'\uc624\ub298'],[2,'\ub0b4\uc77c\uae4c\uc9c0'],[3,'\x33\uc77c'],[7,'\x37\uc77c'],[14,'\x31\x34\uc77c'],[30,'\x33\x30\uc77c']])}</div>
   <div class="sa-lb">\uad6c\ubd84</div><div class="sa-row">${chips('\x6b\x69\x6e\x64\x73',[['\x6a\x6f\x69\x6e','\uc870\uc778'],['\x74\x72\x61\x6e\x73\x66\x65\x72','\uc591\ub3c4'],['\x62\x6f\x74\x68','\uc870\uc778+\uc591\ub3c4']])}</div>
   <div class="sa-auto" style="${c.mode==='\x61\x75\x74\x6f'?'':'\x64\x69\x73\x70\x6c\x61\x79\x3a\x6e\x6f\x6e\x65'}">
     ${__t82GQCard()}
+    ${__t82SAStatCard()}
+    <div class="sa-pk" style="margin:8px 0 4px;font-size:11px;line-height:1.4;border-radius:8px;padding:6px 8px;color:#7C2D12;background:#FFF7ED">\u23f0 \ub0a8\uc740 \ud69f\uc218\ub294 <b>\uc190\ub2d8 \ub9ce\uc740 \uc2dc\uac04(8~10\uc2dc \u00b7 11~13\uc2dc \u00b7 17~20\uc2dc)</b>\uacfc \uc544\uce68 6\uc2dc\ubd80\ud130\u00b7\uadf8 30\ubd84 \uc804\uc5d0 \ubab0\uc544 \uc4f0\uace0, \ub0ae\u00b7\uc800\ub141\uc5d4 \uc870\uae08, \ubc24\uc5d4 \uac70\uc758 \uc548 \uc501\ub2c8\ub2e4. \uc9c0\uae08: ${__t82SAPeakLabel()}</div>
     <div class="sa-lb">\ub9c8\uac10 \uc218\uc815 (\ub9e8 \uba3c\uc800)</div><div class="sa-row">${chips('\x63\x6c\x6f\x73\x65\x66\x69\x78',[['\x74\x72\x75\x65','\ub9c8\uac10\ub41c \uae00 \uc778\uadfc \uc2dc\uac04\uc73c\ub85c'],['\x66\x61\x6c\x73\x65','\uc548 \ud568']])}</div>
-    <div class="sa-sub" style="margin:4px 0 0">\ud655\uc778\ud560 \ub54c\ub9c8\ub2e4 \ub9e8 \uba3c\uc800, \uc778\ud2b8\ub77c\ub137\uc5d0\uc11c \ub9c8\uac10\ub41c \ub0b4 \uae00\uc744 \uac19\uc740 \ub0a0 \uac00\uae4c\uc6b4 \ub0a8\uc740 \uc2dc\uac04\uc73c\ub85c \uc218\uc815\ud569\ub2c8\ub2e4 (\ub9c8\uac10 \uc790\ub3d9\uc218\uc815\uacfc \uac19\uc740 \uc77c). \ucf1c \ub450\uba74 \ub530\ub85c \ucf20 \ub9c8\uac10 \uc790\ub3d9\uc218\uc815\uc740 \uc27d\ub2c8\ub2e4.</div>
+    <div class="sa-sub" style="margin:4px 0 0">10\ubd84\ub9c8\ub2e4 \ub9e8 \uba3c\uc800, \uc778\ud2b8\ub77c\ub137\uc5d0\uc11c \ub9c8\uac10\ub41c \ub0b4 \uae00\uc744 \uac19\uc740 \ub0a0 \uac00\uae4c\uc6b4 \ub0a8\uc740 \uc2dc\uac04\uc73c\ub85c \uc218\uc815\ud569\ub2c8\ub2e4 (\ub9c8\uac10 \uc790\ub3d9\uc218\uc815\uacfc \uac19\uc740 \uc77c). \ucf1c \ub450\uba74 \ub530\ub85c \ucf20 \ub9c8\uac10 \uc790\ub3d9\uc218\uc815\uc740 \uc27d\ub2c8\ub2e4.</div>
     <div class="sa-lb">\ub2e4\uc2dc \uc62c\ub9ac\uae30 (\ub0a8\uc740 \ub4f1\ub85d \ud69f\uc218\ub85c \u00b7 \uac00\uae4c\uc6b4 \ub0a0\uc9dc)</div><div class="sa-row">${chips('\x72\x65\x70\x6f\x73\x74',[[0,'\uc548 \ud568'],[1,'\uc624\ub298'],[2,'\ub0b4\uc77c\uae4c\uc9c0'],[3,'\x33\uc77c\uae4c\uc9c0'],[7,'\x37\uc77c\uae4c\uc9c0']])}</div>
-    <div class="sa-sub" style="margin:4px 0 0">\ube48\uc790\ub9ac\ub97c \ub2e4 \ucc44\uc6b4 \ub4a4 \ub0a8\uc740 \ub4f1\ub85d \ud69f\uc218\ub97c ${c.quiet?'\ubc24 \x31\x31\uc2dc':'\x30\uc2dc'}\uae4c\uc9c0 \ub098\ub220, ${c.repost?`<b>${({1:'\uc624\ub298',2:'\ub0b4\uc77c\uae4c\uc9c0',3:'\x33\uc77c\uae4c\uc9c0',7:'\x37\uc77c\uae4c\uc9c0'})[c.repost]}</b> \ub0a0\uc9dc\uc758`:'\uac00\uae4c\uc6b4 \ub0a0\uc9dc\uc758'} \uc624\ub798\ub41c \uae00\ubd80\ud130 <b>\uc9c0\uc6b0\uace0 \uac19\uc740 \uc2dc\uac04\uc73c\ub85c \ub2e4\uc2dc \ub4f1\ub85d</b>\ud569\ub2c8\ub2e4. \uc0c8 \ube48\uc790\ub9ac\uc6a9\uc73c\ub85c \ub4f1\ub85d ${__T82_SA_REG_RESERVE}\uac1c\ub294 \ub0a8\uaca8 \ub461\ub2c8\ub2e4.${c.repost?` (\uc9c0\uae08 \uae30\uc900 \ud55c \ubc88\uc5d0 \uc57d ${__t82SARepostBudget(c)}\uac1c \u00b7 \uadf8 \ub4a4 \ub0a0\uc9dc\ub294 \ub9ac\uc14b)`:''}</div>
+    <div class="sa-sub" style="margin:4px 0 0">\ube48\uc790\ub9ac\ub97c \ub2e4 \ucc44\uc6b4 \ub4a4 \ub0a8\uc740 \ub4f1\ub85d \ud69f\uc218\ub97c ${c.quiet?'\ubc24 \x31\x31\uc2dc':'\x30\uc2dc'}\uae4c\uc9c0 \uc190\ub2d8 \ub9ce\uc740 \uc2dc\uac04 \uc704\uc8fc\ub85c \ub098\ub220, ${c.repost?`<b>${({1:'\uc624\ub298',2:'\ub0b4\uc77c\uae4c\uc9c0',3:'\x33\uc77c\uae4c\uc9c0',7:'\x37\uc77c\uae4c\uc9c0'})[c.repost]}</b> \ub0a0\uc9dc\uc758`:'\uac00\uae4c\uc6b4 \ub0a0\uc9dc\uc758'} \uc624\ub798\ub41c \uae00\ubd80\ud130 <b>\uc9c0\uc6b0\uace0 \uac19\uc740 \uc2dc\uac04\uc73c\ub85c \ub2e4\uc2dc \ub4f1\ub85d</b>\ud569\ub2c8\ub2e4. \uc0c8 \ube48\uc790\ub9ac\uc6a9\uc73c\ub85c \ub4f1\ub85d ${__T82_SA_REG_RESERVE}\uac1c\ub294 \ub0a8\uaca8 \ub461\ub2c8\ub2e4.${c.repost?` (\uc9c0\uae08 \uae30\uc900 \ud55c \ubc88\uc5d0 \uc57d ${__t82SARepostBudget(c)}\uac1c \u00b7 \uadf8 \ub4a4 \ub0a0\uc9dc\ub294 \ub9ac\uc14b)`:''}</div>
     <div class="sa-lb">\ub9ac\uc14b (\uc704\ub85c \uc62c\ub9ac\uae30)</div><div class="sa-row">${chips('\x72\x65\x73\x65\x74',[['\x74\x72\x75\x65','\ub0a8\uc740 \uc218\uc815\uc73c\ub85c \ub9ac\uc14b'],['\x66\x61\x6c\x73\x65','\ub9ac\uc14b \uc548 \ud568']])}</div>
-    <div class="sa-sub" style="margin:4px 0 0">\ub0a8\uc740 \uc218\uc815 \ud69f\uc218\ub97c ${c.quiet?'\ubc24 \x31\x31\uc2dc':'\x30\uc2dc'}\uae4c\uc9c0 \ud655\uc778 \uac04\uaca9\ub9c8\ub2e4 \ub098\ub220, ${c.repost?'<\x62>\ub2e4\uc2dc \uc62c\ub9ac\uae30 \ub0a0\uc9dc \ub4a4\uc758 \uba3c \ub0a0\uc9dc<\x2f\x62>\ub97c ':''}\ub0a0\uc9dc\ub9c8\ub2e4 \uc624\ub798\ub41c \uae00\ubd80\ud130 \ub9ac\uc14b\ud569\ub2c8\ub2e4. \ub9c8\uac10 \uc218\uc815\uc6a9\uc73c\ub85c \uc218\uc815 ${__T82_SA_EDIT_RESERVE}\uac1c\ub294 \ub0a8\uaca8 \ub461\ub2c8\ub2e4.${c.reset?` (\uc9c0\uae08 \uae30\uc900 \ud55c \ubc88\uc5d0 \uc57d ${__t82SAResetBudget(c)}\uac1c)`:''}</div>
+    <div class="sa-sub" style="margin:4px 0 0">\ub0a8\uc740 \uc218\uc815 \ud69f\uc218\ub97c ${c.quiet?'\ubc24 \x31\x31\uc2dc':'\x30\uc2dc'}\uae4c\uc9c0 \uc190\ub2d8 \ub9ce\uc740 \uc2dc\uac04 \uc704\uc8fc\ub85c \ub098\ub220, ${c.repost?'<\x62>\ub2e4\uc2dc \uc62c\ub9ac\uae30 \ub0a0\uc9dc \ub4a4\uc758 \uba3c \ub0a0\uc9dc<\x2f\x62>\ub97c ':''}\ub0a0\uc9dc\ub9c8\ub2e4 \uc624\ub798\ub41c \uae00\ubd80\ud130 \ub9ac\uc14b\ud569\ub2c8\ub2e4. \ub9c8\uac10 \uc218\uc815\uc6a9\uc73c\ub85c \uc218\uc815 ${__T82_SA_EDIT_RESERVE}\uac1c\ub294 \ub0a8\uaca8 \ub461\ub2c8\ub2e4.${c.reset?` (\uc9c0\uae08 \uae30\uc900 \ud55c \ubc88\uc5d0 \uc57d ${__t82SAResetBudget(c)}\uac1c)`:''}</div>
     <div class="sa-lb">\uc26c\ub294 \uc2dc\uac04</div><div class="sa-row">${chips('\x71\x75\x69\x65\x74',[['\x74\x72\x75\x65','\ubc24 \x31\x31\uc2dc~\uc544\uce68 \x36\uc2dc \uc27c'],['\x66\x61\x6c\x73\x65','\uc26c\uc9c0 \uc54a\uc74c']])}</div>
   </div>
   <div class="sa-lb">\uad6c\uc7a5</div>
@@ -8266,6 +8382,68 @@ ov.addEventListener('\x63\x6c\x69\x63\x6b',e=>{if(e.target===ov)ov.remove();});
 ov.querySelector('\x2e\x73\x61-\x6e\x6f\x77').addEventListener('\x63\x6c\x69\x63\x6b',()=>{__t82SACheck(true);});
 ov.querySelector('\x2e\x73\x61-\x72\x65\x73\x75\x6d\x65')?.addEventListener('\x63\x6c\x69\x63\x6b',()=>{ov.remove();__t82SAResume();});
 }
+function __t82SAStatGet(){
+const d=_0x100c(new Date());
+try{const o=JSON.parse(localStorage.getItem('\x76\x32\x5f\x61\x75\x74\x6f\x53\x74\x61\x74')||'{}')||{};if(o.d===d)return o;}catch(e){}
+return{d,reg:0,repost:0,reset:0,close:0,fail:0,stop:0,jobs:0,lastAt:0,lastText:''};
+}
+function __t82SAStatAdd(ch){
+const o=__t82SAStatGet();
+Object.keys(ch).forEach(k=>{if(typeof ch[k]==='\x6e\x75\x6d\x62\x65\x72'&&k!=='\x6c\x61\x73\x74\x41\x74')o[k]=(+o[k]||0)+ch[k];else o[k]=ch[k];});
+try{localStorage.setItem('\x76\x32\x5f\x61\x75\x74\x6f\x53\x74\x61\x74',JSON.stringify(o));}catch(e){}
+const el=document.querySelector('\x23\x74\x38\x32\x53\x61\x42\x6f\x78 \x2e\x73\x61-\x73\x75\x6d');if(el)el.outerHTML=__t82SAStatCard();
+}
+function __t82SANameIssues(miss,names){
+try{
+const d=_0x100c(new Date());
+const near=(a,b)=>{const c=x=>String(x||'').replace(/\s*\[[^\]]*\]\s*$/,'').replace(/[\s()\-_]|cc|gc|골프장|골프클럽|컨트리클럽/gi,'').toLowerCase();const x=c(a),y=c(b);return x&&y&&(x.slice(0,3)===y.slice(0,3));};
+const list=[];
+miss.forEach((why,cc)=>{const like=(names||[]).filter(n=>near(cc,n));if(like.length||/여러/.test(why))list.push({cc,why:/여러/.test(why)?why:`\ube44\uc2b7\ud55c \uad6c\uc7a5: ${like.join(' \x2f ')}`});});
+__t82SA.nameIssues=list;
+const sig=d+list.map(x=>x.cc).sort().join('|');
+if(list.length&&localStorage.getItem('\x76\x32\x5f\x6e\x61\x6d\x65\x49\x73\x73\x75\x65\x53\x69\x67')!==sig){
+localStorage.setItem('\x76\x32\x5f\x6e\x61\x6d\x65\x49\x73\x73\x75\x65\x53\x69\x67',sig);
+__t82SALog('\uc774\ub984 \ud655\uc778',`\uace8\ud504\ubaac \uae00 \uad6c\uc7a5 \uc774\ub984\uc744 \uace0\ub978 \uad6c\uc7a5\uacfc \ubabb \ub9de\ucda4 (\uc774 \uae00\uc740 \uc138\uc9c0 \ubabb\ud568): ${list.map(x=>`"${x.cc}" (${x.why})`).join(', ')}`);
+}
+}catch(e){}
+}
+function __t82SAStatCard(){
+const o=__t82SAStatGet(),q=__t82GQGet();
+const cell=(lb,n,c)=>`<div class="sa-sum-c"><b style="color:${c}">${(+n||0).toLocaleString()}</b><span>${lb}</span></div>`;
+const ago=o.lastAt?Math.round((Date.now()-o.lastAt)/60000):-1;
+const last=o.lastAt?`${new Date(o.lastAt).toTimeString().slice(0,5)} (${ago<1?'\ubc29\uae08':ago+'\ubd84 \uc804'}) \u00b7 ${o.lastText||''}`:'\uc624\ub298\uc740 \uc544\uc9c1 \uc791\uc5c5 \uc5c6\uc74c';
+const used=q.known?`<div class="sa-sum-u">\uace8\ud504\ubaac\uc5d0\uc11c \uc624\ub298 \uc4f4 \ud69f\uc218: \ub4f1\ub85d ${(1000-q.reg).toLocaleString()} \u00b7 \uc218\uc815 ${(2000-q.edit).toLocaleString()} (\uc9c1\uc811 \ud55c \uac83 \ud3ec\ud568)</div>`:'';
+const iss=(__t82SA.nameIssues||[]).length?`<div class="sa-sum-w">\u26a0\ufe0f \uc774\ub984\uc744 \ubabb \ub9de\ucd98 \uace8\ud504\ubaac \uae00 ${__t82SA.nameIssues.length}\uacf3: ${__t82SA.nameIssues.slice(0,4).map(x=>x.cc).join(', ')}${__t82SA.nameIssues.length>4?' \u2026':''} \u2192 [\uae30\ub85d \ubcf4\uae30]</div>`:'';
+return`<div class="sa-sum"><div class="sa-sum-hd">\uc624\ub298 \ud55c \uc77c</div><div class="sa-sum-row">${cell('\uc0c8 \ub4f1\ub85d',o.reg,'\x23\x31\x35\x38\x30\x33\x44')}${cell('\ub2e4\uc2dc \uc62c\ub9ac\uae30',o.repost,'\x23\x37\x43\x33\x41\x45\x44')}${cell('\ub9ac\uc14b',o.reset,'\x23\x32\x35\x36\x33\x45\x42')}${cell('\ub9c8\uac10 \uc218\uc815',o.close,'\x23\x43\x32\x34\x31\x30\x43')}${cell('\uc2e4\ud328',o.fail,o.fail?'\x23\x44\x43\x32\x36\x32\x36':'\x23\x39\x34\x41\x33\x42\x38')}</div>`
++`<div class="sa-sum-l">\ub9c8\uc9c0\ub9c9 \uc791\uc5c5: ${last}${o.stop?` \u00b7 \uc911\ub2e8 ${o.stop}\ubc88`:''}</div>${used}${iss}</div>`;
+}
+function __t82SAStallCheck(){
+try{
+const r=__t82SA.running;
+if(r&&r.kind==='\x6e\x6f\x74\x69\x63\x65'&&Date.now()-r.at>90000&&Date.now()-(__t82GQ.busyAt||0)>60000&&!(typeof isGolfmonPostReplacing!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isGolfmonPostReplacing)){
+const o=document.getElementById('\x70\x72\x6f\x67\x72\x65\x73\x73\x4f\x76\x65\x72\x6c\x61\x79');
+if(!(o&&getComputedStyle(o).display!=='\x6e\x6f\x6e\x65')){__t82SA.running=null;__t82SALog('\uacf5\uc9c0 \uc218\uc815','\uace8\ud504\ubaac \uc218\uc815\uc774 \uc2dc\uc791\ub418\uc9c0 \uc54a\uc74c (\uac00\uc838\uc62c \ud0c0\uc784\uc774 \uc5c6\uac70\ub098 \uc778\ud2b8\ub77c\ub137 \uc5f0\uacb0 \ubb38\uc81c) \u2192 \ub2e4\uc74c \uc77c\ub85c');__t82SANextSoon();}
+}
+}catch(e){}
+try{
+if(!__t82SA.on||__t82SA.paused||!__t82SAAllowed())return;
+const cfg=__t82SACfg();
+if(__t82SAQuiet(cfg)||__t82SAWeight(Date.now())<3)return;
+if(!cfg.reset&&!cfg.repost)return;
+const q=__t82GQGet();
+if(q.known&&q.reg<=__T82_SA_REG_RESERVE&&q.edit<=__T82_SA_EDIT_RESERVE+5)return;
+const act=Math.max(__t82SAStatGet().lastAt||0,(__t82SA.running&&__t82SA.running.at)||0,__t82GQ.busyAt||0,__t82SA.onAt||0);
+if(Date.now()-act<30*60000||__t82SA.stallWarned===act)return;
+__t82SA.stallWarned=act;
+const msg=`\uc190\ub2d8 \ub9ce\uc740 \uc2dc\uac04\uc778\ub370 \uc790\ub3d9 \ub4f1\ub85d\uc774 30\ubd84 \ub118\uac8c \uc544\ubb34 \uc791\uc5c5\ub3c4 \ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. \uace8\ud504\ubaac\u00b7\uc778\ud2b8\ub77c\ub137 \ud0ed\uacfc \ub85c\uadf8\uc778\uc744 \ud655\uc778\ud574 \uc8fc\uc138\uc694.${__t82SA.msg?' (\ucd5c\uadfc\x3a '+__t82SA.msg+')':''}`;
+__t82SALog('\uc54c\ub9bc',msg);
+__t82SAAlert('\uc624\ud1a0\ub9e4\ud2f0 \uc790\ub3d9 \ub4f1\ub85d \uba48\ucda4?',msg);
+}catch(e){}
+}
+function __t82SANextSoon(){try{const c=__t82SACfg();localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4c\x61\x73\x74',String(Date.now()-Math.min(c.every,10)*60000+60000));}catch(e){}}
+function __t82AutoQuiet(){try{return!!(__t82SA.on&&Date.now()<(__t82SA.quietUntil||0));}catch(e){return false;}}
+function __t82AutoQuietFor(ms){try{__t82SA.quietUntil=Math.max(__t82SA.quietUntil||0,Date.now()+ms);}catch(e){}}
+function __t82AutoAnswered(q,a){try{__t82SALog('\uc790\ub3d9 \ub2f5',`${String(q).replace(/\s+/g,' ').slice(0,120)} \u2192 ${a}`);}catch(e){}}
 function __t82SAFullFromReport(){
 try{
 chrome.storage.local.get(['\x67\x6f\x6c\x66\x6d\x6f\x6e\x5f\x6c\x61\x73\x74\x5f\x72\x65\x70\x6f\x72\x74'],o=>{
@@ -8288,15 +8466,23 @@ if(hit.length)__t82SALog('\uac74\ub108\ub700',`\uace8\ud504\ubaac\uc774 "\uc774\
 }
 function __t82SAInit(){
 try{__t82SA.on=localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4f\x6e')==='\x74\x72\x75\x65';}catch(e){}
+try{__t82SA.msg=localStorage.getItem('\x76\x32\x5f\x73\x61\x4d\x73\x67')||'';}catch(e){}
 try{
 const raw=JSON.parse(localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x66\x67')||'{}')||{};
 if(raw.mode!=='\x61\x75\x74\x6f'){if(__t82SA.on){__t82SA.on=false;localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x4f\x6e','\x66\x61\x6c\x73\x65');}raw.mode='\x61\x75\x74\x6f';localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x66\x67',JSON.stringify(raw));}
+}catch(e){}
+try{
+if(localStorage.getItem('\x76\x32\x5f\x72\x65\x70\x6f\x73\x74\x53\x65\x74\x32')!=='\x31'){
+const c2=JSON.parse(localStorage.getItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x66\x67')||'{}')||{};
+c2.repost=2;localStorage.setItem('\x76\x32\x5f\x73\x65\x6d\x69\x41\x75\x74\x6f\x43\x66\x67',JSON.stringify(c2));localStorage.setItem('\x76\x32\x5f\x72\x65\x70\x6f\x73\x74\x53\x65\x74\x32','\x31');
+}
 }catch(e){}
 __t82GQInit();
 document.getElementById('\x63\x68\x6b\x53\x65\x6d\x69\x41\x75\x74\x6f')?.addEventListener('\x63\x68\x61\x6e\x67\x65',e=>__t82SASet(e.target.checked));
 document.getElementById('\x62\x74\x6e\x53\x65\x6d\x69\x41\x75\x74\x6f\x4f\x70\x65\x6e')?.addEventListener('\x63\x6c\x69\x63\x6b',()=>__t82SAOpen());
 __t82SARender();
-setInterval(()=>{__t82SARender();__t82SACheck(false);},60000);
+__t82SA.onAt=Date.now();
+setInterval(()=>{__t82SARender();__t82SACheck(false);__t82SAStallCheck();},60000);
 if(__t82SA.on)setTimeout(()=>__t82SACheck(false),15000);
 try{
 chrome.runtime.onMessage.addListener(m=>{
@@ -8308,11 +8494,19 @@ const r=__t82SA.running;__t82SA.running=null;
 const stopped=/STOPPED$/.test(m.type);
 const sc=typeof m.successCount==='\x6e\x75\x6d\x62\x65\x72'?m.successCount:m.total;
 const what=isReset?'\ub9ac\uc14b':'\uace8\ud504\ubaac \ucc98\ub9ac';
-__t82SALog(stopped?'\uc911\ub2e8':'\uc644\ub8cc',stopped?`${isReset?'\ub9ac\uc14b':'\uace8\ud504\ubaac \uc218\uc815'}\uc774 \uc911\ub2e8\ub428 (${sc||0}\uac1c \ud55c \ub4a4)`:`${what} ${sc}/${r.n}\uac1c \u00b7 ${__t82GQText()}`);
+__t82SALog(stopped?'\uc911\ub2e8':'\uc644\ub8cc',stopped?`${isReset?'\ub9ac\uc14b':'\uace8\ud504\ubaac \uc218\uc815'}\uc774 \uc911\ub2e8\ub428 (${sc||0}\uac1c \ud55c \ub4a4)`:`${what} ${sc}/${r.n}\uac1c \u00b7 ${__t82GQText()}`+(isReset&&!sc&&m.diag?` \u00b7 0\uac1c \uc774\uc720: ${m.diag}`:''));
 const cfgM=__t82SACfg();
 if(isReg)setTimeout(__t82SAFullFromReport,1500);
+{
+const kd=isReset?'\x72\x65\x73\x65\x74':r.kind==='\x63\x6c\x6f\x73\x65'?'\x63\x6c\x6f\x73\x65':r.kind==='\x6e\x6f\x74\x69\x63\x65'?'\x6e\x6f\x74\x69\x63\x65':r.rp?'\x72\x65\x70\x6f\x73\x74':'\x72\x65\x67';
+const lbl={reset:'\ub9ac\uc14b',close:'\ub9c8\uac10 \uc218\uc815',notice:'\uacf5\uc9c0 \uac00\uaca9 \uc218\uc815',repost:'\ub2e4\uc2dc \uc62c\ub9ac\uae30',reg:'\uc0c8 \ub4f1\ub85d'}[kd];
+__t82SAStatAdd({[kd]:+sc||0,jobs:1,stop:stopped?1:0,lastAt:Date.now(),lastText:`${lbl} ${+sc||0}/${r.n}\uac1c${stopped?' (\uc911\ub2e8)':''}`});
+if(isReset)setTimeout(()=>__t82GQEstimate(0,+sc||0,r.at),2500);
+if(isReg)setTimeout(()=>{try{chrome.storage.local.get(['\x67\x6f\x6c\x66\x6d\x6f\x6e\x5f\x6c\x61\x73\x74\x5f\x72\x65\x70\x6f\x72\x74'],o=>{const cc=(o&&o.golfmon_last_report&&o.golfmon_last_report.counts)||{};const f=+cc['\uc2e4\ud328']||0;if(f)__t82SAStatAdd({fail:f});__t82GQEstimate(+cc['\uc2e0\uaddc\ub4f1\ub85d']||0,+cc['\uc218\uc815']||0,r.at);});}catch(e){}},2500);
+}
 setTimeout(()=>{_0x1019(['*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*','*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*']).then(t=>{if(t)__t82GQRead(t.id,false);}).catch(()=>{});},800);
 if(cfgM.mode==='\x61\x75\x74\x6f'&&__t82SA.on){
+if(!stopped&&sc>0&&!(isReg&&r.kind==='\x72\x65\x67'&&!r.rp))__t82SA.failStreak=0;
 if(stopped||(!sc&&!isReset)){
 __t82SA.failStreak++;
 if(__t82SA.failStreak>=2)__t82SAPause(`\uace8\ud504\ubaac ${isReset?'\ub9ac\uc14b':'\ub4f1\ub85d'}\uc774 \ub450 \ubc88 \uc5f0\uc18d \ub05d\ub098\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. \uace8\ud504\ubaac \ud654\uba74\uc744 \ud655\uc778\ud574 \uc8fc\uc138\uc694.`);
@@ -8325,6 +8519,62 @@ __t82SAPause('\uace8\ud504\ubaac \ub85c\uadf8\uc778\uc774 \ud480\ub838\uc2b5\ub2
 }
 });
 }catch(e){}
+}
+const __t82GX={on:null,busy:false};
+function __t82GXRender(){
+const b=document.getElementById('\x62\x74\x6e\x47\x6d\x45\x78\x70\x6f\x73\x65\x54\x6f\x67\x67\x6c\x65');
+if(!b)return;
+b.style.display='\x66\x6c\x65\x78';
+b.classList.toggle('\x67\x78-\x6f\x6e',__t82GX.on===true);
+b.classList.toggle('\x67\x78-\x6f\x66\x66',__t82GX.on===false);
+b.classList.toggle('\x67\x78-\x62\x75\x73\x79',__t82GX.busy);
+b.title=__t82GX.busy?'\uace8\ud504\ubaac \uae00 \ub178\ucd9c\x3a \ud655\uc778 \uc911\u2026':__t82GX.on===null?'\uace8\ud504\ubaac \uae00 \ub178\ucd9c\x3a \uc0c1\ud0dc \ubaa8\ub984\n\uace8\ud504\ubaac \ud0ed\uc774 \uc5f4\ub824 \uc788\uace0 \ub85c\uadf8\uc778\ub3fc \uc788\uc5b4\uc57c \uc77d\uc2b5\ub2c8\ub2e4\x2e \ub204\ub974\uba74 \ub2e4\uc2dc \uc77d\uc2b5\ub2c8\ub2e4\x2e':`\uace8\ud504\ubaac \uae00 \ub178\ucd9c: \uc9c0\uae08 ${__t82GX.on?'\ucf1c\uc9d0 (\uc190\ub2d8\uc5d0\uac8c \ub0b4 \uae00\uc774 \ubcf4\uc784)':'\uaebc\uc9d0 (\ub0b4 \uae00\uc774 \ubaa8\ub450 \uc228\uaca8\uc9d0)'}\n\ub204\ub974\uba74 ${__t82GX.on?'\ubaa8\ub450 \uc228\uae30\uae30':'\ub2e4\uc2dc \ubcf4\uc774\uae30'}`;
+}
+async function __t82GXCall(on,canReload){
+const tab=await _0x1019(['*\x3a\x2f\x2f\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*','*\x3a\x2f\x2f*\x2e\x67\x6f\x6c\x66\x6d\x6f\x6e\x2e\x6e\x65\x74\x2f*']);
+if(!tab)return{success:false,message:'\uace8\ud504\ubaac \ud0ed\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e \uace8\ud504\ubaac\uc744 \uc5f4\uace0 \ub85c\uadf8\uc778\ud574 \uc8fc\uc138\uc694\x2e'};
+const msg=Object.assign({action:'\x54\x38\x32\x5f\x47\x4d\x5f\x45\x58\x50\x4f\x53\x45'},typeof on==='\x62\x6f\x6f\x6c\x65\x61\x6e'?{'\x6f\x6e':on}:{});
+const r=await _0x1016(tab.id,msg,20000);
+if(!(r&&r.notConnected))return r||{success:false,message:'\uace8\ud504\ubaac\uc774 \ub2f5\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e'};
+if(!canReload)return r;
+let busy=false;
+try{busy=(typeof isGolfmonPostReplacing!=='\x75\x6e\x64\x65\x66\x69\x6e\x65\x64'&&isGolfmonPostReplacing)||(__t82CW&&__t82CW.busy)||__t82SAPageBusy();}catch(e){}
+if(busy)return{success:false,message:'\uace8\ud504\ubaac\uc774 \ub2e4\ub978 \uc791\uc5c5 \uc911\uc774\ub77c \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e \uc791\uc5c5\uc774 \ub05d\ub09c \ub4a4 \ub2e4\uc2dc \ub20c\ub7ec \uc8fc\uc138\uc694\x2e'};
+showToast('\ud83d\udd04 \uace8\ud504\ubaac \ud0ed\uacfc \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc544 \uc790\ub3d9\uc73c\ub85c \uc0c8\ub85c\uace0\uce68\ud569\ub2c8\ub2e4\x2e\x2e\x2e');
+if(!(await _0x1017(tab.id)))return{success:false,message:'\uace8\ud504\ubaac \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'};
+const r2=await _0x1016(tab.id,msg,20000);
+if(r2&&r2.notConnected)return{success:false,message:'\uace8\ud504\ubaac \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68\ud588\uc9c0\ub9cc \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e \uace8\ud504\ubaac\uc5d0 \ub85c\uadf8\uc778\ub3fc \uc788\ub294\uc9c0 \ud655\uc778\ud574 \uc8fc\uc138\uc694\x2e'};
+return r2||{success:false,message:'\uace8\ud504\ubaac\uc774 \ub2f5\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e'};
+}
+async function __t82GXRefresh(showMsg){
+if(__t82GX.busy)return;
+__t82GX.busy=true;__t82GXRender();
+try{
+const r=await __t82GXCall(undefined,!!showMsg);
+if(r&&r.success&&typeof r.on==='\x62\x6f\x6f\x6c\x65\x61\x6e')__t82GX.on=r.on;
+else if(showMsg)showToast('\u26a0\ufe0f '+((r&&r.message)||'\uace8\ud504\ubaac \uae00 \ub178\ucd9c \uc0c1\ud0dc\ub97c \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'));
+if(showMsg&&r&&r.success)showToast(`\uace8\ud504\ubaac \uae00 \ub178\ucd9c: \uc9c0\uae08 ${r.on?'\ucf1c\uc9d0':'\uaebc\uc9d0 (\ub0b4 \uae00 \ubaa8\ub450 \uc228\uae40)'}`);
+}catch(e){if(showMsg)showToast('\u26a0\ufe0f '+(e.message||e));}
+__t82GX.busy=false;__t82GXRender();
+}
+async function __t82GXSet(on){
+if(__t82GX.busy)return;
+__t82GX.busy=true;__t82GXRender();
+try{
+const r=await __t82GXCall(!!on,true);
+if(r&&typeof r.on==='\x62\x6f\x6f\x6c\x65\x61\x6e')__t82GX.on=r.on;
+showToast(r&&r.success?(on?'\u2705 \uace8\ud504\ubaac \uae00 \ub178\ucd9c\uc744 \ucf30\uc2b5\ub2c8\ub2e4\x2e \uc190\ub2d8\uc5d0\uac8c \ub0b4 \uae00\uc774 \ubcf4\uc785\ub2c8\ub2e4\x2e':'\ud83d\ude48 \uace8\ud504\ubaac \uae00\uc744 \ubaa8\ub450 \uc228\uacbc\uc2b5\ub2c8\ub2e4\x2e'):'\u26a0\ufe0f '+((r&&r.message)||'\uace8\ud504\ubaac \uae00 \ub178\ucd9c\uc744 \ubc14\uafb8\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e'));
+}catch(e){showToast('\u26a0\ufe0f '+(e.message||e));}
+__t82GX.busy=false;__t82GXRender();
+}
+function __t82GXInit(){
+document.getElementById('\x62\x74\x6e\x47\x6d\x45\x78\x70\x6f\x73\x65\x54\x6f\x67\x67\x6c\x65')?.addEventListener('\x63\x6c\x69\x63\x6b',e=>{
+e.preventDefault();e.stopPropagation();
+if(__t82GX.on===null)__t82GXRefresh(true);else __t82GXSet(!__t82GX.on);
+});
+__t82GXRender();
+setTimeout(()=>__t82GXRefresh(false),2500);
+setInterval(()=>{if(document.visibilityState==='\x76\x69\x73\x69\x62\x6c\x65')__t82GXRefresh(false);},10*60000);
 }
 function __t82CWInit(){
 try{__t82CW.on=localStorage.getItem('\x76\x32\x5f\x63\x6c\x6f\x73\x65\x57\x61\x74\x63\x68\x4f\x6e')==='\x74\x72\x75\x65';}catch(e){}
@@ -11136,6 +11386,7 @@ return o;
 }catch(e){return{};}
 }
 function __t82CheckPriceOutliers(){
+if(typeof __t82AutoQuiet==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&__t82AutoQuiet())return;
 try{
 const prev=document.getElementById('\x74\x38\x32\x50\x72\x69\x63\x65\x43\x68\x65\x63\x6b\x44\x69\x61\x6c\x6f\x67');
 if(prev)prev.remove();
@@ -12830,6 +13081,7 @@ __t82AskQueue=run.catch(()=>{});
 return run;
 }
 function __t82AskConfirm(message,okLabel='\ud655\uc778',okColor='\x23\x44\x43\x32\x36\x32\x36'){
+if(typeof __t82AutoQuiet==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&__t82AutoQuiet()){__t82AutoAnswered(message,'\ubb3b\uc9c0 \uc54a\uace0 [\ucde8\uc18c]\ub85c \ucc98\ub9ac');return Promise.resolve(false);}
 return __t82AskInTurn(message,()=>__t82ShowAsk(message,okLabel,okColor,null),false);
 }
 function __t82AskText(message,value=''){
@@ -14569,6 +14821,7 @@ isGolfmonPostReplacing=true;
 setTimeout(()=>{isGolfmonPostReplacing=false;},3000);
 let targetTrs=(Array.isArray(onlyTrs)&&onlyTrs.length>0)?onlyTrs.filter(tr=>tr&&tr.isConnected):Array.from(document.querySelectorAll('\x23\x64\x61\x74\x61\x54\x61\x62\x6c\x65 \x74\x62\x6f\x64\x79 \x74\x72\x2e\x73\x65\x6c\x65\x63\x74\x65\x64'));
 if(targetTrs.length===0){
+if(__t82AutoQuiet()){__t82AutoAnswered('\uc218\uc815\ud560 \ud2f0\ud0c0\uc784\uc774 \uc120\ud0dd\ub418\uc9c0 \uc54a\uc74c','\uc774\ubc88\uc5d4 \uac74\ub108\ub700');return;}
 alert("\uc218\uc815\ud560 \ud2f0\ud0c0\uc784\uc774 \uc120\ud0dd\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e\n\ubaa9\ub85d\uc5d0\uc11c \uc218\uc815\ud560 \ud0c0\uc784\uc744 \uccb4\ud06c\ud558\uac70\ub098 [\uc6d0\ud074\ub9ad]\uc744 \uba3c\uc800 \uc2e4\ud589\ud574\uc8fc\uc138\uc694\x2e");
 return;
 }
@@ -14673,6 +14926,7 @@ delayPreset:delayPreset,
 stepPreset:stepPreset,
 memo:golfrockMemo,
 confirmMismatch:confirmMismatch,
+autoMode:__t82AutoQuiet(),
 includeSpecial:includeSpecialInReplaceUpdate,
 specialCourses:Array.isArray(specialTargetCourses)?[...specialTargetCourses]:[]
 },()=>{
@@ -15217,7 +15471,7 @@ showToast('\uad6c\uc7a5\uba85\uc774 \ud3ec\ud568\ub418\uc5b4 \uc788\uc9c0 \uc54a
 return;
 }
 if(parsed.unmappedCourses&&parsed.unmappedCourses.length>0){
-showUnmappedCourseModal(parsed.unmappedCourses,(didRegister)=>{
+const __unmapCb=(didRegister)=>{
 try{
 if(didRegister){
 const reParsed=_0x103a(type);
@@ -15233,7 +15487,9 @@ showToast(`\ucd1d ${parsed.rowDataList.length}\uac74 \ubcc0\ud658 \uc644\ub8cc (
 }catch(cbErr){
 console.warn('\x72\x75\x6e\x4d\x61\x63\x72\x6f \x6d\x6f\x64\x61\x6c \x63\x61\x6c\x6c\x62\x61\x63\x6b \x65\x72\x72\x6f\x72\x3a',cbErr);
 }
-});
+};
+if(__t82AutoQuiet()){__t82AutoAnswered(`\uc0ac\uc804\uc5d0 \uc5c6\ub294 \uad6c\uc7a5 ${parsed.unmappedCourses.length}\uac1c \ub4f1\ub85d?`,'\ubb3b\uc9c0 \uc54a\uace0 \uadf8 \uad6c\uc7a5\ub9cc \ube7c\uace0 \uc9c4\ud589');__unmapCb(false);}
+else showUnmappedCourseModal(parsed.unmappedCourses,__unmapCb);
 }else{
 const didPrepend=applyParsedData(parsed,type,{deferRenderSave:true});
 if(!didPrepend)autoSelectTwo();
@@ -18611,6 +18867,7 @@ document.getElementById('\x62\x74\x6e\x4d\x61\x6e\x75\x61\x6c\x43\x6c\x6f\x73\x7
 try{_0x1009();}catch(e){console.warn('[\x54\x65\x65\x38\x32] \uacf5\uc9c0\ub780 \ucd08\uae30\ud654 \uc624\ub958',e);}
 try{__t82CWInit();}catch(e){console.warn('[\x54\x65\x65\x38\x32] \ub9c8\uac10 \uc790\ub3d9\uc218\uc815 \ucd08\uae30\ud654 \uc624\ub958',e);}
 try{__t82SAInit();}catch(e){console.warn('[\x54\x65\x65\x38\x32] \ubc18\uc790\ub3d9 \ub4f1\ub85d \ucd08\uae30\ud654 \uc624\ub958',e);}
+try{__t82GXInit();}catch(e){console.warn('[\x54\x65\x65\x38\x32] \uace8\ud504\ubaac \uae00 \ub178\ucd9c \ucd08\uae30\ud654 \uc624\ub958',e);}
 const btnAddManualNoticeRule=document.getElementById('\x62\x74\x6e\x41\x64\x64\x4d\x61\x6e\x75\x61\x6c\x4e\x6f\x74\x69\x63\x65\x52\x75\x6c\x65');
 if(btnAddManualNoticeRule){
 btnAddManualNoticeRule.addEventListener('\x63\x6c\x69\x63\x6b',addManualNoticeRule);
@@ -21455,6 +21712,7 @@ chrome.storage.local.get(['\x67\x6f\x6c\x66\x6d\x6f\x6e\x5f\x6c\x61\x73\x74\x5f\
 const d=res&&res.golfmon_last_report;
 if(!d||!d.finishedAt)return;
 if(!force&&(d.seen||Date.now()-d.finishedAt>6*60*60*1000))return;
+if(!force){try{if(__t82SA.on&&__t82SAAllowed()&&__t82SACfg().mode==='\x61\x75\x74\x6f'){d.seen=true;chrome.storage.local.set({golfmon_last_report:d});return;}}catch(e){}}
 const old=document.getElementById('\x74\x38\x32\x52\x65\x70\x6f\x72\x74\x4d\x6f\x64\x61\x6c');
 if(old)old.remove();
 const esc=(s)=>String(s||'').replace(/[&<>"]/g,ch=>({'&':'&\x61\x6d\x70;','<':'&\x6c\x74;','>':'&\x67\x74;','"':'&\x71\x75\x6f\x74;'}[ch]));
@@ -21513,7 +21771,7 @@ close();
 window.showGolfmonResultReport=showGolfmonResultReport;
 chrome.runtime.onMessage.addListener((msg)=>{
 if(msg.type==='\x50\x4f\x53\x54\x5f\x52\x45\x50\x4c\x41\x43\x45\x5f\x43\x4f\x4d\x50\x4c\x45\x54\x45\x44'||msg.type==='\x50\x4f\x53\x54\x5f\x52\x45\x50\x4c\x41\x43\x45\x5f\x53\x54\x4f\x50\x50\x45\x44'||msg.type==='\x50\x52\x49\x43\x45\x5f\x55\x50\x44\x41\x54\x45\x5f\x43\x4f\x4d\x50\x4c\x45\x54\x45\x44'||msg.type==='\x50\x52\x49\x43\x45\x5f\x55\x50\x44\x41\x54\x45\x5f\x53\x54\x4f\x50\x50\x45\x44'){
-setTimeout(()=>showGolfmonResultReport(true),900);
+setTimeout(()=>{let auto=false;try{auto=!!(__t82SA.on&&__t82SAAllowed()&&__t82SACfg().mode==='\x61\x75\x74\x6f');}catch(e){}showGolfmonResultReport(!auto);},900);
 }
 });
 chrome.runtime.onMessage.addListener((msg)=>{
