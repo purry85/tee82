@@ -798,7 +798,7 @@ continue;
 if(cleanTxt.includes('\uc624\uc158')||cleanTxt.includes('\ud558\ub298')||rawTxt.startsWith('\ud074\ub7fd\x37\x32(\uc624')||rawTxt.startsWith('\ud074\ub7fd\x37\x32(\ud558')){
 continue;
 }
-if(cleanTxt==='\ud074\ub7fd\x37\x32'||cleanTxt==='\ud074\ub7fd\x37\x32\x63\x63'||cleanTxt.includes('\ub808\uc774\ud06c')||cleanTxt.includes('\ud074\ub798\uc2dd')){
+if(cleanTxt==='\ud074\ub7fd\x37\x32'||cleanTxt==='\ud074\ub7fd\x37\x32\x63\x63'||((cleanTxt.includes('\ub808\uc774\ud06c')||cleanTxt.includes('\ud074\ub798\uc2dd'))&&(cleanTxt.includes('\ud074\ub7fd\x37\x32')||cleanTxt.includes('\x63\x6c\x75\x62\x37\x32')))){
 bestEl=el;
 bestScore=200;
 bestMatchedText=rawTxt+' (\uc77c\ubc18 \ud074\ub7fd\x37\x32 \uc804\uc6a9)';

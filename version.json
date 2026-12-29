@@ -1,9 +1,9 @@
 {
-    "version":  "5.9.0",
+    "version":  "5.9.1",
     "releaseDate":  "2026-12-29",
-    "title":  "5.9.0",
+    "title":  "5.9.1",
     "releaseNotes":  [
-                         "- 골프몬 글 노출 on/off 버튼 추가"
+                         "- 필수- 오류 수정"
                      ],
     "downloadUrl":  "https://github.com/purry85/tee82/archive/refs/heads/main.zip",
     "setupUrl":  "https://github.com/purry85/tee82/raw/main/Automatee_Setup.exe"

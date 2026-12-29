@@ -1416,7 +1416,7 @@ return item;
 }else if(/클럽\s*72|레이크.*클래식|클래식.*레이크|레\/?클/.test(cleanTarget)){
 for(const item of items){
 const itemText=(item.innerText||item.textContent||'').trim().toLowerCase();
-if((itemText.includes('\ud074\ub7fd\x37\x32')||itemText.includes('\ub808\uc774\ud06c')||itemText.includes('\ud074\ub798\uc2dd'))&&!itemText.includes('\uc624\uc158')&&!itemText.includes('\ud558\ub298')){
+if((itemText.includes('\ud074\ub7fd\x37\x32')||itemText.includes('\x63\x6c\x75\x62\x37\x32')||/레이크\s*[\/,&·]?\s*클래식|클래식\s*[\/,&·]?\s*레이크/.test(itemText))&&!itemText.includes('\uc624\uc158')&&!itemText.includes('\ud558\ub298')){
 return item;
 }
 }
@@ -2987,6 +2987,7 @@ return`${year}-${mdM[1].padStart(2,'\x30')}-${mdM[2].padStart(2,'\x30')}`;
 return'';
 }
 function _0x1048(){
+try{const a=_0x1050().filter(c=>c.active);if(a.length===1)return a[0].month;}catch(e){}
 const maxBottom=typeof _0x104a==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?_0x104a():450;
 const monthElements=Array.from(document.querySelectorAll('\x62\x75\x74\x74\x6f\x6e, \x2e\x71-\x62\x74\x6e, \x64\x69\x76, \x73\x70\x61\x6e, [\x72\x6f\x6c\x65="\x62\x75\x74\x74\x6f\x6e"], \x2e\x71-\x66\x69\x65\x6c\x64\x5f\x5f\x6e\x61\x74\x69\x76\x65, \x2e\x71-\x73\x65\x6c\x65\x63\x74, \x2e\x63\x75\x72\x73\x6f\x72-\x70\x6f\x69\x6e\x74\x65\x72'))
 .filter(el=>{
@@ -3220,11 +3221,11 @@ if(els.length===0)return[];
 const days=els.map(e=>parseInt((e.innerText||e.textContent||'').replace(/\s+/g,'').match(capRe)[2],10));
 const now=new Date();
 const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-let bestMonth=now.getMonth()+1,bestDiff=Infinity;
-for(const off of[-1,0,1]){
+let bestMonth=now.getMonth()+1;
+for(const off of[0,1,2]){
 const d=new Date(today.getFullYear(),today.getMonth()+off,days[0]);
-const diff=Math.abs((d-today)/86400000);
-if(diff<bestDiff){bestDiff=diff;bestMonth=d.getMonth()+1;}
+if(d.getDate()!==days[0])continue;
+if(d.getTime()>=today.getTime()-86400000){bestMonth=d.getMonth()+1;break;}
 }
 try{
 const q=_0x1054();
@@ -3243,7 +3244,9 @@ let month=bestMonth;
 return els.map((e,i)=>{
 if(i>0&&days[i]<days[i-1])month=(month%12)+1;
 const clickEl=e.querySelector('\x2e\x63\x75\x72\x73\x6f\x72-\x70\x6f\x69\x6e\x74\x65\x72')||e.closest('\x2e\x63\x75\x72\x73\x6f\x72-\x70\x6f\x69\x6e\x74\x65\x72, \x62\x75\x74\x74\x6f\x6e, \x2e\x71-\x62\x74\x6e, [\x72\x6f\x6c\x65="\x62\x75\x74\x74\x6f\x6e"]')||e;
-return{el:clickEl,month:String(month),day:String(days[i])};
+let active=false;
+try{active=_0x104d(e)||(clickEl!==e&&_0x104d(clickEl));}catch(x){}
+return{el:clickEl,month:String(month),day:String(days[i]),active};
 });
 }
 function _0x1051(cleanDay,targetMonth){
@@ -3947,7 +3950,7 @@ return 100;
 }
 }
 if(normG1==='\ud074\ub7fd\x37\x32\ub808\uc774\ud06c\ud074\ub798\uc2dd'||normG2==='\ud074\ub7fd\x37\x32\ub808\uc774\ud06c\ud074\ub798\uc2dd'){
-if(normCard.includes('\ud074\ub7fd\x37\x32\ub808\uc774\ud06c\ud074\ub798\uc2dd')||normCard.includes('\ud074\ub7fd\x37\x32')||normCard.includes('\ub808\uc774\ud06c')||normCard.includes('\ud074\ub798\uc2dd')||normCard.includes('\ub808\ud074')){
+if(normCard.includes('\ud074\ub7fd\x37\x32')||normCard.includes('\ub808\uc774\ud06c\ud074\ub798\uc2dd')||normCard.includes('\ud074\ub798\uc2dd\ub808\uc774\ud06c')||normCard.includes('\ub808\ud074')){
 if(!normCard.includes('\uc624\uc158')&&!normCard.includes('\ud558\ub298')){
 return 100;
 }
@@ -6970,14 +6973,14 @@ await _0x100c(250);
 if(shouldStopRegistration)break;
 await _0x105e(itemTargetCategory);
 if(shouldStopRegistration)break;
-if(itemTargetDate&&!isTabMissingForDate){
-await _0x1058(itemTargetDate);
-}
-if(shouldStopRegistration)break;
 if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4'){
 await _0x1059(itemTargetRegion);
 }else{
 await _0x1059('\uc804\uccb4');
+}
+if(shouldStopRegistration)break;
+if(itemTargetDate&&!isTabMissingForDate){
+await _0x1058(itemTargetDate);
 }
 if(shouldStopRegistration)break;
 console.log(`[${logTag}] [${pIdx+1}/${plan.length}] ${item.golf} (${item.time}): [${itemTargetCategory}] \ucd94\uac00 \ub4f1\ub85d \uc2e4\ud589...`);
@@ -7027,8 +7030,8 @@ console.log(`[${logTag}] \ucd94\uac00 \ub4f1\ub85d \ud6c4 \ub2e4\uc74c \ucc98\ub
 await _0x1044(itemTargetCategory);
 if(pIdx<plan.length-1){
 await _0x105e(itemTargetCategory);
+await _0x1059(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4'?itemTargetRegion:'\uc804\uccb4');
 if(itemTargetDate)await _0x1058(itemTargetDate);
-if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4')await _0x1059(itemTargetRegion);
 }
 await _0x100c(300);
 }
@@ -7045,14 +7048,14 @@ await _0x100c(250);
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 await _0x105e(itemTargetCategory);
 if(shouldStopRegistration||window.shouldStopRegistration)break;
-if(itemTargetDate){
-await _0x1058(itemTargetDate);
-}
-if(shouldStopRegistration||window.shouldStopRegistration)break;
 if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4'){
 await _0x1059(itemTargetRegion);
 }else{
 await _0x1059('\uc804\uccb4');
+}
+if(shouldStopRegistration||window.shouldStopRegistration)break;
+if(itemTargetDate){
+await _0x1058(itemTargetDate);
 }
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 window.scrollTo(0,0);
@@ -7211,8 +7214,8 @@ console.error(`[${logTag}] \u274c \uc0c1\uc138 \ud398\uc774\uc9c0 \uad6c\uc7a5 \
 _replacedCardsSet.add(targetCardEl);
 await _0x106e(itemTargetCategory);
 await _0x105e(itemTargetCategory);
+await _0x1059(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4'?itemTargetRegion:'\uc804\uccb4');
 if(itemTargetDate)await _0x1058(itemTargetDate);
-if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4')await _0x1059(itemTargetRegion);
 await _0x100c(300);
 continue;
 }
@@ -7225,12 +7228,8 @@ console.warn(`[${logTag}] \u26a0\ufe0f \uc0c1\uc138 \ud398\uc774\uc9c0 \uc9c4\uc
 _replacedCardsSet.add(targetCardEl);
 await _0x106e(itemTargetCategory);
 await _0x105e(itemTargetCategory);
+await _0x1059(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4'?itemTargetRegion:'\uc804\uccb4');
 if(itemTargetDate)await _0x1058(itemTargetDate);
-if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4'){
-await _0x1059(itemTargetRegion);
-}else{
-await _0x1059('\uc804\uccb4');
-}
 await _0x100c(350);
 const retryCards=_0x1072(group.golf,group.rawGolf,itemTargetCategory,itemTargetDate);
 const sortedBottomCards=[...retryCards]
@@ -7296,8 +7295,8 @@ groupProcessedOldTimes.add(originalPostTime);
 }
 await _0x106e(itemTargetCategory);
 await _0x105e(itemTargetCategory);
+await _0x1059(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4'?itemTargetRegion:'\uc804\uccb4');
 if(itemTargetDate)await _0x1058(itemTargetDate);
-if(itemTargetRegion&&itemTargetRegion!=='\uc804\uccb4')await _0x1059(itemTargetRegion);
 if(shouldStopRegistration||window.shouldStopRegistration)break;
 window.__t82LastSubmitFail='';
 const regOk=await _0x1073(item,item.memo||customMemo,stepPreset,itemTargetCategory);
@@ -8444,6 +8443,8 @@ list.forEach((p,idx)=>{
 if(!p||p.id==null||seen.has(String(p.id)))return;
 const m=String(p.date||'').match(/(\d{1,2}):(\d{2})/);
 if(!m)return;
+const dm=String(p.date||'').match(/(?:(\d{4})\s*[-./년]\s*)?(\d{1,2})\s*[-./월]\s*(\d{1,2})/);
+if(dm&&(+dm[2]!==+ymd.slice(5,7)||+dm[3]!==+ymd.slice(8,10)))return;
 seen.add(String(p.id));
 const st=String(p.status||'');
 out.push({id:p.id,ccName:p.ccName||'',dates:`${ymd} ${m[1].padStart(2,'\x30')}:${m[2]}:00`,date:p.date||'',status:st,
@@ -8525,11 +8526,13 @@ c={at:Date.now(),posts:r.posts||[]};
 __t82GmCountCache.set(ymd,c);
 }
 const n1=_0x105f(golf),n2=_0x105f(rawGolf);
-return c.posts.filter(p=>{
+const n=c.posts.filter(p=>{
+if(p.past||p.done)return false;
 if((String(p.type)==='\x31'?'\uc591\ub3c4':'\uc870\uc778')!==category)return false;
 if(_0x1024(p.ccName,golf)||(rawGolf&&_0x1024(p.ccName,rawGolf)))return false;
 return _0x1062(_0x105f(p.ccName),n1,n2)>=95;
 }).length;
+return n>2?null:n;
 }
 async function _0x1084(ids){
 if(!Array.isArray(ids)||!ids.length)return{success:false,message:'\uc0ad\uc81c\ud560 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
