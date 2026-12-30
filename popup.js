@@ -6553,13 +6553,8 @@ function __t82RunIntraNoticeEditForTargets(targets){
 if(!targets||!targets.length)return;
 __t82FindIntraTab(tab=>{
 showToast('\ud83d\udccb \uc778\ud2b8\ub77c\ub137\uc5d0\uc11c \uacf5\uc9c0 \uad6c\uc7a5\uc744 \ucc3e\ub294 \uc911\x2e\x2e\x2e');
-let done=false;
-const timer=setTimeout(()=>{if(!done){done=true;showToast('\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \uc751\ub2f5\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68(\x46\x35)\ud55c \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e');}},20000);
-chrome.tabs.sendMessage(tab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x4c\x49\x53\x54\x5f\x50\x4c\x41\x43\x45\x53'},{frameId:0},resp=>{
-if(done)return;
-done=true;clearTimeout(timer);
-const le=chrome.runtime.lastError;
-if(le||!resp){showToast('\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \ud0ed\uacfc \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68(\x46\x35)\ud55c \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e');return;}
+_0x1018(tab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x4c\x49\x53\x54\x5f\x50\x4c\x41\x43\x45\x53'},20000).then(resp=>{
+if(!resp||(resp.success===false&&/^응답 없음 \(탭을|탭과 연결되지 않음|을 새로고침하지 못했습니다|을 새로고침했지만 연결되지/.test((resp&&resp.message)||''))){_0x105f(`\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \ud0ed\uacfc \uc5f0\uacb0\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.\n\n${(resp&&resp.message)||''}`,'\ud655\uc778','\x23\x32\x35\x36\x33\x45\x42');return;}
 if(!resp.success||!Array.isArray(resp.names)||!resp.names.length){
 _0x105f(`\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \uad6c\uc7a5 \ubaa9\ub85d\uc744 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.\n\n${resp.message||''}`,'\ud655\uc778','\x23\x32\x35\x36\x33\x45\x42');
 return;
@@ -6589,13 +6584,8 @@ const items=pairs.map(p=>({name:p.raw,day:__t82PairDayYmd(p.date),key:p.key})).f
 if(!items.length){showToast('\u26a0\ufe0f \ub0a0\uc9dc\ub97c \uc77d\uc9c0 \ubabb\ud574 \uc778\ud2b8\ub77c\ub137\uc5d0\uc11c \uac00\uc838\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e');return;}
 if(!tab){__t82FindIntraTab(t=>__t82RunIntraNoticeEdit(pairs,t,preNotes));return;}
 showToast(`\ud83d\udccb \uc778\ud2b8\ub77c\ub137\uc5d0\uc11c ${items.length}\uac1c \uad6c\uc7a5\u00b7\ub0a0\uc9dc \ud0c0\uc784\uc744 \uac00\uc838\uc624\ub294 \uc911...`);
-let done=false;
-const timer=setTimeout(()=>{if(!done){done=true;showToast('\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \uc751\ub2f5\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68(\x46\x35)\ud55c \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e');}},30000);
-chrome.tabs.sendMessage(tab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53',items},{frameId:0},resp=>{
-if(done)return;
-done=true;clearTimeout(timer);
-const le=chrome.runtime.lastError;
-if(le||!resp){showToast('\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \ud0ed\uacfc \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68(\x46\x35)\ud55c \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e');return;}
+_0x1018(tab.id,{action:'\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53',items},60000).then(resp=>{
+if(!resp||(resp.success===false&&/^응답 없음 \(탭을|탭과 연결되지 않음|을 새로고침하지 못했습니다|을 새로고침했지만 연결되지/.test((resp&&resp.message)||''))){_0x105f(`\u26a0\ufe0f \uc778\ud2b8\ub77c\ub137 \ud0ed\uacfc \uc5f0\uacb0\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.\n\n${(resp&&resp.message)||''}`,'\ud655\uc778','\x23\x32\x35\x36\x33\x45\x42');return;}
 _0x1026(pairs,resp,preNotes);
 });
 }
@@ -7001,7 +6991,8 @@ await job;
 }
 function _0x1012(){
 try{
-return typeof _0x10d9==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&_0x10d9();
+if(typeof _0x10d9==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&_0x10d9())return true;
+return typeof _0x10c3==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'&&_0x10c3()==='\x70\x72\x6f\x66\x65\x73\x73\x69\x6f\x6e\x61\x6c';
 }catch(e){return false;}
 }
 function _0x1013(){
@@ -8012,6 +8003,50 @@ out.get(key).times.add(`${m[3].padStart(2,'\x30')}:${m[4]}`);
 });
 return out;
 }
+const __T82_SA_CHG_DAYS=3,__T82_SA_CHG_MAX=8;
+function __t82SAIntraSigs(text){
+const out={},now=new Date();now.setHours(0,0,0,0);
+const lim=now.getTime()+__T82_SA_CHG_DAYS*86400000;
+let nm='';
+String(text||'').split('\n').forEach(raw=>{
+const line=raw.trim();
+if(!line)return;
+const m=line.match(/^(\d{1,2})\/(\d{1,2})(?:\([^)]*\))?\s+(\d{1,2}):(\d{2})\s*(.*)$/);
+if(!m){nm=line.replace(/\s*\[[^\]]*\]\s*$/,'').trim();return;}
+if(!nm)return;
+const md=`${+m[1]}.${+m[2]}`,ymd=__t82PairDayYmd(md);
+const t=ymd?new Date(ymd.replace(/-/g,'\x2f')).getTime():NaN;
+if(!(t>=now.getTime()&&t<lim))return;
+const k=`${md}|${__t82PlaceKeyName(nm)}|${m[3].padStart(2,'\x30')}:${m[4]}`;
+const s=m[5].replace(/\s+/g,' ').trim();
+out[k]=out[k]?[out[k],s].sort().join(' \x2f '):s;
+});
+return out;
+}
+function __t82SAPickChanges(text,intra,have){
+const cur=__t82SAIntraSigs(text);
+let old=null;
+try{old=JSON.parse(localStorage.getItem('\x76\x32\x5f\x73\x61\x49\x6e\x74\x72\x61\x53\x69\x67')||'\x6e\x75\x6c\x6c');}catch(e){}
+const prev=(old&&old.s&&Date.now()-(+old.at||0)<86400000)?old.s:null;
+const byPair=new Map();
+if(prev)Object.keys(cur).forEach(k=>{
+if(!(k in prev)||prev[k]===cur[k])return;
+const[md,pk,hm]=k.split('|'),key=`${md}|${pk}`;
+const iv=intra.get(key);
+if(!iv||!(have.get(key)||[]).some(p=>p.hm===hm&&!p.done))return;
+if(!byPair.has(key))byPair.set(key,{key,md,ymd:iv.ymd,nm:iv.nm,ch:[]});
+byPair.get(key).ch.push(`${hm} ${prev[k]} \u2192 ${cur[k]}`);
+});
+const pairs=Array.from(byPair.values()).sort((a,b)=>(a.ymd||'').localeCompare(b.ymd||'')).slice(0,__T82_SA_CHG_MAX);
+const commit=(done)=>{
+const keep=new Set(done?[]:Array.from(byPair.keys()));
+if(done)byPair.forEach((v,k)=>{if(!pairs.includes(v))keep.add(k);});
+const s=Object.assign({},cur);
+if(prev)Object.keys(s).forEach(k=>{const pk=k.split('|').slice(0,2).join('|');if(keep.has(pk)&&k in prev)s[k]=prev[k];});
+try{localStorage.setItem('\x76\x32\x5f\x73\x61\x49\x6e\x74\x72\x61\x53\x69\x67',JSON.stringify({at:Date.now(),s}));}catch(e){}
+};
+return{pairs,more:byPair.size-pairs.length,commit};
+}
 async function __t82SACheck(manual){
 if(!__t82SAAllowed())return'';
 if(!manual&&!__t82SA.on)return'';
@@ -8140,6 +8175,19 @@ found.sort((x,y)=>(x.ymd||'').localeCompare(y.ymd||'')||x.nm.localeCompare(y.nm)
 __t82SA.found=found;
 const sig=__t82SASig(found);
 const total=found.reduce((s,p)=>s+p.need.reduce((q,x)=>q+x.n,0),0);
+const chg=__t82SAPickChanges(ft.text,intra,have);
+const chgGo=auto&&!late&&!__t82SA.paused&&chg.pairs.length&&!(found.length&&__t82SA.lastChg)&&__t82GQGet().edit>10;
+chg.commit(!!chgGo);
+__t82SA.lastChg=false;
+if(chgGo){
+__t82SA.lastChg=true;
+const d=chg.pairs.map(p=>`${p.nm} ${p.md}`).join(', ');
+__t82SALog('\uac00\uaca9\u00b7\uc778\uc6d0 \ubcc0\uacbd',`\uace8\ud504\ubaac \uc218\uc815: ${chg.pairs.map(p=>`${p.nm} ${p.md} (${p.ch.slice(0,3).join(', ')}${p.ch.length>3?` \uc678 ${p.ch.length-3}`:''})`).join(' \x2f ')}${chg.more>0?` \u00b7 \ub098\uba38\uc9c0 ${chg.more}\uacf3\uc740 \ub2e4\uc74c \ud655\uc778\uc5d0`:''}`);
+__t82SA.running={at:Date.now(),n:chg.pairs.length*4,kind:'\x6e\x6f\x74\x69\x63\x65',until:Date.now()+8*60000};
+__t82AutoQuietFor(5*60000);__t82GmBusyMark();
+try{__t82RunIntraNoticeEdit(chg.pairs.map(p=>({date:p.md,raw:p.nm,golf:p.nm,key:p.key})),iTab,[]);}catch(e){__t82SA.running=null;}
+return __t82SAStatus(`${__t82SAHHMM()} \uac00\uaca9\u00b7\uc778\uc6d0\uc774 \ubc14\ub010 \uae00 \uc218\uc815 \u00b7 ${d}`);
+}
 if(auto&&found.length&&!__t82SA.paused){
 const q=__t82GQGet();
 if(__t82SA.lastJob==='\x72\x65\x67'){
@@ -14691,6 +14739,19 @@ return;
 if(payload&&typeof payload==='\x6f\x62\x6a\x65\x63\x74'){
 payload.isAdmin=(typeof _0x10d9==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')?_0x10d9():true;
 }
+let __reloaded=false;
+const reloadAndRetry=(why)=>{
+if(__reloaded){showToast("\uace8\ud504\ubaac \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68\ud588\uc9c0\ub9cc \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e \uace8\ud504\ubaac\uc5d0 \ub85c\uadf8\uc778\ub3fc \uc788\ub294\uc9c0 \ud655\uc778\ud574 \uc8fc\uc138\uc694\x2e ("+(why||'')+")");return;}
+__reloaded=true;
+showToast("\ud83d\udd04 \uace8\ud504\ubaac \ud0ed\uacfc \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc544 \uc790\ub3d9\uc73c\ub85c \uc0c8\ub85c\uace0\uce68\ud55c \ub4a4 \uc774\uc5b4\uc11c \uc9c4\ud589\ud569\ub2c8\ub2e4\x2e\x2e\x2e");
+_0x1017(tab.id).then(ok=>{
+if(!ok){showToast("\uace8\ud504\ubaac \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e \uace8\ud504\ubaac \ud0ed\uc774 \uc5f4\ub824 \uc788\ub294\uc9c0 \ud655\uc778\ud574 \uc8fc\uc138\uc694\x2e");return;}
+chrome.tabs.sendMessage(tab.id,payload,(res3)=>{
+if(chrome.runtime.lastError){reloadAndRetry(chrome.runtime.lastError.message||'');return;}
+if(typeof onStarted==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')onStarted(res3);
+});
+});
+};
 chrome.tabs.sendMessage(tab.id,payload,(res)=>{
 if(!chrome.runtime.lastError){
 if(typeof onStarted==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')onStarted(res);
@@ -14705,7 +14766,7 @@ files:['\x63\x6f\x6e\x74\x65\x6e\x74\x5f\x73\x63\x72\x69\x70\x74\x2e\x6a\x73']
 },()=>{
 if(chrome.runtime.lastError){
 console.error("[\x54\x65\x65\x38\x32] \x65\x78\x65\x63\x75\x74\x65\x53\x63\x72\x69\x70\x74 \uc8fc\uc785 \uc2e4\ud328\x3a",chrome.runtime.lastError.message);
-showToast("\uace8\ud504\ubaac \ucc3d\uc744 [\x46\x35] \uc0c8\ub85c\uace0\uce68\ud574\uc8fc\uc138\uc694! ("+chrome.runtime.lastError.message+")");
+reloadAndRetry(chrome.runtime.lastError.message);
 return;
 }
 setTimeout(()=>{
@@ -14716,7 +14777,7 @@ if(typeof onStarted==='\x66\x75\x6e\x63\x74\x69\x6f\x6e')onStarted(res2);
 console.error("[\x54\x65\x65\x38\x32] \x32\ucc28 \uc8fc\uc785 \ud6c4 \ud1b5\uc2e0 \uc2e4\ud328\x3a",chrome.runtime.lastError.message);
 const errMsg2=chrome.runtime.lastError.message||'';
 if(errMsg2.includes('\x52\x65\x63\x65\x69\x76\x69\x6e\x67 \x65\x6e\x64 \x64\x6f\x65\x73 \x6e\x6f\x74 \x65\x78\x69\x73\x74')||errMsg2.includes('\x43\x6f\x75\x6c\x64 \x6e\x6f\x74 \x65\x73\x74\x61\x62\x6c\x69\x73\x68')){
-showToast("\uace8\ud504\ubaac \ucc3d\uc744 [\x46\x35] \uc0c8\ub85c\uace0\uce68\ud574\uc8fc\uc138\uc694! (\uc5c5\ub370\uc774\ud2b8 \ud6c4 \uc5f0\uacb0 \ucd08\uae30\ud654 \ud544\uc694)");
+reloadAndRetry(errMsg2);
 }else{
 showToast("\uace8\ud504\ubaac \ud1b5\uc2e0 \uc2e4\ud328 ("+errMsg2+")");
 }
@@ -14725,7 +14786,7 @@ showToast("\uace8\ud504\ubaac \ud1b5\uc2e0 \uc2e4\ud328 ("+errMsg2+")");
 },150);
 });
 }else{
-showToast("\uace8\ud504\ubaac \ucc3d\uc744 [\x46\x35] \uc0c8\ub85c\uace0\uce68\ud574\uc8fc\uc138\uc694! (\uc5c5\ub370\uc774\ud2b8 \ud6c4 \uc5f0\uacb0 \ucd08\uae30\ud654 \ud544\uc694)");
+reloadAndRetry(errMsg);
 }
 });
 }
@@ -16269,11 +16330,18 @@ mode:mode,
 delayPreset:delayPreset,
 stepPreset:stepPreset
 };
+let __gtReloaded=false;
 const sendStartMsg=()=>{
 chrome.tabs.sendMessage(golftopTab.id,startPayload,(response)=>{
 if(chrome.runtime.lastError){
 console.error("[\x54\x65\x65\x38\x32] \uace8\ud504\ud0d1 \uc2a4\ud06c\ub9bd\ud2b8 \uc751\ub2f5 \uc5c6\uc74c\x3a",chrome.runtime.lastError.message);
-showToast("\uace8\ud504\ud0d1 \ud398\uc774\uc9c0(\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72)\ub97c \uc0c8\ub85c\uace0\uce68(\x46\x35) \ud6c4 \ub2e4\uc2dc \uc2e4\ud589\ud574\uc8fc\uc138\uc694\x2e");
+if(__gtReloaded){showToast("\uace8\ud504\ud0d1 \uc778\ud2b8\ub77c\ub137 \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68\ud588\uc9c0\ub9cc \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137\uc5d0 \ub85c\uadf8\uc778\ub3fc \uc788\ub294\uc9c0 \ud655\uc778\ud574 \uc8fc\uc138\uc694\x2e");return;}
+__gtReloaded=true;
+showToast("\ud83d\udd04 \uace8\ud504\ud0d1 \uc778\ud2b8\ub77c\ub137 \ud0ed\uacfc \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc544 \uc790\ub3d9\uc73c\ub85c \uc0c8\ub85c\uace0\uce68\ud55c \ub4a4 \uc774\uc5b4\uc11c \uc9c4\ud589\ud569\ub2c8\ub2e4\x2e\x2e\x2e");
+_0x1017(golftopTab.id).then(ok=>{
+if(!ok){showToast("\uace8\ud504\ud0d1 \uc778\ud2b8\ub77c\ub137 \ud0ed\uc744 \uc0c8\ub85c\uace0\uce68\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e");return;}
+sendStartMsg();
+});
 }else{
 console.log("[\x54\x65\x65\x38\x32] \uace8\ud504\ud0d1 \ub4f1\ub85d \uc2dc\uc791 \uc131\uacf5\x3a",response);
 }
