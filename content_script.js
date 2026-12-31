@@ -6812,7 +6812,7 @@ continue;
 }
 let __gmApiN=null;
 if(initialCards.length<2&&!shouldStopRegistration){
-try{__gmApiN=await _0x1084(group.golf,group.rawGolf,groupCategory,group.date);}catch(e){console.warn(`[${logTag}] \uace8\ud504\ubaac \ub0b4 \uae00 \uc218 \ud655\uc778 \uc2e4\ud328 (\ud654\uba74 \uae30\uc900\uc73c\ub85c \uc9c4\ud589)`,e);}
+try{__gmApiN=await _0x1085(group.golf,group.rawGolf,groupCategory,group.date);}catch(e){console.warn(`[${logTag}] \uace8\ud504\ubaac \ub0b4 \uae00 \uc218 \ud655\uc778 \uc2e4\ud328 (\ud654\uba74 \uae30\uc900\uc73c\ub85c \uc9c4\ud589)`,e);}
 if(__gmApiN!=null&&__gmApiN>initialCards.length&&!shouldStopRegistration){
 console.warn(`[${logTag}] \u26a0\ufe0f ${group.golf} (${group.date}) [${groupCategory}]: \uace8\ud504\ubaac\uc5d0\ub294 \uae00 ${__gmApiN}\uac1c, \ud654\uba74\uc5d0\uc11c\ub294 ${initialCards.length}\uac1c -> \uad6c\ubd84 \ud544\ud130\ub97c \ub2e4\uc2dc \ub9de\ucd94\uace0 \ub2e4\uc2dc \ucc3e\uc74c`);
 if(!_0x1042()||isEditPage()||isDetailPage()){await _0x106f(groupCategory);await _0x100c(400);}
@@ -8436,7 +8436,7 @@ const t0=new Date();const today=`${t0.getFullYear()}-${String(t0.getMonth()+1).p
 const days=Array.from(new Set(out.map(p=>(String(p.dates||'').match(/^(\d{4}-\d{2}-\d{2})/)||[])[1]).filter(d=>d&&d>=today))).sort().slice(0,45);
 if(days.length){
 tell(`\ub9c8\uac10\ub41c \uae00 \ucc3e\ub294 \uc911 (${days.length}\uc77c)`);
-const bd=await _0x1080(days);
+const bd=await _0x1081(days);
 let added=0;
 (bd.posts||[]).forEach(p=>{if(p.done&&!seen.has(String(p.id))){seen.add(String(p.id));out.push(p);added++;}});
 if(bd.partial){partial=true;note=note||bd.note||'';}
@@ -8445,13 +8445,25 @@ tell(`\uae00 ${out.length}\uac1c (\ub9c8\uac10\ub41c \uae00 ${added}\uac1c \ud3e
 }catch(e){if(/로그인/.test(e.message||''))throw e;}
 return{success:true,posts:out,partial,note};
 }
-async function _0x1080(dates){
+const __t82GmDayCache=new Map();
+const __T82_GM_DAY_TTL=60000;
+function _0x1080(){__t82GmDayCache.clear();}
+setInterval(()=>{try{if(isRegistrationRunning&&__t82GmDayCache.size)_0x1080();}catch(e){}},1000);
+try{chrome.runtime.onMessage.addListener(m=>{try{if(m&&/^START_/.test(String(m.action||m.type||'')))_0x1080();}catch(e){}});}catch(e){}
+async function _0x1081(dates){
 const out=[],seen=new Set();
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const tell=text=>{try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x43\x57\x5f\x50\x52\x4f\x47\x52\x45\x53\x53',src:'\x67\x6d',text},()=>void chrome.runtime.lastError);}catch(e){}};
 let reqs=0,partial=false,note='';
 for(let di=0;di<dates.length;di++){
 const ymd=dates[di];
+const cached=__t82GmDayCache.get(ymd);
+if(cached&&!isRegistrationRunning&&Date.now()-cached.at<__T82_GM_DAY_TTL){
+cached.posts.forEach(p=>{if(!seen.has(String(p.id))){seen.add(String(p.id));out.push(Object.assign({},p));}});
+continue;
+}
+const startLen=out.length;
+let dayOk=true;
 for(let page=1;page<=20;page++){
 let d=null;
 for(let tryNo=0;tryNo<3&&!d;tryNo++){
@@ -8461,7 +8473,7 @@ try{
 d=await _0x107e('\x2f\x70\x72\x6f\x64\x75\x63\x74\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6c\x69\x73\x74',{filter:0,golfFk:[],teeOff:0,isRequest:false,area:0,date:ymd,page});
 }catch(e){
 if(/로그인/.test(e.message||'')||(di===0&&page===1&&tryNo===2))throw e;
-if(tryNo===2){partial=true;note=`${ymd.slice(5).replace('-','\x2f')} \uc77d\uae30 \uba48\ucda4: ${e.message||e}`;}
+if(tryNo===2){partial=true;dayOk=false;note=`${ymd.slice(5).replace('-','\x2f')} \uc77d\uae30 \uba48\ucda4: ${e.message||e}`;}
 }
 }
 if(!d)break;
@@ -8482,25 +8494,26 @@ ord:(page-1)*1000+idx,ts:String(p.updDate||p.updateDate||p.modDate||p.updatedAt|
 const pg=box.pagination||{};
 if(!list.length||pg.last===true||pg.last==='\x74\x72\x75\x65'||!pg.totalPages||page>=pg.totalPages)break;
 }
+if(dayOk&&!isRegistrationRunning)__t82GmDayCache.set(ymd,{at:Date.now(),posts:out.slice(startLen).map(p=>Object.assign({},p))});
 tell(`${di+1}/${dates.length}\uc77c \u00b7 \uae00 ${out.length}\uac1c`);
 }
 return{success:true,posts:out,partial,note,byDate:true};
 }
-async function _0x1081(){
+async function _0x1082(){
 const d=await _0x107e('\x2f\x6d\x65\x6d\x62\x65\x72\x2f\x61\x6c\x61\x72\x6d\x5f\x73\x65\x74\x74\x69\x6e\x67',null,'\x47\x45\x54');
 const v=(d&&d.data)||{};
 if(!('\x75\x73\x65\x4d\x79\x50\x6f\x73\x74'in v))throw new Error('\uace8\ud504\ubaac \uc124\uc815\uc744 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e');
 return{success:true,on:v.useMyPost==='\x4f\x4e',raw:v};
 }
-async function _0x1082(on){
-const cur=(await _0x1081()).raw;
+async function _0x1083(on){
+const cur=(await _0x1082()).raw;
 const b=x=>(x==='\x4f\x4e'?'\x31':'\x30');
 const body={useMyPost:on?'\x31':'\x30',useGood:b(cur.useGood),useManagerProfile:cur.useManagerProfile,isPush:b(cur.isPush),promotion:b(cur.promotion),promotionAgreeDate:cur.promotionAgreeDate==null?null:cur.promotionAgreeDate};
 await _0x107e('\x2f\x6d\x65\x6d\x62\x65\x72\x2f\x61\x6c\x61\x72\x6d\x5f\x73\x65\x74\x74\x69\x6e\x67',body,'\x50\x55\x54');
-const after=await _0x1081();
+const after=await _0x1082();
 return{success:after.on===!!on,on:after.on,message:after.on===!!on?'':'\uace8\ud504\ubaac\uc774 \uc124\uc815\uc744 \ubc14\uafb8\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4\x2e'};
 }
-(function _0x1083(){
+(function _0x1084(){
 try{
 if(window!==window.top||window.__t82GxLinkDone)return;
 window.__t82GxLinkDone=true;
@@ -8530,8 +8543,8 @@ banner('\uc624\ud1a0\ub9e4\ud2f0\x3a \uace8\ud504\ubaac \uae00 \ub178\ucd9c \ubc
 for(let i=0;i<30;i++){let t=null;try{t=localStorage.getItem('\x61\x63\x63\x65\x73\x73\x54\x6f\x6b\x65\x6e')||sessionStorage.getItem('\x61\x63\x63\x65\x73\x73\x54\x6f\x6b\x65\x6e');}catch(e){}if(t)break;await new Promise(r=>setTimeout(r,500));}
 try{
 let want=mode==='\x6f\x6e';
-if(mode==='\x74\x6f\x67\x67\x6c\x65')want=!(await _0x1081()).on;
-const r=await _0x1082(want);
+if(mode==='\x74\x6f\x67\x67\x6c\x65')want=!(await _0x1082()).on;
+const r=await _0x1083(want);
 if(r&&r.success)banner(r.on?'\u2705 \uace8\ud504\ubaac \uae00 \ub178\ucd9c \ucf2c\n\uc190\ub2d8\uc5d0\uac8c \ub0b4 \uae00\uc774 \ubcf4\uc785\ub2c8\ub2e4':'\ud83d\ude48 \uace8\ud504\ubaac \uae00 \uc228\uae40\n\ub0b4 \uae00\uc774 \ubaa8\ub450 \uc228\uaca8\uc84c\uc2b5\ub2c8\ub2e4',r.on?'\x23\x30\x35\x39\x36\x36\x39':'\x23\x44\x43\x32\x36\x32\x36');
 else banner('\u26a0\ufe0f \uace8\ud504\ubaac \uae00 \ub178\ucd9c\uc744 \ubc14\uafb8\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e\n'+((r&&r.message)||''),'\x23\x42\x34\x35\x33\x30\x39');
 }catch(e){banner('\u26a0\ufe0f \uace8\ud504\ubaac \uae00 \ub178\ucd9c\uc744 \ubc14\uafb8\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e\n'+(e.message||e),'\x23\x42\x34\x35\x33\x30\x39');}
@@ -8539,7 +8552,7 @@ else banner('\u26a0\ufe0f \uace8\ud504\ubaac \uae00 \ub178\ucd9c\uc744 \ubc14\ua
 }catch(e){}
 })();
 const __t82GmCountCache=new Map();
-async function _0x1084(golf,rawGolf,category,dateStr){
+async function _0x1085(golf,rawGolf,category,dateStr){
 const mm=parseInt(_0x1047(dateStr),10),dd=parseInt(_0x1046(dateStr),10);
 if(!mm||!dd)return null;
 const now=new Date();
@@ -8548,7 +8561,7 @@ if(mm<now.getMonth()+1-6)yy++;else if(mm>now.getMonth()+1+6)yy--;
 const ymd=`${yy}-${String(mm).padStart(2,'\x30')}-${String(dd).padStart(2,'\x30')}`;
 let c=__t82GmCountCache.get(ymd);
 if(!c||Date.now()-c.at>60000){
-const r=await _0x1080([ymd]);
+const r=await _0x1081([ymd]);
 if(!r||!r.success||r.partial)return null;
 c={at:Date.now(),posts:r.posts||[]};
 __t82GmCountCache.set(ymd,c);
@@ -8562,14 +8575,18 @@ return _0x1063(_0x1060(p.ccName),n1,n2)>=95;
 }).length;
 return n>2?null:n;
 }
-async function _0x1085(ids){
+async function _0x1086(ids){
 if(!Array.isArray(ids)||!ids.length)return{success:false,message:'\uc0ad\uc81c\ud560 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
+_0x1080();
 const d=await _0x107e('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x64\x65\x6c\x65\x74\x65',{ids});
+_0x1080();
 return{success:true,data:d};
 }
-async function _0x1086(ids){
+async function _0x1087(ids){
 if(!Array.isArray(ids)||!ids.length)return{success:false,message:'\ub9c8\uac10\ud560 \uae00\uc774 \uc5c6\uc2b5\ub2c8\ub2e4\x2e'};
+_0x1080();
 const d=await _0x107e('\x2f\x62\x6f\x6f\x6b\x69\x6e\x67\x2f\x6d\x79\x5f\x77\x72\x69\x74\x65\x5f\x65\x6e\x64',{ids});
+_0x1080();
 return{success:true,data:d};
 }
 if(!window.__t82GmWatchBound){
@@ -8577,7 +8594,7 @@ window.__t82GmWatchBound=true;
 chrome.runtime.onMessage.addListener((request,sender,sendResponse)=>{
 if(!request||!['\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53','\x54\x38\x32\x5f\x47\x4d\x5f\x45\x4e\x44\x5f\x50\x4f\x53\x54\x53','\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53','\x54\x38\x32\x5f\x47\x4d\x5f\x45\x58\x50\x4f\x53\x45'].includes(request.action))return;
 if(window!==window.top)return;
-const job=request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x45\x58\x50\x4f\x53\x45'?(typeof request.on==='\x62\x6f\x6f\x6c\x65\x61\x6e'?_0x1082(request.on):_0x1081().then(r=>({success:true,on:r.on}))):request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'?(Array.isArray(request.dates)&&request.dates.length?_0x1080(request.dates.slice(0,62)):_0x107f(request)):request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53'?_0x1085(request.ids):_0x1086(request.ids);
+const job=request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x45\x58\x50\x4f\x53\x45'?(typeof request.on==='\x62\x6f\x6f\x6c\x65\x61\x6e'?_0x1083(request.on):_0x1082().then(r=>({success:true,on:r.on}))):request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x4d\x59\x5f\x50\x4f\x53\x54\x53'?(Array.isArray(request.dates)&&request.dates.length?_0x1081(request.dates.slice(0,62)):_0x107f(request)):request.action==='\x54\x38\x32\x5f\x47\x4d\x5f\x44\x45\x4c\x45\x54\x45\x5f\x50\x4f\x53\x54\x53'?_0x1086(request.ids):_0x1087(request.ids);
 job.then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
 return true;
 });
@@ -8775,7 +8792,7 @@ if(r&&res&&res.busy)stopHere(res.message);
 },20000);
 }catch(e){}
 })();
-(function _0x1087(){
+(function _0x1088(){
 try{
 if(window.top!==window)return;
 if(!/(^|\.)golfmon\.net$/i.test(location.hostname))return;

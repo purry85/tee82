@@ -5957,7 +5957,21 @@
     }
 
     // 한 구장·하루의 잔여타임 목록 [{min, time, total, field, pre, course, kind}]
+    // 같은 구장·날짜는 1분 안에 다시 읽지 않음 + 요청 사이 0.25초 (2026-12-31)
+    const __gtpCheapMemo = new Map();
+    let __gtpCheapLastReq = 0;
     async function gtpCheapFetchTimes(place, day) {
+        const mk = place.seq + '|' + day, mm = __gtpCheapMemo.get(mk);
+        if (mm && Date.now() - mm.t < 60000) return mm.v;
+        const v = await gtpCheapFetchTimesNet(place, day);
+        __gtpCheapMemo.set(mk, { 't': Date.now(), 'v': v });
+        if (__gtpCheapMemo.size > 400) __gtpCheapMemo.clear();
+        return v;
+    }
+    async function gtpCheapFetchTimesNet(place, day) {
+        const wait = __gtpCheapLastReq + 250 - Date.now();
+        __gtpCheapLastReq = Math.max(Date.now(), __gtpCheapLastReq + 250);
+        if (wait > 0) await new Promise(r => setTimeout(r, wait));
         const body = new URLSearchParams({ day, day_to: '', gf_place_seq: place.seq, place_nm: place.nm, cate: '', cate_nm: '' });
         const res = await fetch('/Manage/Main/ajax_place2', { method: 'POST', body, credentials: 'include', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -6043,12 +6057,19 @@
             await gtpCheapLoadPriceRules();
             const seqMap = await gtpCheapLoadSeqMap();
             const cache = {};
-            await Promise.all([...new Set(targets.map(r => r.golf.replace(/\s+/g, '') + '|' + r.day))].map(async key => {
-                const [g, day] = key.split('|');
-                const place = seqMap[g];
-                if (!place) { cache[key] = null; return; }
-                try { cache[key] = await gtpCheapFetchTimes(place, day); } catch (e) { cache[key] = null; }
-            }));
+            // 한꺼번에 보내지 않고 3개씩, 요청 사이 0.25초 (골프탑 부하 줄이기, 2026-12-31)
+            const keys = [...new Set(targets.map(r => r.golf.replace(/\s+/g, '') + '|' + r.day))];
+            let ki = 0;
+            const worker = async () => {
+                while (ki < keys.length) {
+                    const key = keys[ki++];
+                    const [g, day] = key.split('|');
+                    const place = seqMap[g];
+                    if (!place) { cache[key] = null; continue; }
+                    try { cache[key] = await gtpCheapFetchTimes(place, day); } catch (e) { cache[key] = null; }
+                }
+            };
+            await Promise.all([worker(), worker(), worker()]);
             gtpCheapClear();
             let found = 0;
             for (const r of targets) {
