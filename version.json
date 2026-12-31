@@ -1,7 +1,7 @@
 {
-    "version":  "5.9.2",
-    "releaseDate":  "2026-12-30",
-    "title":  "5.9.2",
+    "version":  "5.9.3",
+    "releaseDate":  "2026-12-31",
+    "title":  "5.9.3",
     "releaseNotes":  [
                          "- 필수- 오류 수정"
                      ],

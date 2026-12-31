@@ -1920,43 +1920,122 @@ groups=read(new DOMParser().parseFromString(await res.text(),'\x74\x65\x78\x74\x
 if(!groups.length)return{success:false,message:'\uc778\ud2b8\ub77c\ub137 \uad6c\uc7a5 \ubaa9\ub85d\uc744 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \uc608\uc57d \ud654\uba74(\uc608\uc57d\x2f\ub300\uae30\x2f\ud64d\ubcf4 \uc2e0\uccad)\uc744 \uc5f0 \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
 return{success:true,groups};
 }
-async function _0x1031(items){
+const __t82IntraCache=new Map();
+const __T82_INTRA_TTL=60000,__T82_INTRA_GAP=250;
+let __t82IntraRangeBad=false,__t82IntraLastReq=0;
+async function _0x1031(place,day,dayTo){
+const wait=__t82IntraLastReq+__T82_INTRA_GAP-Date.now();
+if(wait>0)await new Promise(r=>setTimeout(r,wait));
+__t82IntraLastReq=Date.now();
+const body=new URLSearchParams({day,day_to:dayTo||'',gf_place_seq:place.seq,place_nm:place.nm,cate:'',cate_nm:''});
+const res=await fetch('\x2f\x4d\x61\x6e\x61\x67\x65\x2f\x4d\x61\x69\x6e\x2f\x61\x6a\x61\x78\x5f\x70\x6c\x61\x63\x65\x32',{method:'\x50\x4f\x53\x54',body,credentials:'\x69\x6e\x63\x6c\x75\x64\x65',headers:{'\x58-\x52\x65\x71\x75\x65\x73\x74\x65\x64-\x57\x69\x74\x68':'\x58\x4d\x4c\x48\x74\x74\x70\x52\x65\x71\x75\x65\x73\x74'}});
+if(!res.ok)throw new Error('\x48\x54\x54\x50 '+res.status);
+return new DOMParser().parseFromString('<\x74\x61\x62\x6c\x65>'+await res.text()+'<\x2f\x74\x61\x62\x6c\x65>','\x74\x65\x78\x74\x2f\x68\x74\x6d\x6c');
+}
+function _0x1032(a,b){
+const out=[],p=s=>s.split('-').map(Number);
+const[y1,m1,d1]=p(a),[y2,m2,d2]=p(b||a);
+const d=new Date(y1,m1-1,d1),e=new Date(y2,m2-1,d2);
+for(let i=0;i<40&&d<=e;i++,d.setDate(d.getDate()+1))out.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'\x30')}-${String(d.getDate()).padStart(2,'\x30')}`);
+return out.length?out:[a];
+}
+function _0x1033(line,startYmd){
+const m=String(line||'').match(/^\s*(\d{1,2})\/(\d{1,2})/);
+if(!m)return'';
+const[y0,m0]=startYmd.split('-').map(Number),mo=+m[1];
+const y=mo<m0-6?y0+1:(mo>m0+6?y0-1:y0);
+return`${y}-${String(mo).padStart(2,'\x30')}-${String(+m[2]).padStart(2,'\x30')}`;
+}
+function _0x1034(seq,ymd){
+const c=__t82IntraCache.get(`${seq}|${ymd}`);
+return c&&Date.now()-c.at<__T82_INTRA_TTL?c:null;
+}
+async function _0x1035(place,a,b){
+const miss=_0x1032(a,b).filter(d=>!_0x1034(place.seq,d));
+if(!miss.length)return;
+if(miss.length>1&&!__t82IntraRangeBad){
+const doc=await _0x1031(place,miss[0],miss[miss.length-1]);
+const per=new Map(miss.map(d=>[d,[]]));
+let key='',bad=false;
+doc.querySelectorAll('\x74\x72').forEach(tr=>{
+const k=tr.getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79-\x6b\x65\x79')||'';
+if(k&&!key)key=k;
+const line=tr.getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79')||'';
+if(!line){if(_0x102e(tr,miss[0]))bad=true;return;}
+const ymd=_0x1033(line,miss[0]);
+if(!ymd){bad=true;return;}
+if(per.has(ymd)&&!per.get(ymd).includes(line))per.get(ymd).push(line);
+});
+if(!bad){
+const at=Date.now();
+miss.forEach(d=>__t82IntraCache.set(`${place.seq}|${d}`,{at,key,lines:per.get(d)}));
+return;
+}
+__t82IntraRangeBad=true;
+console.warn('[\uc778\ud2b8\ub77c\ub137] \uc5ec\ub7ec \ub0a0\uc9dc \ud55c \ubc88\uc5d0 \uc77d\uae30\uc5d0 \ub0a0\uc9dc\uac00 \uc548 \ubd99\uc5b4 \ub098\uc634 \u2192 \ub0a0\uc9dc\ub9c8\ub2e4 \uc77d\uae30\ub85c \ubc14\uafc8');
+}
+for(const d of miss){
+const doc=await _0x1031(place,d,'');
+const lines=[];
+let key='';
+doc.querySelectorAll('\x74\x72').forEach(tr=>{
+const k=tr.getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79-\x6b\x65\x79')||'';
+if(k&&!key)key=k;
+const line=tr.getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79')||_0x102e(tr,d);
+if(line&&!lines.includes(line))lines.push(line);
+});
+__t82IntraCache.set(`${place.seq}|${d}`,{at:Date.now(),key,lines});
+}
+}
+async function _0x1036(items){
 if(!/(^|\.)intra\.golftop\.kr$/i.test(location.hostname))return{success:false,message:'\uc778\ud2b8\ub77c\ub137(\x69\x6e\x74\x72\x61\x2e\x67\x6f\x6c\x66\x74\x6f\x70\x2e\x6b\x72) \ud654\uba74\uc774 \uc544\ub2d9\ub2c8\ub2e4\x2e'};
 if(/login|signin/i.test(location.pathname))return{success:false,message:'\uc778\ud2b8\ub77c\ub137\uc5d0 \ub85c\uadf8\uc778\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4\x2e \ub85c\uadf8\uc778 \ud6c4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
 const map=await _0x102d();
 if(!Object.keys(map).length)return{success:false,message:'\uc778\ud2b8\ub77c\ub137 \uad6c\uc7a5 \ubaa9\ub85d\uc744 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4\x2e \uc778\ud2b8\ub77c\ub137 \uc608\uc57d \ud654\uba74(\uc608\uc57d\x2f\ub300\uae30\x2f\ud64d\ubcf4 \uc2e0\uccad)\uc744 \uc5f0 \ub4a4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694\x2e'};
-const groups=new Map(),missing=[],empty=[],placeKey={},byKey={};
-const total=(items||[]).length;
+const groups=new Map(),missing=[],empty=[],placeKey={},byKey={},failed={};
+const placeOf=it=>map[String(it.name||'').replace(/\s*\[[^\]]*\]\s*$/,'').replace(/\s+/g,'').toLowerCase()];
+const spans=new Map();
+(items||[]).forEach(it=>{
+const place=placeOf(it);
+if(!place||!it.day)return;
+const to=it.dayTo||it.day;
+const s=spans.get(place.seq);
+if(!s)spans.set(place.seq,{place,a:it.day,b:to});
+else{if(it.day<s.a)s.a=it.day;if(to>s.b)s.b=to;}
+});
+const total=spans.size;
 let nDone=0;
-for(const it of(items||[])){
+for(const s of spans.values()){
 if(total>=10&&(nDone++%5===0)){try{chrome.runtime.sendMessage({action:'\x54\x38\x32\x5f\x43\x57\x5f\x50\x52\x4f\x47\x52\x45\x53\x53',src:'\x69\x6e\x74\x72\x61',text:`${nDone}/${total}\uacf3`},()=>void chrome.runtime.lastError);}catch(e){}}
+const all=_0x1032(s.a,s.b);
+try{for(let i=0;i<all.length;i+=31)await _0x1035(s.place,all[i],all[Math.min(i+30,all.length-1)]);}
+catch(e){failed[s.place.seq]=e.message||String(e);}
+}
+for(const it of(items||[])){
 const base=String(it.name||'').replace(/\s*\[[^\]]*\]\s*$/,'');
-const place=map[base.replace(/\s+/g,'').toLowerCase()];
+const place=placeOf(it);
 if(!place){if(!missing.includes(base))missing.push(base);if(it.key)byKey[it.key]={ok:false};continue;}
 try{
-const body=new URLSearchParams({day:it.day,day_to:it.dayTo||'',gf_place_seq:place.seq,place_nm:place.nm,cate:'',cate_nm:''});
-const res=await fetch('\x2f\x4d\x61\x6e\x61\x67\x65\x2f\x4d\x61\x69\x6e\x2f\x61\x6a\x61\x78\x5f\x70\x6c\x61\x63\x65\x32',{method:'\x50\x4f\x53\x54',body,credentials:'\x69\x6e\x63\x6c\x75\x64\x65',headers:{'\x58-\x52\x65\x71\x75\x65\x73\x74\x65\x64-\x57\x69\x74\x68':'\x58\x4d\x4c\x48\x74\x74\x70\x52\x65\x71\x75\x65\x73\x74'}});
-if(!res.ok)throw new Error('\x48\x54\x54\x50 '+res.status);
-const doc=new DOMParser().parseFromString('<\x74\x61\x62\x6c\x65>'+await res.text()+'<\x2f\x74\x61\x62\x6c\x65>','\x74\x65\x78\x74\x2f\x68\x74\x6d\x6c');
+const days=it.dayTo?_0x1032(it.day,it.dayTo):[it.day];
+if(days.some(d=>!_0x1034(place.seq,d)))await _0x1035(place,days[0],days[days.length-1]);
 let n=0;
 const times=[];
-const firstKey=(doc.querySelector('\x74\x72[\x64\x61\x74\x61-\x63\x6f\x70\x79-\x6b\x65\x79]')||{getAttribute:()=>''}).getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79-\x6b\x65\x79');
-if(firstKey&&!placeKey[place.seq])placeKey[place.seq]=firstKey;
-doc.querySelectorAll('\x74\x72').forEach(tr=>{
-let key=tr.getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79-\x6b\x65\x79')||'',line=tr.getAttribute('\x64\x61\x74\x61-\x63\x6f\x70\x79')||'';
-if(!line&&!it.dayTo)line=_0x102e(tr,it.day);
-if(!line)return;
+days.forEach(d=>{
+const c=_0x1034(place.seq,d)||{key:'',lines:[]};
+if(c.key&&!placeKey[place.seq])placeKey[place.seq]=c.key;
+c.lines.forEach(line=>{
 const tmm=line.replace(/^\s*\d{1,2}\/\d{1,2}(?:\([^)]*\))?\s*/,'').match(/(\d{1,2}):(\d{2})/);
 if(tmm){const hm=tmm[1].padStart(2,'\x30')+'\x3a'+tmm[2];if(!times.includes(hm))times.push(hm);}
-if(!key||placeKey[place.seq])key=placeKey[place.seq]||key||place.nm;
+const key=placeKey[place.seq]||place.nm;
 if(!groups.has(key))groups.set(key,[]);
 const arr=groups.get(key);
 if(!arr.includes(line)){arr.push(line);n++;}
 });
+});
 if(!n)empty.push(it.dayTo?base:`${base} ${it.day.slice(5).replace('-','\x2f')}`);
 if(it.key)byKey[it.key]={ok:true,times};
 }catch(e){
-missing.push(`${base}(${e.message||e})`);
+missing.push(`${base}(${failed[place.seq]||e.message||e})`);
 if(it.key)byKey[it.key]={ok:false};
 }
 }
@@ -1994,7 +2073,7 @@ _0x1030().then(sendResponse).catch(err=>sendResponse({success:false,message:err.
 return true;
 }else if(msg.action==='\x54\x38\x32\x5f\x49\x4e\x54\x52\x41\x5f\x46\x45\x54\x43\x48\x5f\x54\x49\x4d\x45\x53'){
 if(window!==window.top)return;
-_0x1031(msg.items).then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
+_0x1036(msg.items).then(sendResponse).catch(err=>sendResponse({success:false,message:err.message||String(err)}));
 return true;
 }else if(msg.action==='\x53\x54\x4f\x50\x5f\x47\x4f\x4c\x46\x54\x4f\x50\x5f\x52\x45\x47\x49\x53\x54\x52\x41\x54\x49\x4f\x4e'||msg.action==='\x53\x54\x4f\x50\x5f\x52\x45\x47\x49\x53\x54\x52\x41\x54\x49\x4f\x4e'){
 console.log("[\uace8\ud504\ud0d1] \uc790\ub3d9\ub4f1\ub85d \uc911\ub2e8 \uc694\uccad \uc218\uc2e0");

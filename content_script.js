@@ -7548,6 +7548,8 @@ return true;
 }
 async function _0x107a(targetDateInput,filterType='\uc804\uccb4',delayPreset='\x73\x61\x66\x65',stepPreset='\x68\x75\x6d\x61\x6e',targetDatesArray=null,limitOpts=null){
 const __lim={maxTotal:+(limitOpts&&limitOpts.maxTotal)||0,maxPerDate:+(limitOpts&&limitOpts.maxPerDate)||0};
+const __perList=(limitOpts&&Array.isArray(limitOpts.perDateList))?limitOpts.perDateList.map(n=>Math.max(0,+n||0)):null;
+let __carry=0;
 if(isRegistrationRunning)return;
 isRegistrationRunning=true;
 isDateResetRunning=true;
@@ -7629,6 +7631,8 @@ for(let dIdx=0;dIdx<datesList.length;dIdx++){
 if(shouldStopRegistration)break;
 if(__lim.maxTotal>0&&totalSuccessCount>=__lim.maxTotal){console.log(`[\uc804\uccb4\ub9ac\uc14b] \uc774\ubc88 \ub9ac\uc14b \uac1c\uc218(${__lim.maxTotal}\uac1c)\ub97c \ub2e4 \ucc44\uc6cc \uba48\ucda4`);break;}
 const targetDate=datesList[dIdx];
+const __cap=__perList?(__perList[dIdx]||0)+__carry:__lim.maxPerDate;
+if(__perList&&__cap<=0){console.log(`[\uc804\uccb4\ub9ac\uc14b] [${targetDate}] \uc774\ubc88 \ud68c\ucc28 \ubaab 0\uac1c \u2192 \uac74\ub108\ub700`);continue;}
 const targetMonth=_0x1047(targetDate);
 const targetDay=_0x1046(targetDate);
 console.log(`\n\ud83d\udcc5 [\uc804\uccb4\ub9ac\uc14b \ub0a0\uc9dc ${dIdx+1}/${datesList.length}] [${targetDate}] (${targetMonth?targetMonth+'\uc6d4 ':''}${targetDay}\uc77c) \ub9ac\uc14b \uc2dc\uc791...`);
@@ -7665,7 +7669,7 @@ let dateSuccessCount=0;
 let dateDiscovered=0;
 for(let stepIdx=0;stepIdx<200;stepIdx++){
 if(shouldStopRegistration)break;
-if(__lim.maxPerDate>0&&dateSuccessCount>=__lim.maxPerDate)break;
+if(__cap>0&&dateSuccessCount>=__cap)break;
 if(__lim.maxTotal>0&&totalSuccessCount>=__lim.maxTotal)break;
 if(!_0x1042()||_0x1041()||_0x1040()||isEditPage()||isDetailPage()){
 await _0x106f(effectiveFilter);
@@ -7783,6 +7787,7 @@ break;
 const cooldownMs=_0x1012(delayPreset||'\x73\x61\x66\x65');
 await _0x100c(cooldownMs);
 }
+if(__perList)__carry=Math.max(0,__cap-dateSuccessCount);
 if(!shouldStopRegistration&&dIdx<datesList.length-1){
 console.log(`\u27a1\ufe0f [\uc804\uccb4\ub9ac\uc14b] [${targetDate}] \uc644\ub8cc (${dateSuccessCount}\uac74) -> \ub2e4\uc74c \ub0a0\uc9dc [${datesList[dIdx+1]}]\ub85c \uc774\ub3d9\ud569\ub2c8\ub2e4...`);
 await _0x100c(500);
@@ -8673,7 +8678,7 @@ isDateResetRunning=false;
 isSelectedResetRunning=false;
 }
 setTimeout(()=>{
-_0x107a(request.targetDate,request.filterType||'\uc804\uccb4',request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.targetDates||null,{maxTotal:+request.maxTotal||0,maxPerDate:+request.maxPerDate||0});
+_0x107a(request.targetDate,request.filterType||'\uc804\uccb4',request.delayPreset||'\x73\x61\x66\x65',request.stepPreset||'\x68\x75\x6d\x61\x6e',request.targetDates||null,{maxTotal:+request.maxTotal||0,maxPerDate:+request.maxPerDate||0,perDateList:Array.isArray(request.perDateList)?request.perDateList:null});
 },100);
 sendResponse({status:'\x73\x74\x61\x72\x74\x65\x64'});
 }else if(request.action==='\x53\x54\x41\x52\x54\x5f\x47\x4f\x4c\x46\x4d\x4f\x4e\x5f\x53\x45\x4c\x45\x43\x54\x45\x44\x5f\x52\x45\x53\x45\x54'){
