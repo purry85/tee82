@@ -1,7 +1,7 @@
 {
-    "version":  "5.9.5",
-    "releaseDate":  "2027-01-01",
-    "title":  "v5.9.5 주요 기능 개선",
+    "version":  "5.9.6",
+    "releaseDate":  "2027-01-02",
+    "title":  "5.9.6",
     "releaseNotes":  [
                          "- 필수- 오류 수정"
                      ],

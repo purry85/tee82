@@ -11509,6 +11509,10 @@ const g=(r.isMapped&&r.golf&&r.golf!=='(\uad6c\uc7a5\uba85 \uc5c6\uc74c)')?Strin
 const d=(typeof extractDayNumber==='\x66\x75\x6e\x63\x74\x69\x6f\x6e'?extractDayNumber(r.date):'')||String(r.date||'').trim();
 return`${String(r.date||'').trim()}|${d}|${g.replace(/\s+/g,'').toLowerCase()}|${String(r.time||'').replace(/[^\d]/g,'')}`;
 };
+const keepWaitCourse=(r)=>{
+const names=[r&&r.golf,r&&r.rawGolf].map(v=>String(v||'').replace(/[\s_]+/g,'').toLowerCase());
+return names.some(n=>/골프존(?:카운티)?천안/.test(n)||/(?:^|[^올])라온/.test(n));
+};
 const isWaitOnlyItem=(r)=>r&&r.isDaegi&&!r.isConfirmed&&r.roomType!=='\uc591\ub3c4'&&!/선티/.test(r.fullRawText||'');
 const liveKeys=new Set(rowDataList.filter(r=>r&&!r.isDaegi&&!r.isConfirmed).map(waitKeyOf));
 const droppedWait=[];
@@ -11516,7 +11520,7 @@ const allWaitOnly=rowDataList.length>0&&rowDataList.every(isWaitOnlyItem);
 let __convertWaitAll=false;try{__convertWaitAll=localStorage.getItem('\x76\x32\x5f\x63\x6f\x6e\x76\x65\x72\x74\x57\x61\x69\x74\x69\x6e\x67\x41\x6c\x6c')==='\x74\x72\x75\x65';}catch(e){}
 if(!allWaitOnly&&!__convertWaitAll)for(let i=rowDataList.length-1;i>=0;i--){
 const r=rowDataList[i];
-if(isWaitOnlyItem(r)&&!liveKeys.has(waitKeyOf(r))){
+if(isWaitOnlyItem(r)&&!liveKeys.has(waitKeyOf(r))&&!keepWaitCourse(r)){
 droppedWait.push(r);
 rowDataList.splice(i,1);
 }
