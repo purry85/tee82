@@ -3838,8 +3838,8 @@ s=s.replace(/(?:비에이비스타|비에이|ba\s*vista)\s*[\(\[]?\s*(?:p(?:9|\d
 .replace(/(?:비에이비스타|비에이|ba\s*vista)\s*[\(\[]?\s*(?:회원제|정규)?\s*[\)\]]?(?:\s*(?:cc|gc))?/gi,'\x23\x23\x23\x42\x41\x4d\x45\x4d\x54\x4f\x4b\x45\x4e\x23\x23\x23')
 .replace(/###BAPUBTOKEN###/g,'\ube44\uc5d0\uc774\ube44\uc2a4\ud0c0\x70')
 .replace(/###BAMEMTOKEN###/g,'\ube44\uc5d0\uc774\ube44\uc2a4\ud0c0')
-.replace(/떼제베\s*[\(\[]?\s*(?:서남(?:서)?|누리\/?가람)\s*[\)\]]?/gi,'\ub5bc\uc81c\ubca0\uc11c\ub0a8')
-.replace(/떼제베\s*[\(\[]?\s*(?:동북(?:동)?|한울\/?마루)\s*[\)\]]?/gi,'\ub5bc\uc81c\ubca0\ub3d9\ubd81')
+.replace(/떼제베\s*(?:cc|gc|골프클럽|골프장|컨트리클럽)?\s*[\(\[]?\s*(?:서남(?:서)?|누리\s*[\/,·]?\s*가람)(?:\s*코스)?\s*[\)\]]?/gi,'\ub5bc\uc81c\ubca0\uc11c\ub0a8')
+.replace(/떼제베\s*(?:cc|gc|골프클럽|골프장|컨트리클럽)?\s*[\(\[]?\s*(?:동북(?:동)?|한울\s*[\/,·]?\s*마루)(?:\s*코스)?\s*[\)\]]?/gi,'\ub5bc\uc81c\ubca0\ub3d9\ubd81')
 .replace(/떼제베(?!서남|동북)/g,'\ub5bc\uc81c\ubca0\uc11c\ub0a8');
 s=s.replace(/(?:알펜시아|알펜)\s*700(?:\s*[\(\[]?(?:대중제|퍼블릭|gc|cc)?[\)\]]?)?/gi,'\x23\x23\x23\x41\x4c\x50\x45\x4e\x37\x30\x30\x23\x23\x23')
 .replace(/(?:알펜시아|알펜)\s*[\(\[]?\s*(?:명문|회원제)?\s*[\)\]]?(?:\s*(?:cc|gc))?/gi,'\x23\x23\x23\x41\x4c\x50\x45\x4e\x4d\x45\x4d\x4f\x4f\x4e\x23\x23\x23')
